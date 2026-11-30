@@ -32,7 +32,7 @@ On 2026-11-30 this repository has **8 open**, **28 fixed** and **1 withdrawn** e
 
 A **withdrawn** entry is one the author filed and then took back, because the defect it alleged was not a defect. They are kept, with their grounds, for the same reason the fixed ones are: a reader deciding whether to trust this record is owed the times it was wrong *about itself*, not only the times the mathematics was wrong.
 
-A further **6** entries concern material that is **held back and does not ship**. They are counted and not described, because describing them on the page a reader opens first would advertise exactly what is being withheld.
+A further **7** entries concern material that is **held back and does not ship**. They are counted and not described, because describing them on the page a reader opens first would advertise exactly what is being withheld.
 
 ---
 
