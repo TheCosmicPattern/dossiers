@@ -1698,7 +1698,8 @@ def audit_all_dossiers(dossiers_root: Path = DOSSIERS_ROOT) -> Dict[str, Any]:
         r for r in active_md_set
         if not r.startswith(("org_constellation/", "demonstrators/", ".github/", "paper/"))
         and r not in {"CONTRIBUTING.md", "CHANGELOG.md", "SECURITY.md",
-                      "CODE_OF_CONDUCT.md", "AI_USE.md"}
+                      "CODE_OF_CONDUCT.md", "AI_USE.md",
+                      "ERRATA.md", "OPEN_STATEMENTS.md", "OUTSIDE_REPORTS.md"}
         and not (r.endswith("/README.md") and r != "README.md")
     }
 
@@ -1868,6 +1869,12 @@ def audit_all_dossiers(dossiers_root: Path = DOSSIERS_ROOT) -> Dict[str, Any]:
             "SECURITY.md",
             "CODE_OF_CONDUCT.md",
             "AI_USE.md",
+            # Repository-level pages generated from the release ledgers: an
+            # errata record, an index of footings, and a reporting channel.
+            # They are not role dossiers and carry no witness table.
+            "ERRATA.md",
+            "OPEN_STATEMENTS.md",
+            "OUTSIDE_REPORTS.md",
             "WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md",
             "BIT_BY_BIT_GUIDE.md",
             "METHODS.md",
