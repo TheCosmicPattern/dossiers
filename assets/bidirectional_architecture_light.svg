@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 356" width="100%" role="img" aria-label="Commutative Bidirectional Generation and Clean-Room Invariant Verification Cycle">
+  <defs>
+    <marker id="fwdArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="revArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#047857"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="356" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="28" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="17.5" font-weight="800" fill="#0f172a">
+    Commutative Information Flow — Forward Deterministic Generation &amp; Reverse Clean-Room Verification
+  </text>
+  <text x="28" y="52" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.2" fill="#475569">
+    Every derived dossier, SVG curve, notebook cell, and constellation README is audited back against live executable truth
+  </text>
+
+  <rect x="28" y="96" width="246" height="132" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="151" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0284c7">1. Executable Ground Truth</text>
+  <text x="42" y="144" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">19 standalone demonstrators/*.py</text>
+  <text x="42" y="163" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">12 parameter-free continuum pillars</text>
+  <text x="42" y="182" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">33 scenes · 21 Greek ops · 8 fields</text>
+  <text x="42" y="201" font-family="ui-monospace, monospace" font-size="9.6" fill="#0284c7">cosmic_pattern typed library API</text>
+
+  <rect x="322" y="96" width="246" height="132" rx="10" fill="#ffffff" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="445" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#6d28d9">2. Standalone Encyclopedia</text>
+  <text x="336" y="144" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">157 self-contained .md dossiers</text>
+  <text x="336" y="163" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">3 JSON certificates + JOSS paper</text>
+  <text x="336" y="182" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">6 light/dark SVG phase plates</text>
+  <text x="336" y="201" font-family="ui-monospace, monospace" font-size="9.6" fill="#6d28d9">2 zero-setup Colab notebooks</text>
+
+  <rect x="616" y="96" width="246" height="132" rx="10" fill="#ffffff" stroke="#047857" stroke-width="1.8"/>
+  <text x="739" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#047857">3. Audit &amp; Clean-Room Gate</text>
+  <text x="630" y="144" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">Witness &amp; terminology checks</text>
+  <text x="630" y="163" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">Tempdir export E1-E7 + E6 solo</text>
+  <text x="630" y="182" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">M10 live-count sync across surfaces</text>
+  <text x="630" y="201" font-family="ui-monospace, monospace" font-size="9.6" fill="#047857">Python 3.9–3.15 (-B -W error)</text>
+
+  <rect x="910" y="96" width="242" height="132" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+  <text x="1031" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#b45309">4. Staged Repos &amp; Proofs</text>
+  <text x="924" y="144" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">5 standalone GitHub repos</text>
+  <text x="924" y="163" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">10-domain benchmark suite</text>
+  <text x="924" y="182" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">NORDIC / FIRMM / SciPy / SymPy</text>
+  <text x="924" y="201" font-family="ui-monospace, monospace" font-size="9.6" fill="#b45309">Apache-2.0 + CC0-1.0</text>
+
+  <line x1="274" y1="142" x2="318" y2="142" stroke="#0284c7" stroke-width="2.2" marker-end="url(#fwdArr)"/>
+  <line x1="568" y1="142" x2="612" y2="142" stroke="#0284c7" stroke-width="2.2" marker-end="url(#fwdArr)"/>
+  <line x1="862" y1="142" x2="906" y2="142" stroke="#0284c7" stroke-width="2.2" marker-end="url(#fwdArr)"/>
+
+  <path d="M 739 228 C 739 278, 445 278, 445 232" fill="none" stroke="#047857" stroke-width="2.0" marker-end="url(#revArr)"/>
+  <text x="592" y="274" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#047857">Atlas sync + --check byte/cell parity</text>
+
+  <path d="M 1031 228 C 1031 318, 151 318, 151 232" fill="none" stroke="#047857" stroke-width="2.0" stroke-dasharray="6,3" marker-end="url(#revArr)"/>
+  <text x="592" y="324" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.8" font-weight="700" fill="#065f46">
+    Reverse Domain Feedback: Rectangular M≠N SVD, 0.19mm FD drift &amp; multi-radix edge cases enter back as exact Fraction tests
+  </text>
+</svg>

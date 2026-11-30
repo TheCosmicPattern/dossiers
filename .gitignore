@@ -1,0 +1,19 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# macOS metadata & local archives
+.DS_Store
+Dossier_Subset.zip
+
+# Separate research scratch/output folder (isolated from dossiers release)
+Claude outputs/
+
+# Local multi-session coordination, agent contract, outreach playbooks & cross-workspace audit notes (isolated from public GitHub tree)
+AGENTS.md
+.director/
+CLOSURE_STANDALONE_FIXES.md
+CROSS_CORPUS_FINDINGS_AND_GAP_ANALYSIS.md
+shipping_pack/DOSSIERS_SHIPPING_PACK.md
+shipping_pack/OUTREACH_LAUNCH_KIT.md

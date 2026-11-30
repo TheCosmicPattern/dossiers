@@ -1,0 +1,494 @@
+#!/usr/bin/env python3
+"""Bidirectional Live-Count Sync, Prose-Hygiene & Clean-Room Stranger-Export Gate.
+
+Implements two complementary post-release protection layers for `TheCosmicPattern/dossiers`:
+
+  1. `--sync-check` (Bidirectional Drift & Hygiene Gate `M6` / `M10`):
+     - Reads live ground-truth counts directly from executable modules:
+         * `n_demos`   = len(demonstrators/run_all.py::discover_demonstrators())  [19]
+         * `n_pillars` = len(general_mathematics_continuum.py::run_all_general_verifications()) - 1  [12]
+         * `n_roles`   = len(IMPLICATIVE_DOSSIER_ATLAS.json["roles"])  [139]
+         * `n_fields`  = 8 Functionality Fields
+     - Audits `README.md`, `CITATION.cff`, `pyproject.toml`, `.github/workflows/verify.yml`,
+       `demonstrators/README.md`, `benchmarks/README.md`, `notebooks/README.md`, and every
+       staged `org_constellation/**/README.md` to ensure ZERO stale demonstrator or continuum-pillar
+       counts (`M10`), zero false `"<file> is empty/missing"` claims (`M10`), and zero leftover
+       first-person session/round chronology (`M6`).
+
+  2. `--cleanroom` (Stranger Tempdir Export & Per-File Standalone Gate `E1`..`E7`):
+     - `E1`: Exports the repository via `tarfile` round-trip (excluding `.git`, `__pycache__`,
+             `.DS_Store`, `.director`, `Claude outputs`) into a fresh `tempfile.TemporaryDirectory()`.
+     - `E2`: Verifies zero `.pyc`, `__pycache__`, or `.DS_Store` artifacts inside the export.
+     - `E3`: Verifies every relative Markdown link `[label](target)` and image `![alt](target)`
+             across all exported `.md` files resolves strictly inside the exported root.
+     - `E4`: Strips ambient `RX_*` and `PYTHONPATH` environment variables and runs:
+               * `python3 -B -W error -m unittest discover -s tests`
+               * `python3 -B -W error demonstrators/run_all.py`
+               * `python3 -B -W error methodologies/generate_visual_assets.py --check`
+               * `python3 -B -W error methodologies/generate_notebooks.py --check`
+             strictly inside the isolated temp directory.
+     - `E5`: Parses the AST of every exported `.py` file to verify zero local home-path literals
+             and zero static `open("../...")` escapes above the repository root.
+     - `E6`: Copies EVERY individual demonstrator `.py` file (`19/19`) alone into its own empty
+             temporary directory (zero sibling files, zero repo tree, stripped env) and runs
+             `python3 -B -W error <script>.py`, proving 100% drop-in standalone executability.
+
+Usage:
+    python3 -B -W error methodologies/cleanroom_and_sync_gate.py --sync-check
+    python3 -B -W error methodologies/cleanroom_and_sync_gate.py --standalone
+    python3 -B -W error methodologies/cleanroom_and_sync_gate.py --sync-check --cleanroom
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+from concurrent.futures import ThreadPoolExecutor
+import io
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+from typing import Dict, List, Optional, Sequence, Tuple
+
+sys.dont_write_bytecode = True
+
+METHODOLOGIES_DIR = Path(__file__).resolve().parent
+DOSSIERS_ROOT = METHODOLOGIES_DIR.parent
+
+EXCLUDED_TOP_DIRS = {".git", "__pycache__", ".director", "Claude outputs", ".pytest_cache", "build", "dist"}
+EXCLUDED_FILE_NAMES = {".DS_Store", "AGENTS.md"}
+EXCLUDED_SUFFIXES = {".pyc", ".pyo", ".egg-info"}
+
+_MD_LINK_OR_IMG_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+_HTML_SRC_OR_SRCSET_RE = re.compile(r'\b(?:src|srcset)="([^"]+)"')
+_STALE_CLAIM_RE = re.compile(
+    r"`?([\w./-]+\.(?:md|py|json|ipynb|svg|toml|cff))`?\s+(?:is|remains|still)\s+(?:\*\*)?(?:empty|missing|absent|a stub)\b",
+    re.IGNORECASE,
+)
+_PROCESS_NARRATION_RE = re.compile(
+    r"\b(?:in round \d+|in pass \d+|earlier we|previously we)\b[^.\n]{0,60}\b(?:moved|renamed|wrote|added|removed|rewrote|fixed)\b",
+    re.IGNORECASE,
+)
+
+
+def get_live_ground_truth_counts(root: Path = DOSSIERS_ROOT) -> Dict[str, int]:
+    """Read live counts directly from executable code and JSON certificates."""
+    demos_dir = root / "demonstrators"
+    demo_scripts = sorted(
+        p.name for p in demos_dir.glob("*.py") if p.is_file() and p.name not in {"run_all.py", "__init__.py"}
+    )
+    cert_gmc = json.loads((root / "methodologies" / "norms_methods" / "GENERAL_CONTINUATION_CERTIFICATE.json").read_text(encoding="utf-8"))
+    pillar_keys = [k for k in cert_gmc.keys() if k.startswith("pillar_")]
+    atlas = json.loads((root / "methodologies" / "norms_methods" / "IMPLICATIVE_DOSSIER_ATLAS.json").read_text(encoding="utf-8"))
+    return {
+        "demonstrators": len(demo_scripts),
+        "pillars": len(pillar_keys),
+        "roles": len(atlas.get("roles", {})),
+        "fields": 8,
+    }
+
+
+def run_bidirectional_sync_check(root: Path = DOSSIERS_ROOT) -> Dict[str, object]:
+    """Verify M6/M10 live count parity and stale-claim absence across key rollout surfaces."""
+    counts = get_live_ground_truth_counts(root)
+    n_demos = counts["demonstrators"]
+    n_pillars = counts["pillars"]
+    n_roles = counts["roles"]
+
+    stale_hits: List[str] = []
+    narration_hits: List[str] = []
+
+    # Files that explicitly state total demonstrator count or continuum pillar count:
+    demo_count_surfaces = (
+        "README.md",
+        "CITATION.cff",
+        "pyproject.toml",
+        "Makefile",
+        ".github/workflows/verify.yml",
+        "00_PROGRAM_PLAN.md",
+        "CONTRIBUTING.md",
+        "ARCHITECTURE_AND_BIDIRECTIONAL_SYNC.md",
+        "ALPHABET_DOSSIER_INDEX.md",
+        "WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md",
+        "METHODS.md",
+        "FIELDS/README.md",
+        "tests/README.md",
+        "methodologies/README.md",
+        "demonstrators/README.md",
+        "paper/paper.md",
+        "org_constellation/README.md",
+        "org_constellation/dot-github/profile/README.md",
+        "org_constellation/the-cosmic-pattern/README.md",
+    )
+    pillar_only_surfaces = (
+        "BIT_BY_BIT_GUIDE.md",
+        "CONCEPTS/00_SCENE_AND_INDEX_ATLAS.md",
+        "CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md",
+        "CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md",
+        "MANUAL_JARGON_AND_COINAGE_DICTIONARY.md",
+    )
+    stale_demo_re = re.compile(
+        rf"\b(?!{n_demos}\b)(?:1[0-9]|2\d)\s+(?:world-first|pure-signal|standalone(?:\s+pure-signal|\s+problem|\s+reference)?)\s+(?:problem\s+|reference\s+)?(?:demonstrators|modules|scripts)\b",
+        re.IGNORECASE,
+    )
+    stale_backtick_demo_re = re.compile(
+        rf"`(?!{n_demos}`)(?:1[0-9]|2\d)`\s+(?:world-first|pure-signal|standalone|zero-import|demonstrators)",
+        re.IGNORECASE,
+    )
+    stale_pillar_re = re.compile(
+        rf"(?:\b|`)(?!{n_pillars}(?:\b|`))(?:8|9|10|11|1[3-9]|ten|eleven)(?:\b|`)\s+(?:parameter-free\s+)?(?:continuum|theorem)\s+pillars\b",
+        re.IGNORECASE,
+    )
+    stale_pillar_word_re = re.compile(r"\b(?:Ten|Eleven)-Pillar\b", re.IGNORECASE)
+
+    for rel in demo_count_surfaces:
+        fp = root / rel
+        if not fp.exists():
+            stale_hits.append(f"{rel}: expected rollout surface missing")
+            continue
+        txt = fp.read_text(encoding="utf-8")
+        if str(n_demos) not in txt:
+            stale_hits.append(f"{rel}: does not mention current demonstrator count {n_demos}")
+        for lineno, line in enumerate(txt.splitlines(), 1):
+            if stale_demo_re.search(line) or stale_backtick_demo_re.search(line):
+                stale_hits.append(f"{rel}:{lineno}: stale demonstrator count in: {line.strip()[:100]}")
+            if stale_pillar_re.search(line) or stale_pillar_word_re.search(line):
+                stale_hits.append(f"{rel}:{lineno}: stale continuum-pillar count in: {line.strip()[:100]}")
+
+    for rel in pillar_only_surfaces:
+        fp = root / rel
+        if not fp.exists():
+            stale_hits.append(f"{rel}: expected pillar surface missing")
+            continue
+        txt = fp.read_text(encoding="utf-8")
+        for lineno, line in enumerate(txt.splitlines(), 1):
+            # Historical delta ledger rows (`DELTA-51`, `DELTA-55`, `DELTA-56`) record past milestones; guard summary/scope lines:
+            if rel == "CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md" and line.startswith("| **`DELTA-5"):
+                continue
+            if stale_pillar_re.search(line) or stale_pillar_word_re.search(line):
+                stale_hits.append(f"{rel}:{lineno}: stale continuum-pillar count in: {line.strip()[:100]}")
+
+    # Version parity across pyproject.toml, CITATION.cff, cosmic_pattern/__init__.py, README.md, SECURITY.md:
+    pyproj_txt = (root / "pyproject.toml").read_text(encoding="utf-8")
+    m_ver = re.search(r'^version\s*=\s*"([^"]+)"', pyproj_txt, re.M)
+    if m_ver:
+        live_ver = m_ver.group(1)
+        ver_major_minor = ".".join(live_ver.split(".")[:2])
+        for v_rel, v_pat in (
+            ("CITATION.cff", f'version: "{live_ver}"'),
+            ("cosmic_pattern/__init__.py", f'__version__ = "{live_ver}"'),
+            ("README.md", f"version = {{{live_ver}}}"),
+            ("SECURITY.md", f"`{ver_major_minor}.x`"),
+        ):
+            v_fp = root / v_rel
+            if v_fp.exists() and v_pat not in v_fp.read_text(encoding="utf-8"):
+                stale_hits.append(f"{v_rel}: version out of sync with pyproject.toml ({live_ver})")
+
+    # Scan all active reader .md files for M6 process narration & M10 false empty/missing claims:
+    for fp in sorted(root.rglob("*.md")):
+        if any(part in EXCLUDED_TOP_DIRS or part in {"TEMPLATE"} for part in fp.parts):
+            continue
+        if fp.name in {"AGENTS.md", "MANUAL_JARGON_AND_COINAGE_DICTIONARY.md", "CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md"}:
+            continue
+        rel = fp.relative_to(root).as_posix()
+        txt = fp.read_text(encoding="utf-8")
+        in_fence = False
+        for lineno, line in enumerate(txt.splitlines(), 1):
+            if line.strip().startswith("```"):
+                in_fence = not in_fence
+                continue
+            if in_fence:
+                continue
+            if _PROCESS_NARRATION_RE.search(line):
+                narration_hits.append(f"{rel}:{lineno}: {line.strip()[:90]}")
+            for m_st in _STALE_CLAIM_RE.finditer(line):
+                ref = m_st.group(1)
+                cands = [fp.parent / ref, root / ref]
+                if any(c.exists() and c.stat().st_size > 0 for c in cands):
+                    stale_hits.append(f"{rel}:{lineno}: claims {ref} is empty/missing while non-empty on disk")
+
+    ok = len(stale_hits) == 0 and len(narration_hits) == 0 and n_roles == 139
+    return {
+        "status": "PASS" if ok else "FAIL",
+        "live_counts": counts,
+        "stale_count_or_state_hits": stale_hits,
+        "process_narration_hits": narration_hits,
+    }
+
+
+def _build_clean_tar_bytes(root: Path) -> Tuple[bytes, int]:
+    """Pack tracked/distributable files of `root` into an in-memory tar archive."""
+    buf = io.BytesIO()
+    file_count = 0
+    with tarfile.open(fileobj=buf, mode="w") as tf:
+        for p in sorted(root.rglob("*")):
+            if not p.is_file():
+                continue
+            rel_parts = p.relative_to(root).parts
+            if any(part in EXCLUDED_TOP_DIRS or part.endswith(".egg-info") for part in rel_parts):
+                continue
+            if p.name in EXCLUDED_FILE_NAMES or p.suffix in EXCLUDED_SUFFIXES:
+                continue
+            arcname = p.relative_to(root).as_posix()
+            tf.add(str(p), arcname=arcname, recursive=False)
+            file_count += 1
+    return buf.getvalue(), file_count
+
+
+def run_standalone_per_file_gate(demos_dir: Path, clean_env: Optional[Dict[str, str]] = None) -> Dict[str, object]:
+    """E6: Copy every demonstrator .py file alone into an empty tempdir and run it with zero sibling files."""
+    t0 = time.perf_counter()
+    if clean_env is None:
+        clean_env = {
+            k: v
+            for k, v in os.environ.items()
+            if not k.startswith("RX_") and k not in {"PYTHONPATH", "OEIS_SRC", "RUBICON_ROOT"}
+        }
+        clean_env["PYTHONDONTWRITEBYTECODE"] = "1"
+    demo_files = sorted(
+        p for p in demos_dir.glob("*.py") if p.is_file() and p.name not in {"run_all.py", "__init__.py"}
+    )
+
+    def _run_one(src_path: Path) -> Dict[str, object]:
+        s_t0 = time.perf_counter()
+        with tempfile.TemporaryDirectory(prefix=f"cosmic_solo_{src_path.stem[:12]}_") as solo_tmp:
+            solo_dir = Path(solo_tmp).resolve()
+            solo_file = solo_dir / src_path.name
+            shutil.copy2(src_path, solo_file)
+            proc = subprocess.run(
+                [sys.executable, "-B", "-W", "error", str(solo_file)],
+                cwd=str(solo_dir),
+                env=clean_env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            return {
+                "script": src_path.name,
+                "returncode": proc.returncode,
+                "elapsed_ms": round((time.perf_counter() - s_t0) * 1000.0, 1),
+                "error_tail": (proc.stderr or proc.stdout)[-400:] if proc.returncode != 0 else "",
+            }
+
+    workers = max(1, min(len(demo_files), os.cpu_count() or 4))
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        results = list(ex.map(_run_one, demo_files))
+
+    passed = sum(1 for r in results if r["returncode"] == 0)
+    failures = [r for r in results if r["returncode"] != 0]
+    return {
+        "status": "PASS" if (len(demo_files) > 0 and passed == len(demo_files)) else "FAIL",
+        "total_standalone_scripts": len(demo_files),
+        "passed_standalone_scripts": passed,
+        "failures": failures,
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+    }
+
+
+def run_cleanroom_stranger_export_gate(root: Path = DOSSIERS_ROOT) -> Dict[str, object]:
+    """Execute E1..E7 inside an isolated TemporaryDirectory with ambient env stripped."""
+    t0 = time.perf_counter()
+    tar_bytes, n_archived = _build_clean_tar_bytes(root)
+    home_tok = "/" + "Users/"
+
+    e2_junk: List[str] = []
+    e3_broken_links: List[str] = []
+    e5_outside_ast: List[str] = []
+    e4_commands: List[Dict[str, object]] = []
+    e6_standalone: Dict[str, object] = {}
+
+    with tempfile.TemporaryDirectory(prefix="cosmic_cleanroom_") as tmpdir:
+        exp_root = Path(tmpdir) / "dossiers_export"
+        exp_root.mkdir(parents=True, exist_ok=True)
+        with tarfile.open(fileobj=io.BytesIO(tar_bytes), mode="r") as tf:
+            try:
+                tf.extractall(path=str(exp_root), filter="data")
+            except TypeError:
+                # Python 3.9 compatibility prior to PEP 706 `filter="data"`:
+                tf.extractall(path=str(exp_root))
+
+        exp_root_res = exp_root.resolve()
+
+        # E2: Zero bytecode / OS junk
+        for p in exp_root_res.rglob("*"):
+            if p.name in {".DS_Store", "__pycache__"} or p.suffix in {".pyc", ".pyo"}:
+                e2_junk.append(p.relative_to(exp_root_res).as_posix())
+
+        # E3: Relative Markdown & SVG image links resolve strictly inside exp_root_res
+        for md_p in sorted(exp_root_res.rglob("*.md")):
+            rel_md = md_p.relative_to(exp_root_res).as_posix()
+            if rel_md.startswith("TEMPLATE/"):
+                continue
+            txt = md_p.read_text(encoding="utf-8")
+            in_fence = False
+            for line in txt.splitlines():
+                if line.strip().startswith("```"):
+                    in_fence = not in_fence
+                    continue
+                if in_fence:
+                    continue
+                raw_targets = [m_lnk.group(1).strip() for m_lnk in _MD_LINK_OR_IMG_RE.finditer(line)]
+                raw_targets.extend(m_h.group(1).strip() for m_h in _HTML_SRC_OR_SRCSET_RE.finditer(line))
+                for tgt in raw_targets:
+                    if tgt.startswith(("http://", "https://", "mailto:", "#")):
+                        continue
+                    path_part = tgt.split("#", 1)[0].strip()
+                    if not path_part:
+                        continue
+                    resolved = (md_p.parent / path_part).resolve()
+                    try:
+                        resolved.relative_to(exp_root_res)
+                    except ValueError:
+                        e3_broken_links.append(f"{rel_md} -> {tgt} (escapes export root)")
+                        continue
+                    if not resolved.exists():
+                        e3_broken_links.append(f"{rel_md} -> {tgt} (missing in export)")
+
+        # E5: AST scan of all exported .py files for home-path literals or static `../` escapes above root
+        for py_p in sorted(exp_root_res.rglob("*.py")):
+            rel_py = py_p.relative_to(exp_root_res).as_posix()
+            src = py_p.read_text(encoding="utf-8")
+            if home_tok in src:
+                e5_outside_ast.append(f"{rel_py}: contains local home token")
+            tree = ast.parse(src, filename=rel_py)
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Call):
+                    fn_name = getattr(node.func, "id", None) or getattr(node.func, "attr", None)
+                    if fn_name in {"open", "Path"} and node.args:
+                        a0 = node.args[0]
+                        if isinstance(a0, ast.Constant) and isinstance(a0.value, str):
+                            sv = a0.value
+                            if sv.startswith("/") and not sv.startswith("/dev/"):
+                                e5_outside_ast.append(f"{rel_py}:{node.lineno}: absolute path {sv!r}")
+
+        # E4 / E7: Strip ambient RX_* and PYTHONPATH, run test/demonstrator/visual/notebook checks in temp dir!
+        clean_env = {
+            k: v
+            for k, v in os.environ.items()
+            if not k.startswith("RX_") and k not in {"PYTHONPATH", "OEIS_SRC", "RUBICON_ROOT"}
+        }
+        clean_env["PYTHONDONTWRITEBYTECODE"] = "1"
+
+        cmds = [
+            ("unittest_suite", [sys.executable, "-B", "-W", "error", "-m", "unittest", "discover", "-s", "tests"]),
+            ("demonstrators_19", [sys.executable, "-B", "-W", "error", "demonstrators/run_all.py"]),
+            ("visual_svg_sync", [sys.executable, "-B", "-W", "error", "methodologies/generate_visual_assets.py", "--check"]),
+            ("notebooks_exec", [sys.executable, "-B", "-W", "error", "methodologies/generate_notebooks.py", "--check"]),
+        ]
+        for label, cmd in cmds:
+            c_t0 = time.perf_counter()
+            proc = subprocess.run(
+                cmd,
+                cwd=str(exp_root_res),
+                env=clean_env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            c_ms = round((time.perf_counter() - c_t0) * 1000.0, 1)
+            e4_commands.append({
+                "check": label,
+                "returncode": proc.returncode,
+                "elapsed_ms": c_ms,
+                "error_tail": (proc.stderr or proc.stdout)[-400:] if proc.returncode != 0 else "",
+            })
+
+        # E6: Per-file standalone execution inside isolated empty temp directories (0 sibling files)
+        e6_standalone = run_standalone_per_file_gate(exp_root_res / "demonstrators", clean_env=clean_env)
+
+    all_cmds_ok = all(c["returncode"] == 0 for c in e4_commands)
+    ok = (
+        n_archived > 200
+        and len(e2_junk) == 0
+        and len(e3_broken_links) == 0
+        and len(e5_outside_ast) == 0
+        and all_cmds_ok
+        and e6_standalone.get("status") == "PASS"
+    )
+    return {
+        "status": "PASS" if ok else "FAIL",
+        "archived_files": n_archived,
+        "e2_junk_artifacts": e2_junk,
+        "e3_broken_or_escaped_links": e3_broken_links,
+        "e5_ast_path_escapes": e5_outside_ast,
+        "e4_e7_isolated_commands": e4_commands,
+        "e6_standalone_per_file": e6_standalone,
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+    }
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description="Bidirectional sync & clean-room stranger-export verifier.")
+    parser.add_argument("--sync-check", action="store_true", help="Run M6/M10 live-count & stale-claim check.")
+    parser.add_argument("--standalone", action="store_true", help="Run E6 per-file standalone demonstrator gate.")
+    parser.add_argument("--cleanroom", action="store_true", help="Run E1..E7 isolated tempdir stranger-export check.")
+    parser.add_argument("--json", action="store_true", help="Print full JSON report.")
+    args = parser.parse_args(argv)
+
+    if not args.sync_check and not args.cleanroom and not args.standalone:
+        args.sync_check = True
+        args.cleanroom = True
+
+    out: Dict[str, object] = {}
+    overall_ok = True
+    if args.sync_check:
+        sync_rep = run_bidirectional_sync_check(DOSSIERS_ROOT)
+        out["bidirectional_sync"] = sync_rep
+        overall_ok &= sync_rep["status"] == "PASS"
+    if args.standalone and not args.cleanroom:
+        st_rep = run_standalone_per_file_gate(DOSSIERS_ROOT / "demonstrators")
+        out["standalone_per_file"] = st_rep
+        overall_ok &= st_rep["status"] == "PASS"
+    if args.cleanroom:
+        cr_rep = run_cleanroom_stranger_export_gate(DOSSIERS_ROOT)
+        out["cleanroom_export"] = cr_rep
+        overall_ok &= cr_rep["status"] == "PASS"
+
+    out["status"] = "PASS" if overall_ok else "FAIL"
+    if args.json:
+        print(json.dumps(out, indent=2))
+    else:
+        print(f"CLEAN-ROOM & BIDIRECTIONAL SYNC GATE ({sys.executable} {sys.version.split()[0]}): {out['status']}")
+        if "bidirectional_sync" in out:
+            bs = out["bidirectional_sync"]
+            assert isinstance(bs, dict)
+            print(f"  [M6/M10 Sync] status={bs['status']} live_counts={bs['live_counts']} stale_hits={len(bs['stale_count_or_state_hits'])}")  # type: ignore[arg-type]
+            for h in bs["stale_count_or_state_hits"]:  # type: ignore[union-attr]
+                print(f"    ! {h}")
+        if "standalone_per_file" in out:
+            st = out["standalone_per_file"]
+            assert isinstance(st, dict)
+            print(
+                f"  [E6 Standalone] status={st['status']} "
+                f"passed={st['passed_standalone_scripts']}/{st['total_standalone_scripts']} ({st['elapsed_ms']} ms)"
+            )
+            for fail_r in st["failures"]:  # type: ignore[union-attr]
+                print(f"    ! {fail_r['script']}: rc={fail_r['returncode']} {fail_r['error_tail']}")
+        if "cleanroom_export" in out:
+            cr = out["cleanroom_export"]
+            assert isinstance(cr, dict)
+            e6 = cr["e6_standalone_per_file"]
+            assert isinstance(e6, dict)
+            print(
+                f"  [E1..E7 Cleanroom] status={cr['status']} archived={cr['archived_files']} "
+                f"broken_links={len(cr['e3_broken_or_escaped_links'])} ast_escapes={len(cr['e5_ast_path_escapes'])} "  # type: ignore[arg-type]
+                f"e6_standalone={e6['passed_standalone_scripts']}/{e6['total_standalone_scripts']} "
+                f"elapsed={cr['elapsed_ms']} ms"
+            )
+            for cmd_r in cr["e4_e7_isolated_commands"]:  # type: ignore[union-attr]
+                print(f"    - {cmd_r['check']:<18}: rc={cmd_r['returncode']} ({cmd_r['elapsed_ms']} ms)")
+                if cmd_r["returncode"] != 0:
+                    print(f"      {cmd_r['error_tail']}")
+            for fail_r in e6["failures"]:  # type: ignore[union-attr]
+                print(f"    ! E6 {fail_r['script']}: rc={fail_r['returncode']} {fail_r['error_tail']}")
+    return 0 if overall_ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

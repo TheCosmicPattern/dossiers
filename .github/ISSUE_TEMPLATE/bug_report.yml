@@ -1,0 +1,39 @@
+name: Bug or Counterexample Report
+description: Report an algorithmic bug, numerical discrepancy, or mathematical counterexample
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue or counterexample. Minimal standard-library Python reproductions are especially helpful.
+  - type: input
+    id: module
+    attributes:
+      label: Affected Module or Dossier
+      description: Path to the Python module, benchmark, or Markdown dossier
+      placeholder: "e.g., demonstrators/spiked_casorati_svd_and_fd_epoch_sieve.py"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproducible Example
+      description: Self-contained Python 3.9+ snippet demonstrating the issue or counterexample
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Observed Mathematical Result
+      description: State the exact rational/integer identity expected vs. what was returned
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS & Python Version
+      placeholder: "e.g., macOS 15 / Python 3.12.7"
+    validations:
+      required: true

@@ -1,0 +1,26 @@
+name: Benchmark, Integration, or Mathematical Proposal
+description: Propose a new benchmark comparison, upstream library integration, or theorem extension
+title: "[Proposal]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: domain
+    attributes:
+      label: Scientific or Engineering Domain
+      placeholder: "e.g., Random Matrix Theory / fMRI Denoising / Quantized Linear Algebra"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Mathematical Formulation & Baseline Comparison
+      description: State the mathematical identity, its scope hypotheses, and the standard baseline it improves upon
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Exact Reference Check
+      description: How can this be verified deterministically using int or fractions.Fraction in pure Python stdlib?
+    validations:
+      required: false

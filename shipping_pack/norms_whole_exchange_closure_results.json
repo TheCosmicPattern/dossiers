@@ -1,0 +1,568 @@
+{
+  "engine": "norms_whole_exchange_closure.py",
+  "status": "PASS",
+  "acts_verified": "11/11",
+  "elapsed_ms": 7624.33,
+  "acts": [
+    {
+      "act": "I_whole_formation_receptive_zero_and_verted_torus",
+      "status": "VERIFIED",
+      "nonempty_mass_support_subsets": 2047,
+      "ordered_group_relations": 4190209,
+      "three_term_relativistic_weight_coupling": {
+        "three_term_identity_error_km": 2.764863893389702e-10,
+        "kept_body_relativistic_weight_shift_km": 807.300860285168,
+        "failing_twin_dropped_weight_shift_error_km": 807.3008602853619,
+        "de440_2026_relativistic_shift_range_km": [
+          2.108498212869424e-06,
+          2.0225633195462558e-05
+        ],
+        "de440_max_normalized_closure_km": 5.551136798841583e-10
+      },
+      "two_epoch_connection_and_verted_torus_deconvolution": {
+        "max_common_epoch_edge_error_km": 5.068848520629239e-06,
+        "omitted_epoch_edge_defect_max_km": 199698.6050076259,
+        "earth_observer_origin_excursion_max_km": 299190766.3011341,
+        "apparent_earth_vantage_jupiter_radial_swing_km": 309598144.28724504,
+        "true_barycentric_jupiter_radial_span_km": 18762022.8041296,
+        "apparent_to_true_radial_modulation_ratio": 16.5013
+      },
+      "whole_formation_GH_wedge_shear": {
+        "wedge_component_count": 15,
+        "nonzero_anisotropic_shear_components": 15,
+        "max_GH_wedge_km3_s": 5.134705252766918e+32,
+        "whole_tensor_reading": "G=sum ee^T; H=sum(e de^T+de e^T); K=sum de de^T; retain all G_a H_b-G_b H_a"
+      }
+    },
+    {
+      "act": "II_sun_constellation_omni2_earth_circuit",
+      "status": "VERIFIED",
+      "omni2_2025_hours": 8760,
+      "attained_imf_direction_hours": 8711,
+      "attained_adjacent_hourly_transitions": 8696,
+      "exact_opposed_imf_reversal_hours": [
+        682,
+        2061,
+        7923
+      ],
+      "bilinear_lagrange_identity_residual": "0 (exact rational Z/Q)",
+      "failing_twin_dropped_alternating_wedge_defect": "-1466521/2500",
+      "solar_system_four_body_tuples": 330,
+      "four_body_orientation_sign_change_intervals_in_2025": 1620,
+      "four_body_orientation_sign_change_occurrences_in_2025": 1989,
+      "complete_acquired_solar_system_sources": 488,
+      "common_earth_station_hours_verified": 67194
+    },
+    {
+      "act": "III_jupiter_pj5_dawn_storm_and_io_europa_alfven_circuit",
+      "status": "VERIFIED",
+      "pj5_0324_to_0405_single_channel_vs_relational_coherence": {
+        "E_LFR_LO_single_channel": {
+          "DECREASE": 13,
+          "EXACTLY_STATIONARY": 2,
+          "INCREASE": 28
+        },
+        "B_LFR_LO_single_channel": {
+          "DECREASE": 22,
+          "EXACTLY_STATIONARY": 7,
+          "INCREASE": 14
+        },
+        "log10_E_over_B_relational_quotient": {
+          "INCREASE": 43
+        },
+        "coherence_fraction": "43/43 (100.0%)",
+        "burst_minus_survey_0324_positive_channels": "41/43",
+        "particle_moment_opposition": {
+          "E_c_kev": [
+            212.0,
+            247.0
+          ],
+          "Q_mw_m2": [
+            134.0,
+            66.0
+          ]
+        }
+      },
+      "uvs_scene_A_to_E_reversal_and_fgm_Bx_crossing": {
+        "scene_A_strict_direction": "TRAILING_GREATER",
+        "scene_D_weighted_direction": "TRAILING_GREATER",
+        "scene_E_strict_direction": "LEADING_GREATER",
+        "fgm_planetocentric_Bx_scene_D_nt": -1390.7037777777778,
+        "fgm_planetocentric_Bx_scene_E_nt": 226.4694166666667
+      },
+      "unique_alfven_bounce_count_integer_ladder": {
+        "qualifying_unit_step_ladders": 1,
+        "PJ5N_bounce_counts_A_to_E": [
+          9,
+          8,
+          7,
+          6,
+          5
+        ],
+        "PJ5S_bounce_counts_A_to_E": [
+          11,
+          10,
+          9,
+          8,
+          7
+        ],
+        "constant_cross_hemisphere_offset": 2,
+        "south_minus_north_clock_translation_s": 3375.0,
+        "clock_cocycle_defect_s": 0.0
+      },
+      "io_kotsiaros_13_crossings_normalization": {
+        "jointly_directed_pairs": 19,
+        "failing_twin_raw_delta_B_reversals": 3,
+        "background_B_normalized_agreement": "19/19 (100.0%)",
+        "quantization_step_normalized_agreement": "19/19 (100.0%)"
+      },
+      "europa_pj45_adjacent_finite_change_edges_verified": 1247
+    },
+    {
+      "act": "IV_saturn_enceladus_titan_coupled_circuit",
+      "status": "VERIFIED",
+      "enceladus_3mode_induction_cross_term_reversal": {
+        "each_unit_mode_radial_flux_W_m2": [
+          -4.950766440443196e-13,
+          -4.748203756334434e-13,
+          -9.294983869586498e-13
+        ],
+        "diagonal_single_mode_radial_flux_sum_W_m2": -4.941877081331596e-13,
+        "off_diagonal_coherent_cross_term_flux_W_m2": 4.941877081331596e-13,
+        "total_coherent_radial_flux_W_m2": 1.8819000470112192e-44,
+        "reversal_verified": true
+      },
+      "enceladus_ice_shell_parity_symmetry_breaking": {
+        "R_S_symmetry_commutators": [
+          0.0,
+          0.0
+        ],
+        "R_even_S_odd_pole_antisymmetric_max_eigenvalue_per_s": 3.364415205959451e-16,
+        "R_even_S_odd_tidal_heating_pump_per_s": 1.4817167148110622e-14,
+        "north_pole_conductive_heat_flux_miles_2025_mw_m2": [
+          46.0,
+          50.1
+        ]
+      },
+      "cassini_mag_rpws_rotating_frame_and_c4_subspace_controls": {
+        "c4_2E_3B_top_canonical_singular_value": 0.9999999999999999,
+        "rotating_frame_product_identity_residual": 2.353093408709757e-16,
+        "rotating_frame_first_to_last_cochange_residual": 2.0014830212433605e-16,
+        "rotating_frame_transform_field_covariance_norm_nT": 0.09422851132050752
+      },
+      "titan_cirs_alma_photochemistry_and_isotope_controls": {
+        "loison2017_isotope_table2_rows": 28,
+        "loison2017_altitude_contrasts_200_to_800km": 14
+      }
+    },
+    {
+      "act": "V_resistance_thickness_coframe_and_tulip_twist",
+      "status": "VERIFIED",
+      "resistance_thickness_scale_invariance_exact": true,
+      "tulip_twist_commutator_frobenius_norm": 1.7366454733191803,
+      "failing_twin_isotropic_commutator_norm": 0.0,
+      "four_term_resolvent_identity_error": 1.0007415106216802e-16,
+      "retained_mixed_plus_core_screening_norm": 0.09686739228147004
+    },
+    {
+      "act": "VI_cosmic_ray_muon_cmb_and_hamming_yukawa_closure",
+      "status": "VERIFIED",
+      "seasonal_muon_production_height_three_term_cochange": {
+        "total_change_m": 951.2257524224424,
+        "height_term_m": 753.651944128108,
+        "weight_term_m": 170.97584826597358,
+        "mixed_term_m": 26.597960028360113,
+        "identity_residual_m": 7.176481631177012e-13
+      },
+      "cmb_conformal_frame_invariance_s0_s1_s2": {
+        "Xi_over_3": "7/100",
+        "T_over_epsilon": "68137/42500"
+      },
+      "bosonic_gap_and_hamming_743_yukawa_intertwiner": {
+        "source_words": 128,
+        "retained_values": 8,
+        "closed_law": "Q*P_H=P_H*B",
+        "internal_block_rows_equal_base": true
+      }
+    },
+    {
+      "act": "VII_all_to_all_488_body_formation_r_topographies_and_30_kbos",
+      "status": "VERIFIED",
+      "all_to_all_formation_extent": {
+        "total_source_worldlines": 488,
+        "positive_GM_sources": 70,
+        "primary_11_solar_system_bodies": [
+          10,
+          199,
+          299,
+          301,
+          399,
+          499,
+          599,
+          699,
+          799,
+          899,
+          999
+        ],
+        "mapped_named_KBOs_MA8001_to_MA8030": 30,
+        "top_5_named_KBOs": [
+          "Eris",
+          "Haumea",
+          "Sedna",
+          "Makemake",
+          "Quaoar"
+        ],
+        "sb441_mutually_perturbed_small_bodies": 373,
+        "ppta_pulsar_active_TOAs": 112556
+      },
+      "time_varying_R_space_attitude_topographies": {
+        "supplied_SO3_body_attitudes": 67,
+        "common_epochs": 53,
+        "supplied_frame_occurrences": 3551,
+        "emitting_receiving_contacts": 714432,
+        "source_attitude_contacts": 98088,
+        "complete_488_pair_G_H_K_GH_max_relative_errors": [
+          5.2381023140979054e-14,
+          2.916443092616646e-11,
+          1.891755130115554e-11,
+          2.7150791028479802e-11
+        ],
+        "emitted_polar_north_screen_plus_photon_line_max_error": 1.1102230246251565e-16
+      },
+      "five_body_nonaffine_velocity_circuit_census": {
+        "position_affine_rank": 4,
+        "position_velocity_augmented_rank": 7,
+        "five_body_circuits_in_11_body_scope": 462,
+        "nonaffine_obstructing_circuits": "462/462 (100.0% across all 53 epochs)"
+      }
+    },
+    {
+      "act": "VIII_shared_photon_lensing_bowl_and_factorized_context_join",
+      "status": "VERIFIED",
+      "whole_vantage_shared_photon_lensing_census": {
+        "epochs": 53,
+        "receiver_contexts": 489,
+        "emitters": 488,
+        "deflectors": 488,
+        "receiver_chunks": 62,
+        "total_valid_lensed_contacts": 12621632
+      },
+      "cometary_paraboloidal_lensing_bowl_and_penumbra": {
+        "grazing_ray_eligible": true,
+        "tangent_deflection_orthogonality_error": 5.226099745797199e-21,
+        "grazing_solar_shapiro_delay_s": 0.00011921352099051135,
+        "penumbral_occulted_ray_excluded": true
+      },
+      "factorized_context_join_and_similarity_triangles": {
+        "center_support_masks": 2047,
+        "valid_straight_ray_contacts": 1192818,
+        "degree_2_pair_contacts": 5961175,
+        "degree_3_similarity_triangles_per_stage": 17874780,
+        "emitted_point_inverse_error_max_km": 1.430511474609375e-06,
+        "apparent_inverse_lorentz_boost_error_max": 7.947987303456224e-16,
+        "five_coordinate_similarity_omission_witnesses": 5
+      }
+    },
+    {
+      "act": "IX_interstitial_firas_h2_ram_stratification_and_h_holonomy",
+      "status": "VERIFIED",
+      "firas_interstitial_cooling_and_contrast_complement": {
+        "pixels": 6067,
+        "frequency_bins": 43,
+        "total_catalog_dimension": 260881,
+        "common_spectrum_dimension": 43,
+        "spatial_contrast_kernel_dimension": 260838,
+        "max_reconstruction_error_MJy_sr": 3.552713678800501e-15,
+        "blackbody_mixing_identity_max_relative_error": 7.500867685941595e-16,
+        "processor_vs_uniform_kernel_separation": 0.5203577522480811
+      },
+      "shared_atmosphere_h2_stratification_and_7term_photoemission": {
+        "cassini_proximal_rev288_293_sweeps": 159,
+        "released_LP_altitude_records": 148,
+        "altitude_alignment_species": "H2 double-exponential scale height",
+        "inms_light_ion_ram_acceptance": "< 8 amu at 34 km/s",
+        "negative_bias_ram_6term_cochange_rational_residual": 0,
+        "trilinear_7term_photoemission_max_error_A": 4.1359030627651384e-25,
+        "trilinear_triple_mixed_term_dA_dY_dF_A": 3.2955812528008886e-10
+      },
+      "adjacent_h_relation_distribution_and_tulip_twist_holonomy": {
+        "coupled_interface_balance_closed": true,
+        "shared_site_adjacent_commutator_norm": 1.3473678042761745,
+        "beaded_loop_holonomy_twist_angle_rad": 0.18006018769102872,
+        "beaded_loop_holonomy_twist_axis": [
+          -0.4930674658569938,
+          -0.860002714739858,
+          0.131452671153758
+        ],
+        "beaded_loop_closure_residual_norm": 0.37082882253810856,
+        "scope_h_sieve_all_occurrences_distinguished": true
+      }
+    },
+    {
+      "act": "X_one_planet_sol_photon_wake_holobody",
+      "status": "VERIFIED",
+      "shell_partition_counts": {
+        "00_Sol": 1,
+        "01_Mercury": 1,
+        "02_Venus": 1,
+        "03_Earth_Moon": 2,
+        "04_Mars": 3,
+        "05_Asteroids": 17,
+        "06_Jupiter": 117,
+        "07_Saturn": 293,
+        "08_Uranus": 30,
+        "09_Neptune": 17,
+        "10_Pluto": 6
+      },
+      "exact_wake_identities_epoch0": {
+        "spheroidal_half_angle_max_rel_error": 7.034023094721743e-15,
+        "heron_area_wedge_max_rel_error": 3.8941448902868024e-14
+      },
+      "mst_487_non_sun_epoch0": {
+        "euclidean": {
+          "total_km": 16831863300.549963,
+          "cross_shell_edges": 11,
+          "same_shell_edges": 475
+        },
+        "outward_wake": {
+          "total_km": 314195357.54778314,
+          "cross_shell_edges": 121,
+          "same_shell_edges": 365
+        },
+        "full_sol_wake": {
+          "total_km": 84226043.64971854,
+          "cross_shell_edges": 141,
+          "same_shell_edges": 345
+        },
+        "outward_contraction_factor": 53.571330372028676,
+        "full_contraction_factor": 199.8415522228582
+      },
+      "wake_inversion_461_moons_53_epochs": {
+        "total_moons": 461,
+        "epoch0_inverted": 448,
+        "min_inverted_across_53_epochs": 375,
+        "mean_inverted_across_53_epochs": 411.4339622641509,
+        "max_inverted_across_53_epochs": 448,
+        "ever_inverted_unique_moons": 459,
+        "never_inverted_moons": [
+          {
+            "id": 901,
+            "name": "charon",
+            "min_wake_to_host_ratio": 2.1833120540373225,
+            "best_partner": "mercury",
+            "epoch": 3
+          },
+          {
+            "id": 905,
+            "name": "styx",
+            "min_wake_to_host_ratio": 1.0409203881114106,
+            "best_partner": "mercury",
+            "epoch": 3
+          }
+        ]
+      },
+      "collinear_skewers_and_subradius_bridges": {
+        "ep47_earth_to_uranus_beta_km": 281.07954812049866,
+        "ep47_moon_to_uranus_beta_km": 413.4774022102356,
+        "ep47_earth_to_stephano_beta_km": 100.46578669548035,
+        "ep1_venus_to_mars_beta_km": 915.5671249777079,
+        "ep1_venus_sol_earth_alpha_km": 17738.86927048862,
+        "ep1_earth_sol_mars_alpha_km": 19136.350404679775,
+        "ep18_mars_to_neptune_beta_km": 7620.5339522361755,
+        "ep18_venus_to_jupiter_beta_km": 42297.1841955781,
+        "ep30_earth_sol_jupiter_alpha_km": 4837.834344506264,
+        "ep30_earth_sol_helike_alpha_km": 354.825023829937,
+        "ep30_earth_to_moon_beta_km": 671.2633117884398,
+        "ep20_ast65_sol_saturn65147_alpha_km": 27.560460925102234,
+        "ep16_ast65_sol_neptune85051_alpha_km": 58.0987982749939,
+        "ep6_saturn65229_to_neso_beta_km": 119.20349311828613
+      },
+      "ten_shell_skip_fold_mst_epoch0": {
+        "sequential_radial_shell_sum_km": 3749002676.944335,
+        "minimal_wake_mst10_sum_km": 7727106.88094528,
+        "contraction_factor": 485.1754653723268,
+        "asteroids_hub_degree": 4,
+        "saturn_neptune_wake_km": 164.19736051559448,
+        "neptune_skip_gain": 6841388.334563322,
+        "mercury_uranus_wake_km": 50549.59768486023,
+        "asteroids_pluto_wake_km": 322413.2440690994
+      },
+      "virial_lensing_scale_invariance": {
+        "solar_epoch0_max_deflection_mercury_sycorax_urad": 1.5595198622674338,
+        "solar_epoch0_max_delay_sycorax_mercury_us": 110.10575354256444,
+        "uranus_intra_ophelia_titania_urad": 1.3214795337223604,
+        "saturn_intra_pallene_titan_urad": 1.2460484440644588,
+        "jupiter_intra_metis_55522_urad": 1.1916684854176796
+      },
+      "spin_pole_tulip_twist_and_7shell_holonomy": {
+        "oriented_non_sun_mst_cross_shell_edges": 17,
+        "oriented_non_sun_mst_same_shell_edges": 48,
+        "mercury_umbriel_bridge": {
+          "wake_km": 56343.14729356766,
+          "pole_dot": 0.19484001225545086,
+          "screen_a": 0.9996431001683058,
+          "screen_b": 0.33342069505086747,
+          "twist_rad": 1.036761616287714
+        },
+        "pluto_vesta_bridge": {
+          "wake_km": 322508.40150880814,
+          "pole_dot": -0.8065184781744708,
+          "screen_a": 0.5026454379121672,
+          "screen_b": 0.91072992788904,
+          "twist_rad": 2.950953740255006
+        },
+        "adjacent_inter_shell_commutator_norms": [
+          0.17269732587324388,
+          0.08624090374256138,
+          0.24250139654017072,
+          0.24246332823297786,
+          0.24058462009643986,
+          0.1687146039789395
+        ],
+        "holonomy_closure_residual_norm": 4.241669648360644,
+        "holonomy_twist_angle_rad": 1.370864154971791,
+        "holonomy_twist_axis": [
+          -0.08113570260193162,
+          -0.27321055978139097,
+          0.9585264669205693
+        ],
+        "sun_north_pole_j2000": [
+          0.12235349347232778,
+          -0.42307208364764326,
+          0.8977971010607901
+        ],
+        "twist_axis_sun_pole_dot": 0.9662228074339024
+      }
+    },
+    {
+      "act": "XI_many_directional_3d_heliosphere_and_70_interrelated_cores",
+      "status": "VERIFIED",
+      "equatorial_mass_sheet_vs_ulysses_3d_polar_complement": {
+        "epoch0_bodies_within_pm20deg_heliographic": 486,
+        "epoch0_fraction_within_pm20deg": 0.997946611909651,
+        "epoch0_lat_min_med_max_deg": [
+          -22.53849348571324,
+          4.549688631379384,
+          19.824881939365476
+        ],
+        "only_asteroids_ever_exceeding_pm20deg_53epochs": [
+          {
+            "id": 20000031,
+            "name": "naif_20000031",
+            "min_lat_deg": -21.74770481449546,
+            "max_lat_deg": -18.583854362298748
+          },
+          {
+            "id": 20000704,
+            "name": "naif_20000704",
+            "min_lat_deg": -22.53849348571324,
+            "max_lat_deg": -6.553292922162103
+          }
+        ],
+        "ulysses_fast_lat_scan_hours": 9840,
+        "ulysses_polar_vs_equator_speed_ratio": 1.8343181281021035,
+        "ulysses_polar_vs_equator_r2Pdyn_ratio": 1.3719404406813527,
+        "ulysses_polar_vs_equator_He_H_ratio": 1.4513940176742366,
+        "ulysses_north_minus_south_speed_kms": 17.0,
+        "ulysses_south_north_abs_BN_over_B": [
+          0.33333333333333337,
+          0.32644217107132706
+        ]
+      },
+      "outer_shell_magnetic_unwinding_and_vlism_heating": {
+        "flux_normalization_collapse_factor_0p4_to_30AU": 6171.328833815488,
+        "earth_1AU_obs_vs_pred_tan_psi": [
+          1.0833333333333333,
+          1.030240897889695
+        ],
+        "neptune_29p4AU_obs_vs_pred_tan_psi": [
+          1.0508474576271187,
+          26.47342413008519
+        ],
+        "neptune_magnetic_unwinding_factor": 25.192451994758482,
+        "pre_termination_shock_80p5AU_unwinding_factor": 29.84199935238625,
+        "heliosheath_104p4AU_unwinding_factor": 56.32915397736993,
+        "heliosheath_104p4AU_mixed_cochange_rms_pct": 25.40317081903048,
+        "heliosheath_104p4AU_adiabatic_heating_excess_factor": 269.39500279995525
+      },
+      "seventy_core_mutual_tidal_quadrupole_network_epoch0": {
+        "positive_GM_cores": 70,
+        "sol_VEJ_triad_s2": {
+          "jupiter": 6.547013657598582e-19,
+          "venus": 6.176300861812656e-19,
+          "earth": 3.0672112284695507e-19,
+          "venus_over_jupiter": 0.943376810378932
+        },
+        "earth_core_s2": {
+          "moon": 2.552139062982738e-13,
+          "sun": 1.0212158592712641e-13,
+          "moon_over_sun": 2.4991181245500194
+        },
+        "io_core_s2": {
+          "jupiter": 4.1217334114854126e-09,
+          "ganymede": 8.564990736790366e-14,
+          "europa": 4.707207101689911e-14
+        },
+        "europa_core_s2": {
+          "jupiter": 1.009604231182842e-09,
+          "io": 8.759624822760847e-14,
+          "ganymede": 2.5347129482611533e-14
+        },
+        "enceladus_core_s2": {
+          "saturn": 6.896681049701789e-09,
+          "dione": 9.881867154532616e-15,
+          "titan": 7.923407244678183e-15,
+          "enc_sat_over_io_jup": 1.6732477239997736
+        }
+      },
+      "iers_eop_c04_64p7yr_direct_core_nutation_audit": {
+        "n_days": 23626,
+        "span_years": [
+          1962.0,
+          2026.6830937713896
+        ],
+        "secular_trend_ms_per_century": -4.210648758653665,
+        "mf": {
+          "peak_period_d": 13.664545980335454,
+          "amplitude_ms": 0.31021776073190915,
+          "snr_vs_local_bg": 172.73606042856954
+        },
+        "mm": {
+          "peak_period_d": 27.568261376896153,
+          "amplitude_ms": 0.16854317898835644,
+          "snr_vs_local_bg": 40.96065816800348
+        },
+        "ssa": {
+          "peak_period_d": 183.14728682170545,
+          "amplitude_ms": 0.3104168086867109,
+          "snr_vs_local_bg": 25.70024670013278
+        },
+        "sa": {
+          "peak_period_d": 363.4769230769231,
+          "amplitude_ms": 0.35776955501473384,
+          "snr_vs_local_bg": 25.371977657255023
+        },
+        "torsional_5p9yr": {
+          "peak_period_d": 2147.818181818182,
+          "amplitude_ms": 0.06650304157636147,
+          "snr_vs_local_bg": 1.3669687719567953
+        },
+        "schwabe_band_11yr": {
+          "peak_period_d": 4725.2,
+          "amplitude_ms": 0.2997491178665347,
+          "snr_vs_local_bg": 14.358627808135893
+        },
+        "lunar_nodal_18p6yr": {
+          "peak_period_d": 7875.333333333334,
+          "amplitude_ms": 0.5294746526489819,
+          "snr_vs_local_bg": NaN
+        },
+        "fcn_retrograde": {
+          "period_days": 445.45714285714286,
+          "amplitude_mas": 0.24794733772287758,
+          "snr_vs_local_bg": 11.341214228047164
+        }
+      }
+    }
+  ]
+}

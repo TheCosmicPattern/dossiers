@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Interactive Colab Notebooks
+    url: https://colab.research.google.com/github/TheCosmicPattern/dossiers/blob/main/notebooks/01_interactive_residual_tour.ipynb
+    about: Run interactive browser tours and benchmarks with zero local setup
