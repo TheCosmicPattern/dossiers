@@ -1,0 +1,44 @@
+# 2D Presentation Geometry, 16-Seat Parity Cube & 10x10 Self-Return Suite (`20` Dossiers)
+
+<!-- COSMIC-NAV-TOP -->
+> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Bit-by-Bit Guide](../BIT_BY_BIT_GUIDE.md)** · **[Methods](../METHODS.md)**
+<!-- COSMIC-NAV-TOP -->
+
+**Comparative Atlas**: **[`PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md`](00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md)**
+
+## Key Identities & Structural Properties
+
+- Two-dimensional mathematical notation partitions into **5 spatial displacements** — adjacency `3x`, horizontal fraction bar $\frac{a}{b}$, upward superscript $x^k$, downward subscript $x_i$, and enclosing aperture `( ... )` — across the 16 codewords of `[8,4,4]` (`1 + 3 + 4 + 4 + 3 + 1 = 16`).
+- Distinguishes **Motion** inside a scene ($x \mapsto T(x)$) from **Rest** in standing relations ($\mathrm{lhs} - \mathrm{rhs} = 0$), removing traversal-order artifacts.
+- Evaluates all 10 diagnostic aspects (`Who, What, When, Where, Why, How, Which way, With/And, Excluded/Alias, Whether/Or`) across a verified 100-cell self-return matrix.
+
+## Dossiers in `PRESENTATION/` (20)
+
+| # | Dossier | File |
+|---:|---|---|
+| `1` | [`FOUNDATIONAL-PRESENTATION`](PRESENTATION_DOSSIER.md) | [`PRESENTATION_DOSSIER.md`](PRESENTATION_DOSSIER.md) |
+| `2` | `PRES-01 Adjacency` | [`PRES_01_ADJACENCY_3X_PROXIMITY_DOSSIER.md`](PRES_01_ADJACENCY_3X_PROXIMITY_DOSSIER.md) |
+| `3` | `PRES-02 Fraction Bar` | [`PRES_02_SPATIAL_LINE_TOP_BOTTOM_AND_KAPPA_R_DOSSIER.md`](PRES_02_SPATIAL_LINE_TOP_BOTTOM_AND_KAPPA_R_DOSSIER.md) |
+| `4` | `PRES-03 Superscript` | [`PRES_03_SUPERSCRIPT_UPWARD_ONE_DOSSIER.md`](PRES_03_SUPERSCRIPT_UPWARD_ONE_DOSSIER.md) |
+| `5` | `PRES-04 Subscript` | [`PRES_04_SUBSCRIPT_DOWNWARD_ONE_DOSSIER.md`](PRES_04_SUBSCRIPT_DOWNWARD_ONE_DOSSIER.md) |
+| `6` | `PRES-05 Enclosure` | [`PRES_05_OPERATOR_MASK_AND_ANGULATED_APERTURE_DOSSIER.md`](PRES_05_OPERATOR_MASK_AND_ANGULATED_APERTURE_DOSSIER.md) |
+| `7` | `PRES-06 Bias Split` | [`PRES_06_FIVE_MASKED_BIASES_DECONVOLUTION_DOSSIER.md`](PRES_06_FIVE_MASKED_BIASES_DECONVOLUTION_DOSSIER.md) |
+| `8` | `PRES-07 16 Seats` | [`PRES_07_SIXTEEN_SEATS_P_PROSE_AND_ARBITRARY_SUBSET_PROJECTION_DOSSIER.md`](PRES_07_SIXTEEN_SEATS_P_PROSE_AND_ARBITRARY_SUBSET_PROJECTION_DOSSIER.md) |
+| `9` | `PRES-08 Who` | [`PRES_08_INSTANTIATION_WHO_DOSSIER.md`](PRES_08_INSTANTIATION_WHO_DOSSIER.md) |
+| `10` | `PRES-09 What` | [`PRES_09_DISTINCTION_WHAT_DOSSIER.md`](PRES_09_DISTINCTION_WHAT_DOSSIER.md) |
+| `11` | `PRES-10 When` | [`PRES_10_PRESENCE_AND_ORDER_WHEN_DOSSIER.md`](PRES_10_PRESENCE_AND_ORDER_WHEN_DOSSIER.md) |
+| `12` | `PRES-11 Where` | [`PRES_11_PRESENTATION_AND_LOCUS_WHERE_DOSSIER.md`](PRES_11_PRESENTATION_AND_LOCUS_WHERE_DOSSIER.md) |
+| `13` | `PRES-12 Why` | [`PRES_12_CAUSATION_AND_WARRANT_WHY_DOSSIER.md`](PRES_12_CAUSATION_AND_WARRANT_WHY_DOSSIER.md) |
+| `14` | `PRES-13 How` | [`PRES_13_MEDIATION_AND_OPERATION_HOW_DOSSIER.md`](PRES_13_MEDIATION_AND_OPERATION_HOW_DOSSIER.md) |
+| `15` | `PRES-14 Which Way` | [`PRES_14_OPTION_AND_ORIENTATION_WHICH_WAY_DOSSIER.md`](PRES_14_OPTION_AND_ORIENTATION_WHICH_WAY_DOSSIER.md) |
+| `16` | `PRES-15 With / And` | [`PRES_15_RELATION_AND_COINCIDENCE_WITH_AND_DOSSIER.md`](PRES_15_RELATION_AND_COINCIDENCE_WITH_AND_DOSSIER.md) |
+| `17` | `PRES-16 Not / Alias` | [`PRES_16_EXCLUSION_AND_ALIASING_NOT_NT_DOSSIER.md`](PRES_16_EXCLUSION_AND_ALIASING_NOT_NT_DOSSIER.md) |
+| `18` | `PRES-17 Whether / Or` | [`PRES_17_ALTERNATIVE_AND_CLOSURE_WHETHER_OR_DOSSIER.md`](PRES_17_ALTERNATIVE_AND_CLOSURE_WHETHER_OR_DOSSIER.md) |
+| `19` | `PRES-18 Scope & PRCT` | [`PRES_18_CONTINUATION_AND_SCOPE_PLUS4_PRCT_INTERWORKING_DOSSIER.md`](PRES_18_CONTINUATION_AND_SCOPE_PLUS4_PRCT_INTERWORKING_DOSSIER.md) |
+| `20` | `PRES-19 Mutual Blocking` | [`PRES_19_FIEFDOM_AS_FRAME_PRESENTATIONS_AND_R_MUTUAL_BLOCKING_TO_ZERO_DOSSIER.md`](PRES_19_FIEFDOM_AS_FRAME_PRESENTATIONS_AND_R_MUTUAL_BLOCKING_TO_ZERO_DOSSIER.md) |
+
+<!-- COSMIC-NAV-BOTTOM -->
+---
+
+**Navigate**: **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Bit-by-Bit Guide](../BIT_BY_BIT_GUIDE.md)** · **[Continuum Pillars](../CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md)**
+<!-- COSMIC-NAV-BOTTOM -->

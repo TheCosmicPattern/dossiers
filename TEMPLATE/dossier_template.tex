@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,geometry}
+\geometry{margin=1in}
+
+\title{Relational Dossier Template: Explicit Functional Slot Specification}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{1. Exact Split Sequence and Quotient-Kernel Law}
+For a carrier $K$, forward quotient map $q : K \twoheadrightarrow I(p)$, and section $s : I(p) \hookrightarrow K$ satisfying $q \circ s = \mathrm{id}$, every state $x \in K$ decomposes uniquely as:
+\[
+0 \longrightarrow \ker(q; s) \longrightarrow K \underset{s}{\stackrel{q}{\rightleftarrows}} I(p) \longrightarrow 0,
+\qquad
+x = s(q(x)) + v(x; s),
+\qquad
+v(x; s) := x - s(q(x)) \in \ker(q; s).
+\]
+For the Euclidean pair $(m, b)$ on $\mathbb{Z}$,
+\[
+b x = m \cdot q(m, b; x) + r(m, b; x),
+\qquad
+q(m, b; x) = \left\lfloor \frac{b x}{m} \right\rfloor,
+\qquad
+r(m, b; x) = b x - m \cdot q(m, b; x).
+\]
+
+\section*{2. Arbitrary Sub-Family Implication Lattice ($J \subseteq \Omega$)}
+For any sub-family $J \subseteq \Omega$ of readings $O(j; -) : K \to I(j)$ and any target reading $g : K \to I(g)$:
+\[
+E(J) := \{(x, x') \in K \times K : O(J; x) = O(J; x')\},
+\qquad
+D(J; g) := E(J) \setminus E(\{g\}).
+\]
+Then $g$ factors uniquely through $O(J; -)$ if and only if $D(J; g) = \varnothing$. At any anchor $x \in K$:
+\[
+U(x; J) := |H(x; J)| - |H(x; \Omega)|,
+\qquad
+E(x; J) := |K| - |H(x; J)|,
+\qquad
+U(x; J) + E(x; J) = M(x).
+\]
+
+\section*{3. Non-Commuting Stage Precedence and Minimal Interaction}
+Under stage composition $K \xrightarrow{p} p(K) \xrightarrow{R} Z$, Observation 1 and Observation 2 must be evaluated on the shared instance $x \in K$ \emph{before} marginal projection; crossing separate marginals fabricates $|N(J)| = \bigl|\bigl(\prod_{j \in J} O(j; K)\bigr) \setminus O(J; K)\bigr|$ inadmissible tuples, while stage discrepancy satisfies $R_{u \gg v} = R_v D_u + S_v R_u$. Breaking primary aliases of maximum size $|H_{\max}(p)|$ requires at least $\lceil \log_2 |H_{\max}(p)| \rceil$ bits, plus $\lceil \log_2 |H_{\max}(\Omega)| \rceil$ external gauge-pin bits when $|H_{\max}(\Omega)| > 1$.
+
+\end{document}

@@ -1,0 +1,47 @@
+# Scientific Phase Portraits & Visual Plates (`assets/`)
+
+<!-- COSMIC-NAV-TOP -->
+> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Bit-by-Bit Guide](../BIT_BY_BIT_GUIDE.md)** · **[Methods](../METHODS.md)**
+<!-- COSMIC-NAV-TOP -->
+
+Deterministic, zero-JavaScript vector phase portraits and geometric plates rendered natively by GitHub Markdown and computed directly from exact Python mathematics in [`../methodologies/generate_visual_assets.py`](../methodologies/generate_visual_assets.py):
+
+---
+
+## 1. [`cosmic_pattern_hero.svg`](cosmic_pattern_hero.svg) — Four-Quadrant Mathematical Phase Plate
+
+![The Cosmic Pattern — Exact Phase Portraits](cosmic_pattern_hero.svg)
+
+- **Quadrant I (All-Splits Seam-Carry Phase Portrait)**: Plots exact normalized interior-cut coordinates $\bigl((\Delta_a + \Delta_b)/2^m,\; (\mu_a\eta + \mu_b\xi)/2^m\bigr)$ across first crossings $\Delta_r = \Delta_a + \Delta_b + \mu_a\eta + \mu_b\xi$. Every point lies strictly above the $\Delta_r = 0$ diagonal (`0` violations); across `11,098` cuts for $3 \le m \le 16$, `2,115` cuts satisfy $\Delta_a \le 0 \wedge \Delta_b \le 0$ (amber points inside the shaded upper-left wedge) and land in $\Delta_r \ge 1$ solely via the suffix quotient carry $\mu_b\xi = (2^{m-j} - 3^{k-k_a})\lfloor v_r / 3^{k-k_a}\rfloor$ (`96.42%` dominance).
+- **Quadrant II (Complete Dual Projective Fano Twin `PG(2,2)`)**: Draws both co-equal 7-point, 7-line cyclic Hamming `[7,4,3]` planes (`6` straight projective lines + `1` inscribed circle per plane): `Plane A` ($g_A(x) = x^3 + x + 1$, cyclic shifts of $\{1, 2, 4\}$) and reciprocal `Plane B` ($g_B(x) = x^3 + x^2 + 1$, cyclic shifts of $\{3, 5, 6\}$). Their intersection is $\{0, 127\}$; dyadic bases $b = 2^k$ have $\chi_7(b) = +1$ and preserve each plane separately, whereas decimal $b = 10 \equiv 3 \pmod 7$ has $\chi_7(10) = -1$ and exchanges $A \leftrightarrow B$ at every digit step (`42 = 21 + 21` affine split).
+- **Quadrant III (`128K` `WAY`-Bit Folded `RoPE` & $S^1$ Rotor Turnaround)**: Contrasts naive modulo-$L_0$ position wrapping (which tears by $L_0 - 1 = 2047$ at every octave wall) against recursive triangle folding $p_f = r$ ($w = 0$) vs. $L_0 - 1 - r$ ($w = 1$, $w = \lfloor p/L_0\rfloor \mathbin{\&} 1$) paired with conjugate rotor orientation $C\,R(-\phi)\,C = R(\phi)$, keeping every angle inside $[0, L_0 - 1]$ with `0` boundary jumps.
+- **Quadrant IV (Rectangular `512 x 48` Marchenko–Pastur Spectrum & BBP Curves)**: Plots the noise singular-value bulk density $\rho_{\mathrm{MP}}(y)$ on $[\lambda_-, \lambda_+]$ ($r_{\mathrm{MP}} = \frac{\sqrt{512}-\sqrt{48}}{\sqrt{512}+\sqrt{48}} = \frac{35 - 8\sqrt{6}}{29} \approx 0.5312$) together with four analytical singular-value maps above $\lambda_+$: hard cutoff $y\cdot\mathbf{1}_{y \ge \lambda_+}$, true BBP spike root $\theta_{\mathrm{spike}}(y)$, square-assumed shrinkage $\sqrt{y^2 - \lambda_+^2}$ ($\lambda_- = 0$), and exact rectangular Frobenius-optimal shrinkage $\eta_{\mathrm{GD}}(y) = \theta_{\mathrm{spike}}(y)\,c_U(y)\,c_V(y) = y^{-1}\sqrt{(y^2-\lambda_+^2)(y^2-\lambda_-^2)}$.
+
+---
+
+## 2. [`benchmark_dominance_and_phase.svg`](benchmark_dominance_and_phase.svg) — Quantitative Benchmark Plate
+
+![Reference Benchmark Visuals](benchmark_dominance_and_phase.svg)
+
+- **Panel A (`BM-01` Lossless BF16 Neural Weights)**: Compares raw 16-bit `bfloat16` (`16.00` bpw), `.rxp13` $O(1)$-row winding (`13.125` bpw), `zlib -9` (`12.80` bpw), `bz2 -9` (`12.28` bpw), `lzma` (`11.98` bpw), and headerless 3-bit Fano-Octave `[8,4,4]` (`11.36` bpw, `0` entropy coder, `0` bit errors).
+- **Panel B (`BM-04` Framewise Displacement Motion Waveforms)**: Plots a 60-frame `0.19 mm/frame` sub-threshold sinusoidal drift trace (`60/60` marked "good" under fixed `< 0.20 mm` cutoff, `0/60` calm under dual-plane `[8,4,4]` closure) directly above a `0.015 mm` calm trace with a single `0.28 mm` spike at frame 29 (`54/60` calm frames preserved, spike isolated).
+- **Panel C (`BM-05` Diamond Graph Cographic Fault Localization)**: Contrasts Moore–Penrose $L^2$ pseudoinverse potential smearing $(0, 29/8, 51/8, 10)$ across all 5 edges of the $\lambda = 2$ Diamond network against Stoer–Wagner cographic cut-distance fault localization certifying exact integer potentials $(0, 3, 7, 10)$.
+
+---
+
+## 3. [`bidirectional_architecture.svg`](bidirectional_architecture.svg) — Commutative Verification Cycle
+
+![Bidirectional Information Flow](bidirectional_architecture.svg)
+
+Shows the four-stage forward generation and reverse invariant audit loop verified by [`../methodologies/cleanroom_and_sync_gate.py`](../methodologies/cleanroom_and_sync_gate.py).
+
+```bash
+python3 -B -W error methodologies/generate_visual_assets.py
+python3 -B -W error methodologies/generate_visual_assets.py --check
+```
+
+<!-- COSMIC-NAV-BOTTOM -->
+---
+
+**Navigate**: **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Bit-by-Bit Guide](../BIT_BY_BIT_GUIDE.md)** · **[Continuum Pillars](../CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md)**
+<!-- COSMIC-NAV-BOTTOM -->

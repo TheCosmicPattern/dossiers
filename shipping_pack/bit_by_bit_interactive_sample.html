@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Down to the Bit — Interactive Prototype (Lessons 1, 2 &amp; 7)</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #181c26;
+    --ink: #e8ecf3;
+    --muted: #9aa4b5;
+    --accent: #5eead4;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    --border: #2a3142;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+    padding: 2rem 1.25rem 4rem;
+  }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 1.9rem; margin: 0 0 0.4rem; letter-spacing: -0.02em; }
+  h2 { font-size: 1.3rem; margin: 0 0 0.75rem; color: var(--accent); }
+  .subtitle { color: var(--muted); margin: 0 0 1.8rem; font-size: 1rem; }
+  section.lesson {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    align-items: center;
+    margin: 0.9rem 0 1rem;
+  }
+  label { font-size: 0.9rem; color: var(--muted); display: flex; align-items: center; gap: 0.45rem; }
+  input[type="number"], input[type="text"], select {
+    background: #0b0d13;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.35rem 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    width: 96px;
+  }
+  button {
+    background: #1f2937;
+    color: var(--accent);
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.88rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  button:hover { background: #273549; }
+  table.bits {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    margin: 0.75rem 0;
+  }
+  table.bits th, table.bits td {
+    border: 1px solid var(--border);
+    padding: 0.42rem 0.55rem;
+    text-align: center;
+  }
+  table.bits th { background: #12151e; color: var(--muted); font-weight: 600; }
+  table.bits td.rowlbl { text-align: left; color: var(--ink); font-weight: 600; }
+  .b1 { color: var(--accent); font-weight: 700; }
+  .bcarry { color: var(--warn); font-weight: 700; }
+  .bseam { color: var(--bad); font-weight: 700; }
+  .callout {
+    background: #111520;
+    border-left: 3px solid var(--accent);
+    padding: 0.65rem 0.9rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.92rem;
+    margin-top: 0.75rem;
+  }
+  .pybox {
+    margin-top: 1rem;
+    border-top: 1px dashed var(--border);
+    padding-top: 0.9rem;
+  }
+  textarea.pycode {
+    width: 100%;
+    min-height: 92px;
+    background: #0b0d13;
+    color: #dbeafe;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    padding: 0.65rem;
+  }
+  pre.pyout {
+    background: #090b10;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.6rem 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.83rem;
+    white-space: pre-wrap;
+    margin: 0.5rem 0 0;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-family: var(--mono);
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: #132a27;
+    color: var(--accent);
+    border: 1px solid #1e4d46;
+    margin-left: 0.4rem;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Down to the Bit <span class="badge">Zero-Login Prototype</span></h1>
+  <p class="subtitle">
+    Interactive lessons on what modulo, carryless logic, and fixed-width arithmetic throw away — instant bit-level play in your browser, plus optional live Python 3 via Pyodide.
+  </p>
+
+  <!-- LESSON 1 -->
+  <section class="lesson" id="lesson1">
+    <h2>Lesson 1: Addition = Carryless XOR + Shifted Carry Overlap</h2>
+    <p>
+      Every integer sum satisfies <code>x + y = (x ^ y) + 2*(x &amp; y)</code>.
+      Carryless logic (<code>x ^ y</code>) drops the overlap bits <code>x &amp; y</code>; integer arithmetic shifts them left by one column.
+    </p>
+    <div class="controls">
+      <label>x (0..255): <input id="l1_x" type="number" min="0" max="255" value="5" /></label>
+      <label>y (0..255): <input id="l1_y" type="number" min="0" max="255" value="3" /></label>
+      <button onclick="setL1(5,3)">5 + 3</button>
+      <button onclick="setL1(15,1)">15 + 1 (Carry Cascade)</button>
+      <button onclick="setL1(8,7)">8 + 7 (Zero Carry)</button>
+    </div>
+    <div id="l1_table"></div>
+    <div class="callout" id="l1_note"></div>
+  </section>
+
+  <!-- LESSON 2 -->
+  <section class="lesson" id="lesson2">
+    <h2>Lesson 2: 7-Bit ASCII Involution (<code>0x7F ^ c</code>) &amp; The Greek <code>Π</code> Carry Seam</h2>
+    <p>
+      In ASCII, uppercase and lowercase letters differ by both <code>+32</code> and <code>^ 0x20</code>.
+      In Unicode Greek, <code>lower - upper</code> stays <code>+32</code> everywhere, yet at capital Pi (<code>U+03A0</code>) the bitwise XOR jumps from <code>0x20 (32)</code> to <code>0x60 (96)</code>!
+    </p>
+    <div class="controls">
+      <label>Pick Letter:
+        <select id="l2_char" onchange="renderL2()">
+          <option value="0x0041">Latin A (U+0041)</option>
+          <option value="0x0051">Latin Q (U+0051)</option>
+          <option value="0x0391">Greek Α Alpha (U+0391)</option>
+          <option value="0x039F">Greek Ο Omicron (U+039F)</option>
+          <option value="0x03A0" selected>Greek Π Pi (U+03A0) — SEAM!</option>
+          <option value="0x03A9">Greek Ω Omega (U+03A9)</option>
+        </select>
+      </label>
+    </div>
+    <div id="l2_out"></div>
+  </section>
+
+  <!-- LESSON 7 -->
+  <section class="lesson" id="lesson7">
+    <h2>Lesson 7: Two's-Complement Transfer (<code>~x = -1 - x</code>) Derives <code>(3x + 1)/2</code></h2>
+    <p>
+      Because <code>x + (~x) = -1</code> is odd, exactly one of <code>{x, ~x}</code> is even.
+      Subtracting half of whichever one is even yields <code>x/2</code> for even <code>x</code> and <code>x - (-1 - x)/2 = (3x + 1)/2</code> for odd <code>x</code> — with zero hard-coded constants!
+    </p>
+    <div class="controls">
+      <label>Start integer x: <input id="l7_x" type="number" min="1" max="10000" value="7" /></label>
+      <button onclick="renderL7(7)">x = 7</button>
+      <button onclick="renderL7(27)">x = 27</button>
+      <button onclick="renderL7(6)">x = 6</button>
+    </div>
+    <div id="l7_out"></div>
+
+    <div class="pybox">
+      <div class="controls" style="margin-top:0">
+        <strong>Optional Live Python 3 Sandbox (Client-Side Pyodide — Zero Login):</strong>
+        <button id="py_btn" onclick="runPyodide()">Run Python in Browser</button>
+        <span id="py_status" style="color:var(--muted); font-size:0.84rem;">Idle (click to load Pyodide on demand)</span>
+      </div>
+      <textarea class="pycode" id="py_src">def step_twos_complement(x: int) -> int:
+    nx = ~x  # -1 - x
+    even_member = x if (x & 1) == 0 else nx
+    return x - (even_member // 2)
+
+x = 7
+traj = [x]
+for _ in range(11):
+    x = step_twos_complement(x)
+    traj.append(x)
+print("Trajectory from 7:", traj)
+print("Greek seam check:", {ch: (ord(ch.lower()) - ord(ch), ord(ch.lower()) ^ ord(ch)) for ch in "ΑΟΠΩ"})
+</textarea>
+      <pre class="pyout" id="py_out">(Output appears here)</pre>
+    </div>
+  </section>
+</main>
+
+<script>
+function bin8(n) { return (n & 0x1FF).toString(2).padStart(9, '0').split(''); }
+
+function setL1(x, y) {
+  document.getElementById('l1_x').value = x;
+  document.getElementById('l1_y').value = y;
+  renderL1();
+}
+
+function renderL1() {
+  const x = Math.max(0, Math.min(255, parseInt(document.getElementById('l1_x').value || '0', 10)));
+  const y = Math.max(0, Math.min(255, parseInt(document.getElementById('l1_y').value || '0', 10)));
+  const xorv = x ^ y;
+  const andv = x & y;
+  const carry = andv << 1;
+  const sum = x + y;
+  const rows = [
+    ['x', x, ''],
+    ['y', y, ''],
+    ['x ^ y (carryless mod-2 sum)', xorv, ''],
+    ['x & y (overlap mask)', andv, 'bcarry'],
+    ['2*(x & y) (shifted carry residual)', carry, 'bcarry'],
+    ['x + y = (x ^ y) + 2*(x & y)', sum, 'b1']
+  ];
+  let html = '<table class="bits"><thead><tr><th style="text-align:left">Term</th>';
+  for (let b = 8; b >= 0; --b) html += `<th>2<sup>${b}</sup></th>`;
+  html += '<th>Dec</th></tr></thead><tbody>';
+  for (const [lbl, val, cls] of rows) {
+    const bits = bin8(val);
+    html += `<tr><td class="rowlbl">${lbl}</td>`;
+    for (const bit of bits) {
+      const c = bit === '1' ? (cls || 'b1') : '';
+      html += `<td class="${c}">${bit}</td>`;
+    }
+    html += `<td><strong>${val}</strong></td></tr>`;
+  }
+  html += '</tbody></table>';
+  document.getElementById('l1_table').innerHTML = html;
+  document.getElementById('l1_note').innerHTML =
+    `Exact check: <code>(${x} ^ ${y}) + 2*(${x} &amp; ${y}) = ${xorv} + ${carry} = ${sum}</code>. ` +
+    (andv === 0
+      ? 'Zero bit overlap: carryless XOR and integer addition coincide!'
+      : `Carryless XOR misses <strong>${carry}</strong> (${andv.toString(2).replace(/0/g,'').length} overlapping bit column(s)).`);
+}
+
+function renderL2() {
+  const up = parseInt(document.getElementById('l2_char').value, 16);
+  const lo = up + 32;
+  const chUp = String.fromCodePoint(up);
+  const chLo = String.fromCodePoint(lo);
+  const diff = lo - up;
+  const xord = lo ^ up;
+  const seam = xord !== 32;
+  let extra = '';
+  if (up < 128) {
+    const inv = 0x7F ^ up;
+    extra = `<br/>7-bit ASCII involution: <code>0x7F ^ '${chUp}' (0x${up.toString(16).toUpperCase()}) = '${String.fromCodePoint(inv)}' (0x${inv.toString(16).toUpperCase()})</code> — sum = ${up + inv} = 127.`;
+  }
+  document.getElementById('l2_out').innerHTML =
+    `<table class="bits"><thead><tr><th>Symbol</th><th>Hex</th><th>Binary (12-bit)</th><th>lo - up</th><th>lo ^ up</th></tr></thead><tbody>` +
+    `<tr><td class="rowlbl">Upper '${chUp}'</td><td>U+${up.toString(16).toUpperCase().padStart(4,'0')}</td><td>${up.toString(2).padStart(12,'0')}</td><td rowspan="2">+${diff}</td><td rowspan="2" class="${seam ? 'bseam' : 'b1'}">0x${xord.toString(16).toUpperCase()} (${xord})</td></tr>` +
+    `<tr><td class="rowlbl">Lower '${chLo}'</td><td>U+${lo.toString(16).toUpperCase().padStart(4,'0')}</td><td>${lo.toString(2).padStart(12,'0')}</td></tr>` +
+    `</tbody></table>` +
+    `<div class="callout">${seam ? '<strong style="color:var(--bad)">CARRY SEAM HIT:</strong> Adding +32 to 0x3A0 propagates a carry from bit 5 into bit 6, flipping BOTH bits (0x60 = 96). Any ASCII-style <code>c | 0x20</code> / <code>c ^ 0x20</code> case-folder silently corrupts Greek Π..Ω!' : 'No carry into bit 6 here: additive +32 and bitwise XOR 0x20 agree.'}${extra}</div>`;
+}
+
+function renderL7(forceVal) {
+  if (forceVal !== undefined) document.getElementById('l7_x').value = forceVal;
+  let x = Math.max(1, parseInt(document.getElementById('l7_x').value || '7', 10));
+  let html = '<table class="bits"><thead><tr><th>Step</th><th>x</th><th>~x = -1 - x</th><th>Even Member</th><th>Half-Transfer h</th><th>Next T(x) = x - h</th></tr></thead><tbody>';
+  for (let s = 0; s < 12; ++s) {
+    const nx = -1 - x;
+    const isEven = (x % 2 === 0);
+    const ev = isEven ? x : nx;
+    const h = ev / 2;
+    const nxt = x - h;
+    html += `<tr><td>${s}</td><td><strong>${x}</strong></td><td>${nx}</td><td>${isEven ? 'x = ' + x : '~x = ' + nx}</td><td class="${h < 0 ? 'bcarry' : 'b1'}">${h >= 0 ? '+' + h : h}</td><td><strong>${nxt}</strong></td></tr>`;
+    x = nxt;
+    if (x === 1 && s >= 2) break;
+  }
+  html += '</tbody></table>';
+  document.getElementById('l7_out').innerHTML = html;
+}
+
+let pyodideReady = null;
+async function runPyodide() {
+  const status = document.getElementById('py_status');
+  const out = document.getElementById('py_out');
+  const btn = document.getElementById('py_btn');
+  btn.disabled = true;
+  try {
+    if (!pyodideReady) {
+      status.textContent = 'Loading Pyodide runtime (~6 MB, cached by browser)...';
+      await new Promise((res, rej) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+        s.onload = res; s.onerror = rej;
+        document.head.appendChild(s);
+      });
+      pyodideReady = await loadPyodide();
+    }
+    status.textContent = 'Running Python 3...';
+    const code = document.getElementById('py_src').value;
+    pyodideReady.runPython('import io, sys; _buf = io.StringIO(); sys.stdout = _buf');
+    pyodideReady.runPython(code);
+    out.textContent = pyodideReady.runPython('_buf.getvalue()') || '(no stdout)';
+    status.textContent = 'Done (client-side Python 3.12)';
+  } catch (err) {
+    out.textContent = 'Pyodide error (requires network for CDN load): ' + err;
+    status.textContent = 'Offline / CDN blocked';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+document.getElementById('l1_x').addEventListener('input', renderL1);
+document.getElementById('l1_y').addEventListener('input', renderL1);
+document.getElementById('l7_x').addEventListener('input', () => renderL7());
+renderL1();
+renderL2();
+renderL7(7);
+</script>
+</body>
+</html>

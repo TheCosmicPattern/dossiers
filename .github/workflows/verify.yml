@@ -1,0 +1,58 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package in editable mode & verify CLI entry points + doctests
+        run: |
+          python3 -m pip install .
+          # The install must actually install. Run the import from a
+          # directory that is NOT the repository, so a no-op install
+          # cannot pass by importing from the working directory --
+          # which is exactly how the previous command passed CI while
+          # installing nothing.
+          (cd "$RUNNER_TEMP" && python3 -c 'import cosmic_pattern')
+          python3 -B -W error -m doctest cosmic_pattern/__init__.py
+          cosmic-benchmarks --quick > /dev/null
+      - name: Run 19 standalone demonstrators & 10-domain reference benchmarks
+        run: |
+          python3 -B -W error demonstrators/run_all.py
+          python3 -B -W error benchmarks/run_benchmarks.py --quick > /dev/null
+          python3 -B -W error -m unittest discover -s tests
+      - name: Run 12 parameter-free continuum pillars, 8 functionality fields & interactive explorer
+        run: |
+          python3 -B -W error methodologies/functionality_fields_topos_data.py --self-test > /dev/null
+          python3 -B -W error methodologies/general_mathematics_continuum.py --self-test
+          python3 -B -W error methodologies/explore.py --all > /dev/null
+      - name: Run visual, notebook, immune, synchronization & clean-room verification
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          python3 -B -W error methodologies/generate_visual_assets.py --check
+          python3 -B -W error methodologies/generate_notebooks.py --check
+          python3 -B -W error methodologies/word_implication_scene_immune.py --self-test --audit-all > /dev/null
+          python3 -B -W error methodologies/implicative_math_engine.py --self-test > /dev/null
+          python3 -B -W error methodologies/completion_of_understanding.py --self-test --audit-all > /dev/null
+          python3 -B -W error methodologies/cleanroom_and_sync_gate.py --sync-check --cleanroom
+          for f in methodologies/toybox/tb*.py org_constellation/*/*.py; do python3 -B -W error "$f" > /dev/null; done

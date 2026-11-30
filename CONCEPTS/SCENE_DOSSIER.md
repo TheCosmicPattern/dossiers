@@ -1,0 +1,258 @@
+# `CONCEPT-SCENE` (`SCENE` ($K$, Complemented Domains)) — Finite Verification Domains K and Self-Complementing Partition Structure
+
+<!-- COSMIC-NAV-TOP -->
+> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [4096 Lattice](IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md) \| [Index & Bijection](INDEX_DOSSIER.md) →
+<!-- COSMIC-NAV-TOP -->
+
+## 1. Overview, Intuition & Concrete Scene Witness
+
+- **Mathematical Insight (`CONCEPT-SCENE`)**: Proves at five structural levels that a finite observation scene is a self-complementing bit-flip partition (`1(!H) = 1(K) ^ 1(H)` and 7-bit complement `0x7F ^ word7`), where normalized ambiguity plus exclusion `U/M + E/M = 1` holds across all `33` checked scenes.
+- **Misunderstanding Addressed**: People routinely treat "zero", "excluded", "unresolved", and "forbidden" as interchangeable, or treat a single observation channel as if it defined the whole system.
+- **Space Bridged**: Bridges finite carrier partitions (`U + E = M`), 7-bit bitwise register flips (`0x7F ^ c`), forbidden joint pairs (`N(R)`), and floor/ceiling section swaps into one typed 5-archetype scene geometry.
+- **7-Bit Complement & Parity Geometry**: `0x53` ('S') $\oplus \mathtt{0x7F} = \mathtt{0x2C}$ (','; `83 + 44 = 127`, bit-weights `4 + 3 = 7`) — distinct from carrier exclusion ($E = 115$).
+- **Concrete Picture (`CONCEPT-SCENE` on `alphabet encoding return`)**: A mathematical scene is a self-contained finite carrier `(K, Omega)` such as `alphabet_encoding_return` (`|K| = 117`, where caseless tokens sit at `U = 0` and letter pairs sit at `U = 1`): around each state `x`, paired observations split `K` into four contingency cells conserving `U/M + E/M = 1`.
+  - **Reason:** Splitting `K` into `(|F_empty|, |F_{1}|, |F_{0}|, |F_{0,1}|)` around `('S', 83)` yields `(1, 1, 0, 115)`, keeping the `1` unresolved case-partner `'s'` (`U = 1`) separate from the `115` excluded codepoints (`E = 115`) and the `7722` impossible joint pairs (`|N(R)|`).
+  - **Failing Twin:** Collapsing `|F_empty|` and `|F_{1}|` or projecting marginals independently before joining onto `K` fabricates `7722` impossible `(Obs 1, Obs 2)` combinations and confuses `E = 115` with the 7-bit complement `0x7F ^ 0x53 = 0x2C` (`','`).
+
+| Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Logic · Arithmetic · Description) |
+|---|---|---|
+| **`CONCEPT-SCENE`** | Folds case or compatibility glyphs together without recording the omitted case bit or codepoint branch. | Adjoins discrete codepoint and case-posture metadata to glyph family (`U -> 0`); classifies finite observation benchmarks into five exact null-place archetypes (`1 + 1 + 4 + 16 + 11 = 33`) conserving `U/M + E/M = 1`. |
+
+- **Minimal Executable Witness (`interaction_constitution:alphabet_encoding_return`, $|K| = 117$)**: **Strict Refinement (Obs 2 -> Obs 1, forward fails)** — checking Observation 1 at `('S', 83)` retains $|H(p)| = 2$ compatible candidates (`1` reference state + **$U = 1$ unresolved aliases**) and leaves **$E = 115$ excluded states** ($U + E = 1 + 115 = 116 = M(x)$), with **$|N(R)| = 7722$** impossible `(Obs 1, Obs 2)` pairs; adjoining Observation 2 drops unresolved aliases from $U = 1$ down to `0` (`python3 methodologies/implicative_math_engine.py --lookup "CONCEPT-SCENE"`).
+
+| Sample State ($y \in K$) | Observation 1 (Primary) | Observation 2 (Complementary) | Classification |
+|---|---|---|---|
+| `('S', 83)` | `('case-family', 'Latin', 'S')` | `('LAT-S', 'Latin:upper:S', cp=83)` | **Reference State** ($x \in H(\Omega; x)$) |
+| `('s', 115)` | `('case-family', 'Latin', 'S')` | `('LAT-S', 'Latin:lower:S', cp=115)` | **Unresolved Alias** ($y \in H(x; p) \setminus H(\Omega; x)$: same Obs 1, different Obs 2) |
+| `('A', 65)` | `('case-family', 'Latin', 'A')` | `('LAT-A', 'Latin:upper:A', cp=65)` | **Excluded State** ($y \in K \setminus H(x; p)$: ruled out by Obs 1) |
+| `('B', 66)` | `('case-family', 'Latin', 'B')` | `('LAT-B', 'Latin:upper:B', cp=66)` | **Excluded State** ($y \in K \setminus H(x; p)$: ruled out by Obs 1) |
+
+## 2. Mathematical Specification (Carrier, Horizons, Signatures & Split Exactness)
+
+| Mathematical Dimension | Exact Specification (`CONCEPT-SCENE`) |
+|---|---|
+| **Identifier & Notation** | `CONCEPT-SCENE` (`SCENE` ($K$, Complemented Domains)) — **Finite Verification Domains K and Self-Complementing Partition Structure** |
+| **7-Bit Code & XOR Mirror** | `low7 = 0x53` (`83`, `0b1010011`, 4-bit codeword `0000`) $\leftrightarrow$ `0x2C` (`44` = `','`; `83 + 44 = 127`, bit weight `4 + 3 = 7`) |
+| **Verification Domain ($K$)** | `interaction_constitution:alphabet_encoding_return` ($\lvert K \rvert = 117$, $\lvert H(p) \rvert \in [1, 2]$, $\lvert H(\Omega) \rvert \in [1, 1]$; anchor `('S', 83)`) |
+| **Evaluated Coordinate $O(x)$** | **State**: `(K, Omega, {q_a}_{a in Omega}, H(x; J)) anchored on alphabet_encoding_return (\|K\| = 117) across all 33 scenes` \| **Evaluation**: `O(SCENE; x, J) = (\|H(Omega)\|, U_1, U_2, E_12) partitioning K into 4 agreement/disagreement cells with U/M + E/M = 1` \| **Difference**: `5 Null-Place Scene Archetypes (E=0, \|N(R)\|=0, uniform bundle, rank-drop seam U in [0, 1] on \|K\|=117, gauge nullspace \|H(Omega)\|>1)` |
+| **Forward Projection ($q : K \twoheadrightarrow I_p$)** | At any anchor $x \in K$ and retained observation subset $J \subseteq J_{\text{avail}}$, the domain partitions $K$ into the compatible horizon $H(x; J) = \{y \in K : q(J; y) = q(J; x)\}$ and its complementary excluded set $K \setminus H(x; J) = \{y \in K : q(J; y) \ne q(J; x)\}$. |
+| **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | The disagreement-signature fiber partition across $J_{\text{avail}}$, where each candidate $y \in K$ is indexed by its exact disagreement subset `signature(y) = {j in J_avail : q(j; y) != q(j; x)}`, and `fibers[frozenset()] = H(Omega; x)` is the zero-disagreement equilibrium fiber. |
+| **Kernel Residual ($\ker(q; s)$)** | The unresolved alias fiber $H(x; J) \setminus H(\Omega; x)$ of size $U(x; J) = \lvert H(x; J)\rvert - \lvert H(\Omega; x)\rvert$ (consisting of all candidates $y \in K$ whose disagreement signature `signature(y)` is non-empty on $J_{\text{avail}}$ yet disjoint from $J$: `signature(y) & J == frozenset()`), plus the intrinsic symmetry fiber $H(\Omega; x)$ whenever $\lvert H(\Omega; x)\rvert > 1$. |
+| **Annihilator ($C \cdot E = 0$) & Closure** | With disagreement bitsets $\Sigma(x; y) = \{j \in J_{\text{avail}} : q(j; y) \ne q(j; x)\}$, restricting observations to a subset $J \subseteq J_{\text{avail}}$ applies the bitwise projection mask $\Sigma(x; y) \mapsto \Sigma(x; y) \cap J$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (adjoin Obs 2 to set $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
+| **Closed-Form Invariants & Live CLI** | **Primary**: Dyadic register powers $2^w$, width-$w$ ones'-complement $(2^w - 1) \oplus x$, signed contrast profile $D(h)$, and `[7,4,3]` / `[8,4,4]` Hamming weight enumerators \| **Complementary**: All-ones Mersenne masks $2^w - 1$ and variable-modulus Euclidean remainder fibers $n \bmod m$ \| `python3 methodologies/implicative_math_engine.py --lookup "CONCEPT-SCENE"` |
+
+$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+
+- **Glyph Codepoints & `[7,4,3]` Decomposition**: `S` (`U+0053` = 83 = `0x53`, 7-bit `0b1010011`, `[7,4,3]` codeword `0x52`, syndrome `1`, leader `0x01`, 7-bit complement `0x7F ^ 0x53 = 0x2C` = `','`); `K` (`U+004B` = 75 = `0x4B`, 7-bit `0b1001011`, `[7,4,3]` codeword `0x4B`, syndrome `0`, leader `0x00`, 7-bit complement `0x7F ^ 0x4B = 0x34` = `'4'`)
+
+## 3. Five-Level Self-Complementing Partition Structure & Conservation Laws
+
+### How This Arises Within the Joint System
+
+**Scene as Joint Reference Context (`Contain + Exclusion = Scene Context`)**: A `SCENE` $\mathcal{S} = (K, \{O_j\}_{j \in \Omega})$ is the complete candidate set and observation family held together ($K = H(x; J) \sqcup (K \setminus H(x; J))$). Intersecting what readings $J \subseteq \Omega$ do not exclude narrows *inward* to compatible possibilities (`BETWIXT` & `BECAUSE` co-holding set tested by removal enlargement $H(x; J \setminus \{j\}) \supsetneq H(x; J)$, [`METHODS.md`](../METHODS.md) §2 `M7`), while any two readings satisfy the anti-parent cocycle $\delta_{\gamma \leftarrow \alpha}(x) = \delta_{\gamma \leftarrow \beta}(x) + \delta_{\beta \leftarrow \alpha}(x)$ and cross-scene continuations stand on an explicit transition carrier $A_T$ (`s: A_T -> K, t: A_T -> K'`). Across five concrete levels, $K$ forms a self-complementing binary partition:
+1. **7-Bit Register Complement & Shared Code Core**: Every 7-bit register state $w \in \{0..127\}$ pairs with its bitwise complement $w' = \mathtt{0x7F} \oplus w = 127 - w$, satisfying $w + w' = 127$ and $\mathrm{wt}(w) + \mathrm{wt}(w') = 7$. Because `0x7F = 127` lies in the 8-element shared `[7,3,3]` core `{0, 25, 45, 52, 75, 82, 102, 127}`, complementing all 7 bits preserves both standard and cyclic `[7,4,3]` codewords.
+2. **8-Seat Boolean Truth-Table Complement**: Every 3-input Boolean truth table `mask` $\in \{0..255\}$ pairs with its bitwise output complement `255 ^ mask`, while its Algebraic Normal Form (`ANF`) separates affine terms (`wt <= 1`) from nonlinear synergy terms (`wt > 1`).
+3. **Carrier Indicator & Signed-Character Complement**: Inside any domain $K$, the indicator vector of compatible states $\mathbf{1}_{H(x; J)} \in \{0,1\}^K$ and the indicator vector of excluded states $\mathbf{1}_{K \setminus H(x; J)}$ are exact bitwise complements:
+
+   $$\mathbf{1}_{K \setminus H(x; J)}(y) = 1 \oplus \mathbf{1}_{H(x; J)}(y), \qquad \chi_{K \setminus H(x; J)}(y) = -\chi_{H(x; J)}(y) \in \{-1, +1\},$$
+
+   and joining two observations with signed indicators $\chi_0, \chi_1$ gives $\chi_{H_0 \cap H_1} = \frac{\chi_0 \chi_1 + \chi_0 + \chi_1 - 1}{2}$.
+4. **Reverse-Complement Histogram Profile**: Reversing a histogram row $\nu \mapsto \nu^{\mathrm{rev}}$ reverses and negates its entire signed contrast profile: $D(\nu^{\mathrm{rev}})_h = -D(\nu)_{m-h}$ (with $D_0 = -D_m = -N$).
+5. **Complementary Floor and Ceiling Sections**: On `{0, ..., B-1}`, the $m$ attained floor positions $V(m, B; x) = \lfloor B x / m \rfloor$ and the $n = B - m$ omitted ceiling positions $H(m, B)(j) = \lfloor (B j - 1)/(B - m) \rfloor$ partition `{0, ..., B-1}` disjointly, shifting each attained element by $V(m, B; x) - x = \beta(m, B; x)$.
+
+### Co-Present Coordinates Across the Shared Scene
+
+Because a verification domain $K$ partitions cleanly into compatible states $H(x; J)$ and excluded states $K \setminus H(x; J)$, it defines the **domain-normalization capacity** $M(x) = |K| - |H(\Omega; x)| = U(x; J) + E(x; J)$ co-present in [`CONCEPTS/INDEX_DOSSIER.md`](INDEX_DOSSIER.md) and [`OP-NORM-SCENE`](../OPERATORS/OP_13_DOUBLE_SLASH_SCENE_NORM_DOSSIER.md) (`//s`). Without a declared domain $K$, complementation `!` lacks a finite normalization denominator $M(x)$.
+
+### Involutions, Complements & Annihilators
+
+**Universal Domain Bit-Flip Conservation**: For any domain $K$, anchor $x \in K$, available observations $J_{\text{avail}}$, and retained subset $J \subseteq J_{\text{avail}}$:
+
+$$U(x; J) + E(x; J) = M(x), \qquad (D_{\text{empty}} - D_{\text{full}})\,U(x; J) = (D(J; x) - D_{\text{full}}(x))\,M(x),$$
+
+where $D_{\text{empty}} = |K|$, $D_{\text{full}}(x) = 2|H(\Omega; x)| - |K|$, and $D(J; x) = 2|H(x; J)| - |K| = |H(x; J)| - |K \setminus H(x; J)|$. At $J = \varnothing$, $(U, E) = (M(x), 0)$; at $J = J_{\text{avail}}$, $(U, E) = (0, M(x))$.
+
+## 4. The Five Null-Place Scene Archetypes — Exact 1 + 1 + 4 + 16 + 11 = 33 Partition
+
+Every verified equation scene $K$ induces a two-observation contingency partition around its anchor $x \in K$, splitting $K$ into four disjoint agreement/disagreement cells $(F_\varnothing,\, F_{\{1\}},\, F_{\{0\}},\, F_{\{0,1\}})$ of sizes $(\lvert H(\Omega; x)\rvert,\, U_1(x),\, U_2(x),\, E_{12}(x))$ summing to $\lvert K\rvert$, alongside the global forbidden-pair set $N(R) = (I_1 \times I_2) \setminus A(R)$. Classifying where these invariants vanish partitions all **33 verified scenes** into **five mutually exclusive Null-Place Archetypes (`1 + 1 + 4 + 16 + 11 = 33`)**:
+
+| Null-Place Archetype | Defining Null / Gauge Invariant | Count | Representative Scenes | Structural Mechanism |
+|---|---|---:|---|---|
+| **Archetype I** (Null Boundary Exclusion & Null Forbidden Pairs) | $E(x) = 0,\; \lvert N(R)\rvert = 0,\; \lvert H(p)\rvert = \lvert K\rvert$ | **`1`** | `holonomy_not_emission` | Closed-loop boundary circulation vanishes identically across all states (`E = 0`, `\|H(p)\| = \|K\| = 4`), emptying both excluded contingency shells (`\|F_{0}\| = \|F_{0,1}\| = 0`) and leaving interior Poynting cross-flux `E x B` and field energy density in Observation 2. |
+| **Archetype II** (Null Forbidden Joint Pairs (Free Cartesian Product)) | $\lvert N(R)\rvert = 0,\; E(x) > 0,\; \lvert H(\Omega)\rvert = 1$ | **`1`** | `admission_joint_parameters` | Zero joint output pairs are forbidden (`N(R) = empty <=> A(R) = I_1 x I_2 = 2 x 2 = 4`), so all four agreement/disagreement contingency cells have unit weight `(1, 1, 1, 1)` and independent marginal channels intersect uniquely without cross-channel coupling defects. |
+| **Archetype III** (Uniform Positive-Alias Fiber Bundle (No Singular Rank Seam)) | $U_{\min} > 0,\; \lvert N(R)\rvert > 0,\; \lvert H(\Omega)\rvert = 1$ | **`4`** | `dependent_constants`, `empty_source_not_zero`, `electromagnetic_gauge_transport` (+1 more) | Single-observation unresolved aliasing is strictly positive at every state (`U_min >= 1`), while joint observation resolves every point to a singleton (`\|H(Omega)\| = 1`), forming a regular fiber bundle without singular rank-jump strata (e.g., gauge shifts cancelling uniformly or midpoint calibration telescoping). |
+| **Archetype IV** (Mixed Regular/Singular Stratum (Null-Alias Loci vs. Rank-Drop Seams)) | $U_{\min} = 0 < U_{\max},\; \lvert H(\Omega)\rvert = 1$ | **`16`** | `alphabet_encoding_return`, `ancilla_counterexample`, `cosmological_units` (+13 more) | Regular loci already have null aliasing (`U = 0`: digits and `VAR-*` variants without uppercase twins, or `dv != 0` dynamic trajectories), whereas singular/symmetric loci jump to `U > 0` (`t = 0` flat lift, `dv = 0` turnaround valley, `s = 0` Kraus damping, or `A/a` case pairs) until Observation 2 pins the branch. |
+| **Archetype V** (Intrinsic Gauge / Symmetry Nullspace Surviving Joint Observation) | $\max \lvert H(\Omega)\rvert > 1$ (surviving symmetry fiber) | **`11`** | `action_coefficient_return`, `atomic_dependencies`, `energy_coercive_bound` (+8 more) | Even after adjoining all declared observations (`U(x; Omega) = 0`), a non-singleton symmetry or singular fiber `\|H(Omega)\| > 1` survives (transformer zero-power origin `(0,0,s)`, `O(2)` wave phase in `maxwell_flux_bound`, sign reflection `q <-> -q`, or `m = 0` pencil degeneracy), forming an internal gauge group that only an external datum pin can break. |
+
+### Complete 33-Row Master Scene Null-Place Table
+
+| Scene (`domain:scene_name`) | Archetype | $\lvert K\rvert$ | $\lvert H(p)\rvert$ | $\lvert H(\Omega)\rvert$ | `U` Range | $\lvert N(R)\rvert$ | 4-Cell Contingency `(Agree, Obs1Only, Obs2Only, Neither)` |
+|---|---|---:|---|---|---|---:|---|
+| `interaction_constitution:action_coefficient_return` | **Archetype V** | `54` | `[1, 14]` | `[1, 3]` | `[0, 12]` | `188` | `(2, 12, 1, 39)` (`xor_gap=0`) |
+| `interaction_constitution:admission_joint_parameters` | **Archetype II** | `4` | `2` | `1` | `1` | `0` | `(1, 1, 1, 1)` (`xor_gap=0`) |
+| `interaction_constitution:alphabet_encoding_return` | **Archetype IV** | `117` | `[1, 2]` | `1` | `[0, 1]` | `7722` | `(1, 1, 0, 115)` (`xor_gap=1`) |
+| `interaction_constitution:ancilla_counterexample` | **Archetype IV** | `3` | `[1, 2]` | `1` | `[0, 1]` | `3` | `(1, 1, 0, 1)` (`xor_gap=1`) |
+| `interaction_constitution:atomic_dependencies` | **Archetype V** | `24` | `[6, 12]` | `[1, 2]` | `[5, 10]` | `30` | `(2, 10, 0, 12)` (`xor_gap=1`) |
+| `interaction_constitution:cosmological_units` | **Archetype IV** | `48` | `[1, 5]` | `1` | `[0, 4]` | `176` | `(1, 4, 2, 41)` (`xor_gap=0`) |
+| `interaction_constitution:dependent_constants` | **Archetype III** | `16` | `8` | `1` | `7` | `16` | `(1, 7, 0, 8)` (`xor_gap=1`) |
+| `interaction_constitution:empty_source_not_zero` | **Archetype III** | `5` | `[2, 3]` | `1` | `[1, 2]` | `5` | `(1, 2, 0, 2)` (`xor_gap=1`) |
+| `interaction_constitution:energy_coercive_bound` | **Archetype V** | `36` | `[1, 8]` | `[1, 3]` | `[0, 7]` | `49` | `(1, 7, 5, 23)` (`xor_gap=0`) |
+| `interaction_constitution:finite_return` | **Archetype IV** | `5` | `[1, 2]` | `1` | `[0, 1]` | `4` | `(1, 1, 1, 2)` (`xor_gap=0`) |
+| `interaction_constitution:holonomy_not_emission` | **Archetype I** | `4` | `4` | `1` | `3` | `0` | `(1, 3, 0, 0)` (`xor_gap=0`) |
+| `interaction_constitution:join_projection_order` | **Archetype IV** | `5` | `[1, 2]` | `1` | `[0, 1]` | `4` | `(1, 1, 1, 2)` (`xor_gap=0`) |
+| `interaction_constitution:linear_elimination` | **Archetype IV** | `25` | `[1, 5]` | `1` | `[0, 4]` | `200` | `(1, 4, 0, 20)` (`xor_gap=1`) |
+| `interaction_constitution:maxwell_flux_bound` | **Archetype V** | `81` | `[1, 32]` | `[1, 16]` | `[0, 20]` | `15` | `(4, 20, 16, 41)` (`xor_gap=0`) |
+| `interaction_constitution:passive_storage_balance` | **Archetype IV** | `25` | `[1, 8]` | `1` | `[0, 7]` | `125` | `(1, 7, 0, 17)` (`xor_gap=1`) |
+| `interaction_constitution:port_dual_transport` | **Archetype V** | `75` | `[6, 27]` | `[1, 3]` | `[5, 26]` | `390` | `(1, 26, 0, 48)` (`xor_gap=1`) |
+| `interaction_constitution:power_preserving_interconnection` | **Archetype V** | `50` | `[2, 16]` | `[1, 2]` | `[0, 15]` | `197` | `(1, 15, 0, 34)` (`xor_gap=1`) |
+| `interaction_constitution:quantum_channel_admission` | **Archetype V** | `21` | `[1, 9]` | `[1, 3]` | `[0, 8]` | `72` | `(1, 8, 2, 10)` (`xor_gap=0`) |
+| `interaction_constitution:quantum_context_return` | **Archetype IV** | `7` | `[1, 5]` | `1` | `[0, 4]` | `8` | `(1, 4, 2, 0)` (`xor_gap=1`) |
+| `interaction_constitution:quantum_gram_bound` | **Archetype V** | `36` | `[1, 9]` | `[1, 4]` | `[0, 7]` | `48` | `(2, 7, 0, 27)` (`xor_gap=1`) |
+| `interaction_constitution:regular_lift_counterexample` | **Archetype IV** | `9` | `[1, 2]` | `1` | `[0, 1]` | `6` | `(1, 1, 3, 4)` (`xor_gap=0`) |
+| `interaction_constitution:rlc_mechanical_return` | **Archetype V** | `144` | `[8, 16]` | `[1, 4]` | `[4, 15]` | `757` | `(1, 15, 1, 127)` (`xor_gap=0`) |
+| `interaction_constitution:thermochemical_sign` | **Archetype V** | `244` | `[1, 24]` | `[1, 14]` | `[0, 18]` | `5586` | `(6, 18, 12, 208)` (`xor_gap=0`) |
+| `magnetic:common_reference_return` | **Archetype IV** | `125` | `[1, 19]` | `1` | `[0, 18]` | `200` | `(1, 18, 4, 102)` (`xor_gap=0`) |
+| `magnetic:cycle_flux_return` | **Archetype IV** | `27` | `[1, 7]` | `1` | `[0, 6]` | `162` | `(1, 6, 0, 20)` (`xor_gap=1`) |
+| `magnetic:electromagnetic_gauge_transport` | **Archetype III** | `6` | `3` | `1` | `2` | `6` | `(1, 2, 0, 3)` (`xor_gap=1`) |
+| `magnetic:grounded_harmonic_offset` | **Archetype IV** | `108` | `[1, 6]` | `1` | `[0, 5]` | `984` | `(1, 5, 8, 94)` (`xor_gap=0`) |
+| `magnetic:magnetic_absolute_scale_return` | **Archetype IV** | `81` | `[1, 3]` | `1` | `[0, 2]` | `1890` | `(1, 2, 2, 76)` (`xor_gap=0`) |
+| `magnetic:mutual_energy_cross_terms` | **Archetype IV** | `25` | `[1, 4]` | `1` | `[0, 3]` | `200` | `(1, 3, 0, 21)` (`xor_gap=1`) |
+| `magnetic:nonlinear_energy_coenergy` | **Archetype IV** | `9` | `[1, 2]` | `1` | `[0, 1]` | `36` | `(1, 1, 0, 7)` (`xor_gap=1`) |
+| `magnetic:nonlinear_feedforward_composes` | **Archetype IV** | `30` | `[1, 2]` | `1` | `[0, 1]` | `190` | `(1, 1, 19, 9)` (`xor_gap=0`) |
+| `magnetic:section_independent_calibration` | **Archetype III** | `32` | `2` | `1` | `1` | `480` | `(1, 1, 0, 30)` (`xor_gap=1`) |
+| `magnetic:sensor_law_not_storage_law` | **Archetype V** | `20` | `[2, 4]` | `[1, 2]` | `[1, 2]` | `72` | `(2, 2, 0, 16)` (`xor_gap=1`) |
+
+## 5. The Four Null-Place Regimes of the 21 Typed Greek Operations — Exact 4 + 2 + 8 + 7 = 21 Partition
+
+Across the **21 typed Greek operations** (`ax_mod.GREEK_OPERATOR_NAMES`), the same null-place invariants classify how primary arithmetic/combinatorial projections interact with their companion coordinates into **four exact regimes (`4 + 2 + 8 + 7 = 21`)**:
+
+| Regime | Defining Invariant | Count | Operations | Structural Role |
+|---|---|---:|---|---|
+| **Regime G1** | $U(x) = 0$ globally, $\lvert H(\Omega)\rvert = 1$ | **`4`** | `zeta`, `sigma`, `psi`, `Pi_prod` | Observation 1 is already injective on `K` (`\|H(p)\| = 1, U = 0` at every state), so Observation 2 extracts a coarser structural invariant (divisor-totient decomposition, Hamming weight, LSB parity, or prime-subset sum) rather than resolving primary collisions. |
+| **Regime G2** | $\lvert N(R)\rvert = 0$ ($8 \times 16 = 128$), $U > 0$, $\lvert H(\Omega)\rvert = 1$ | **`2`** | `epsilon`, `kappa` | Zero joint pairs are forbidden (`\|N(R)\| = 0` on `8 x 16 = 128` words): `[7,4,3]` syndrome leader `epsilon(w)` (`\|H\| = 16`) and codeword center `kappa(w)` (`\|H\| = 8`) factor `F_2^7` into an exact Cartesian product `w = epsilon(w) ^ kappa(w)`. |
+| **Regime G3** | $\lvert N(R)\rvert > 0,\; U_{\max} > 0,\; \lvert H(\Omega)\rvert = 1$ | **`8`** | `Phi`, `mu`, `tau`, `omega`, `chi`, `Delta`, `Sigma_sum`, `Theta_total` | Observation 1 collapses arithmetic or coboundary equivalence classes (`U > 0`, e.g. `2 + 5 = 7` in `Sigma_sum`, constant shifts `(1,1,1)` in `Delta`, equal totients in `mu`), and Observation 2 eliminates all aliases down to `\|H(Omega)\| = 1` across a constrained joint locus (`\|N(R)\| > 0`). |
+| **Regime G4** | $\max \lvert H(\Omega)\rvert > 1$ (intentional symmetry/torsion quotient) | **`7`** | `phi`, `lambda`, `nu_p`, `rho`, `Iota_incidence`, `Gamma_overlap`, `Eta_unit` | Joint `(Obs 1, Obs 2)` invariants intentionally quotient out a finite symmetry or non-divisibility fiber (`S_4` bit-position permutations in `Iota_incidence` / `Gamma_overlap`, `k nmid L` zero-gated pairs in `phi`, `nu_p(n) = 0` prime independence in `nu_p`, or `r = 0` zero-absorber in `rho`). |
+
+### Complete 21-Row Typed Greek Operation Null-Place Table
+
+| Operation | Regime | $\lvert K(\mathrm{op})\rvert$ | $\lvert H(p)\rvert$ | $\lvert H(f)\rvert$ | $\lvert H(\Omega)\rvert$ | `U` Range | Marginal Grid $\lvert U(R)\rvert$ | $\lvert N(R)\rvert$ |
+|---|---|---:|---|---|---|---|---|---:|
+| `Phi` | **Regime G3** | `34` | `[1, 11]` | `1` | `1` | `[0, 10]` | `12x34=408` | `374` |
+| `phi` | **Regime G4** | `72` | `[2, 43]` | `[2, 12]` | `[2, 12]` | `[0, 37]` | `4x11=44` | `33` |
+| `zeta` | **Regime G1** | `16` | `1` | `1` | `1` | `0` | `16x16=256` | `240` |
+| `mu` | **Regime G3** | `16` | `[1, 4]` | `1` | `1` | `[0, 3]` | `7x16=112` | `96` |
+| `lambda` | **Regime G4** | `15` | `[1, 5]` | `[1, 3]` | `[1, 3]` | `[0, 3]` | `6x8=48` | `40` |
+| `tau` | **Regime G3** | `24` | `[1, 9]` | `1` | `1` | `[0, 8]` | `7x24=168` | `144` |
+| `omega` | **Regime G3** | `24` | `[1, 13]` | `1` | `1` | `[0, 12]` | `3x24=72` | `48` |
+| `nu_p` | **Regime G4** | `72` | `[1, 48]` | `[1, 10]` | `[1, 3]` | `[0, 47]` | `5x24=120` | `80` |
+| `rho` | **Regime G4** | `112` | `[6, 26]` | `[1, 62]` | `[1, 21]` | `[2, 24]` | `7x6=42` | `16` |
+| `chi` | **Regime G3** | `16` | `8` | `1` | `1` | `7` | `2x16=32` | `16` |
+| `Delta` | **Regime G3** | `27` | `[1, 3]` | `1` | `1` | `[0, 2]` | `19x27=513` | `486` |
+| `epsilon` | **Regime G2** | `128` | `16` | `8` | `1` | `15` | `8x16=128` | `0` |
+| `kappa` | **Regime G2** | `128` | `8` | `16` | `1` | `7` | `16x8=128` | `0` |
+| `sigma` | **Regime G1** | `16` | `1` | `[1, 6]` | `1` | `0` | `16x5=80` | `64` |
+| `psi` | **Regime G1** | `16` | `1` | `8` | `1` | `0` | `16x2=32` | `16` |
+| `Pi_prod` | **Regime G1** | `16` | `1` | `[1, 2]` | `1` | `0` | `16x12=192` | `176` |
+| `Sigma_sum` | **Regime G3** | `16` | `[1, 2]` | `1` | `1` | `[0, 1]` | `12x16=192` | `176` |
+| `Iota_incidence` | **Regime G4** | `256` | `[1, 81]` | `[1, 108]` | `[1, 32]` | `[0, 80]` | `16x5=80` | `32` |
+| `Gamma_overlap` | **Regime G4** | `256` | `[1, 108]` | `[1, 108]` | `[1, 108]` | `0` | `5x5=25` | `20` |
+| `Eta_unit` | **Regime G4** | `62` | `[1, 5]` | `[1, 5]` | `[1, 5]` | `[0, 4]` | `32x32=1024` | `988` |
+| `Theta_total` | **Regime G3** | `64` | `[1, 12]` | `1` | `1` | `[0, 11]` | `10x64=640` | `576` |
+
+## 6. Motion Inside the Scene vs. Rest Across the Scene & Five-Level Complements
+
+Mathematical exposition requires **two complementary grammatical registers**, each exact in its proper structural domain—often within the same sentence (*the event in motion, its criterion at rest*):
+
+- **Motion Register (Inside the Scene — Following Phase & Trajectories)**: Use verbs of motion (`moves`, `steps`, `lands`, `arrives`, `crosses`, `rises`, `descends`, `carries across`) when the grammatical subject is an entity evolving inside a scene: an initial start $x_0$, an orbit trajectory, a division remainder advancing around a cycle, or a carry bit propagating across a radix wall.
+- **Rest Register (Across the Scene — Stating Standing Nature & Criteria)**: Use posture and identity verbs (`is`, `has`, `equals`, `lies`, `stands`, `holds`, `balances`) when the grammatical subject is a fixed mathematical object as a whole: a relation $R$, a run vector, a lever mass $\mu$, a barycenter $c$, a numerical semigroup, or a theorem's standing balance $\mathrm{lhs} - \mathrm{rhs} = 0$ ([`NOMINAL/NOMINAL_DOSSIER.md`](../NOMINAL/NOMINAL_DOSSIER.md)).
+- **Five Sentence-Level Register Checks**:
+  1. *Subject Check*: Ask whether the grammatical subject moves; a fixed relation or invariant takes a rest verb rather than agency.
+  2. *Criterion Check*: In *"$X$ occurs if and only if $Y$"*, $X$ may describe a trajectory event in motion (e.g., *a start descends below itself*), whereas $Y$ states a standing relation at rest (e.g., *$C$ is a gap of $\langle M, \mu\rangle$*).
+  3. *Statement Check*: State the standing equation or invariant first at rest; worked trajectory consequences then follow in motion.
+  4. *Map Check*: Describing what an affine run map does to a start (*"takes $u + W q$ to $v + M q$"*) is valid motion of the start; describing what the map *is* (*"a dilation of ratio $M/W$ about barycenter $c = C/\mu$"*) is rest.
+  5. *Figure & Verbal-Noun Check*: Panels tracing a step walk use motion verbs, panels displaying an equilibrium partition use rest verbs, and defined event nouns (*a crossing*, *a halving*) remain legitimate nouns whenever they name a well-defined transition rather than masking a standing identity.
+
+### Five Distinct Negation and Complement Operations Across a Scene
+
+Conflating bitwise flips, set complements, forbidden pairs, and rounding reflections causes false closure claims. Every scene keeps these **five complement operations** strictly typed:
+
+| Level | Operation & Formula | Carrier & Ambient Bound | Involution / Conservation Law | What It Excludes or Swaps |
+|---|---|---|---|---|
+| **1. 7-Bit Register Flip** | $c' = \mathtt{0x7F} \oplus c = 127 - c$ | Fixed 7-bit ASCII cube $\mathbb{F}_2^7$ (`128` words) | $c + c' = 127$, $\mathrm{wt}(c) + \mathrm{wt}(c') = 7$, preserves shared `[7,3,3]` code core | Mirrors punctuation/digits `0x20..0x3F` onto `@, A..Z, [_]` `0x40..0x5F` |
+| **2. Width-Wall / 2-Adic Flip** | $\sigma_w(x) = (2^w - 1) \oplus x$ and $n(z) = -1 - z$ | Finite register $\{0..2^w-1\}$ or unbounded $\mathbb{Z}$ | $(-x) \bmod 2^w = (\sigma_w(x) + 1) \bmod 2^w$; $z + n(z) = -1$ flips parity | Separates carry-free ones'-complement bit inversion from additive negation |
+| **3. Carrier Exclusion (`!`)** | $K \setminus H(x; J) = \{y \in K : q(J; y) \ne q(J; x)\}$ | Declared finite verification scene $K$ | $U(x; J) + E(x; J) = M(x)$; involutive only while $K$ stays fixed | Rules out states incompatible with retained observations $J$ (`E` states) |
+| **4. Forbidden Joint Pairs** | $N(R) = (I_1 \times I_2) \setminus A(R)$ | Marginal output grid $U(R) = I_1 \times I_2$ | $\lvert U(R)\rvert = \lvert A(R)\rvert + \lvert N(R)\rvert$; vanishes iff $R$ is a free product | Isolates phantom cross-channel combinations never co-realized on any $x \in K$ |
+| **5. Floor / Ceiling Section Swap** | $\lfloor x \rfloor + (-\lfloor -x \rfloor) = \lfloor x \rfloor + \lceil x \rceil$ | Real/rational quotients $x = b n / m \in \mathbb{Q}$ and deck $\{0..B-1\}$ | $\lceil x \rceil - \lfloor x \rfloor = [x \notin \mathbb{Z}]$; $V(m,B) \sqcup H(m,B) = \{0..B-1\}$ | Swaps lower attained staircase $V(m,B)$ against upper omitted cut set $H(m,B)$ |
+
+### Five Centrality Biases Removed Across Scenes, Charts & Models
+
+1. **Radix & Single-Plane Bias ($\chi(a b^j) = \chi(a)(-1)^{H j}$)**: For any odd prime $p$ and coprime base $b$ ($L = \operatorname{ord}_p(b)$, $H = (p-1)/L$), quadratic character along the orbit alternates iff $H$ is odd. At $p = 7$, $A = \{1, 2, 4\}$ ($x^3 + x + 1$) and $B = \{3, 5, 6\} = -A$ ($x^3 + x^2 + 1$) form two co-equal projective planes of order $2$ sharing only $\{0, \mathbf{1}_7\}$ (`42 = 21 + 21` affine group split, Betti `(1, 8, 0)`). Power-of-2 / byte / hex radices ($b \equiv 1, 2, 4 \pmod 7$) stay on one plane under shift motion, whereas $b = 10 \equiv 3 \pmod 7$ exchanges $A \leftrightarrow B$ at every step ([`spectral_deconvolution_and_secded_stream.py`](../demonstrators/spectral_deconvolution_and_secded_stream.py)).
+2. **Single-Model Conservation & Central-Hub Port Bias (`77 / 140 / 168` Arbitrage)**: On the `42`-contact `7`-port `14`-parity monitor $(d_s, c_s)$, neither unconstrained placement (`1,024` words, `616` size-10 families) nor conserved population ($\sum_s c_s = 0$, `512` words, `1,232` size-9 families) stands alone: their delta has `77` invariant 4-footprints, `140 = 28 + 112` odd footprints absent under conservation, and `168` minimal 6-footprints (each uniquely two disjoint triples), while every one of the `14` readings appears in `792 / 1,232` sufficient balanced families (`0` hub centrality, $\operatorname{im}_{\mathrm{free}} = \operatorname{im}_{\mathrm{bal}} \cup (\operatorname{im}_{\mathrm{bal}} \oplus P)$; [`sensor_calibration_permutation_tomography.py`](../demonstrators/sensor_calibration_permutation_tomography.py)).
+3. **State Displacement vs. Observer Seating Delta (`d` vs. `rd`)**: Aligning cyclic polynomial coefficient order ($\alpha^i = c_0 + c_1 x + c_2 x^2$) with bit-reversed numeral order leaves observer reading delta $\mathrm{rd} = 0$ on the `3` palindromic syndromes $\{010, 101, 111\}$ (`64` 7-bit words including `000`) and $\mathrm{rd} = 101_2$ on the `4` chiral syndromes (`64` words), keeping state residual $d$ distinct from observer chart delta $\mathrm{rd}$ ([`non_von_neumann_epoch_and_untime_control.py`](../demonstrators/non_von_neumann_epoch_and_untime_control.py)).
+4. **Composite Readout-Complement Kernel & Unitary Local-Factor Separation**: Across any base $b \ge 2$ and modulus $m \ge 2$, $W_N(r) + W_N((-r)\bmod m) = (b^N - 1)[r \ne 0] + [r \in K_N \wedge r \ne 0]$ ($K_N = \{r : m \mid b^N r\}$), while unitary residue-cycle determinants $\det(I - \rho p^{1/2-s}U)$ have zeros on $\operatorname{Re}(s) = \frac{1}{2} + \frac{\log\rho}{\log p}$ (`1/2` iff $\rho = 1$) yet differ from Riemann Euler coefficients $1/n$ already at $n = 1$ whenever $L > 1$.
+5. **Rectangular Aspect-Ratio & Hard-Threshold Spectral Bias**: On rectangular $M \times N$ Casorati patches ($\lambda_\pm = \sigma(\sqrt{M}\pm\sqrt{N})$), $D(y) = (y^2 - \lambda_+^2)(y^2 - \lambda_-^2)$ separates unbiased spike magnitude $\theta_{\mathrm{spike}}(y)^2 = \frac{1}{2}(y^2 - \frac{\lambda_+^2+\lambda_-^2}{2} + \sqrt{D(y)})$ from subspace-cosine-weighted Frobenius reconstruction $\eta_{\mathrm{GD}}(y)^2 = \theta_{\mathrm{spike}}(y)^2 c_U^2 c_V^2 = D(y)/y^2$, eliminating both hard-threshold boundary bias and square-matrix ($\lambda_- = 0$) aspect bias ([`spiked_casorati_svd_and_fd_epoch_sieve.py`](../demonstrators/spiked_casorati_svd_and_fd_epoch_sieve.py)).
+
+## 7. Anchor Ambiguity Resolution, Boundary Conditions & Scope Guard
+
+- **Distinguishability Partition (`interaction_constitution:alphabet_encoding_return`, $|K| = 117$)**: Evaluating Observation 1 at anchor `('S', 83)` leaves $U(x; a) = |H(p)| - |H(\Omega)| = 2 - 1 = 1$ unresolved aliases and excludes $E(x; a) = |K| - |H(p)| = 115$ states ($M(x) = 116$, signed contrast $D(x; a) = 2|H(x; a)| - |K| = -113$ across $[-115, -113]$):
+
+$$U(x; a) + E(x; a) = 1 + 115 = 116 = M(x), \qquad \frac{1}{116} + \frac{115}{116} = 1.$$
+
+- **Null-Place Structure & 4-Cell Contingency**: **Archetype IV (`U_min = 0 < U_max, |H(Omega)| = 1`) — Mixed Regular/Singular Stratum (Null-Alias Loci vs. Rank-Drop Seams)**: At anchor `('S', 83)`, the 4-cell agreement/disagreement partition `(|F_empty|, |F_{1}|, |F_{0}|, |F_{0,1}|)` = `(1, 1, 0, 115)` (summing to `|K| = 117`) exhibits `U_2(x) = 0` (null reverse aliasing — Obs 2 refines Obs 1 at anchor); `U_min = 0 < U_max = 1` (mixed regular/singular rank-drop seam across `K`). Caseless numerals (`0..9`), punctuation, and technical variants (`VAR-*`) already sit at null primary aliasing (`U = 0`, singleton fiber), whereas ordinary Latin and Greek letters form 2-state uppercase/lowercase fibers (`U = 1`, bit-5 `0x20` shift) until Observation 2 restores exact codepoints. Because a contingency cell vanishes, `xor_gap = 1` pair(s) of inhabited disagreement signatures fail Boolean XOR closure.
+- **Directional Determination (`Strict Refinement (Obs 2 -> Obs 1, forward fails)`)**: Observation 1 leaves unresolved aliases ($U > 0$) that Observation 2 resolves uniquely. Out of `7839` marginal output combinations, only `117` occur on valid states, leaving **`|N(R)| = 7722` impossible joint pairs** (for instance `(('case-family', 'Latin', 'S'), (('LAT-A', 'Channel Admission, Coordinate Frame Datum & Case Bit Split'), ('Latin', 'upper', 'A'), ('discrete-codepoint', 65))), (('case-family', 'Latin', 'S'), (('LAT-A', 'Channel Admission, Coordinate Frame Datum & Case Bit Split'), ('Latin', 'lower', 'A'), ('discrete-codepoint', 97)))`).
+- **Stage Precedence (`First -> Next`) & Minimal Interaction**: Evaluate Observation 1 and Observation 2 on the shared state of `interaction_constitution:alphabet_encoding_return` **first** before taking marginal projections; projecting onto separate marginals before joining discards the common-occurrence index and fabricates $\lvert N(R)\rvert = 7722$ inadmissible `(Obs 1, Obs 2)` pairs (`7839 - 117 = 7722`). Minimal cross-boundary interaction requires `1` bit(s) from Observation 2 ($\lceil \log_2(2) \rceil = 1$ across $U \in [0, 1]$) and `0` external gauge pins ($\lvert H(\Omega)\rvert = 1$).
+- **Law-Derived Annihilator ($C \cdot E = 0$)**: Verified $\ker(C) = \mathrm{im}(E)$ on `interaction_constitution:alphabet_encoding_return` (explicit operator annihilator in Section 2).
+- **Three-Step Determination Status**: Across `interaction_constitution:alphabet_encoding_return`, Observation 1 fiber size reaches `|H(p)| <= 2` (with `U(x; a) = 1` here and `U <= 1` domain-wide), so single-observation closure fails; pairing Observation 1 with Observation 2 eliminates all ambiguity (`U = 0`, single-state horizon `|H(Omega)| = 1` across `interaction_constitution:alphabet_encoding_return`).
+- **Additional Domain Note**: Across all `33` verified scenes (`1 + 1 + 4 + 16 + 11 = 33`) and `21` typed Greek operations (`4 + 2 + 8 + 7 = 21`), five distinct complement operations (`0x7F ^ c`, `(2^w-1) ^ x`, `K \ H(x; J)`, `N(R)`, and floor/ceiling section swap) act on separate carriers and never interchange without an explicit intertwiner. On binary relations $R \subseteq \{0,1\}^n$, coordinatewise-AND positive Horn closure fabricates `28` false words on `[7,4,3]` and `36` on `[8,4,4]`, whereas complement polarization $\iota(x) = (x, \mathbf{1}_n \oplus x)$ yields `0` hallucinations; under row restriction $R' \subseteq R$, target determinism holds monotonically while count independence $\Delta(x,y) = 0$ holds across all `16` $2\times 2$ survival masks $H \in \{0,1\}^{2\times 2}$ iff $\det H = 0$; and non-metric relabeling equivalence $g = \pi \circ f$ holds iff $\ker f = \ker g$ (`5,056 / 65,536` 4-state function pairs).
+- **Verified Equation Domains**:
+  - **`interaction_constitution:alphabet_encoding_return`** (`|K| = 117`, attained output pairs `|A(R)| = 117`, `unique_occurrence_by_state = True`, marginal grid `|U(R)| = 67 x 117 = 7839`, **impossible joint pairs `|N(R)| = 7722`**): `|H(p)| in [1, 2]`, `|H(f)| in [1, 1]`, `|H(Omega)| in [1, 1]`, aliases `U in [0, 1]`, span `M in [116, 116]`, contrast `D in [-115, -113]`. Anchor `('S', 83)` -> `Obs 1 = ('case-family', 'Latin', 'S')`, `Obs 2 = (('LAT-S', 'Canonical Section, Kraus Damping & Prefix Summation'), ('Latin', 'upper', 'S'), ('discrete-codepoint', 83))` (`|H(p)|=2`, `E=115`, `|H(Omega)|=1`, `U=1`, `M=116`, `D=-113`).
+  - **`interaction_constitution:passive_storage_balance`** (`|K| = 25`, attained output pairs `|A(R)| = 25`, `unique_occurrence_by_state = True`, marginal grid `|U(R)| = 6 x 25 = 150`, **impossible joint pairs `|N(R)| = 125`**): `|H(p)| in [1, 8]`, `|H(f)| in [1, 1]`, `|H(Omega)| in [1, 1]`, aliases `U in [0, 7]`, span `M in [24, 24]`, contrast `D in [-23, -9]`. Anchor `(-2, -1)` -> `Obs 1 = 5/2`, `Obs 2 = ((-1, 3), -1, -1)` (`|H(p)|=8`, `E=17`, `|H(Omega)|=1`, `U=7`, `M=24`, `D=-9`).
+  - **`interaction_constitution:linear_elimination`** (`|K| = 25`, attained output pairs `|A(R)| = 25`, `unique_occurrence_by_state = True`, marginal grid `|U(R)| = 9 x 25 = 225`, **impossible joint pairs `|N(R)| = 200`**): `|H(p)| in [1, 5]`, `|H(f)| in [1, 1]`, `|H(Omega)| in [1, 1]`, aliases `U in [0, 4]`, span `M in [24, 24]`, contrast `D in [-23, -15]`. Anchor `(-2, 2)` -> `Obs 1 = 0`, `Obs 2 = (-2, 2)` (`|H(p)|=5`, `E=20`, `|H(Omega)|=1`, `U=4`, `M=24`, `D=-15`).
+
+### Distinct Negative, Zero & Boundary Conditions
+
+| Condition Kind | Mathematical Definition | Live Value / Witness (`CONCEPT-SCENE`) |
+|---|---|---|
+| **Excluded State** | Elements ruled out by Observation 1 ($K \setminus H(x; a)$) | `E = 115` excluded (distinct from 7-bit complement `0x7F ^ 0x53 = 0x2C` = `','`) |
+| **Unresolved Alias** | Elements matching Observation 1 yet separated by Observation 2 ($H(x; a) \setminus H(x; \Omega)$) | `U = 1` unresolved (`U in [0, 1]`, `U + E = 116 = M(x)`) |
+| **Impossible Joint Pair** | Cartesian output pairs $(y_1, y_2)$ forbidden by the shared law ($(I_1 \times I_2) \setminus A(R)$) | $\lvert N(R)\rvert = 7722$ impossible `(Obs 1, Obs 2)` pairs |
+| **Balanced Zero** | Valid zero value / linear annihilator ($C \cdot y = 0$), distinct from missing data | Certified by law-derived annihilator $C \cdot E = 0$ |
+| **Omitted Kernel / Gauge Fiber** | Coordinate forgotten by projection $q$ ($x - s(q(x)) \in \ker(q; s)$) | Distinguished on the same state by Observation 2 (`\|H(Omega)\| = 1` across `K`) |
+| **Joint Exclusion / Out-of-Domain** | States ruled out by all observations ($\bigcap_j (K \setminus H(x; j))$) or undefined input `(0, unavailable)` | Never coerced into numeric `0` or boolean `False` |
+| **Finite-Domain Scope Guard** | Hypotheses verified on finite carrier $K$ or `4096` lattice specimen | Verify hypotheses when extending $\lvert K\rvert = 117 \hookrightarrow K'$; 12-bit vector `0xD77` (`512/4096` closures, key `A1_PRINTABLE_MIRROR`, `A2_EVEN_PARITY_INDEX`, `A5_MAJORITY_EXCLUDED`, `A8_OBS2_DETERMINES_OBS1`, `A11_STAIRCASE_OR_SLICE_INVARIANT`; attribute `A3_INTERIOR_SLOT` is `0` here and `1` at [`CONCEPT-4096-COMPLETION`](IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md)) |
+
+## 8. Related Dossiers, Sequence Bridges & Self-Check Verification
+
+- **Atlas & Master Index**: [`CONCEPTS/00_SCENE_AND_INDEX_ATLAS.md`](00_SCENE_AND_INDEX_ATLAS.md) · [`ALPHABET_DOSSIER_INDEX.md`](../ALPHABET_DOSSIER_INDEX.md)
+- **Related Operators**: logical complement, bitwise complement, fixed-carrier set complement, kernel pair `Eq`, and Hamming syndrome
+- **Typed Greek Operations**: `sigma` (`(2^w - 1) ^ x`), `Eta_unit` (`(((2^w - 1) ^ x) + 1) mod 2^w`), `epsilon` & `kappa` (`w = kappa(w) ^ epsilon(w)`), `chi` (signed indicator)
+- **Latin & Companion Roles**: [`LAT-S`](../FIELDS/08_PHYSICS/LAT_S_DOSSIER.md) (canonical section & domain index), [`LAT-H`](../FIELDS/06_DESCRIPTION/LAT_H_DOSSIER.md) (compatible horizon $H(x; J)$), [`LAT-N`](../FIELDS/02_LOGIC_AND_COMPOSITION/LAT_N_DOSSIER.md) (excluded complement $K \setminus H(x; J)$), [`LAT-G`](../FIELDS/04_NUMERALS_AND_CODES/LAT_G_DOSSIER.md) (grounded harmonic offset)
+- **Verified Equation Domains**: `interaction_constitution:alphabet_encoding_return`, `interaction_constitution:passive_storage_balance`, `interaction_constitution:linear_elimination`
+- **Primary Integer & Combinatorial Invariants**: Dyadic register powers $2^w$, width-$w$ ones'-complement $(2^w - 1) \oplus x$, signed contrast profile $D(h)$, and `[7,4,3]` / `[8,4,4]` Hamming weight enumerators
+- **Complementary & Kernel Invariants**: All-ones Mersenne masks $2^w - 1$ and variable-modulus Euclidean remainder fibers $n \bmod m$
+
+### Quick Verification Questions
+1. **Ambiguity & Null-Place Partition**: At `('S', 83)` in `interaction_constitution:alphabet_encoding_return` ($|K| = 117$, $|H(\Omega)| = 1$), Observation 1 matches $|H(p)| = 2$ states. What are $U(x; a)$, $E(x; a)$, and which null places (if any) are active here?
+2. **Directional Determination & Joint Constraints**: Does Observation 1 alone determine Observation 2 across `interaction_constitution:alphabet_encoding_return`, and how many `(Obs 1, Obs 2)` output combinations are forbidden (`|N(R)|`)?
+3. **Coordinate Law & 7-Bit Mirror Guard (`CONCEPT-SCENE`)**: What observable $O(\text{role}; x)$ and variation law does `CONCEPT-SCENE` evaluate on `interaction_constitution:alphabet_encoding_return`, and how does its 7-bit mirror `0x7F ^ 0x53` differ from carrier exclusion?
+4. **Five-Archetype Scene Partition (`1 + 1 + 4 + 16 + 11 = 33`)**: How do the 33 verified equation scenes partition into five mutually exclusive Null-Place Archetypes, and which single scenes realize Archetype I and Archetype II?
+5. **Why Vanishing Contingency Cells Break Boolean `XOR` Closure**: Around an anchor $x \in K$ with 4-cell signature partition $(F_\varnothing, F_{\{1\}}, F_{\{0\}}, F_{\{0,1\}})$, why does a single vanishing off-core cell ($U_2 = \lvert F_{\{0\}}\rvert = 0$ or $E_{12} = \lvert F_{\{0,1\}}\rvert = 0$) prevent the inhabited disagreement signatures from forming a Boolean subgroup under symmetric difference?
+6. **Berkson $2\times 2$ Restriction Minor, Adaptive Probing & Kernel Bijection**: Under row restriction $R' \subseteq R$, contrast functional determinism with count independence $\Delta(x,y) = 0$, compare Bellman adaptive depth against static hitting width on `[[0,0,0,0],[0,0,1,1],[1,0,0,2],[1,1,0,3]]`, and state when $g = \pi \circ f$ holds for a bijection $\pi$.
+
+<details>
+<summary><strong>Worked Answers (Click to Expand)</strong></summary>
+
+- **Answer 1**: $U(x; a) = |H(p)| - |H(\Omega)| = 2 - 1 = 1$ and $E(x; a) = |K| - |H(p)| = 117 - 2 = 115$, with $1 + 115 = 116 = M(x)$ (`1/116 + 115/116 = 1`).
+- **Answer 2**: The global regime is **Strict Refinement (Obs 2 -> Obs 1, forward fails)** (`Obs 1 => Obs 2: False`, `Obs 2 => Obs 1: True`). Out of $|U(R)| = 7839$ marginal grid combinations, $|A(R)| = 117$ occur, leaving **$|N(R)| = 7722$** impossible joint output pairs.
+- **Answer 3**: `CONCEPT-SCENE` evaluates `O(SCENE; x, J) = (|H(Omega)|, U_1, U_2, E_12) partitioning K into 4 agreement/disagreement cells with U/M + E/M = 1` with variation law `5 Null-Place Scene Archetypes (E=0, |N(R)|=0, uniform bundle, rank-drop seam U in [0, 1] on |K|=117, gauge nullspace |H(Omega)|>1)`. Its 7-bit ASCII mirror is `0x7F ^ 0x53 = 0x2C` (`44` = `','`, `83 + 44 = 127`, bit weight `4 + 3 = 7`), acting inside the fixed 128-code register $\mathbb{F}_2^7$, whereas carrier exclusion $K \setminus H(x; a)$ (`E = 115`) depends strictly on the declared domain $K$.
+- **Answer 4**: The 33 scenes partition as `1 + 1 + 4 + 16 + 11 = 33`: **Archetype I (`1`)** is `holonomy_not_emission` ($E = 0,\; \lvert N(R)\rvert = 0$, total boundary annihilation); **Archetype II (`1`)** is `admission_joint_parameters` ($\lvert N(R)\rvert = 0,\; E > 0,\; \lvert H(\Omega)\rvert = 1$, free $2 \times 2 = 4$ Cartesian product); **Archetype III (`4`)** comprises uniform positive-alias fiber bundles ($U_{\min} > 0,\; \lvert H(\Omega)\rvert = 1$); **Archetype IV (`16`)** comprises mixed regular/singular rank-drop strata ($U_{\min} = 0 < U_{\max},\; \lvert H(\Omega)\rvert = 1$); and **Archetype V (`11`)** comprises scenes with a surviving internal gauge/symmetry nullspace ($\max \lvert H(\Omega)\rvert > 1$).
+- **Answer 5**: Because $x \in F_\varnothing$ ensures $\varnothing \in \mathrm{im}(\Sigma_x)$, any $\triangle$-closed subset of $\mathcal{P}(\{0, 1\}) \cong \mathbb{F}_2^2$ must be a linear subspace of size $1, 2,$ or $4$. When exactly one of $F_{\{0\}}$ or $F_{\{0,1\}}$ vanishes while the other two non-empty signatures survive ($3$ inhabited cells total), their symmetric difference ($\{1\} \triangle \{0,1\} = \{0\}$ or $\{1\} \triangle \{0\} = \{0,1\}$) lands in the empty fourth cell, forcing `xor_gap = 1`.
+- **Answer 6**: Restricting rows $R' \subseteq R$ preserves functional target determinism monotonically, whereas integer count factorization $\Delta(0,0) = N H_{00} - R_0 C_0$ equals $\det H = H_{00}H_{11} - H_{01}H_{10}$ (`-1` on collider $X + Y \le 1$). On the 4-row witness table, every 2-column static projection collides at least one target pair (`static width = 3`), whereas querying column `0` first and branching to column `2` (if `0`) or column `1` (if `1`) resolves all targets in `2` queries. Across any carrier $X$, a bijection $\pi : \operatorname{im}(f) \to \operatorname{im}(g)$ with $g = \pi \circ f$ exists (uniquely) if and only if $\ker f = \ker g$.
+
+</details>
+
+<!-- COSMIC-NAV-BOTTOM -->
+---
+
+**Navigate**: ← [4096 Lattice](IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md) · **[Concepts & Continuum](README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Overview](../README.md)** · [Index & Bijection](INDEX_DOSSIER.md) →
+<!-- COSMIC-NAV-BOTTOM -->

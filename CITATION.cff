@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use these mathematical formulations, demonstrators, or verification suites in research or engineering work, cite using the metadata below."
+type: software
+title: "The Cosmic Pattern — The Residual Dossiers: Split-Exact Projections, Retained Residuals, and Zero-Dependency Demonstrators"
+abstract: "Zero-dependency Python (3.9+) reference implementations, exact integer/rational verifiers, and witness-backed mathematical and physical dossiers built around retaining what one-way projections discard. Includes 19 standalone single-file demonstrators, 10 deterministic benchmarks, interactive notebooks, a MATLAB/Octave rectangular BBP shrinker for fMRI denoising, and 12 parameter-free continuum verifiers spanning neural weight compression, associative bitplane GEMV, boundary-continuous RoPE, cographic SLAM fault isolation, infinite-Fock Bose-Fermi quantum error correction, confluent Cauchy-Jacobi pole recovery, complement-polarized Horn closure, and number-field ideal splitting."
+authors:
+  - name: "TheCosmicPattern"
+license: "Apache-2.0"
+version: "1.4.0"
+date-released: "2026-11-20"
+repository-code: "https://github.com/TheCosmicPattern/dossiers"
+url: "https://github.com/TheCosmicPattern"
+keywords:
+  - "number-theory"
+  - "numerical-semigroups"
+  - "coding-theory"
+  - "hamming-codes"
+  - "group-cohomology"
+  - "formal-concept-analysis"
+  - "computer-arithmetic"
+  - "symbolic-computation"
+  - "divided-differences"
+  - "combinatorial-hodge-theory"
+  - "quantum-error-correction"
+  - "discrete-greens-functions"

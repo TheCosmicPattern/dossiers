@@ -1,0 +1,2516 @@
+{
+  "count_convention": {
+    "ordinary_Latin_families": 26,
+    "ordinary_Greek_families": 24,
+    "technical_Greek_branches": 6,
+    "registry_entries": 56,
+    "contextual_final_sigma": "nested in GR-sigma, not a 57th independent family",
+    "distinct_encoded_glyphs": 107
+  },
+  "questions": [
+    "WHO",
+    "WHAT",
+    "WHERE",
+    "WHEN",
+    "WHY",
+    "HOW",
+    "WHICH",
+    "WAY",
+    "WITH",
+    "WHETHER"
+  ],
+  "contextual_forms": [
+    {
+      "glyph": "ς",
+      "parent": "GR-sigma",
+      "condition": "Greek word-final context where applicable; exact text return retains source form",
+      "distinct_from": "the six technical Greek symbol variants"
+    }
+  ],
+  "entries": [
+    {
+      "id": "LAT-A",
+      "family": "A",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "a",
+        "A"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Aperture/activity/admission: a field becomes able to act.",
+        "space_between_implication": "Opens W into AT; activity appears only when a horizon admits it.",
+        "hardware_analogue": "Enable line, aperture, issue slot, source injection."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin letter identity, `A`.",
+          "WHAT": "`a` commonly serves as a parameter, coefficient, element, or locally selected value; `A` commonly serves as a set, matrix, operator, event, or the present project’s Actuality reading.",
+          "WHERE": "`A` has an apex and crossbar; `a` is single- or double-storey depending on the font.",
+          "WHEN": "the domain decides whether the letter is being used as an element-like reading or a structure-like reading.",
+          "WHY": "case is selected by grammar, naming convention, or the current locality’s operational resolution.",
+          "HOW": "case mapping preserves alphabetic identity while changing glyph scale and often topology.",
+          "WHICH": "font choice additionally selects single-storey `ɑ`-like or double-storey `a`.",
+          "WAY": "recenter through the declared membership/action relation rather than assuming `a\\in A` universally.",
+          "AND": "vowel identity, phonemic ancestry, and alphabet position are retained.",
+          "NOT/N'T/NOR": "`a` is not automatically an element of `A`; `A` is not automatically Actuality outside the declared chart; the unselected font/case role remains an unresolved alternative reading.",
+          "ε": "case/glyph topology plus the local element/structure role."
+        }
+      },
+      "operational_name": "Admission",
+      "evaluation": "An attained domain A_K, including available controls and observations.",
+      "retained_distinction": "Characteristic admission is not a stored energy or an enable voltage until an interface is supplied.",
+      "proofs": [
+        "RR-INTERACTION-CONSTITUTION",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "admission_joint_parameters"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-B",
+      "family": "B",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "b",
+        "B"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Bridge/by/buffer: agency of passage without becoming the passage.",
+        "space_between_implication": "Mediates between source and route; can introduce latency.",
+        "hardware_analogue": "Bus bridge, buffer, DMA mediation, via."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `B` identity.",
+          "WHAT": "`b` often marks a base, coefficient, bound, or second parameter; `B` often marks a ball, basis, Boolean structure, field, or operator.",
+          "WHERE": "`B` carries two bowls on one spine; `b` usually carries one bowl and an ascender.",
+          "WHEN": "the current equation decides whether base/parameter or container/operator is operational.",
+          "WHY": "case convention separates a selected quantity from a larger structured reading.",
+          "HOW": "capitalization duplicates/redistributes enclosure while retaining the stem.",
+          "WHICH": "the chosen font fixes bowl proportions and whether the lowercase bowl is open or closed.",
+          "WAY": "transport is valid only through the declared base/basis/ball relation.",
+          "AND": "shared labial sound, stem, and bowl ancestry.",
+          "NOT/N'T/NOR": "base is not basis; bound is not ball; alternative readings remain counterroutes.",
+          "ε": "one-bowl/two-bowl enclosure and role extent."
+        }
+      },
+      "operational_name": "Bridge",
+      "evaluation": "Compose two relations by their actual shared port/state variables; retain transport and domain.",
+      "retained_distinction": "An eliminated internal trace must have a regular joint lift, not only a pointwise witness.",
+      "proofs": [
+        "RR-INTERACTION-CONSTITUTION",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "linear_elimination"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-C",
+      "family": "C",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "c",
+        "C"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Container/collapse/capture: exterior experience held.",
+        "space_between_implication": "CE closes EN into ENCE; captures a crossing without freezing it.",
+        "hardware_analogue": "Capacitor, cache line, latch, package, boundary enclosure."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `C` identity.",
+          "WHAT": "`c` often denotes a constant, speed, coefficient, or local coordinate; `C` often denotes a set, curve, complex object, cycle, or operator.",
+          "WHERE": "both are open arcs; the case distinction may be almost entirely scale and stroke weight.",
+          "WHEN": "context selects scalar-like or structure-like use.",
+          "WHY": "the current domain needs either a local value or a named whole relation.",
+          "HOW": "a near-shape-preserving case map.",
+          "WHICH": "font and script determine how open the arc remains.",
+          "WAY": "because the shapes nearly coincide, routing must rely on case metadata and surrounding relations rather than glyph geometry alone.",
+          "AND": "open-arc topology is strongly retained.",
+          "NOT/N'T/NOR": "visual equality is not semantic equality; a constant is not automatically a complex/curve.",
+          "ε": "mostly scale/case metadata and domain role; `c/C` is a useful near-zero glyph residual."
+        }
+      },
+      "operational_name": "Capture/storage",
+      "evaluation": "A supplied storage H(x;κ); its charge/flux or other native coordinates remain in the source.",
+      "retained_distinction": "Equal H is not equal state or continued response. C here is not c, C capacitance or C contact by spelling.",
+      "proofs": [
+        "RR-PHYSICAL-ORIGINS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "rlc_mechanical_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-D",
+      "family": "D",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "d",
+        "D"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Drain/down/difference: received displacement after a route.",
+        "space_between_implication": "Converts path into destination pressure; reveals loss or drop.",
+        "hardware_analogue": "MOSFET drain, sink node, differential input, diode drop."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `D` identity.",
+          "WHAT": "`d` commonly marks a differential, distance, digit, or local parameter; `D` commonly marks a derivative/operator, domain, discriminant, or structured differential.",
+          "WHERE": "`D` places a bowl to the right of a vertical stem; `d` places an ascender above a rounded body.",
+          "WHEN": "a differential reading can coexist with an operator reading in the same equation.",
+          "WHY": "case separates the infinitesimal/local token from a named transformation or domain.",
+          "HOW": "the stem/body relation is reoriented rather than merely enlarged.",
+          "WHICH": "roman `d`, italic `d`, and partial-derivative-like symbols must not be silently conflated.",
+          "WAY": "transport requires the declared relation between differential and derivative/operator.",
+          "AND": "stem-plus-enclosure ancestry.",
+          "NOT/N'T/NOR": "`d` is not automatically infinitesimal and `D` is not automatically differentiation; alternative meanings remain unresolved alternative readings.",
+          "ε": "stem placement, enclosure orientation, and token/operator role."
+        }
+      },
+      "operational_name": "Difference/drain",
+      "evaluation": "Use incidence D and the declared inward/outward orientation to compute balance.",
+      "retained_distinction": "Kernel circulation and boundary throughflow survive a zero divergence.",
+      "proofs": [
+        "RR-FLOW-RETURN",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "power_preserving_interconnection"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-E",
+      "family": "E",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "e",
+        "E"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Experience/exterior/exposure: contact surface of relation.",
+        "space_between_implication": "Makes a relation felt or sampled; repeats in ERE as returnable experience.",
+        "hardware_analogue": "Dielectric field, sensor surface, memory-cell exposure, emitter."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `E` identity.",
+          "WHAT": "`e` can be Euler’s base, an extent, an error, or a local variable; `E` can be expectation, energy, event, envelope, or a named structure.",
+          "WHERE": "`E` is three horizontal strokes on a spine; `e` is a loop/open eye.",
+          "WHEN": "one case may be the unresolved extent while the other is the locality-resolved envelope, but that polarity is chart-dependent.",
+          "WHY": "the selected relation decides whether growth/extent or structured expectation/enclosure is being read.",
+          "HOW": "capitalization changes an open/looped glyph into a tiered frame.",
+          "WHICH": "roman, italic, script, and estimated-sign variants must be separated.",
+          "WAY": "transport through `e/E` is valid only when the growth/extent/envelope relation is explicitly stated.",
+          "AND": "alphabetic identity and the central horizontal/curved opening relation.",
+          "NOT/N'T/NOR": "`e` is not universally continuous and `E` is not universally closed; the opposite case reading remains a counterroute.",
+          "ε": "loop distinct from frame, and unresolved extent distinct from locally operational enclosure in the present system."
+        }
+      },
+      "operational_name": "Exposure",
+      "evaluation": "An observation map or measurement instrument, including its back-action and calibration.",
+      "retained_distinction": "Equal observed energy or detector output can leave phase, coherence and histories distinct.",
+      "proofs": [
+        "RR-PHYSICAL-ORIGINS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "quantum_context_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-F",
+      "family": "F",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "f",
+        "F"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Forth/friction/flow: released pressure through a horizon.",
+        "space_between_implication": "Stop-to-fricative transition; pressure becomes routeable bleed.",
+        "hardware_analogue": "Pipeline advance, fricative leakage, forwarding path, fuse."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `F` identity.",
+          "WHAT": "`f` commonly denotes a function or density; `F` can denote a field, force, Fourier transform, functor, or cumulative function.",
+          "WHERE": "`F` has two arms on a spine; `f` often has a hook, ascender, and cross-stroke.",
+          "WHEN": "the same formula may use `f` as an instance and `F` as a transform/aggregate.",
+          "WHY": "case distinguishes locally evaluated rule from named structural operation.",
+          "HOW": "hook/arm reconfiguration plus case mapping.",
+          "WHICH": "italic `f`, florin-like `ƒ`, and script forms are separate branches.",
+          "WAY": "recenter through evaluation, transform, or inclusion maps—not case resemblance alone.",
+          "AND": "shared stem/cross ancestry and fricative identity.",
+          "NOT/N'T/NOR": "a function is not its Fourier transform, field, or cumulative distribution without a map.",
+          "ε": "hook-and-frame geometry and instance/transform distinction."
+        }
+      },
+      "operational_name": "Flow/release",
+      "evaluation": "A port flow paired with its dual effort; their pairing is supplied power.",
+      "retained_distinction": "Heat, charge, mass and volume flows have different units and constitutive laws.",
+      "proofs": [
+        "RR-PORT-CLOSURE",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "port_dual_transport"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-G",
+      "family": "G",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "g",
+        "G"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Gate/ground/gradient: the permission contour of relation.",
+        "space_between_implication": "Allows or denies channel formation; gradient is read, not set.",
+        "hardware_analogue": "MOSFET gate, ground reference, gradient field, guard ring."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `G` identity.",
+          "WHAT": "`g` can denote a function, metric, acceleration, generator, or local value; `G` can denote a group, graph, Green object, gravitational constant, or global structure.",
+          "WHERE": "`G` is an open circular form with an interior stroke; lowercase `g` may be single-storey or double-storey.",
+          "WHEN": "font selection can change the lowercase topology more than capitalization itself.",
+          "WHY": "local typography and domain convention jointly select the branch.",
+          "HOW": "no unique geometric case transform exists across fonts.",
+          "WHICH": "single-storey and double-storey `g` must be retained as distinct notation localities.",
+          "WAY": "route by script/case metadata and declared semantics.",
+          "AND": "alphabetic identity and curved enclosure ancestry.",
+          "NOT/N'T/NOR": "glyph morphology cannot serve as a universal mathematical meaning; one `g` form does not exclude the other.",
+          "ε": "font-dependent topology, making `g/G` a decisive witness that notation is not the underlying relation."
+        }
+      },
+      "operational_name": "Ground/reference and admission",
+      "evaluation": "Ground as potential coordinate, physical return conductor, earth/chassis boundary, and energy reference have distinct returns.",
+      "retained_distinction": "Common gauge cancels only with the whole field/path law; induction, relative drift and physical grounding changes remain.",
+      "proofs": [
+        "RR-PORT-CLOSURE",
+        "RR-ALPHABET-RETURN",
+        "RR-VOLTAGE-REFERENCE",
+        "RR-GROUND-HARMONIC"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "passive_storage_balance"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        },
+        {
+          "suite": "magnetic",
+          "family": "electromagnetic_gauge_transport"
+        },
+        {
+          "suite": "magnetic",
+          "family": "grounded_harmonic_offset"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-H",
+      "family": "H",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "h",
+        "H"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Horizon: literal boundary shaping W's mappings.",
+        "space_between_implication": "Selective interface; the place where bits bend and fail to line up.",
+        "hardware_analogue": "Gate boundary, depletion edge, MMU boundary, latch aperture."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `H` identity.",
+          "WHAT": "`h` can denote a step, height, local function, or Planck-like constant; `H` can denote a Hamiltonian, Hamming map, Hilbert space, homology, or global operator.",
+          "WHERE": "`H` has two uprights joined by a bridge; `h` has one upright and an arch.",
+          "WHEN": "the same construction may use `h` for a local increment and `H` for the operator/space that receives it.",
+          "WHY": "case separates an increment/readout from its structured carrier.",
+          "HOW": "the single arch becomes a two-sided bridge.",
+          "WHICH": "roman/italic and blackboard variants select different notation branches.",
+          "WAY": "transport requires a declared action such as `Hh`, boundary, or parity-check relation.",
+          "AND": "bridge/arch incidence and consonant identity.",
+          "NOT/N'T/NOR": "`H` is not automatically Hamming or Hamiltonian; `h` is not automatically half of `H`.",
+          "ε": "one-sided arch distinct from two-sided bridge and local increment/operator role."
+        }
+      },
+      "operational_name": "Horizon/interface",
+      "evaluation": "Restrict a trajectory to the admitted boundary; retain traces needed for a global extension.",
+      "retained_distinction": "A geometry or code horizon does not automatically have relativistic causal semantics.",
+      "proofs": [
+        "RR-INTERACTION-CONSTITUTION",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "regular_lift_counterexample"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-I",
+      "family": "I",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "i",
+        "I"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Individual/interior/instance: local point that experiences selection.",
+        "space_between_implication": "I links WHO and WHICH; identity is a routed instance, not total self.",
+        "hardware_analogue": "Register identity, process ID, channel instance, core-local context."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `I` identity.",
+          "WHAT": "`i` can denote an index, imaginary unit, current, or local coordinate; `I` can denote identity, information, interval, or current.",
+          "WHERE": "lowercase `i` normally has a dot; uppercase `I` may be a bare stroke or serifed frame.",
+          "WHEN": "locale and typography affect case mapping, especially dotted/dotless systems.",
+          "WHY": "the grammar or mathematical domain selects index, identity, or imaginary reading.",
+          "HOW": "case mapping may remove the dot and change width.",
+          "WHICH": "dotted `i`, dotless `ı`, serif `I`, and sans-serif `I/l` confusability must be tracked.",
+          "WAY": "transport by explicit case/script metadata.",
+          "AND": "alphabetic identity and vertical-stroke ancestry.",
+          "NOT/N'T/NOR": "a vertical glyph is not enough to distinguish `I`, `l`, and `1`; imaginary unit is not identity.",
+          "ε": "dot, width/serif, locale, and role."
+        }
+      },
+      "operational_name": "Instance/participant",
+      "evaluation": "A state/participant coordinate with source membership and complementary-subset.",
+      "retained_distinction": "A label is not a complete physical preparation; the compatible fiber retains alternatives.",
+      "proofs": [
+        "RR-INTERACTION-CONSTITUTION",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "admission_joint_parameters"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-J",
+      "family": "J",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "j",
+        "J"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Jitter/join/junction: unstable joining at the edge.",
+        "space_between_implication": "Makes the space-between measurable; refuses smooth continuous time.",
+        "hardware_analogue": "Clock jitter, P--N junction, metastability window."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `J` identity.",
+          "WHAT": "`j` often marks an index or imaginary-unit variant; `J` can denote a Jacobian, current density, complex structure, or Junction in the present system.",
+          "WHERE": "both commonly hook below; lowercase `j` has a dot.",
+          "WHEN": "case selection depends on whether the reading is a local index or a named transformation/junction.",
+          "WHY": "the current relation distinguishes route position from the operation joining routes.",
+          "HOW": "dot removal and enlargement of the hooked stroke.",
+          "WHICH": "font determines whether uppercase `J` descends below the baseline.",
+          "WAY": "recenter through the declared index/Jacobian/junction map.",
+          "AND": "hooked trajectory and alphabetic identity.",
+          "NOT/N'T/NOR": "`J` is not automatically a junction; `j` is not automatically an index.",
+          "ε": "dot and local-index distinct from structured-junction role."
+        }
+      },
+      "operational_name": "Junction/timing",
+      "evaluation": "Join port relations and carry timing and branch compatibility through the junction.",
+      "retained_distinction": "Jitter calls for a timing model; it does not rule out smooth continuous-time dynamics.",
+      "proofs": [
+        "RR-INTERACTION-CONSTITUTION",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "join_projection_order"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-K",
+      "family": "K",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "k",
+        "K"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Kink/key/coupling: constraint bend that locks a relation.",
+        "space_between_implication": "The route bends without becoming a fixed distance.",
+        "hardware_analogue": "Keyed latch, coupling capacitor, kinked channel, constraint pin."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `K` identity.",
+          "WHAT": "`k` can denote an index, curvature, wavenumber, field, or parameter; `K` can denote a field, kernel, compact set, knot, or constant.",
+          "WHERE": "both use one stem and two oblique arms; shape can be nearly case-invariant.",
+          "WHEN": "context selects scalar/index distinct from structure/kernel.",
+          "WHY": "the relation needs a branch label or a named carrier.",
+          "HOW": "mostly scale/arm-angle change.",
+          "WHICH": "Latin `K/k` must be distinguished from Greek `Κ/κ` where script matters.",
+          "WAY": "script-aware recentering plus declared semantic map.",
+          "AND": "fork topology and consonant identity.",
+          "NOT/N'T/NOR": "same-looking Kappa/Latin K are not identical characters; kernel is not field without a stated relation.",
+          "ε": "script identity, scale, and parameter/kernel role."
+        }
+      },
+      "operational_name": "Coupling/key",
+      "evaluation": "A supplied coupling or constraint with rank, domain and calibration stated.",
+      "retained_distinction": "Loss of rank changes the return fiber; a key does not guarantee invertibility.",
+      "proofs": [
+        "RR-INTERACTION-CONSTITUTION",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "linear_elimination"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-L",
+      "family": "L",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "l",
+        "L"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Lingering/line/locality: continuation across beats.",
+        "space_between_implication": "L makes WHILE possible; persistence without stasis.",
+        "hardware_analogue": "Interconnect line, latch retention, memristor path, line delay."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `L` identity.",
+          "WHAT": "`l` can denote length, line index, or local label; `L` can denote a line, Lagrangian, language, operator, or likelihood.",
+          "WHERE": "`L` has a horizontal foot; lowercase `l` may be a bare stroke, loop, or serifed form.",
+          "WHEN": "typography may make `l` collide with `I` or `1`.",
+          "WHY": "case convention distinguishes a selected length/label from a named functional or space.",
+          "HOW": "foot addition/removal and scale change.",
+          "WHICH": "looped `ℓ` is often chosen to avoid ambiguity and is a distinct glyph branch.",
+          "WAY": "transport must retain whether the symbol is Latin `l`, script `ℓ`, one, or capital `I`.",
+          "AND": "vertical-stroke ancestry and alphabetic identity.",
+          "NOT/N'T/NOR": "visual stroke identity does not imply character identity.",
+          "ε": "foot/loop and confusability; this is the `l` that “falls away” only under a declared case/glyph projection, not universally."
+        }
+      },
+      "operational_name": "Persistence/line",
+      "evaluation": "Retain the state/history required to determine future outputs through delay or memory.",
+      "retained_distinction": "A constitutive memory kernel or internal state is not reconstructed from present intensity alone.",
+      "proofs": [
+        "RR-CONTINUATION-CONTRACT",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "quantum_context_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-M",
+      "family": "M",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "m",
+        "M"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Mass/mouth/receptor: WHO folded into a receiving basin.",
+        "space_between_implication": "WHOM is WHO as receiver; M loads the path.",
+        "hardware_analogue": "Load node, memory destination, receiver, mouth of bus."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `M` identity.",
+          "WHAT": "`m` can denote mass, modulus, measure, slope, or local multiplicative nature; `M` can denote a matrix, manifold, module, monoid, or capitalized multiplication/ability.",
+          "WHERE": "`M` has a central valley between outer stems; `m` has repeated arches.",
+          "WHEN": "the current locality determines whether the reading is a quantity/modulus or a structured carrier/operation.",
+          "WHY": "case distinguishes unresolved multiplicative participation from a locally operational multiplicative form in the present chart.",
+          "HOW": "arches are reconfigured into angled strokes and full-height stems.",
+          "WHICH": "roman/italic `M/m` and Greek `Μ/μ` must remain script-distinct.",
+          "WAY": "recenter through the exact multiplication/module/measure relation.",
+          "AND": "repeated-rise geometry and alphabetic identity.",
+          "NOT/N'T/NOR": "`M` and `D` are not automatically inverse operations; their interoperability must be instantiated in a locality.",
+          "ε": "arch/valley geometry and conceptual/operational multiplicative status."
+        }
+      },
+      "operational_name": "Reception/load",
+      "evaluation": "Attach a recipient through its actual storage, inertia or impedance law.",
+      "retained_distinction": "A mass or load is not determined by its label or by universal constants alone.",
+      "proofs": [
+        "RR-PHYSICAL-ORIGINS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "rlc_mechanical_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-N",
+      "family": "N",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "n",
+        "N"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Naught/null/negation: active emptying that bounds experience.",
+        "space_between_implication": "EN is experience at naught; unresolved alternatives supply counterroute pressure.",
+        "hardware_analogue": "Reset, zero register, depletion region, unmapped/null page."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `N` identity.",
+          "WHAT": "`n` commonly denotes an integer, size, degree, or index; `N` can denote naturals, norm, count, matrix, or named set.",
+          "WHERE": "`N` uses a diagonal bridge; `n` uses an arch.",
+          "WHEN": "a local count may be promoted to a domain/set name by convention.",
+          "WHY": "case separates one chosen size from a whole number system or operator.",
+          "HOW": "arch/diagonal reorientation.",
+          "WHICH": "Latin `N/n` must be distinguished from Greek `Ν/ν`.",
+          "WAY": "transport through membership, cardinality, or norm maps only when declared.",
+          "AND": "stem-to-stem connection and alphabetic identity.",
+          "NOT/N'T/NOR": "an integer `n` is not the naturals `N` without the membership relation.",
+          "ε": "arch distinct from diagonal and value/domain distinction."
+        }
+      },
+      "operational_name": "Null/exclusion/reset",
+      "evaluation": "Distinguish attained zero, admissible unobserved, excluded support, and undefined operation.",
+      "retained_distinction": "A reset of a visible register need not erase environment history or physical entropy.",
+      "proofs": [
+        "RR-INTERACTION-CONSTITUTION",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "empty_source_not_zero"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-O",
+      "family": "O",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "o",
+        "O"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Output/orifice/orbit: rotary target hole and return basin.",
+        "space_between_implication": "Output can invert into next input; O is sink and source by beat.",
+        "hardware_analogue": "Ground plane, output node, drain basin, return path, ring oscillator node."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `O` identity.",
+          "WHAT": "`o` can denote little-o asymptotics, an object, or local variable; `O` can denote big-O asymptotics, an object class, order, origin, or orthogonal structure.",
+          "WHERE": "both are circles/ovals; case may be scale alone.",
+          "WHEN": "asymptotic notation explicitly makes `o` and `O` different strength relations.",
+          "WHY": "the current domain selects local negligible order distinct from bounded order, or another role.",
+          "HOW": "near-shape-preserving case mapping.",
+          "WHICH": "Latin `O/o`, zero, and Greek Omicron `Ο/ο` are distinct despite visual overlap.",
+          "WAY": "route through script and semantic metadata, not shape.",
+          "AND": "closed-loop topology and alphabetic identity.",
+          "NOT/N'T/NOR": "visual coincidence does not imply same character or asymptotic relation.",
+          "ε": "mostly script/case metadata and the strength of the declared asymptotic bound."
+        }
+      },
+      "operational_name": "Output/return",
+      "evaluation": "Project an attained joint behavior onto specified outputs and retain its return condition.",
+      "retained_distinction": "An output may feed another component only through an admitted coupling and matching type.",
+      "proofs": [
+        "RR-INTERACTION-CONSTITUTION",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "join_projection_order"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-P",
+      "family": "P",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "p",
+        "P"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Precipitate/potential/pointer/pulse.",
+        "space_between_implication": "Turns field into addressable contact; may pop as AP or 'P.",
+        "hardware_analogue": "Pointer, pin, pad, probe contact, pulse."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `P` identity.",
+          "WHAT": "`p` can denote a prime, probability, momentum, or local parameter; `P` can denote a polynomial, projective space, probability measure, proposition, or operator.",
+          "WHERE": "`P` has an upper bowl; `p` has a descender and lower bowl.",
+          "WHEN": "the domain selects number/parameter distinct from structured polynomial/measure/space.",
+          "WHY": "case differentiates an instance from its generating or containing structure.",
+          "HOW": "baseline shift and descender reversal.",
+          "WHICH": "Latin `P/p` must be distinguished from Greek Rho `Ρ/ρ`.",
+          "WAY": "transport through evaluation, membership, or measure maps.",
+          "AND": "bowl-and-stem identity.",
+          "NOT/N'T/NOR": "prime is not projective space; parameter is not polynomial absent a map.",
+          "ε": "descender/baseline and instance/structure role."
+        }
+      },
+      "operational_name": "Potential/pulse/probe",
+      "evaluation": "A specified probe operation and its conjugate physical response or potential difference.",
+      "retained_distinction": "P pressure, momentum, pointer and probability require different maps.",
+      "proofs": [
+        "RR-PORT-CLOSURE",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "port_dual_transport"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-Q",
+      "family": "Q",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "q",
+        "Q"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Query/quench/queue: held question before selection.",
+        "space_between_implication": "Potential waits behind H; quench prevents runaway resonance.",
+        "hardware_analogue": "Queue, quench circuit, pending interrupt, request line."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `Q` identity.",
+          "WHAT": "`q` can denote field size, charge, rational parameter, or quotient variable; `Q` can denote rationals, a quadratic form, charge, quotient, or named operator.",
+          "WHERE": "`Q` is an `O`-like loop with a tail; `q` is an `o`-like loop with a descender/tail.",
+          "WHEN": "context chooses cardinal/parameter or domain/operator.",
+          "WHY": "case distinguishes a local finite-field size from the rational field or another structure.",
+          "HOW": "tail location and case mapping.",
+          "WHICH": "font determines whether the tail crosses the bowl.",
+          "WAY": "recenter by the declared quotient/field relation.",
+          "AND": "loop-plus-tail ancestry.",
+          "NOT/N'T/NOR": "`q` is not universally a prime power and `Q` is not universally rationals.",
+          "ε": "tail orientation, baseline, and parameter/domain distinction."
+        }
+      },
+      "operational_name": "Pending query/quench",
+      "evaluation": "A requested target plus the admission and feedback law that makes its reading available.",
+      "retained_distinction": "Quenching is a dynamical dissipative operation, not a semantic zero assignment.",
+      "proofs": [
+        "RR-PORT-CLOSURE",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "passive_storage_balance"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-R",
+      "family": "R",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "r",
+        "R"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Resonance/return/routing/regard.",
+        "space_between_implication": "Recursive curvature; the relation carried back into itself.",
+        "hardware_analogue": "Feedback path, bus return, resonant tank, routing fabric."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `R` identity.",
+          "WHAT": "`r` can denote radius, residue, rate, relation possibility, or local coordinate; `R` can denote reals, ring, relation closure, resistance, or the present nonlinear relational self-flow.",
+          "WHERE": "`R` adds a diagonal leg to a bowl-and-stem form; `r` is a shoulder/arm.",
+          "WHEN": "the current locality decides whether relation is unresolved (`r`) or operationally presented (`R`).",
+          "WHY": "case records the degree of local resolution in the present system.",
+          "HOW": "shoulder expands into bowl plus outgoing leg.",
+          "WHICH": "roman, script, blackboard, and calligraphic forms must remain distinct.",
+          "WAY": "every admissible notation is a recentering/permutation of `R`, not a replacement for it.",
+          "AND": "alphabetic identity and outgoing-branch geometry.",
+          "NOT/N'T/NOR": "`R` is not an equivalence family or automatically the real numbers; `r` is not a primitive object.",
+          "ε": "unresolved/operational case plus the branch needed to make another reading legible."
+        }
+      },
+      "operational_name": "Return/routing through the joint context",
+      "evaluation": "Voltage, magnetic acquisition and shared calibration return the required continued targets through their exact nonlinear increments.",
+      "retained_distinction": "The representative may change; the attained endpoint, joint calibration and storage reference do not.",
+      "proofs": [
+        "RR-INTERACTION-CONSTITUTION",
+        "RR-ALPHABET-RETURN",
+        "RR-CALIBRATION-FEEDFORWARD"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "finite_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        },
+        {
+          "suite": "magnetic",
+          "family": "section_independent_calibration"
+        },
+        {
+          "suite": "magnetic",
+          "family": "nonlinear_feedforward_composes"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-S",
+      "family": "S",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "s",
+        "S"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Selection/seal/state/so.",
+        "space_between_implication": "Narrows broadcast into route; SO gives consequence under H.",
+        "hardware_analogue": "Switch, select line, chip enable, state latch."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `S` identity.",
+          "WHAT": "`s` can denote a parameter, path length, sign, state, or complex variable; `S` can denote a set, action, entropy, surface, or operator.",
+          "WHERE": "both are serpentine curves; case may be mostly scale and terminal angle.",
+          "WHEN": "context selects local coordinate/state or named set/action.",
+          "WHY": "case separates one state from a state space or transformation.",
+          "HOW": "near-shape-preserving enlargement.",
+          "WHICH": "Latin `S/s` must be distinguished from Greek Sigma `Σ/σ/ς`.",
+          "WAY": "route through membership/action maps and script metadata.",
+          "AND": "serpentine topology and alphabetic identity.",
+          "NOT/N'T/NOR": "same initial sound or shape does not establish a summation/sigma relation.",
+          "ε": "scale/script and state/space role."
+        }
+      },
+      "operational_name": "Selection/state/seal",
+      "evaluation": "A selected branch or instrument outcome with joint source compatibility preserved.",
+      "retained_distinction": "Selection probabilities require a supplied distribution/instrument, not a glyph or rank count.",
+      "proofs": [
+        "RR-PHYSICAL-ORIGINS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "quantum_channel_admission"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-T",
+      "family": "T",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "t",
+        "T"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Time/terminal/transition.",
+        "space_between_implication": "AT localizes activity; WHEN reads beat relation.",
+        "hardware_analogue": "Counter, clock edge, timestamp, sample latch, terminal node."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `T` identity.",
+          "WHAT": "`t` can denote a local parameter, time coordinate, tangent, or selected actuality; `T` can denote a transform, time-bound, operator, topology, or structured cross.",
+          "WHERE": "`T` has a full top bar; `t` has an ascender and usually a lower cross-stroke.",
+          "WHEN": "the chosen locality determines whether `t` is the experienced parameter and `T` the locally operative bound—or another pairing.",
+          "WHY": "case encodes which time/structure relation is currently operational.",
+          "HOW": "crossbar relocation and scale change.",
+          "WHICH": "Latin `T/t` must be distinguished from Greek Tau `Τ/τ`.",
+          "WAY": "the `et` ligature makes `t` one constituent of the joint-retention witness; this does not make every `T` a universal time ceiling.",
+          "AND": "cross structure and alphabetic identity.",
+          "NOT/N'T/NOR": "`T` is not globally nonlocal and `t` is not globally local; the unselected case remains a live counterreading.",
+          "ε": "crossbar placement and the current dynamic/static time-bound role."
+        }
+      },
+      "operational_name": "Time/transition",
+      "evaluation": "A time parameter, history regularity and permitted transition law, with their own domain.",
+      "retained_distinction": "A clock calibration does not itself specify the dynamics or a universal six-phase clock.",
+      "proofs": [
+        "RR-INTERACTION-CONSTITUTION",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "regular_lift_counterexample"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-U",
+      "family": "U",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "u",
+        "U"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Under/UA/un-horizon underside.",
+        "space_between_implication": "Counterphase beneath WHEN; what supports route without appearing.",
+        "hardware_analogue": "Substrate bias, underflow region, beneath-threshold carrier state."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `U` identity.",
+          "WHAT": "`u` can denote a vector, potential, unit, control, or local function; `U` can denote a universe, unitary operator, unit group, open set, or whole state.",
+          "WHERE": "both are cup-like; lowercase often adds a terminal stem.",
+          "WHEN": "context selects local vector/function or structured carrier/operator.",
+          "WHY": "case distinguishes an instance from its action/domain.",
+          "HOW": "scale change and terminal-stem redistribution.",
+          "WHICH": "roman `u`, Greek `υ`, and `v` confusability must be tracked.",
+          "WAY": "transport through membership/action maps.",
+          "AND": "cup topology and vowel identity.",
+          "NOT/N'T/NOR": "a local vector is not a universe/unitary operator absent a declared relation.",
+          "ε": "terminal stem, script, and instance/carrier role."
+        }
+      },
+      "operational_name": "Underlying participation",
+      "evaluation": "Environmental, latent or subthreshold variables included when future contexts can expose them.",
+      "retained_distinction": "Eliminating them requires exact closure or a declared effective approximation.",
+      "proofs": [
+        "RR-PHYSICAL-ORIGINS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "ancilla_counterexample"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-V",
+      "family": "V",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "v",
+        "V"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Vector/voltage/void-valley.",
+        "space_between_implication": "Directional potential without fixed length; route value read from locality.",
+        "hardware_analogue": "Voltage vector, valley state, vector lane, via field."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `V` identity.",
+          "WHAT": "`v` can denote a vector, velocity, value, or local vertex; `V` can denote a vector space, potential, volume, vertex set, or whole carrier.",
+          "WHERE": "both are wedges; case may be scale and stroke contrast.",
+          "WHEN": "context chooses member/vector distinct from vector space/whole.",
+          "WHY": "case separates local value from containing/action space.",
+          "HOW": "near-shape-preserving enlargement.",
+          "WHICH": "`v`, Greek `ν`, and `u` may be typographically confusable.",
+          "WAY": "transport through membership, evaluation, or incidence maps.",
+          "AND": "wedge topology and alphabetic identity.",
+          "NOT/N'T/NOR": "visual wedge identity does not establish script or semantic identity.",
+          "ε": "scale/script and vector/space role."
+        }
+      },
+      "operational_name": "Voltage/field observation",
+      "evaluation": "An oriented two-terminal/path reading with common voltage, time and magnetic calibration.",
+      "retained_distinction": "Signal-minus-reference and the returned path term; waveform shape alone can retain a current/energy scale fiber.",
+      "proofs": [
+        "RR-PORT-CLOSURE",
+        "RR-ALPHABET-RETURN",
+        "RR-VOLTAGE-REFERENCE",
+        "RR-MAGNETIC-CALIBRATION"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "port_dual_transport"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        },
+        {
+          "suite": "magnetic",
+          "family": "common_reference_return"
+        },
+        {
+          "suite": "magnetic",
+          "family": "magnetic_absolute_scale_return"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-W",
+      "family": "W",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "w",
+        "W"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Mentioned/selected electrochemical interactivity.",
+        "space_between_implication": "Input spark; relation to what it is locally not and nonlocally is.",
+        "hardware_analogue": "Power rail, signal assertion, source node, excited carrier population."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `W` identity.",
+          "WHAT": "`w` can denote a word, weight, frequency, or local function; `W` can denote work, a word space, Lambert-W, Weyl object, or whole field.",
+          "WHERE": "both are doubled wedges/arches; lowercase may be rounded.",
+          "WHEN": "context selects local word/weight or named operator/space.",
+          "WHY": "case distinguishes one encoded route from its aggregate/operator.",
+          "HOW": "scale and angular/rounded reconfiguration.",
+          "WHICH": "double-u distinct from double-v glyph traditions are font/language localities.",
+          "WAY": "transport through word/weight/operator maps.",
+          "AND": "doubled-valley topology and alphabetic identity.",
+          "NOT/N'T/NOR": "`W` is not universally work or Lambert-W; `w` is not universally a word.",
+          "ε": "rounded/angular morphology and local/aggregate role."
+        }
+      },
+      "operational_name": "Excitation/interactivity",
+      "evaluation": "Supplied input/control and participating source fields; encode the actual excitation mechanism.",
+      "retained_distinction": "Electrochemical excitation is one source realization, not a law for all W occurrences.",
+      "proofs": [
+        "RR-PHYSICAL-ORIGINS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "thermochemical_sign"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-X",
+      "family": "X",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "x",
+        "X"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Cross/XOR/exchange.",
+        "space_between_implication": "The fold point where similarity cancels and difference remains.",
+        "hardware_analogue": "XOR gate, crossbar, exchange bus, parity fabric."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `X` identity.",
+          "WHAT": "`x` commonly denotes a coordinate, unknown, or local state; `X` commonly denotes a space, random variable, whole state, or junction/collapse locality.",
+          "WHERE": "both are crossings; shape can be nearly case-invariant.",
+          "WHEN": "context selects coordinate distinct from carrier/random variable/junction.",
+          "WHY": "case marks the scope at which the crossing is read.",
+          "HOW": "scale/stroke change with minimal topology change.",
+          "WHICH": "Latin X, multiplication sign, Greek Chi, and cross glyphs must be distinguished.",
+          "WAY": "recenter through membership/evaluation or declared collapse relation.",
+          "AND": "crossing topology and alphabetic identity.",
+          "NOT/N'T/NOR": "a crossing glyph is not automatically multiplication, XOR, Chi, or a junction.",
+          "ε": "script/operator metadata and coordinate/space scope."
+        }
+      },
+      "operational_name": "Cross/exchange",
+      "evaluation": "Retain joint interference/overlap terms or the actual exchange operator.",
+      "retained_distinction": "Boolean XOR cancellation is not destructive electromagnetic interference without an encoding.",
+      "proofs": [
+        "RR-PHYSICAL-ORIGINS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "maxwell_flux_bound"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-Y",
+      "family": "Y",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "y",
+        "Y"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Yield/why/phase shifter.",
+        "space_between_implication": "Changes W perceptually; precipitates branch reason.",
+        "hardware_analogue": "Branch condition, mux select, diode directionality, phase detector."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `Y` identity.",
+          "WHAT": "`y` can denote a dependent variable, coordinate, or local output; `Y` can denote a codomain, random variable, Y-shaped junction, or whole response.",
+          "WHERE": "`Y` forks above the baseline; `y` usually forks then descends.",
+          "WHEN": "context selects local value distinct from codomain/whole variable.",
+          "WHY": "case distinguishes output instance from output space or named random variable.",
+          "HOW": "fork retention plus descender relocation.",
+          "WHICH": "Latin `Y/y` must be distinguished from Greek Upsilon `Υ/υ`.",
+          "WAY": "transport through evaluation/codomain maps.",
+          "AND": "fork topology and alphabetic identity.",
+          "NOT/N'T/NOR": "local output is not codomain without a map.",
+          "ε": "descender and value/codomain role."
+        }
+      },
+      "operational_name": "Yield/branch response",
+      "evaluation": "A target response and the branch mechanism by which the admitted interaction yields it.",
+      "retained_distinction": "An observed branch is not a causal explanation absent the preparation/transition law.",
+      "proofs": [
+        "RR-INTERACTION-CONSTITUTION",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "finite_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "LAT-Z",
+      "family": "Z",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "z",
+        "Z"
+      ],
+      "experiential_source": {
+        "experiential_operator": "Zip/zero/closure.",
+        "space_between_implication": "Seals the fold; zippering can cancel or expose residual.",
+        "hardware_analogue": "Zero flag, zipper merge, termination, high-impedance collapse."
+      },
+      "case_source": {
+        "fields": {
+          "WHO": "one Latin `Z` identity.",
+          "WHAT": "`z` can denote a complex coordinate, generating variable, zoom/local depth, or residual parameter; `Z` can denote integers, impedance, partition function, or the present all-way zipper/reorientation witness.",
+          "WHERE": "both are zigzags; case may be almost entirely scale.",
+          "WHEN": "context decides whether the reading is a local coordinate or a structured integer/zipper relation.",
+          "WHY": "case marks the degree and scope of reorientation available at the locality.",
+          "HOW": "near-shape-preserving case map.",
+          "WHICH": "Latin `Z/z` must be distinguished from Greek Zeta `Ζ/ζ` and blackboard `\\mathbb Z`.",
+          "WAY": "`Z` is transverse reorientation among admissible local readings; it is not another step in a precedence sequence.",
+          "AND": "zigzag topology and alphabetic identity.",
+          "NOT/N'T/NOR": "uppercase does not automatically mean zipper and lowercase does not automatically mean zoom; those are declared project roles.",
+          "ε": "scale/script and coordinate/reorientation scope."
+        }
+      },
+      "operational_name": "Closure/zip",
+      "evaluation": "Decide compatibility of the attained source and close only distinctions inert under continuations.",
+      "retained_distinction": "Zero residual in one comparison does not imply global disappearance or zero field.",
+      "proofs": [
+        "RR-PHYSICAL-ORIGINS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "holonomy_not_emission"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-alpha",
+      "family": "alpha",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "α",
+        "Α"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Alpha identity.",
+          "WHAT": "`α` commonly marks an angle, coefficient, parameter, root, or significance level; `Α` is the capital letter and is less often used as a distinct mathematical operator.",
+          "WHERE": "`Α` is visually close to Latin `A`; `α` is a looped/handwritten form.",
+          "WHEN": "script and case are selected by Greek orthography or mathematical convention.",
+          "WHY": "lowercase is often chosen for a local parameter because the capital is visually confusable with Latin A.",
+          "HOW": "case transport changes both shape and script metadata.",
+          "WHICH": "Greek Alpha distinct from Latin A must be explicitly selected.",
+          "WAY": "recenter through the declared parameter/angle relation, not visual resemblance.",
+          "AND": "Greek letter identity and alphabetic name.",
+          "NOT/N'T/NOR": "`Α` is not Latin A; `α` is not universally a small parameter.",
+          "ε": "script identity plus radical glyph change."
+        }
+      },
+      "operational_name": "Coupling/parameter",
+      "evaluation": "Physical α=e²/(2ε0hc); distinguish generic α parameters from this calibrated dimensionless coupling.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-CONSTANT-BOUNDS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "dependent_constants"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-beta",
+      "family": "beta",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "β",
+        "Β"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Beta identity.",
+          "WHAT": "`β` commonly marks a coefficient, inverse temperature, velocity ratio, or statistical parameter; `Β` is visually close to Latin B and is less often used distinctly in formulas.",
+          "WHERE": "`Β` has Latin-B-like bowls; `β` has a descending/looped shape.",
+          "WHEN": "the domain and script context select the case.",
+          "WHY": "lowercase remains legible as specifically Greek while uppercase often collides visually with Latin notation.",
+          "HOW": "case transport radically changes bowl arrangement and baseline.",
+          "WHICH": "Greek Β distinct from Latin B is a script branch invisible to shape-only reading.",
+          "WAY": "route through script metadata and the declared beta relation.",
+          "AND": "name/sound and historical letter identity.",
+          "NOT/N'T/NOR": "uppercase visual similarity does not license Latin semantics.",
+          "ε": "script distinction, descender, and coefficient/structure role."
+        }
+      },
+      "operational_name": "Inverse temperature/ratio",
+      "evaluation": "β_T=1/(k_B T) requires T>0 and a thermal model; β_v=v/c instead belongs to relativistic kinematics.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-PHYSICAL-ORIGINS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "thermochemical_sign"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-gamma",
+      "family": "gamma",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "γ",
+        "Γ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Gamma identity.",
+          "WHAT": "`γ` can denote a parameter, path, Lorentz factor, connection coefficient, or rate; `Γ` commonly denotes the gamma function, a contour, group, connection, or boundary.",
+          "WHERE": "`Γ` is an angular corner; `γ` is a descending loop/stem.",
+          "WHEN": "context selects local parameter/path distinct from named function/aggregate.",
+          "WHY": "case distinguishes an instance/coordinate from a structured transform or set.",
+          "HOW": "one of the strongest shape-changing Greek case maps.",
+          "WHICH": "Greek Gamma must be distinguished from right-angle/bracket glyphs.",
+          "WAY": "transport only through a declared gamma-function, connection, boundary, or parameter relation.",
+          "AND": "letter identity; little direct glyph topology remains.",
+          "NOT/N'T/NOR": "`Γ` is not automatically the gamma function and `γ` is not automatically local curvature.",
+          "ε": "near-total glyph reconfiguration plus parameter/operator scope."
+        }
+      },
+      "operational_name": "Response/connection",
+      "evaluation": "Lorentz γ=(1−|v|²/c²)^−1/2 on |v|<c is distinct from a path, rate, Γ function or boundary.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-CONSTANT-BOUNDS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "energy_coercive_bound"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-delta",
+      "family": "delta",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "δ",
+        "Δ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Delta identity.",
+          "WHAT": "`δ` commonly denotes a small variation, Dirac delta, Kronecker delta, or local differential; `Δ` commonly denotes finite difference, discriminant, Laplacian, symmetric difference, or a macroscopic change.",
+          "WHERE": "`Δ` is triangular; `δ` is looped.",
+          "WHEN": "domain determines finite/operator distinct from small/distributional reading.",
+          "WHY": "mathematical convention uses case to distinguish different scales/types of change, but not uniformly.",
+          "HOW": "case transport changes loop into triangle.",
+          "WHICH": "`Δ`, increment symbol `∆`, partial derivative, and lowercase delta must remain distinct glyphs/roles.",
+          "WAY": "recenter through the explicitly typed difference/variation map.",
+          "AND": "shared change/difference ancestry in many domains.",
+          "NOT/N'T/NOR": "uppercase Delta is not the Dirac delta by default; small distinct from large is not a universal ontology.",
+          "ε": "loop/triangle and the type/extent of the declared change."
+        }
+      },
+      "operational_name": "Variation/difference",
+      "evaluation": "Use actual finite nonlinear increments; δS varies the stated action and retains boundary terms.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-INTERACTION-CONSTITUTION",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "action_coefficient_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-epsilon",
+      "family": "epsilon",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "ε",
+        "Ε"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Epsilon identity.",
+          "WHAT": "`ε`/`ϵ` commonly mark a small positive quantity, error, strain, membership-like variant, or Levi-Civita-related index context; `Ε` is visually close to Latin E and is seldom used as a unique operator.",
+          "WHERE": "lowercase has at least two common mathematical glyph forms, `ε` and `ϵ`; uppercase resembles Latin E.",
+          "WHEN": "font and mathematical tradition select the lowercase variant.",
+          "WHY": "the chosen form can distinguish semantics locally, but no universal distinction exists across texts.",
+          "HOW": "case mapping and variant substitution are separate transports.",
+          "WHICH": "`ε` distinct from `ϵ` distinct from Latin `e` distinct from `∈` must be retained.",
+          "WAY": "script- and variant-aware recentering.",
+          "AND": "Epsilon identity across case and glyph variants.",
+          "NOT/N'T/NOR": "one epsilon glyph is not automatically an error or infinitesimal; `Ε` is not Latin E.",
+          "ε": "script plus variant-glyph choice; this pair proves that “lowercase” itself can have multiple local presentations."
+        }
+      },
+      "operational_name": "Residual/material response",
+      "evaluation": "A residual ε is source-relative; ε0 is the vacuum calibration and ε_material(ω) is a constitutive response.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-CONSTANT-BOUNDS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "dependent_constants"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-zeta",
+      "family": "zeta",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "ζ",
+        "Ζ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Zeta identity.",
+          "WHAT": "`ζ` commonly denotes the zeta function, damping ratio, coordinate, or parameter; `Ζ` resembles Latin Z and is rarely a separate mathematical operator.",
+          "WHERE": "uppercase is zigzag-like; lowercase is a descending curl.",
+          "WHEN": "domain and script choose the reading.",
+          "WHY": "lowercase visually preserves Greek identity and carries established function notation.",
+          "HOW": "radical glyph change plus script metadata.",
+          "WHICH": "Greek Ζ distinct from Latin Z and `ζ` distinct from handwritten z-like forms.",
+          "WAY": "recenter through the declared zeta/parameter relation.",
+          "AND": "letter name/identity.",
+          "NOT/N'T/NOR": "`Ζ` is not the integer set `Z`; `ζ` is not always Riemann zeta.",
+          "ε": "script, curl/zigzag, and function/parameter role."
+        }
+      },
+      "operational_name": "Damping/spectral value",
+      "evaluation": "In the series RLC realization ζ=R sqrt(C/L)/2; R=0 and positive R have different dynamics at the same c,h.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-PHYSICAL-ORIGINS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "rlc_mechanical_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-eta",
+      "family": "eta",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "η",
+        "Η"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Eta identity.",
+          "WHAT": "`η` can denote efficiency, viscosity, metric, conformal time, or parameter; `Η` resembles Latin H and is seldom a distinct operator in modern formulas.",
+          "WHERE": "uppercase is H-like; lowercase has an n-like form with a descender.",
+          "WHEN": "script and domain select the reading.",
+          "WHY": "lowercase avoids Latin-H collision and provides a distinct parameter glyph.",
+          "HOW": "bridge-like capital maps to descending arch.",
+          "WHICH": "Greek Η distinct from Latin H, and η distinct from Latin n.",
+          "WAY": "route through script metadata and the declared efficiency/metric/time relation.",
+          "AND": "Greek letter identity.",
+          "NOT/N'T/NOR": "visual H/n resemblance does not establish identity.",
+          "ε": "cross-script confusability and descender/bridge geometry."
+        }
+      },
+      "operational_name": "Efficiency/viscosity",
+      "evaluation": "Efficiencies require declared input/output energy flows; viscosity requires a measured constitutive law and regime.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-PORT-CLOSURE",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "passive_storage_balance"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-theta",
+      "family": "theta",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "θ",
+        "Θ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Theta identity.",
+          "WHAT": "`θ`/`ϑ` commonly denote an angle, parameter, or phase; `Θ` can denote asymptotic tight bound, temperature-like quantity, or a named operator/set.",
+          "WHERE": "uppercase is a circle with a horizontal interior bar; lowercase has standard and vartheta forms.",
+          "WHEN": "domain/font selects `θ` or `ϑ`; asymptotic notation selects capital Θ.",
+          "WHY": "glyph variant or case can separate local meanings within one document.",
+          "HOW": "variant choice and capitalization are two independent transports.",
+          "WHICH": "`θ`, `ϑ`, `Θ`, and Latin O-with-bar-like glyphs.",
+          "WAY": "recenter through the declared angle/asymptotic/operator relation.",
+          "AND": "circular/crossed ancestry and letter identity.",
+          "NOT/N'T/NOR": "Θ is not universally a global theta field; variant glyphs are not universally semantically distinct.",
+          "ε": "case plus variant support and angle/bound role."
+        }
+      },
+      "operational_name": "Phase/angle",
+      "evaluation": "A phase affects interference only relative to the supplied phase reference and operator order. A parameter angle is not inferred from glyph geometry.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-PHYSICAL-ORIGINS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "quantum_context_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-iota",
+      "family": "iota",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "ι",
+        "Ι"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Iota identity.",
+          "WHAT": "`ι` can denote an inclusion, embedding, tiny quantity, or index; `Ι` resembles Latin I and is rarely used distinctly.",
+          "WHERE": "uppercase is a vertical line; lowercase is a short curved stroke without a dot.",
+          "WHEN": "script/orthography and mathematical convention select the form.",
+          "WHY": "lowercase preserves Greek-script distinction from Latin I.",
+          "HOW": "case mapping changes length/curvature; polytonic Greek can add combining marks or iota subscripts.",
+          "WHICH": "Greek Ι/ι distinct from Latin I/i/l/1 and subscript/adscript forms.",
+          "WAY": "script- and normalization-aware recentering.",
+          "AND": "Iota identity and vertical-stroke ancestry.",
+          "NOT/N'T/NOR": "visual line identity is insufficient; case conversion may interact with combining characters.",
+          "ε": "script, curvature, and possible combining-mark context."
+        }
+      },
+      "operational_name": "Inclusion",
+      "evaluation": "A source embedding must intertwine observations and continuations; losslessness alone does not preserve a fixed Euclidean norm.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-INTERACTION-CONSTITUTION",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "port_dual_transport"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-kappa",
+      "family": "kappa",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "κ",
+        "Κ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Kappa identity.",
+          "WHAT": "`κ`/`ϰ` can denote curvature, condition number, dielectric constant, cardinal, or parameter; `Κ` resembles Latin K.",
+          "WHERE": "uppercase is K-like; lowercase has standard and variant forms.",
+          "WHEN": "font/domain select `κ` or `ϰ`.",
+          "WHY": "variants may avoid collision with Latin k or distinguish local meanings.",
+          "HOW": "capitalization and variant substitution are separate.",
+          "WHICH": "Greek Κ/κ/ϰ distinct from Latin K/k.",
+          "WAY": "script-aware transport through the declared curvature/parameter relation.",
+          "AND": "Kappa identity and fork structure.",
+          "NOT/N'T/NOR": "same-looking K forms are not the same encoded character or semantic role.",
+          "ε": "script plus variant fork geometry."
+        }
+      },
+      "operational_name": "Response/conditioning",
+      "evaluation": "Conductance κ>=0 gives the two-reservoir entropy sign; a dielectric κ instead specifies a constitutive tensor/frequency response.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-PHYSICAL-ORIGINS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "thermochemical_sign"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-lambda",
+      "family": "lambda",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "λ",
+        "Λ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Lambda identity.",
+          "WHAT": "`λ` commonly denotes eigenvalue, wavelength, rate, parameter, or abstraction; `Λ` can denote cosmological constant, lattice, diagonal matrix, logical system, or aggregate.",
+          "WHERE": "uppercase is an open triangle/roof; lowercase is a descending angled stroke.",
+          "WHEN": "domain selects local spectral/rate reading distinct from named aggregate/constant.",
+          "WHY": "case distinguishes parameter/eigenvalue from structured object or distinguished constant.",
+          "HOW": "roof shape maps to descending hook/angle.",
+          "WHICH": "Greek Λ distinct from Latin A-like glyphs and lowercase λ distinct from script l.",
+          "WAY": "transport through the declared eigen/lattice/rate relation.",
+          "AND": "angular ancestry and letter identity.",
+          "NOT/N'T/NOR": "`Λ` is not universally cosmological and `λ` is not universally an eigenvalue.",
+          "ε": "triangular/descending geometry and parameter/aggregate scope."
+        }
+      },
+      "operational_name": "Constitutive flux-linkage occurrence",
+      "evaluation": "In the stated magnetic law lambda=Lambda(i), the attained inverse and integral of i d lambda return current and stored energy.",
+      "retained_distinction": "A sensor response is not automatically a storage law; material memory and reference state remain.",
+      "proofs": [
+        "RR-CONSTANT-BOUNDS",
+        "RR-ALPHABET-RETURN",
+        "RR-MAGNETIC-STORAGE",
+        "RR-CALIBRATION-FEEDFORWARD"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "cosmological_units"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        },
+        {
+          "suite": "magnetic",
+          "family": "nonlinear_energy_coenergy"
+        },
+        {
+          "suite": "magnetic",
+          "family": "sensor_law_not_storage_law"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-mu",
+      "family": "mu",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "μ",
+        "Μ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Mu identity.",
+          "WHAT": "`μ` commonly denotes measure, mean, coefficient, friction, chemical potential, or micro-prefix; `Μ` resembles Latin M and is rarely distinct in formulas.",
+          "WHERE": "uppercase is M-like; lowercase is a descending u-like form.",
+          "WHEN": "script/domain select the reading.",
+          "WHY": "lowercase provides a distinct Greek parameter/measure glyph.",
+          "HOW": "radical case shape change.",
+          "WHICH": "Greek Μ/μ distinct from Latin M/m and micro sign variants.",
+          "WAY": "script-aware transport through measure/mean/potential maps.",
+          "AND": "Mu identity.",
+          "NOT/N'T/NOR": "micro sign and Greek mu may be compatibility-related but should not be silently substituted in exact text processing.",
+          "ε": "script, descender, and measure/parameter role."
+        }
+      },
+      "operational_name": "Conjugate potential/measure",
+      "evaluation": "Chemical μ=∂G/∂n drives stoichiometric affinities. μ0 and the proton/electron mass ratio are distinct calibrated occurrences.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-PHYSICAL-ORIGINS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "thermochemical_sign"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-nu",
+      "family": "nu",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "ν",
+        "Ν"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Nu identity.",
+          "WHAT": "`ν` can denote frequency, viscosity, degrees of freedom, measure, or parameter; `Ν` resembles Latin N.",
+          "WHERE": "lowercase resembles Latin v; uppercase resembles Latin N.",
+          "WHEN": "domain and script metadata select the reading.",
+          "WHY": "lowercase provides a compact parameter glyph but creates confusability.",
+          "HOW": "diagonal capital maps to curved wedge-like lowercase.",
+          "WHICH": "Greek ν distinct from Latin v/u and uppercase Ν distinct from Latin N.",
+          "WAY": "script-aware recentering.",
+          "AND": "Nu identity.",
+          "NOT/N'T/NOR": "visual v/N identity is not script identity.",
+          "ε": "dual cross-script confusability and parameter role."
+        }
+      },
+      "operational_name": "Frequency",
+      "evaluation": "Photon E=hν and ω=2πν use an admitted spectral mode; ν viscosity/valuation requires a different source.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-CONSTANT-BOUNDS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "atomic_dependencies"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-xi",
+      "family": "xi",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "ξ",
+        "Ξ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Xi identity.",
+          "WHAT": "`ξ` can denote a random variable, coordinate, damping parameter, or field; `Ξ` can denote a cascade/partition function, baryon symbol, set, or structured operator.",
+          "WHERE": "uppercase has three horizontal bars; lowercase is a multi-curve descending glyph.",
+          "WHEN": "domain selects local variable distinct from named aggregate/operator.",
+          "WHY": "case separates parameter from structured use.",
+          "HOW": "one of the strongest topology-changing case maps.",
+          "WHICH": "Xi must be distinguished from three-line symbols and stylized E forms.",
+          "WAY": "route through the declared random-variable/aggregate relation.",
+          "AND": "Xi identity; little direct glyph topology remains.",
+          "NOT/N'T/NOR": "uppercase tiers do not prove a three-layer ontology.",
+          "ε": "total glyph reconfiguration plus variable/aggregate scope."
+        }
+      },
+      "operational_name": "Fluctuation/coordinate",
+      "evaluation": "A fluctuation requires its joint distribution/covariance and correlations with source/history; a coordinate requires its transport.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-INTERACTION-CONSTITUTION",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "admission_joint_parameters"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-omicron",
+      "family": "omicron",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "ο",
+        "Ο"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Omicron identity.",
+          "WHAT": "Omicron is less common as a distinct mathematical symbol; either case may be used as a letter/label.",
+          "WHERE": "both are circles and are visually confusable with Latin O/o and zero.",
+          "WHEN": "script context is often the only separator.",
+          "WHY": "orthography, not mathematical shape, warrants the identity.",
+          "HOW": "near-pure scale/case mapping.",
+          "WHICH": "Greek Ο/ο, Latin O/o, and numeral 0.",
+          "WAY": "route must preserve script metadata.",
+          "AND": "circular topology and Omicron identity.",
+          "NOT/N'T/NOR": "shape alone cannot recover script or number/letter status.",
+          "ε": "almost entirely script/case metadata; Omicron is a near-maximal locality blind."
+        }
+      },
+      "operational_name": "Contextual label",
+      "evaluation": "No unique physical law follows from Ο/ο. Its operational use is an explicitly encoded port/state label, preserving script and context.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-ALPHABET-RETURN",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "alphabet_encoding_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-pi",
+      "family": "pi",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "π",
+        "Π"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Pi identity.",
+          "WHAT": "`π` denotes the circle constant, projection, permutation, prime-counting function, or parameter; `Π` commonly denotes product, projection, partition, or structured operator.",
+          "WHERE": "uppercase is a two-column lintel; lowercase is a double-stem with curved top.",
+          "WHEN": "domain selects scalar/function/parameter distinct from product/operator.",
+          "WHY": "case can distinguish operand-like reading from aggregation.",
+          "HOW": "case transport preserves a two-support/bridge motif.",
+          "WHICH": "`π`, variant `ϖ`, and capital `Π` are separate glyph branches.",
+          "WAY": "recenter through the declared product/projection/constant relation.",
+          "AND": "two-support bridge geometry and Pi identity.",
+          "NOT/N'T/NOR": "lowercase pi is not always the circle constant; capital Pi is not always multiplication/product.",
+          "ε": "operator/scalar role plus glyph variant."
+        }
+      },
+      "operational_name": "Geometric factor/product",
+      "evaluation": "Mathematical π enters declared angular/phase geometry; Π as product acts on the stated factors. Neither is inferred from a case change.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-CONSTANT-BOUNDS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "cosmological_units"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-rho",
+      "family": "rho",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "ρ",
+        "Ρ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Rho identity.",
+          "WHAT": "`ρ`/`ϱ` can denote density, radius, correlation, resistivity, or parameter; `Ρ` resembles Latin P.",
+          "WHERE": "uppercase is P-like; lowercase has standard and variant loop/tail forms.",
+          "WHEN": "font/domain select `ρ` or `ϱ`.",
+          "WHY": "lowercase preserves Greek identity and can separate meanings locally.",
+          "HOW": "capitalization and variant substitution.",
+          "WHICH": "Greek Ρ/ρ/ϱ distinct from Latin P/p.",
+          "WAY": "script-aware transport through density/radius/correlation maps.",
+          "AND": "Rho identity and bowl/stem ancestry.",
+          "NOT/N'T/NOR": "visual P is not Rho; variant forms have no universal semantic split.",
+          "ε": "script plus tail/variant and parameter role."
+        }
+      },
+      "operational_name": "Density/state",
+      "evaluation": "A physical density integrates against its volume measure; a quantum density matrix must be positive semidefinite and trace one.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-PHYSICAL-ORIGINS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "quantum_gram_bound"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-sigma",
+      "family": "sigma",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "σ",
+        "Σ",
+        "ς"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Sigma identity with one capital form and two context-sensitive lowercase forms.",
+          "WHAT": "`σ` commonly denotes standard deviation, stress, conductivity, permutation, cross-section, or local sum term; `Σ` commonly denotes summation, alphabet, covariance matrix, set, or aggregate.",
+          "WHERE": "`σ` is medial/non-final; `ς` is word-final in ordinary Greek text; `Σ` is the capital form.",
+          "WHEN": "lowercase form selection depends on word position, not merely case.",
+          "WHY": "orthographic context requires final sigma at the end of a word.",
+          "HOW": "case mapping is not one-to-one without context: both `σ` and `ς` map to `Σ`, and lowercasing `Σ` requires positional information.",
+          "WHICH": "`σ`, `ς`, `Σ`, and stigma-like glyphs must be distinguished.",
+          "WAY": "route includes case **and** word-position state.",
+          "AND": "Sigma identity and sibilant ancestry.",
+          "NOT/N'T/NOR": "the case pair is not a simple two-state bit; final sigma is an admissible third local presentation.",
+          "ε": "contextual position plus case—the clearest alphabetic proof that a binary case model is insufficient globally."
+        }
+      },
+      "operational_name": "Stress/conductivity/covariance",
+      "evaluation": "Stress pairs with strain rate; conductivity characterizes dissipative response; covariance characterizes an uncertainty geometry. Retain which tensor is meant.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-PORT-CLOSURE",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "passive_storage_balance"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-tau",
+      "family": "tau",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "τ",
+        "Τ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Tau identity.",
+          "WHAT": "`τ` can denote time, torque, optical depth, topology, lifetime, or parameter; `Τ` resembles Latin T and is less often used distinctly.",
+          "WHERE": "uppercase is T-like; lowercase is a small top bar with descending stem/curve.",
+          "WHEN": "script/domain select the reading.",
+          "WHY": "lowercase maintains Greek identity and parameter use.",
+          "HOW": "scale and crossbar/stem reconfiguration.",
+          "WHICH": "Greek Τ/τ distinct from Latin T/t.",
+          "WAY": "script-aware transport through the declared time/torque/topology relation.",
+          "AND": "cross structure and Tau identity.",
+          "NOT/N'T/NOR": "`τ` is not automatically time; uppercase T-like shape is not Latin T.",
+          "ε": "script and crossbar geometry plus parameter role."
+        }
+      },
+      "operational_name": "Time/torque",
+      "evaluation": "A relaxation time depends on a constitutive response; torque pairs with angular velocity. The letter does not identify their units.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-PORT-CLOSURE",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "port_dual_transport"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-upsilon",
+      "family": "upsilon",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "υ",
+        "Υ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Upsilon identity.",
+          "WHAT": "`υ` is used less often but may denote velocity, frequency-like parameters, or a particle label; `Υ` can denote the Upsilon particle or a named quantity and resembles Latin Y.",
+          "WHERE": "uppercase is Y-like; lowercase is u-like.",
+          "WHEN": "domain and script select the form.",
+          "WHY": "case distinguishes local parameter/letter from named particle/structure in some contexts.",
+          "HOW": "fork maps to cup-like lowercase.",
+          "WHICH": "Greek Υ/υ distinct from Latin Y/y/u/v.",
+          "WAY": "script-aware recentering.",
+          "AND": "Upsilon identity.",
+          "NOT/N'T/NOR": "visual Y/u similarity does not establish identity or physics role.",
+          "ε": "script and fork/cup topology."
+        }
+      },
+      "operational_name": "Contextual physical label",
+      "evaluation": "A velocity symbol or particle label is admitted only with its actual state/dynamics and units; Υ itself holds no missing particle law.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-ALPHABET-RETURN",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "alphabet_encoding_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-phi",
+      "family": "phi",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "φ",
+        "Φ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Phi identity.",
+          "WHAT": "`φ`/`ϕ` can denote angle, phase, potential, golden-ratio-related quantity, field, or map; `Φ` can denote flux, cumulative distribution, potential, cyclotomic polynomial, or structured map.",
+          "WHERE": "uppercase is a circle crossed by a vertical stem; lowercase has straight-phi and curly-phi variants.",
+          "WHEN": "font and domain select `φ` or `ϕ`; case selects local parameter distinct from named aggregate/operator in some contexts.",
+          "WHY": "variant glyphs are often used to avoid collision or distinguish local meanings.",
+          "HOW": "capitalization and variant substitution are independent.",
+          "WHICH": "`φ`, `ϕ`, `Φ`, empty-set-like and diameter-like glyphs.",
+          "WAY": "recenter through the declared flux/phase/map/cyclotomic relation.",
+          "AND": "circle/stem ancestry and Phi identity.",
+          "NOT/N'T/NOR": "variant form does not have one universal meaning; `Φ` is not automatically flux or cyclotomic.",
+          "ε": "variant glyph plus parameter/operator role."
+        }
+      },
+      "operational_name": "Phase, flux linkage and potential occurrences",
+      "evaluation": "Scalar potential, winding flux linkage and phase are different typed occurrences; the acquired maps connect them.",
+      "retained_distinction": "Gauge-invariant port voltage, winding/path orientation and mutual flux terms.",
+      "proofs": [
+        "RR-PHYSICAL-ORIGINS",
+        "RR-ALPHABET-RETURN",
+        "RR-VOLTAGE-REFERENCE",
+        "RR-MAGNETIC-STORAGE"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "holonomy_not_emission"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        },
+        {
+          "suite": "magnetic",
+          "family": "cycle_flux_return"
+        },
+        {
+          "suite": "magnetic",
+          "family": "mutual_energy_cross_terms"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-chi",
+      "family": "chi",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "χ",
+        "Χ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Chi identity.",
+          "WHAT": "`χ` can denote a character, susceptibility, Euler characteristic, indicator-like object, or chi-square quantity; `Χ` resembles Latin X and is less often a distinct operator.",
+          "WHERE": "uppercase is X-like; lowercase is curved crossing.",
+          "WHEN": "script/domain select the reading.",
+          "WHY": "lowercase distinguishes Greek character notation from Latin x.",
+          "HOW": "case maps curved crossing to angular crossing.",
+          "WHICH": "Greek Χ/χ distinct from Latin X/x and multiplication/cross symbols.",
+          "WAY": "script-aware transport through character/indicator/susceptibility maps.",
+          "AND": "crossing topology and Chi identity.",
+          "NOT/N'T/NOR": "visual X does not establish Chi or multiplication.",
+          "ε": "script and curvature plus character/coordinate role."
+        }
+      },
+      "operational_name": "Susceptibility/character",
+      "evaluation": "Physical χ(ω) relates a specified drive and response; group characters and Euler χ retain their own algebra/topology.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-INTERACTION-CONSTITUTION",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "finite_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-psi",
+      "family": "psi",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "ψ",
+        "Ψ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Psi identity.",
+          "WHAT": "`ψ` and `Ψ` may both denote wavefunctions, state functions, streamfunctions, or named fields; no universal local/global division follows from case alone.",
+          "WHERE": "both are trident-like, with lowercase often descending below the baseline.",
+          "WHEN": "author/domain convention selects the case.",
+          "WHY": "case may distinguish one state from a total state, but only if explicitly declared.",
+          "HOW": "near-shape-preserving scale/baseline shift.",
+          "WHICH": "Greek Psi distinct from trident/fork symbols.",
+          "WAY": "recenter through the declared state/space/field relation.",
+          "AND": "trident topology and Psi identity.",
+          "NOT/N'T/NOR": "uppercase Ψ is not automatically uncollapsed/nonlocal and lowercase ψ is not automatically measured/local.",
+          "ε": "baseline/case and author-declared state scope."
+        }
+      },
+      "operational_name": "State amplitude",
+      "evaluation": "A supplied wavefunction returns Born observations only through its measurement model; global phase may be inert, relative phase need not be.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-PHYSICAL-ORIGINS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "quantum_context_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "GR-omega",
+      "family": "omega",
+      "kind": "ordinary_case_family",
+      "glyphs": [
+        "ω",
+        "Ω"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {
+          "WHO": "one Greek Omega identity.",
+          "WHAT": "`ω` commonly denotes angular frequency, form, ordinal, or local parameter; `Ω` can denote sample space, solid angle, electrical resistance, domain, asymptotic class, or aggregate.",
+          "WHERE": "uppercase is an open-bottom arch/loop with feet; lowercase is a rounded double-lobe.",
+          "WHEN": "domain chooses parameter/form distinct from space/aggregate.",
+          "WHY": "case often distinguishes a local frequency/form from a containing sample/domain, but not universally.",
+          "HOW": "loop geometry is reconfigured while retaining bilateral symmetry.",
+          "WHICH": "Omega distinct from Ohm sign-like uses and Latin W-like shapes.",
+          "WAY": "transport through the declared frequency/sample-space/form relation.",
+          "AND": "terminal-letter identity and bilateral loop ancestry.",
+          "NOT/N'T/NOR": "`Ω` is not universally the total infinite field and `ω` is not universally local spin.",
+          "ε": "lobe/arch geometry and parameter/space role."
+        }
+      },
+      "operational_name": "Frequency/domain",
+      "evaluation": "Angular ω controls admitted evolution/response. The ohm-unit Ω, a source domain Ω and a cardinal ω are different occurrences.",
+      "retained_distinction": "Retain the actual role occurrence, units, source domain, script/case and any context branch; conventional uses are alternatives, not interchangeable laws.",
+      "proofs": [
+        "RR-PHYSICAL-ORIGINS",
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "quantum_context_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation"
+    },
+    {
+      "id": "VAR-epsilon",
+      "family": "epsilon",
+      "kind": "technical_variant_branch",
+      "glyphs": [
+        "ϵ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {}
+      },
+      "operational_name": "Residual/material response / notational branch",
+      "evaluation": "A residual ε is source-relative; ε0 is the vacuum calibration and ε_material(ω) is a constitutive response.",
+      "retained_distinction": "Variant and parent may share a mathematical meaning only by declared notation; retain a branch tag to return original text. This is not another independent physical quantity.",
+      "proofs": [
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "alphabet_encoding_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation",
+      "parent": "GR-epsilon"
+    },
+    {
+      "id": "VAR-theta",
+      "family": "theta",
+      "kind": "technical_variant_branch",
+      "glyphs": [
+        "ϑ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {}
+      },
+      "operational_name": "Phase/angle / notational branch",
+      "evaluation": "A phase affects interference only relative to the supplied phase reference and operator order. A parameter angle is not inferred from glyph geometry.",
+      "retained_distinction": "Variant and parent may share a mathematical meaning only by declared notation; retain a branch tag to return original text. This is not another independent physical quantity.",
+      "proofs": [
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "alphabet_encoding_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation",
+      "parent": "GR-theta"
+    },
+    {
+      "id": "VAR-kappa",
+      "family": "kappa",
+      "kind": "technical_variant_branch",
+      "glyphs": [
+        "ϰ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {}
+      },
+      "operational_name": "Response/conditioning / notational branch",
+      "evaluation": "Conductance κ>=0 gives the two-reservoir entropy sign; a dielectric κ instead specifies a constitutive tensor/frequency response.",
+      "retained_distinction": "Variant and parent may share a mathematical meaning only by declared notation; retain a branch tag to return original text. This is not another independent physical quantity.",
+      "proofs": [
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "alphabet_encoding_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation",
+      "parent": "GR-kappa"
+    },
+    {
+      "id": "VAR-pi",
+      "family": "pi",
+      "kind": "technical_variant_branch",
+      "glyphs": [
+        "ϖ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {}
+      },
+      "operational_name": "Geometric factor/product / notational branch",
+      "evaluation": "Mathematical π enters declared angular/phase geometry; Π as product acts on the stated factors. Neither is inferred from a case change.",
+      "retained_distinction": "Variant and parent may share a mathematical meaning only by declared notation; retain a branch tag to return original text. This is not another independent physical quantity.",
+      "proofs": [
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "alphabet_encoding_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation",
+      "parent": "GR-pi"
+    },
+    {
+      "id": "VAR-rho",
+      "family": "rho",
+      "kind": "technical_variant_branch",
+      "glyphs": [
+        "ϱ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {}
+      },
+      "operational_name": "Density/state / notational branch",
+      "evaluation": "A physical density integrates against its volume measure; a quantum density matrix must be positive semidefinite and trace one.",
+      "retained_distinction": "Variant and parent may share a mathematical meaning only by declared notation; retain a branch tag to return original text. This is not another independent physical quantity.",
+      "proofs": [
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "alphabet_encoding_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation",
+      "parent": "GR-rho"
+    },
+    {
+      "id": "VAR-phi",
+      "family": "phi",
+      "kind": "technical_variant_branch",
+      "glyphs": [
+        "ϕ"
+      ],
+      "experiential_source": {},
+      "case_source": {
+        "fields": {}
+      },
+      "operational_name": "Phase/flux/potential / notational branch",
+      "evaluation": "Magnetic flux is a surface integral; phase is relative; scalar potential needs a gauge/reference. Φ cyclotomic is retained as a separate mathematical role.",
+      "retained_distinction": "Variant and parent may share a mathematical meaning only by declared notation; retain a branch tag to return original text. This is not another independent physical quantity.",
+      "proofs": [
+        "RR-ALPHABET-RETURN"
+      ],
+      "tests": [
+        {
+          "suite": "interaction_constitution",
+          "family": "alphabet_encoding_return"
+        },
+        {
+          "suite": "alphabet_source",
+          "family": "recovered_semantics"
+        }
+      ],
+      "status": "operational mathematical role; explicit model-dependent evaluation",
+      "parent": "GR-phi"
+    }
+  ]
+}

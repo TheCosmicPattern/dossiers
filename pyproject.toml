@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "the-cosmic-pattern"
+version = "1.4.0"
+description = "Split-exact quotient-section-residual algorithms, 19 standalone zero-dependency demonstrators, 12 parameter-free continuum pillars, and a 10-domain scientific benchmark suite."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "TheCosmicPattern"}
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Typing :: Typed",
+]
+keywords = [
+    "number-theory",
+    "coding-theory",
+    "hamming-codes",
+    "numerical-semigroups",
+    "quantization",
+    "random-matrix-theory",
+    "fMRI-denoising",
+    "quantum-error-correction",
+    "discrete-greens-functions",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/TheCosmicPattern"
+Repository = "https://github.com/TheCosmicPattern/dossiers"
+Documentation = "https://github.com/TheCosmicPattern/dossiers#readme"
+Changelog = "https://github.com/TheCosmicPattern/dossiers/blob/main/CHANGELOG.md"
+Issues = "https://github.com/TheCosmicPattern/dossiers/issues"
+
+[project.scripts]
+cosmic-demonstrators = "demonstrators.run_all:main"
+cosmic-benchmarks = "benchmarks.run_benchmarks:main"
+cosmic-explore = "methodologies.explore:main"
+
+[tool.setuptools]
+packages = ["cosmic_pattern", "demonstrators", "benchmarks", "methodologies"]
+
+[tool.setuptools.package-data]
+cosmic_pattern = ["py.typed"]
