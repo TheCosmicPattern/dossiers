@@ -28,7 +28,7 @@ Worked derivations, each small enough to check by hand, each shipping with a pro
 
 Some entries name the author's own working records — a liability ledger, a footing ledger, and the small programs that generate these pages from them. **Those are not published.** They are named so that each entry stays traceable on the author's side, and nothing here depends on your being able to open them: every claim made about *this* repository can be checked against *this* repository, with the commands in its `README.md`.
 
-On 2026-11-30 this repository has **8 open**, **28 fixed** and **1 withdrawn** entries.
+On 2026-11-30 this repository has **9 open**, **28 fixed** and **1 withdrawn** entries.
 
 A **withdrawn** entry is one the author filed and then took back, because the defect it alleged was not a defect. They are kept, with their grounds, for the same reason the fixed ones are: a reader deciding whether to trust this record is owed the times it was wrong *about itself*, not only the times the mathematics was wrong.
 
@@ -36,7 +36,7 @@ A further **7** entries concern material that is **held back and does not ship**
 
 ---
 
-## Still open (8)
+## Still open (9)
 
 ### `L13` — two copies of one thing had drifted apart
 
@@ -151,6 +151,18 @@ A further **7** entries concern material that is **held back and does not ship**
 **How it is known.** Read-only, after the fact: the index file's modification time is the second of the run; all fifteen entries now hold the blob of the file as it stands on disk, i.e. the staged state is 'these fifteen files as edited'; and the prior blob of each, computed from the derived clone's previous commit, is ABSENT from that object store under every one of the fifteen hashes -- so the entries those fifteen paths held before cannot be reconstructed from anything I have. NOTHING WAS DELETED: no object was removed and no ref moved; fifteen loose blobs were added. The fifteen files are the citation file, notice, licence, package metadata, paper front matter, front door and disclosure of the dossiers tree, three nested licence and notice pairs, and two letter sources.
 
 **The fix.** STOPPED, AND THE CAUSE REMOVED. No further write has been made to that repository, and the tool now runs git only where the tree is ITSELF a repository root, with the reason recorded at the test. WHAT IS THE AUTHOR'S: whether those fifteen index entries matter. For a repository whose HEAD tree cannot be read, the index is the best surviving record of what was tracked, and I changed fifteen of its entries from an older blob to the current one. If the earlier staged versions are wanted, they are recoverable only from whatever backup of that repository's index predates 2026-11-30 15:30. I did not attempt a repair, because every repair available to me is a second write to the thing I should not have written to once.
+
+### `L78` — something a venue requires was missing
+
+*Severity: high. Standing: open.*
+
+**Where.** 03_LAUNCH_SEQUENCE.md row 2.8; 00_RELEASE_ARCHITECTURE.md, the launch order's second step; 02_FOOTING_LEDGER.tsv, the venue cells of two units; CITATION.cff in each tree that ships; bin/release_lint.py (held-records, new); 12_ZENODO_RECORDS.md section 2
+
+**What is wrong.** THE PLAN MINTS A SECOND PUBLIC RECORD BESIDE THE FIRST, AND AFTER THIRTY DAYS THE HOST KEEPS IT. Row 2.8 of the launch sequence ends with two repositories having DOIs on the host that already holds the two March deposits. That host ingests a GitHub release of a connected repository as a new record and reads the record's title and creators from the tree. The citation file of the dossiers tree opens its title with the name of the paper already deposited there, and declares the entity where the paper's record declares a person. So the planned release would place a second record under the same name beside a first whose statements L76 lists as wrong, with nothing on either saying how the two are related, and its owner could delete it for thirty days and not afterwards. Two faults of mine sit beside this. I had described the host's rules in document 12 from memory. And I put a question about the paper's content to the author as if the git work waited on it; it does not, and that question is not this seat's.
+
+**How it is known.** The host's help pages, read 2026-11-30 (Edit published records; Manage files; Manage versions; Describe software): a record's title, creators and description can be edited at any time; its files within thirty days of publication, and after that by a justified request to the host's support (the two pages differ on the first half); its owner can delete it within thirty days, and after that only in justified cases such as exposed personal data; a new version is a new record linked to the others; public access to a record's files can be restricted by its owner at any time; releases of a connected repository are ingested automatically; and where both metadata files are present only the JSON one is read. NOT FOUND on those pages: whether a bare tag is ingested, whether an ingested release is published without a further step, and whether it can join the versions of an existing record. On disk the same day: no tree that ships has a tag; one of the five has a remote; none has the JSON metadata file; none names either deposit.
+
+**The fix.** DONE: bin/release_lint.py has a held-records check, asked of every tree that ships. The record numbers are read from the locus of every ledger row still open, so nothing is typed into the gate; a tree naming one fails; the check releases a record when its row closes. Row 2.8 now says the DOI half waits for L76 and L77 and that PyPI does not. Document 12 section 2 is rewritten from the host's pages, with what they do not say listed as not found. HELD, AND MINE WHEN L76 CLOSES: before a GitHub release is created on a connected repository, settle in the tree whether the release record states its relation to the paper's record. That relation is written in the JSON metadata file, and where that file is present the host reads nothing from the citation file, so it must declare the same entity. NOT MINE: what a second version of the paper says.
 
 ---
 
