@@ -43,7 +43,7 @@ A footing is often a phrase built around one of those words rather than the bare
 | `B3-SYMPY-CONFLUENT` | I | **unconditional** | `READY` | `make demonstrators` |
 | `N1-NORMS-CLOSURE` | II | **measured** | `LAYER_1_READY` | `python3 norms_whole_exchange_closure.py -- PARTIAL: 10/11, Layer 11 partial (2 reduced tables absent, L44)` |
 
-The names in the first column are the author's filing labels; they carry no meaning beyond letting two documents refer to the same piece. The last column names the check and, where it was recorded, what a passing run prints — so `verify_all.py 15/15` means *run that file and expect it to report 15 of 15*. `README.md` gives the exact command line, the interpreter it needs, and how long it takes.
+The names in the first column are the author's filing labels; they carry no meaning beyond letting two documents refer to the same piece. The last column names the check and, where it was recorded, what a passing run prints: a figure such as `12/12` means *run that file and expect it to report that many of that many*, and a check whose run prints more than one such line lists each. `README.md` gives the exact command line, the interpreter it needs, and how long it takes.
 
 ---
 
