@@ -28,7 +28,7 @@ Worked derivations, each small enough to check by hand, each shipping with a pro
 
 Some entries name the author's own working records — a liability ledger, a footing ledger, and the small programs that generate these pages from them. **Those are not published.** They are named so that each entry stays traceable on the author's side, and nothing here depends on your being able to open them: every claim made about *this* repository can be checked against *this* repository, with the commands in its `README.md`.
 
-On 2026-12-01 this repository has **12 open**, **31 fixed** and **1 withdrawn** entries.
+On 2026-12-01 this repository has **11 open**, **32 fixed** and **1 withdrawn** entries.
 
 A **withdrawn** entry is one the author filed and then took back, because the defect it alleged was not a defect. They are kept, with their grounds, for the same reason the fixed ones are: a reader deciding whether to trust this record is owed the times it was wrong *about itself*, not only the times the mathematics was wrong.
 
@@ -36,7 +36,7 @@ A further **7** entries concern material that is **held back and does not ship**
 
 ---
 
-## Still open (12)
+## Still open (11)
 
 ### `L13` — two copies of one thing had drifted apart
 
@@ -49,28 +49,6 @@ A further **7** entries concern material that is **held back and does not ship**
 **How it is known.** ls -la of both 2026-11-29; the clone's single commit 9811465
 
 **The fix.** Declare the dossiers source tree the single source of truth; make the clone a scripted export with an explicit exclude list (AGENTS.md, .director, .claude, *.zip); record the export rule in ARCHITECTURE_AND_BIDIRECTIONAL_SYNC.md. Until then the clone is stale by every dossiers fix in this ledger.
-
-### `L25` — a built file left behind by a correction
-
-*Severity: high. Standing: open.*
-
-**Where.** shipping_pack/*.tex and *.pdf
-
-**What is wrong.** Found after the first audit pass, not in it. Four compiled referee-ready PDFs were built against footings now corrected or retired: C1_Cosmic_Pattern_Physics_Residual_Discovery (carries the L04 algebra error and the L05/L06 table), D3a_Obstruction_Persistence_and_Sachs_Harary_Gram and D3b_Honda_Formal_Group_Valuation_and_Tile_Exclusion (built on the "100%-proved" footing that FOOTING_LEDGER rows C2 and F1 overturn), and E1_Heat_Flow_and_Site_Cut_Schur_Inertia (contains "Blind Fold Prediction", which the internal-shorthand check bars and which FOOTING_LEDGER row U3 excludes from shipping). A compiled PDF is the thing that actually gets sent.
-
-**How it is known.** The four .tex/.pdf pairs dated 2026-11-28, against the corrections dated 2026-11-29
-
-**The fix.** D3a/D3b/E1: rebuild from FOOTING_LEDGER section 1 -- U1+U5 as one paper, U6 + height-2 as the number-theory note, U3 identities only, with the footing word in every statement line. C1: do not rebuild and do not ship; it is Tier IV until the held-out test in 00_RELEASE_ARCHITECTURE.md section 5 has been run.
-
-**What was done.** PARTIAL 2026-11-29: the three stale pairs are MOVED to RH/shipping_pack/archive/ with a reason per file in that archive's README. The ledger already excluded all three from shipping -- rows C2 and F1 overturn the D3a/D3b footing, and row U3 ships the construction and the three identities only, excluding the fold prediction because it is a MEASUREMENT and not an identity -- while the files sat in shipping_pack/, the one directory whose name asserts they ship. The ledger and the directory disagreed and the directory was wrong; a compiled PDF is the thing that actually gets sent, so a referee-ready PDF on a corrected footing is the most dangerous stale artifact there is. This cleared the last red in bin/release_lint.py, which now reports 35 pass, 0 fail, 4 skip over 39 checks: the internal-shorthand check (riemann) failure was 'Blind Fold Prediction' at E1_Heat_Flow_and_Site_Cut_Schur_Inertia.tex:131, and it is green because nothing shipped carries the metaphor, not because the metaphor was edited out of a document that still ships.
-
-**What was done.** STILL OPEN: the rebuilds themselves -- U1+U5 as one paper, U6 plus the height-2 case as the number-theory note, U3 identities only, each with the footing word in every statement line. C1 is unchanged: do not rebuild, do not ship. GROUND
-
-**What was done.** CORRECTED 2026-11-29 (L53). This row archived D3a and D3b on the stated ground that 'FOOTING_LEDGER rows C2 and F1 overturn' their '100%-proved' footing. Those two rows were themselves out of date, in the DEFLATIONARY direction, and both now read STRONGER than when the PDFs were built: Theorem A is unconditional in the live manuscript ('with classical Li-Radziwill nonvanishing the only external input'), and the manuscript states the change itself -- 'This reverses its former footing' -- while the general height-h Honda equality is closed by the dissolution. So an overturned footing is NOT the reason these are archived. The archiving still stands, on two grounds unaffected by direction: a compiled PDF dated 2026-11-28 is stale against a tree that moved under it either way, and E1 carries 'Blind Fold Prediction', which the internal-shorthand gate bars by name and which row U3 excludes because the fold prediction is a MEASUREMENT and not an identity. RH/shipping_pack/archive/README.md is retyped to say exactly this, and records that D3b's headline claim is now stronger than when it was archived. The rebuilds stay OPEN and are now EASIER, not harder.
-
-**What was done.** PARTIAL 2026-12-01: two of the three rebuilds exist as TeX sources in RH/shipping_pack (RH commit b3b24b2), written by the manuscript session and read whole here: obstruction_persistence_and_gram_phase.tex (the first unit with the exact-inertia lemma folded in, as prescribed) and honda_valuation_and_fixed_tile_exclusion.tex (the number-theory note, now with the height-h equality proved for every m and the fixed-tile exclusion). Both compile here with tectonic 0.17.0 and their four exact verifiers pass (verify_notes_exact, verify_obstruction_transfer_exact, honda_height_h_exact, verify_matrix_inverse_continuation_exact). Each statement line carries its footing word.
-
-**Where it stands now.** STILL OPEN: the third (the Stieltjes identities only), which that session reports it is cutting; and no compiled PDF is tracked, which is the standing guard against this row's defect.
 
 ### `L44` — a stated result did not reproduce
 
@@ -210,7 +188,7 @@ A further **7** entries concern material that is **held back and does not ship**
 
 ---
 
-## Fixed, kept on the record (31)
+## Fixed, kept on the record (32)
 
 Recorded rather than quietly corrected, so that you can see what was wrong and judge the correction for yourself. The author's full entry for each is longer than the summary here.
 
@@ -221,6 +199,7 @@ Recorded rather than quietly corrected, so that you can see what was wrong and j
 | `L09` | a reader could not find the right file | MEDIUM | Filename did not match content: the file is titled "Self-Contained Mathematical Proofs & Drop-In Verification Witnesses" and holds six derivations. DOSSIERS_SHIPPING_PACK.md advertised it as the outreach playbook, so a reader following that pointer landed… |
 | `L17` | a front page pointed at material held back | HIGH | The Tier-I front page, in its first screenful, linked THE_COSMIC_PATTERN_PHYSICS_RESIDUAL_DISCOVERY.md -- Tier-IV content holding L04, L05 and L06. |
 | `L22` | something a venue requires was missing | MEDIUM | The JOSS submission needs an ORCID per author. The author name is now resolved (L03); the ORCID is the single remaining item JOSS requires before the dossiers submission can go. |
+| `L25` | a built file left behind by a correction | HIGH | Found after the first audit pass, not in it. Four compiled referee-ready PDFs were built against footings now corrected or retired: C1_Cosmic_Pattern_Physics_Residual_Discovery (carries the L04 algebra error and the L05/L06 table),… |
 | `L26` | a working practice, not a defect in the mathematics | MEDIUM | The "24-to-5 portfolio" is referenced by name in every shipping pack and had never been written down in one place, so no one could see the whole portfolio, its footings or its ship order at once. The LLMs pack's eight candidates in particular were… |
 | `L27` | internal shorthand left in a document meant for others | HIGH | Found after the first audit pass, not in it: assessed while writing the export exclude list. This 33 KB document is SOUND and belongs in the release: unlike the physics observable table it derives no physical constant, and every claim has the form 'drop this term and the… |
 | `L28` | a working practice, not a defect in the mathematics | MEDIUM | Found after the first audit pass, not in it: quantified by the export dry run. The two trees differed in only 8 of 325 files, not the broad divergence the directory listing suggested (the shipping_pack 22-vs-20 gap was simply two files the clone lacked). More useful: the… |
