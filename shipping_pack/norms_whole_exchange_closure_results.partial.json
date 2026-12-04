@@ -2,7 +2,7 @@
   "engine": "norms_whole_exchange_closure.py",
   "status": "PARTIAL",
   "layers_verified": "10/11",
-  "elapsed_ms": 5041.55,
+  "elapsed_ms": 8052.58,
   "acts": [
     {
       "act": "I_whole_formation_receptive_zero_and_verted_torus",
