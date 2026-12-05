@@ -498,7 +498,7 @@ def verify_lse_bayes_ownership_zipper_and_superpose() -> Dict[str, object]:
         raw_logits.append(lh)
 
     # Head 7 (dormant low-partition head, total unshifted partition E_7 = 0.40 << 80.0, except sink test):
-    # Wait: to keep P_{7,0} == 0.125 AND test dormant-head distortion cleanly, let Head 7 have E_7 = 0.40:
+    # To keep P_{7,0} == 0.125 while testing dormant-head distortion, let Head 7 have E_7 = 0.40:
     #   exp(l_{7,0}) = 0.05 (P_{7,0} = 0.125), exp(l_{7,9}) = 0.25 (P_{7,9} = 0.625, huge forward P in Head 7
     #   even though raw energy 0.25 << Head 0's 1.5), exp(l_{7,5}) = 0.001, remaining 29 slots share 0.099.
     bg7 = math.log(0.099 / 29.0)
@@ -773,7 +773,6 @@ def verify_relational_contrast_rescarry_and_clauseknot() -> Dict[str, object]:
     n_clauses = 8
     gamma_rc = 0.99
     lam_rc = 1.0
-    share_cutoff = 0.045
 
     # Construct 16 candidate target value prototypes (8 true + 8 close competitors separated by dim 0..3):
     true_targets: List[List[float]] = []

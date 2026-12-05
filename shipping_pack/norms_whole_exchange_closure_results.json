@@ -264,9 +264,9 @@
       }
     },
     {
-      "act": "IX_interstitial_firas_h2_ram_stratification_and_h_holonomy",
+      "act": "IX_interstellar_firas_h2_ram_stratification_and_h_holonomy",
       "status": "VERIFIED",
-      "firas_interstitial_cooling_and_contrast_complement": {
+      "firas_interstellar_cooling_and_contrast_complement": {
         "pixels": 6067,
         "frequency_bins": 43,
         "total_catalog_dimension": 260881,
@@ -555,7 +555,7 @@
         "lunar_nodal_18p6yr": {
           "peak_period_d": 7875.333333333334,
           "amplitude_ms": 0.5294746526489819,
-          "snr_vs_local_bg": NaN
+          "snr_vs_local_bg": null
         },
         "fcn_retrograde": {
           "period_days": 445.45714285714286,

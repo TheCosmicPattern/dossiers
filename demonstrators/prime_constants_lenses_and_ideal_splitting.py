@@ -585,7 +585,7 @@ def resolve_dedekind_1878_cubic_essential_index_p2() -> Dict[str, Any]:
         c2 = a0 * b2 + a2 * b0 + (a1 * b1) * 2 + (a2 * b2) * 1
         return (c0, c1, c2)
 
-    # Verify associativity on basis triples & verify eta satisfies y^3 - 2y^2 + 3y - 10 == 0? Check directly:
+    # Verify associativity on basis triples and defining minimal polynomial directly:
     basis = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]
     for x in basis:
         for y in basis:
@@ -1077,7 +1077,7 @@ def verify_all_prime_constants_and_lenses() -> Dict[str, Any]:
     p_101d_b13 = int(b13_str, 13)
     assert len(b13_str) == 101 and len(str(p_101d_b13)) == 112 and is_prime_deterministic(p_101d_b13)
     assert (p_101d_b13 % 3, p_101d_b13 % 13, p_101d_b13 % 31, p_101d_b13 % 137) == (2, 6, 7, 11)
-    # Recursive Lucas-Pratt Primality Certificate Tree down to p = 2 on 8,543,957 (and 25-digit geodesic prime? No, 8,543,957):
+    # Recursive Lucas-Pratt Primality Certificate Tree down to p = 2 on 8,543,957:
     def _verify_pratt_recursive(p_node: int) -> int:
         if p_node == 2:
             return 1
@@ -1158,7 +1158,6 @@ def verify_all_prime_constants_and_lenses() -> Dict[str, Any]:
     N_fold = 4
     u_tup = (0, 1, 2, 3)  # Complete residue system mod 2 -> P_u(m) = m(m-1)(m-2)(m-3) divisible by 24 for all m in Z
     S_u = sum(u_tup)      # S = 6
-    d_p = gcd(*(u_tup[0] * (u_tup[0] - 1) * (u_tup[0] - 2) * (u_tup[0] - 3) for _ in (0,)))  # compute gcd_m P_u(m)
     d_pu = 0
     for m_t in range(25):
         pm = 1

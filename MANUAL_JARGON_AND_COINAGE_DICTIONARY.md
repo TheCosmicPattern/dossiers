@@ -8,7 +8,7 @@
 
 ---
 
-## 1. Archival Provenance Mapping (`J-01` .. `J-80`)
+## 1. Archival Provenance Mapping (`J-01` .. `J-81`)
 
 | ID | Historical Note Shorthand | Mathematical Blindspot Addressed | Standard Mathematical Relation & Equation | `[8,4,4]` Bit Coordinate |
 |---|---|---|---|---|

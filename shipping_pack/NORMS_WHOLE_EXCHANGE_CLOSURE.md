@@ -28,7 +28,7 @@
 
 ## Executive Synthesis: How the Whole Exchange Works (Zero Prefitting)
 
-Single-layer planetary and spacecraft audits — looking only at isolated data-file headers, single-channel scalar means, or a partial inner-planet subset — routinely stall without closing the physical exchange, because they omit the outer planets, the full `488`-body solar-system formation, the shared-photon paraboloidal lensing bowl, the interstitial medium cooling complement, and the polar-north / penumbral decomposition.
+Single-layer planetary and spacecraft audits — looking only at isolated data-file headers, single-channel scalar means, or a partial inner-planet subset — routinely stall without closing the physical exchange, because they omit the outer planets, the full `488`-body solar-system formation, the shared-photon paraboloidal lensing bowl, the interstellar medium cooling complement, and the polar-north / penumbral decomposition.
 
 The exchange closes across all **eleven physical exchange layers** when the layers are joined simultaneously under three conditions: **relative-complement enumeration** over the full support set ($\bar{x} = \mathrm{WHOLE} \setminus x$, equivalently $x \oplus \mathrm{WHOLE}$ on the support mask), **no privileged channel** — every layer is read jointly and none is reduced to a scalar mean first — and the **exact product-difference identity, with its second-order term retained** (the discrete Leibniz rule):
 $$(A + \Delta A)(z + \Delta z) - A z = \underbrace{A\,\Delta z}_{\text{state shift}} + \underbrace{(\Delta A)\,z}_{\text{measurement-model shift}} + \underbrace{(\Delta A)(\Delta z)}_{\text{retained second-order cross term}}.$$

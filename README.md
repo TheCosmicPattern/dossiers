@@ -205,7 +205,7 @@ For an $L$-step affine parity run taking $u + Wq$ to $v + Mq$ with binary scale 
 
 ## Reference Documentation & How This Fits Into `TheCosmicPattern`
 
-This repository is the **applied handbook, standalone demonstrator suite, and symbol-by-symbol reference** inside [`TheCosmicPattern`](https://github.com/TheCosmicPattern) — staged alongside the first-principles relational axioms repository (`axioms`) and upcoming standalone papers on Collatz structural dynamics, spectral inertia, and physics residuals.
+This repository is the **applied handbook, standalone demonstrator suite, and symbol-by-symbol reference** inside [`TheCosmicPattern`](https://github.com/TheCosmicPattern) — staged alongside the first-principles relational axioms repository (`axioms`) and companion repositories on first-principles relational kernels, Collatz structural dynamics, and spectral inertia.
 
 | Resource | Entry Point |
 | :--- | :--- |

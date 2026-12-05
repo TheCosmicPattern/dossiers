@@ -122,7 +122,7 @@ Self-contained `Python 3.9+` scripts (`19` standalone reference modules, tested 
 | [`complement-and-carry`](https://github.com/TheCosmicPattern/complement-and-carry) | Focused monograph and verifier on $\sim z = -1 - z$, Zero-Mass Couple, all-splits seam carries, Laws 9–11, and conditional cycle bounds. |
 | [`ascii-hamming-silicon`](https://github.com/TheCosmicPattern/ascii-hamming-silicon) | Focused reference and verifier on `0x7F` mirrors, co-equal `[7,4,3]` / `[8,4,4]` parity sections, `16 x 8` periodic tiling, $S_7$ projector splits, and 0-multiply $\mathrm{GF}(2^3)$ kernels. |
 
-*(Companion standalone papers on Collatz structural dynamics, spectral inertia / Riemann–Laguerre bounds, and The Cosmic Pattern physics residuals are staged to join this organization alongside `dossiers` and `axioms`.)*
+*(Companion repositories on relational kernels, Collatz structural dynamics, and spectral inertia / Riemann–Laguerre bounds are staged to join this organization alongside `dossiers` and `axioms`.)*
 
 ---
 

@@ -21,7 +21,6 @@ License: Apache-2.0 (Python 3.9+ stdlib only, exit code 0 = clean, 1 = findings)
 from __future__ import annotations
 
 import argparse
-import ast
 import json
 import os
 import re
@@ -99,12 +98,8 @@ def scan_python_file(path: Path, text: str) -> List[Finding]:
             if tok.type == tokenize.NAME:
                 raw_name = tok.string
                 nfkc_name = unicodedata.normalize("NFKC", raw_name)
-                if raw_name != nfkc_name:
-                    raw_by_nfkc.setdefault(nfkc_name, set()).add(raw_name)
-                    first_line_by_nfkc.setdefault(nfkc_name, tok.start[0])
-                else:
-                    raw_by_nfkc.setdefault(nfkc_name, set()).add(raw_name)
-                    first_line_by_nfkc.setdefault(nfkc_name, tok.start[0])
+                raw_by_nfkc.setdefault(nfkc_name, set()).add(raw_name)
+                first_line_by_nfkc.setdefault(nfkc_name, tok.start[0])
                 for ch in raw_name:
                     if ch in CONFUSABLE_CHARS:
                         findings.append(

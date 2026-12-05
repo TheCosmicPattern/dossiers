@@ -1184,10 +1184,10 @@ ROLE_SPECIFICATIONS_139: Dict[str, Dict[str, str]] = {
     },
     "CONCEPT-SUBSTRATE-BLINDSPOT-AND-JARGON-CODEX": {
         "scene": "interaction_constitution:alphabet_encoding_return",
-        "state_tuple": "Observer inside projection q_obs on alphabet_encoding_return (|K| = 117), I - I^T = 0, & 80 standardized concepts",
+        "state_tuple": "Observer inside projection q_obs on alphabet_encoding_return (|K| = 117), I - I^T = 0, & 81 standardized concepts",
         "role_coordinate": "O(BLINDSPOT; q_obs) = (ker(q_obs), p_k = N*z_k - S, symmetric_coincidence I(f, g) == I(g, f))",
         "role_variation": "Case-family projection q_obs on |K| = 117 cannot detect 0x20 case flips inside ker(q_obs) (U = 1) without orthogonal codepoint witness",
-        "concrete_picture": "No projection `q_obs` can observe variations inside its own kernel `ker(q_obs)` (as case-family grouping on `alphabet_encoding_return`, `|K| = 117`, is blind to `0x20` uppercase/lowercase flips), while symmetric file co-incidence `I - I^T = 0` and explicit equation definitions (`J-01..J-80`) eliminate directional graph bias and opaque shorthand.",
+        "concrete_picture": "No projection `q_obs` can observe variations inside its own kernel `ker(q_obs)` (as case-family grouping on `alphabet_encoding_return`, `|K| = 117`, is blind to `0x20` uppercase/lowercase flips), while symmetric file co-incidence `I - I^T = 0` and explicit equation definitions (`J-01..J-81`) eliminate directional graph bias and opaque shorthand.",
     },
     "CONCEPT-H-RECONSTRUCTION-MIXED-DEFECT-AND-BOUNDARY": {
         "scene": "interaction_constitution:linear_elimination",

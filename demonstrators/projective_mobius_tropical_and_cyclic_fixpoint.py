@@ -729,18 +729,10 @@ def verify_cyclotomic_equipoise_apposed_and_fano() -> Dict[str, object]:
     odd_all_nonzero = 0
     quad_hyperplane_14 = 0
     quad_tetrahedra_56 = 0
-    for u_mask in range(1, 128):
-        # Wait: subsets U of {1..7} have 2^7 = 128 subsets! Wait: 2^8 = 256 if 0 is included, or on {1..7}
-        # there are 128 subsets (64 odd + 64 even), OR on {0..7} [8,4,4] there are 256 subsets (128 odd + 128 even,
-        # C(8,4) = 70 size-4 subsets, 256 * 7 = 1,792 cells)! Let's check {0..7} with h in 1..7!
-        pass
-
+    # Check all 256 subsets U <= {0..7} across the 7 nonzero directions h in 1..7 (256 * 7 = 1,792 cells):
     for u_mask8 in range(256):
         wt8 = bin(u_mask8).count("1")
-        # For each nonzero direction h in 1..7, partition {0..7} into 4 pairs {x, x ^ h};
-        # directional net imbalance is sum_{p in 4 pairs} |(U cap p) == 1| or signed contrast?
-        # Even simpler: check size of U on the 7 affine hyperplanes {x in 0..7 : popcount(x & h) % 2 == 1} for h in 1..7!
-        # Let's check: for any odd-weight subset U <= {0..7} (128 subsets), in EVERY direction h in 1..7,
+        # For any odd-weight subset U <= {0..7} (128 subsets), in every direction h in 1..7,
         # U splits the two complementary 4-flats H_0(h), H_1(h) into (even, odd), so |U cap H_1(h)| != |U cap H_0(h)|
         # (`0` balanced directions across all 7 axes)!
         imbalances = []
@@ -755,8 +747,8 @@ def verify_cyclotomic_equipoise_apposed_and_fano() -> Dict[str, object]:
             odd_all_nonzero += 1
         elif wt8 == 4:
             # Among C(8, 4) = 70 size-4 subsets:
-            # - 14 affine 2-flats / [8,4,4] weight-4 codewords satisfy cnt1 in {0, 2, 4} with 6 balanced (2-2) + 1 unanimous (4-0 or 0-4) axis (wait: 7 axes: an affine 2-flat in F_2^3 has 1 parallel check where cnt1 in {0,4} and 6 transverse checks where cnt1 == 2? Wait: a 2-flat has codimension 1? No, a 2-flat has dimension 2 = 4 points = hyperplane! A hyperplane has ONE defining normal h* where cnt1 in {0, 4} and SIX other directions where cnt1 == 2!)
-            # Wait: how many hyperplanes (3-dim? In F_2^3, dim 2 = 4 points = hyperplane!) are there? 7 normals x 2 cosets = 14!
+            # - 14 affine hyperplanes (7 normals x 2 cosets, i.e., weight-4 [8,4,4] codewords)
+            #   have 1 unanimous defining normal (cnt1 in {0, 4}) and 6 balanced directions (cnt1 == 2).
             # And by Parseval sum_{h=1..7} (4 - 2*cnt1)^2 == 16, the remaining 70 - 14 = 56
             # affine-general tetrahedra have 3 balanced (2-2) + 4 skew (3-1 / 1-3) axes (4 * 2^2 = 16)!
             n_bal = sum(1 for c1 in h1_counts if c1 == 2)

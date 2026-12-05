@@ -175,7 +175,7 @@ $$\Delta \;=\; \left\lfloor \frac{\mu v}{M} \right\rfloor - \left\lfloor \frac{C
 ### 6.2 Cut-Carry Decomposition ($r = ab$) & All-Splits Return Equation
 Cutting an $m$-step run $r$ ($W_r = 2^m$, $M_r = 3^{k_a + k_b}$) at step $j$ ($1 \le j < m$) into prefix $a$ and suffix $b$ decomposes $(u_r, v_r)$ via [`MOD`](../MOD/MOD_DOSSIER.md) and `Q`:
 
-$$u_r \;=\; \underbrace{(u_r \bmod 2^j)}_{u_a \;\text{([`MOD`](../MOD/MOD_DOSSIER.md))}} \;+\; 2^j \underbrace{\left\lfloor \frac{u_r}{2^j} \right\rfloor}_{\eta \;\text{(`Q`)}}, \qquad v_r \;=\; \underbrace{(v_r \bmod 3^{k_b})}_{v_b \;\text{([`MOD`](../MOD/MOD_DOSSIER.md))}} \;+\; 3^{k_b} \underbrace{\left\lfloor \frac{v_r}{3^{k_b}} \right\rfloor}_{\xi \;\text{(`Q`)}}.$$
+$$u_r \;=\; \underbrace{(u_r \bmod 2^j)}_{u_a \;\text{(MOD)}} \;+\; 2^j \underbrace{\left\lfloor \frac{u_r}{2^j} \right\rfloor}_{\eta \;\text{(Q)}}, \qquad v_r \;=\; \underbrace{(v_r \bmod 3^{k_b})}_{v_b \;\text{(MOD)}} \;+\; 3^{k_b} \underbrace{\left\lfloor \frac{v_r}{3^{k_b}} \right\rfloor}_{\xi \;\text{(Q)}}.$$
 
 At the seam $w = v_a + 3^{k_a}\eta = u_b + 2^{m-j}\xi$, eliminating $v_a - u_b = W_b\xi - M_a\eta$ yields the **All-Splits Return Equation**:
 

@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
-        python-version: ["3.9", "3.12"]
+        python-version: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -56,3 +56,17 @@ jobs:
           python3 -B -W error methodologies/completion_of_understanding.py --self-test --audit-all > /dev/null
           python3 -B -W error methodologies/cleanroom_and_sync_gate.py --sync-check --cleanroom
           for f in methodologies/toybox/tb*.py org_constellation/*/*.py; do python3 -B -W error "$f" > /dev/null; done
+
+  verify-py39:
+    runs-on: ubuntu-latest
+    container:
+      image: python:3.9
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Python 3.9 compatibility (install, 19 demonstrators, tests)
+        run: |
+          python3 -m pip install .
+          (cd "$RUNNER_TEMP" && python3 -c 'import cosmic_pattern')
+          python3 -B -W error -m doctest cosmic_pattern/__init__.py
+          python3 -B -W error demonstrators/run_all.py
+          python3 -B -W error -m unittest discover -s tests

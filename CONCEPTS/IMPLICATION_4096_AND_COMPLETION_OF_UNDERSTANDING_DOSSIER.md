@@ -47,7 +47,7 @@ $$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{
 
 - **Full Domain ($K$)**: Scope Notice: `4096 = 2^{12}` is an **exhaustively verifiable finite test specimen** specializing the parameter-free theory ([`CONCEPT-GENERAL-CONTINUATION`](GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md)) at binary rank $r=3$ ($2^{r-1}-1 = r$), projective space $\mathrm{PG}(2,2)$ ($q^r-q = 6$), and Euclidean pair $(m,b) = (7,10)$. Five discrete structures coincide at `4096` alongside four exact verification identities: 
   1. **`Theorem 4096-I` ($16^3 = 4096$ Linear `[7,4,3]` $H$-Sections $\to$ Unique $q_{\mathrm{sec}}$)**: All linear syndrome sections $s : \mathbb{F}_2^3 \hookrightarrow \mathbb{F}_2^7$ ($H_{\mathrm{cyc}} \circ s = \mathrm{id}$), collapsing under cyclic difference equivariance $M(s(u)) = s(A(u))$ to the unique weight-4 section $q_{\mathrm{sec}}$; 
-  2. **`Theorem 4096-II` ($2^{12} = 4096$ 12-Axis Formal Concept Closures)**: Power set of the 12-row Kernel Specification card, characterized by an 18-rule Duquenne–Guigues canonical implication basis (`2048` attained + `2048` globally unattained subsets); 
+  2. **`Theorem 4096-II` ($2^{12} = 4096$ 12-Axis Formal Concept Closures)**: Power set of the 12-row Kernel Specification card, characterized by a 16-rule Duquenne–Guigues canonical implication basis (`2048` attained + `2048` globally unattained subsets); 
   3. **`Theorem 4096-III` ($16 \times 256 = 4096$ `[8,4,4]` Coset-Byte Arena)**: 16 Extended Hamming cosets paired with 256 8-bit states; 
   4. **`Theorem 4096-IV` ($16^3 = 4096$ 3-Operator Benches & $64^2 = 4096$ Core-ASCII Pairs)**: Inline triple compositions (`784` idempotent zero-residual vs. `3312` staggered offset-residual) and printable `0x20..0x5F` pair intertwiners; 
   5. **`Theorem 4096-V` (`lcm(3, 4, 6) = 12` $\implies 2^{12} = 4096$)**: Alignment of `[7,4,3]`, `[8,4,4]`, and period-6 decimal cycle `[10,6,4]`; 
@@ -87,7 +87,7 @@ At $L = 8$ (`[8, 4, 4]` code), $\{0, 1\}^8$ (`256` words) splits into `16` coset
 | `4096` Manifestation | Factorization | Defining Finite Specimen Theorem |
 |---|---|---|
 | **`Theorem 4096-I` (Linear $H$-Sections)** | $16^3 = 4096$ | All linear right-inverses $s : \mathbb{F}_2^3 \hookrightarrow \mathbb{F}_2^7$ of `[7,4,3]`; cyclic difference equivariance singles out `1` unique $q_{\mathrm{sec}}$ |
-| **`Theorem 4096-II` (Concept Closures)** | $2^{12} = 4096$ | 12-axis Formal Concept Lattice (`2048` attained + `2048` unattained subsets; 18-rule Duquenne-Guigues basis) |
+| **`Theorem 4096-II` (Concept Closures)** | $2^{12} = 4096$ | 12-axis Formal Concept Lattice (`2048` attained + `2048` unattained subsets; 16-rule Duquenne-Guigues basis) |
 | **`Theorem 4096-III` (`[8,4,4]` Coset Arena)** | $16 \times 256 = 4096$ | `16` cosets of `[8,4,4]` across `256` bytes; ternary coset sums controlled by $K = (-8)^{8/2} = 4096$ ($\Sigma_{0,0} = 7696$, $7696 - 3^8 = 1135 < 4096$) |
 | **`Theorem 4096-IV` (Operator & ASCII Benches)** | $16^3 = 64^2 = 4096$ | `784` idempotent + `3312` staggered 3-operator benches and `64 x 64` printable Core-ASCII (`0x20..0x5F`) pairs |
 | **`Theorem 4096-V` (Code-Tower Period Lock)** | $2^{\mathrm{lcm}(3,4,6)} = 2^{12} = 4096$ | Joint alignment of `[7,4,3]` ($r=3$), `[8,4,4]` ($d=4$), and period-6 decimal `[10,6,4]` |
@@ -151,7 +151,7 @@ $$U(x; a) + E(x; a) = 1 + 30 = 31 = M(x), \qquad \frac{1}{31} + \frac{30}{31} = 
 2. **Directional Determination & Joint Constraints**: Does Observation 1 alone determine Observation 2 across `magnetic:section_independent_calibration`, and how many `(Obs 1, Obs 2)` output combinations are forbidden (`|N(R)|`)?
 3. **Coordinate Law & 7-Bit Mirror Guard (`CONCEPT-4096-COMPLETION`)**: What observable $O(\text{role}; x)$ and variation law does `CONCEPT-4096-COMPLETION` evaluate on `magnetic:section_independent_calibration`, and how does its 7-bit mirror `0x7F ^ 0x34` differ from carrier exclusion?
 4. **Extended Hamming `[8,4,4]` Ternary Coset Sums via `K = (-8)^4 = 4096`**: For $L = 8$, evaluate the ternary weight sum $\sum_{v \in C_{0,0}} 3^{\mathrm{wt}(v)}$ on the `[8,4,4]` code coset and verify $7696 - 3^8 < 4096$.
-5. **Chiral Turyn Extended Golay `[24,12,8]` (`4,096 = 2,325 + 1,771`) & Symplectic Pin Repair**: How does `(FOR, AFT, UN)` Turyn glue lift `[8,4,4]` to `4,096` Golay `[24,12,8]` codewords, and how do its `4,096` syndromes partition?
+5. **Chiral Turyn Extended Golay `[24,12,8]` (`4,096 = 2,325 + 1,771`) & Symplectic Pin Repair**: How does three-block `(a ⊕ x, b ⊕ x, a ⊕ b ⊕ x)` Turyn glue lift `[8,4,4]` to `4,096` Golay `[24,12,8]` codewords, and how do its `4,096` syndromes partition?
 6. **Syndrome-Masked `4096 = 256 x 16B` Shared-Page Routing**: How does decomposing $\delta = \mathrm{un} \oplus \mathrm{aft}$ ($\mathrm{aft} = \ell(H(\delta)),\; \mathrm{un} \in \ker H$) prevent concurrent peer overwrite across the `256` 16-byte page slots `0x000..0xFF0`?
 
 <details>

@@ -8,7 +8,7 @@
 
 - **Misunderstanding Addressed:** Treating zero-denominator division `u / 0` as one uniform error (collapsing `0/0` into `c/0`), or assuming integer floor division distributes linearly (`b*(x // m) == (b*x) // m`).
 - **Space Bridged:** Between regular division (`m != 0`) and the singular rank-drop locus (`m = 0`), and between exact rational division `/` (cancelling `gcd`) and Euclidean floor `//` (discarding `x % m`).
-- **Concrete Picture (`0/0` Line vs. `c/0` Empty Set`):** In `m*x + k*q = u` (`|K| = 54`), every `m != 0` (`36` states) gives one unique rational `(u - k*q)/m`. At `m = 0` (`18` states), solving bifurcates into two opposite extremes: `4` states have `u = k*q` (`0*x = 0` -> `'all-real'`, an entire 1D gauge line), while `14` states have `u != k*q` (`0*x = c != 0` -> `'empty'`, zero solutions).
+- **Concrete Picture (`0/0 Line vs. c/0 Empty Set`):** In `m*x + k*q = u` (`|K| = 54`), every `m != 0` (`36` states) gives one unique rational `(u - k*q)/m`. At `m = 0` (`18` states), solving bifurcates into two opposite extremes: `4` states have `u = k*q` (`0*x = 0` -> `'all-real'`, an entire 1D gauge line), while `14` states have `u != k*q` (`0*x = c != 0` -> `'empty'`, zero solutions).
 - **Reason:** At `m = 0`, the linear map `x -> m*x` collapses to `0`, so solvability depends entirely on whether `u - k*q` vanishes.
 - **Failing Twin:** Raising one generic `ZeroDivisionError` collapses `('all-real',)` (underdetermined line) into `('empty',)` (inconsistent obstruction).
 - **7-Bit Complement & Parity Geometry:** `0x2F` (`'/'`) $\oplus \mathtt{0x7F} = \mathtt{0x50}$ (`'P'`; `47 + 80 = 127`, bit-weights `5 + 2 = 7`) — fixed-width bitwise duality, distinct from carrier exclusion ($E = 40$).

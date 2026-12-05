@@ -4077,7 +4077,7 @@ def scene_context_cascade(rows):
     """
     rows = PreparedReadings(rows)
     census = {}
-    groups = rows.groups
+    groups = rows.groups()
     typed_groups=tuple(tuple(map(reading_key,a)) for a,_ in groups)
     for i, (a, members) in enumerate(groups):
         census[0] = census.get(0, 0)+len(members)*(len(members)-1)//2

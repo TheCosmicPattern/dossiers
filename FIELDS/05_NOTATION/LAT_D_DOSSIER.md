@@ -61,7 +61,7 @@ $$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{
 
 - **Uppercase Scientific & Structural Nature**: Electric displacement $\mathbf{D}$, spatial rendering dimension $D = 3$ (chart-specific coordinate), diffusion tensor $D$, and differential operator $D$.
 - **Lowercase Scientific & Local Nature**: Discrete Hamming minimum distance $d = 3$ (basis-independent invariant), upright differential $\mathrm{d}x$ (`ISO 80000-2`), divisor $d \mid n$, and step offset $d$.
-- **Case-Seam, Typeface & Common `LingCode` Convergence ([Field 07 Atlas](../07_LINGCODE/00_COMMON_LINGCODE_ATLAS.md) · [LingCode Spec](../07_LINGCODE/01_LINGCODE_GRAMMAR_AND_READHEAD_SPECIFICATION.md))**: `'D'=0x44 (s=3, c=0x40)` vs. `'d'=0x64 (s=5, c=0x74)`: `LingCode` strictly separates basis-independent minimum distance `d` from ambient chart dimension $D = \Phi_6 - \Phi_2$; in `G_U`, `0x44 = 'D'` is the 7-bit twin of Greek `τ` (`U+03C4`) and transport delta `0x34 ^ 0x70 = 0x44`.
+- **Case-Seam, Typeface & Common `LingCode` Convergence ([Field 07 Atlas](../07_LINGCODE/00_COMMON_LINGCODE_ATLAS.md) · [LingCode Spec](../07_LINGCODE/01_LINGCODE_GRAMMAR_AND_READHEAD_SPECIFICATION.md))**: `'D'=0x44 (s=4, c=0x4C)` vs. `'d'=0x64 (s=2, c=0x66)`: `LingCode` strictly separates basis-independent minimum distance `d` from ambient chart dimension $D = \Phi_6 - \Phi_2$; in `G_U`, `0x44 = 'D'` is the 7-bit twin of Greek `τ` (`U+03C4`) and transport delta `0x34 ^ 0x70 = 0x44`.
 - **Cross-Field Pullback Placement**: Home macro-field: **[Field 05 · Notation](00_NOTATION_ATLAS.md)**; equation scene(s): `interaction_constitution:power_preserving_interconnection` ([Field 08 · Physics](../08_PHYSICS/00_PHYSICS_ATLAS.md)).
 
 ## 4. Ambiguity Resolution, Boundary Cases & Scope Limits

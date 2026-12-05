@@ -286,7 +286,7 @@ Rather than splitting symbols into orthographic `Latin` vs. `Greek` folders or n
 ---
 
 ### Archival Note
-- [`MANUAL_JARGON_AND_COINAGE_DICTIONARY.md`](MANUAL_JARGON_AND_COINAGE_DICTIONARY.md) — Historical glossary (`J-01..J-80`) translating early internal working shorthand used during development into the standard mathematical definitions and equations presented throughout this repository.
+- [`MANUAL_JARGON_AND_COINAGE_DICTIONARY.md`](MANUAL_JARGON_AND_COINAGE_DICTIONARY.md) — Historical glossary (`J-01..J-81`) translating early internal working shorthand used during development into the standard mathematical definitions and equations presented throughout this repository.
 
 <!-- COSMIC-NAV-BOTTOM -->
 ---

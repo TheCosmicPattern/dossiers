@@ -8,7 +8,7 @@
 
 - **Mathematical Insight (`GR-rho`)**: Realizes modular state reduction `rho_m(u, h) = (u + h - 1) mod m` and Gram positivity `|<u, v>|^2 <= |u|^2*|v|^2` (`quantum_gram_bound`), while stratifying Finster `n = 1` causal-fermion kernel support weights cleanly as `84,000 > 80,000 > 40,000 > 20,000`.
 - **7-Bit Complement & Parity Geometry**: `0x41` ('A') $\oplus \mathtt{0x7F} = \mathtt{0x3E}$ ('>'; `65 + 62 = 127`, bit-weights `2 + 5 = 7`) — distinct from carrier exclusion ($E = 27$).
-- **Concrete Picture (`GR-rho` on `quantum gram bound`)**: Knowing vector lengths `(|u|^2, |v|^2)` bounds `|<u, v>|^2 <= |u|^2*|v|^2` (`|N(R)| = 191`) while leaving relative phase free (`U <= 7`) and retaining a global `U(1)` gauge (`|H(Omega)| <= 4`), while wrapped modulo-`L` photon remainders recover exact cavity temperature `q = P(R = 1)/P(R = 0)` when `Q` saturates and 3-port coherence loops `Gamma_01*Gamma_12 - Gamma_11*Gamma_02 != 0` catch rank-2 thermal contamination invisible to 2-port Cauchy-Schwarz bounds.
+- **Concrete Picture (`GR-rho` on `quantum gram bound`)**: Knowing vector lengths `(|u|^2, |v|^2)` bounds `|<u, v>|^2 <= |u|^2*|v|^2` (`|N(R)| = 48`) while leaving relative phase free (`U <= 7`) and retaining a global `U(1)` gauge (`|H(Omega)| <= 4`), while wrapped modulo-`L` photon remainders recover exact cavity temperature `q = P(R = 1)/P(R = 0)` when `Q` saturates and 3-port coherence loops `Gamma_01*Gamma_12 - Gamma_11*Gamma_02 != 0` catch rank-2 thermal contamination invisible to 2-port Cauchy-Schwarz bounds.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Description · Logic · Arithmetic) |
 |---|---|---|

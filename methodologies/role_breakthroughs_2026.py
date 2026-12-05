@@ -465,7 +465,7 @@ ROLE_BREAKTHROUGHS_2026: Dict[str, Dict[str, str]] = {
         "world_2026": "Grounds 2D mathematical expression parsing (`adjacency, vinculum, superscript, subscript, enclosure`) in exact `[8,4,4]` syntactic constraints.",
     },
     "CONCEPT-SUBSTRATE-BLINDSPOT-AND-JARGON-CODEX": {
-        "aha": "Formulates local-vs-global boundary observability (`bytes = d*q + r` vs. `p_k = N*z_k - S`) across all 80 standardized concepts while verifying undirected file co-incidence `I(f, g) = I(g, f)` (`I - I^T = 0`, zero directional graph bias) (`alphabet_encoding_return`).",
+        "aha": "Formulates local-vs-global boundary observability (`bytes = d*q + r` vs. `p_k = N*z_k - S`) across all 81 standardized concepts while verifying undirected file co-incidence `I(f, g) = I(g, f)` (`I - I^T = 0`, zero directional graph bias) (`alphabet_encoding_return`).",
         "world_2026": "Eliminates hub-and-spoke degree bias (`out_deg` vs `in_deg`) in document and citation graphs by maintaining symmetric co-incidence `I - I^T = 0`.",
     },
     "CONCEPT-4096-COMPLETION": {
@@ -473,7 +473,7 @@ ROLE_BREAKTHROUGHS_2026: Dict[str, Dict[str, str]] = {
         "world_2026": "Verifies section equivariance, Duquenne–Guigues implication completeness, and collision-free bit-selective coset-leader updates across `256 x 16B = 4096B` shared-memory arenas.",
     },
     "CONCEPT-GENERAL-CONTINUATION": {
-        "aha": "Lifts finite specimens `(7,10)`, `PG(2,2)`, and `4096` into 10 machine-verified parameter-free theorem pillars over arbitrary moduli `(m, b)`, `PG(r-1,q)`, Duhamel zippers, Bockstein `p`-torsion, centered Dirichlet Green's unit-trace inverse & de Boor divided differences, `~z` seam-carries, `1.000x` `[8,4,4]` streams & `GF(8)` dual-moment ALUs, and dispersive-gravitational/2-jet/SI/Bose–Fermi QEC (`linear_elimination`).",
+        "aha": "Lifts finite specimens `(7,10)`, `PG(2,2)`, and `4096` into 12 machine-verified parameter-free theorem pillars over arbitrary moduli `(m, b)`, `PG(r-1,q)`, Duhamel zippers, Bockstein `p`-torsion, centered Dirichlet Green's unit-trace inverse & de Boor divided differences, `~z` seam-carries, `1.000x` `[8,4,4]` streams & `GF(8)` dual-moment ALUs, and dispersive-gravitational/2-jet/SI/Bose–Fermi QEC (`linear_elimination`).",
         "world_2026": "Unifies discrete, non-Von-Neumann hardware, and physical split-exact mathematics across stream codecs, multiply-free silicon, dispersive-gravitational & 2-jet tomography, SI metrology, and quantum error correction.",
     },
 

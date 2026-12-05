@@ -70,7 +70,7 @@ Scene normalization `//s` divides raw alias and exclusion counts $(U(x; J),\, E(
 | `admission_joint_parameters` | `4` | `1` | `3` | `(1, 2)` | `(1/3, 2/3)` (`1/3 + 2/3 = 1`) |
 | `holonomy_not_emission` (`E = 0`) | `4` | `1` | `3` | `(3, 0)` | `(1, 0)` (`3/3 + 0/3 = 1` at null boundary exclusion) |
 | `linear_elimination` | `25` | `1` | `24` | `(4, 20)` | `(4/24, 20/24)` (`1/6 + 5/6 = 1`) |
-| `port_dual_transport` (origin gauge) | `75` | `1` | `74` | `(26, 48)` | `(26/74, 48/74)` (`1/3 + 2/3 = 1` after subtracting $\lvert H(\Omega)\rvert = 3$) |
+| `port_dual_transport` (anchor `(-2,0,1)` / origin `(0,0,s)`) | `75` | `1` / `3` | `74` / `72` | `(26, 48)` / `(24, 48)` | `(13/37, 24/37)` at anchor; `(1/3, 2/3)` at origin ($\lvert H(\Omega)\rvert = 3$) |
 | **Singleton / Pure-Gauge Limit** | `1` | `1` | **`0`** | `(0, 0)` | **`(U, M) = (0, 0)` guard** — no `0/0` ratio is manufactured when $\lvert H(\Omega)\rvert = \lvert K\rvert$ |
 
 ## 5. Ambiguity Resolution, Null-Place Structure & Boundary Limits

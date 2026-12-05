@@ -433,7 +433,7 @@ def singular_feedback_response(
 
 def verify_section1_five_classes_and_feedback() -> Dict[str, Any]:
     """Verify all 5 situated target outcomes + singular hidden feedback + cyclic Fano 2 & 3 torsion."""
-    # (i) FORCED_WITHOUT_SOURCE_RECOVERY: A = [[1, 2, -1], [2, 4, -2]]? Better: rank-2 in Z^3
+    # (i) FORCED_WITHOUT_SOURCE_RECOVERY: rank-2 system in Z^3
     a_under = [[1, 1, 1], [1, -1, 3]]  # ker_Z spanned by (-2, 1, 1)
     b_under = [6, 4]
     # Target t = [2, 0, 4] = [1,1,1] + [1,-1,3] annihilates (-2, 1, 1): 2*(-2) + 0 + 4*1 = 0
@@ -462,8 +462,7 @@ def verify_section1_five_classes_and_feedback() -> Dict[str, Any]:
     r_uniq = situated_target_determination(a_uniq, [7, 19], [3, -2])
     assert r_uniq["outcome"] == "UNIQUE_SOURCE" and r_uniq["particular_source"] == [2, 3] and r_uniq["value"] == 0
 
-    # (iii) PROGRESSION: target t = [1, 2, 0] on a_under*x = b_under -> step |-2 + 2|? Pick t = [1, 0, 1]:
-    # (-2, 1, 1) . (1, 0, 1) = -1 -> pick a system with non-unit progression step g = 6:
+    # (iii) PROGRESSION: rank-1 system with non-unit progression step g = 6:
     a_prog = [[1, 2, 3]]  # ker_Z has rank 2
     r_prog = situated_target_determination(a_prog, [10], [4, 8, 6])
     # Note (4,8,6) = 4*(1,2,3) - (0,0,6) -> mod 6 fixed to 4*10 = 40 === 4 (mod 6), step = 6
@@ -503,7 +502,7 @@ def verify_section1_five_classes_and_feedback() -> Dict[str, Any]:
     # (v) UNDEFINED_PARTIAL_DOMAIN: on a_under*x = b_under, x_0 has d^T*x_0 != 0,
     # yet another member pole_witness in A^(-1)(b) hits denominator d^T*pole_witness == 0
     # Here x_0 for a_under=[1,1,1],[1,-1,3], b=[6,4]: ker_Z = [(-2, 1, 1)].
-    # Choose denominator d = [1, 2, 0]: on (-2, 1, 1), d . k = -2 + 2 = 0? No, choose d = [0, 1, 0]:
+    # Choose denominator d = [0, 1, 0]:
     # d . (-2, 1, 1) = 1, so y = x_1 sweeps all of Z, hitting x_1 == 0 at pole_witness = (8, 0, -2)
     r_undef = situated_target_determination(a_under, b_under, [2, 0, 4], target_den=[0, 1, 0])
     assert r_undef["outcome"] == "UNDEFINED_PARTIAL_DOMAIN"
