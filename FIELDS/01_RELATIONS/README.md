@@ -8,7 +8,7 @@
 
 ## Field Scope & Hamming Right-Scoping
 
-- **Field Scope & Compatibility Condition ($\mathcal{E}_{\mathrm{rel}}$)**: $j_{\mathrm{rel}}$: separates realized common-source incidence $R \subseteq \prod_i I_i$ from impossible Cartesian box pairs $N(R) = (\prod_i I_i) \setminus R$, maintains join-before-projection $\pi_{AC}(R_{AB} \bowtie R_{BC}) \subsetneq \pi_{AC}$, and tracks telescoping calibration & feedforward coboundaries.
+- **Field Scope & Compatibility Condition ($\mathcal{E}_{\mathrm{rel}}$)**: $j_{\mathrm{rel}}$: separates realized common-source incidence $R \subseteq \prod_i I_i$ from impossible Cartesian box pairs $N(R) = (\prod_i I_i) \setminus R$, maintains join-before-projection $\pi_{AC}(R_{AB} \bowtie R_{BC}) \subsetneq \pi_A(R_{AB}) \times \pi_C(R_{BC})$, and tracks telescoping calibration & feedforward coboundaries.
 - **`[7,4,3]` / `[8,4,4]` Right-Scoping Pair**: `0x52` (STATE `'R'` (bits `{1:WHAT, 3:WHO, 6:WHY}`); `STATE` (`'R' = 0x52`, shared `[7,3,3]` core)) $\leftrightarrow$ `0x2D` (CAUSE `'-'` (bits `{0:WHERE, 2:WHEN, 4:WHICH, 5:HOW}`); `CAUSE` (`'-' = 0x2D`, shared `[7,3,3]` core), `0x52 ^ 0x2D = 0x7F`).
 - **Complementary Axis Pair**: `WHAT (010) <-> WHICH (101)` (Relational Incidence vs. Projection Fiber).
 - **Hosted Equation Scenes (`6`)**: `interaction_constitution:admission_joint_parameters, interaction_constitution:join_projection_order, interaction_constitution:linear_elimination, interaction_constitution:finite_return, magnetic:section_independent_calibration, magnetic:nonlinear_feedforward_composes`.

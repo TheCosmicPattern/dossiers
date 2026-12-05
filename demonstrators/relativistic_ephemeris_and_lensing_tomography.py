@@ -158,8 +158,7 @@ def verify_voyager1_light_day_endpoint_split() -> Dict[str, object]:
     # Exact rational 3D vector proof of the endpoint-support swap law:
     # q_r = q_e - delta_E  ==>  D_r - D_e == (-2 q_e . delta_E + ||delta_E||^2) / (D_r + D_e)
     # Choose Pythagorean rational vectors where both ||q_e|| and ||q_r|| are exact rationals:
-    # q_e = (12, 0, 0) (D_e = 12), delta_E = (-3, -12, 0) -> q_r = (15, 12, 0)? Let's pick D_e=5, D_r=13:
-    # q_e = (3, 4, 0) => D_e = 5; q_r = (5, 12, 0) => D_r = 13; delta_E = q_e - q_r = (-2, -8, 0).
+    # Example with D_e = 5, D_r = 13: q_e = (3, 4, 0), q_r = (5, 12, 0), delta_E = q_e - q_r = (-2, -8, 0).
     q_e = (Fraction(3), Fraction(4), Fraction(0))
     delta_e = (Fraction(-2), Fraction(-8), Fraction(0))
     q_r = tuple(q_e[k] - delta_e[k] for k in range(3))

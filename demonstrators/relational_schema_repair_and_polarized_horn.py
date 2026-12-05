@@ -390,18 +390,13 @@ def verify_schema_repair_berkson_and_chart_shear() -> Dict[str, object]:
     assert blocked_2["status"] == "blocked_by_arity_cap" and blocked_2["phantom_count"] == 4
     assert repaired_3["status"] == "repaired" and repaired_3["least_added_arity"] == 3
 
-    # 4-column decomposed schema (A, B, C, D) where functional/join dependency B -> C fails when
-    # decomposed onto views [(A, B), (B, D), (A, C, D)]? Let's test views [(0,1), (1,2), (1,3)]
-    # on R4 = {(a, b, a ^ b, b | d) : a,b,d in {0,1}}:
-    # Wait: under views [(0,1), (1,2), (1,3)], column 0 (A) and column 2 (C = A^B) are decoupled across B!
-    # Adding single arity-2 view (0, 2) kills all phantoms? Wait: C = A ^ B needs (0, 1, 2) unless B is fixed;
-    # what if C == A (so R4 = {(a, b, a, b ^ d)})? Under [(0,1), (1,2), (1,3, ...)], views [(0,1), (1,2), (2,3)]
-    # lose A == C across B, fabricating phantoms where A != C, and single arity-2 view (0, 2) repairs 100%!
+    # 4-column decomposed schema (A, B, C, D) with C == A and not (A == 1 and D == 1):
+    # Views [(0,1), (1,2), (1,3)] decouple (A, C) and (A, D) across B, repaired at arity 2:
     r_split4 = {(a, b, a, d) for a in (0, 1) for b in (0, 1) for d in (0, 1) if not (a == 1 and d == 1)}
     views_4 = [(0, 1), (1, 2), (1, 3)]
     rep_4 = repair_lossy_schema_views(4, r_split4, views_4, max_added_arity=2)
     assert rep_4["status"] == "repaired" and rep_4["least_added_arity"] == 2
-    assert rep_4["added_views"] == [[0, 2], [0, 3]] or len(rep_4["added_views"]) >= 1  # type: ignore[arg-type]
+    assert rep_4["added_views"] == [[0, 2], [0, 3]]  # type: ignore[arg-type]
 
     # 2B. Restriction Dichotomy (S1 downward-monotone determinism vs. S4 2x2 Berkson collider minor):
     # Exhaustively test all 16 binary survival masks H in {0,1}^(2x2) on uniform {0,1}^2:
@@ -544,7 +539,7 @@ def verify_continuous_cleave_bellman_and_kernel_theorem() -> Dict[str, object]:
     bin2_b_min = min(x for x, lbl in by_q[2] if lbl == "B")
     seam_threshold = (bin2_a_max + bin2_b_min) / 2
     assert seam_threshold == Fraction(5, 2)
-    refined_keys = {(int(x // 1), int(q_bin := int(x // 1) == 2 and x >= seam_threshold)): lbl for x, lbl in readings}
+    refined_keys = {(int(x // 1), int(int(x // 1) == 2 and x >= seam_threshold)): lbl for x, lbl in readings}
     assert len(refined_keys) == 4
     for x, lbl in readings:
         assert refined_keys[(int(x // 1), int(int(x // 1) == 2 and x >= seam_threshold))] == lbl

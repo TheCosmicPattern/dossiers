@@ -455,7 +455,6 @@ def trace_epoch_stream_and_gf8() -> None:
     print(f"  Journal ({len(journal)}B): {[f'0x{j:02X}' for j in journal]} (exact 1.000x size, FOR^AFT^UN==WHOLE)")
 
     a7, b7 = 93, 58
-    syn_a = sum((i + 1) for i in range(7) if (a7 >> i) & 1)
     # XOR syndrome in [7,4,3]:
     syn_a = 0
     syn_b = 0

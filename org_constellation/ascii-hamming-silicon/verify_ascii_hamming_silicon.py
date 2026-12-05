@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import itertools
 import json
-from typing import Dict, List, Set, Tuple
+from typing import Dict, List, Sequence, Set, Tuple
 
 
 def popcount(x: int) -> int:
@@ -365,7 +365,6 @@ def verify_all() -> Dict[str, object]:
     lines_743 = [c for c in k_cyclic if popcount(c) == 3]
     quads_743 = [c for c in k_cyclic if popcount(c) == 4]
     assert len(lines_743) == 7 and len(quads_743) == 7
-    readings_14 = lines_743 + quads_743
 
     def _gf2_rank(rows_m: Sequence[int]) -> int:
         basis: List[int] = []
@@ -379,16 +378,7 @@ def verify_all() -> Dict[str, object]:
                 basis.sort(reverse=True)
         return len(basis)
 
-    # Free F_2^7 rank is 4; conserved hyperplane {x in F_2^7 : wt(x) even} intersected with ker(readings_14) has dim 6 - 1 = 5:
-    # Actually on the 14-reading parity monitor over F_2^7 (7 ports):
-    # Wait: span of lines_743 + quads_743 in (F_2^7)*: lines have rank 4 (dual of [7,3,4] + all-ones? Let's check exact 14-reading matrix!)
-    # In sensor_calibration_permutation_tomography.py: the 14 parity readings are 7 port sums + 7 line sums on 42 directed contacts!
-    contacts_42 = [(u, v) for u in range(7) for v in range(7) if u != v]
-    # Free 7-port states: arbitrary v in F_2^7 (dim 7); Conserved states: sum_s v_s == 0 in F_2 (dim 6).
-    # Wait: the 14 parity readings on 7 ports with two-channel / 4-bit / 5-bit monitor:
-    # Let's construct the exact 14 columns in F_2^4 and F_2^5 from sensor_calibration_permutation_tomography.py:
-    cols_free4 = [((s + 1) & 7) | (0 if s < 7 else 8) for s in range(7)] + [((s + 1) & 7) | 8 for s in range(7)]
-    # Check columns: c_i = (h_i, 1) in F_2^4 (rank 4) vs (h_i, 1, 0) & (h_i, 0, 1) -> let's use exact 7 Fano columns h_1..h_7:
+    # Exact 14 parity-monitor columns in F_2^4 (free) and F_2^5 (conserved) over Fano columns h_1..h_7:
     h7_cols = list(range(1, 8))
     cols4 = [h | 0 for h in h7_cols] + [h | 8 for h in h7_cols]  # 14 columns in F_2^4: 7 with bit3=0, 7 with bit3=1
     cols5 = [h | 8 for h in h7_cols] + [h | 16 for h in h7_cols]  # 14 columns in F_2^5: sum of each 7-block has bit3/bit4 parity
@@ -408,7 +398,6 @@ def verify_all() -> Dict[str, object]:
                     found.add(mask)
         return found
 
-    _ = contacts_42
     c_free = _min_circuits(cols4, 6)
     c_cons = _min_circuits(cols5, 6)
     inv_4 = len(c_free & c_cons)

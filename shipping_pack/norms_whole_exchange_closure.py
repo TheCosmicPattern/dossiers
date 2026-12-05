@@ -915,12 +915,12 @@ def verify_act_8_shared_photon_lensing_bowl_and_factorized_context_join() -> dic
     }
 
 
-def verify_act_9_interstitial_firas_h2_ram_stratification_and_h_holonomy() -> dict[str, Any]:
-    """Act IX: Interstitial Medium Spectral Cooling & Spatial-Contrast Complement (FIRAS 6,067-Pixel
+def verify_act_9_interstellar_firas_h2_ram_stratification_and_h_holonomy() -> dict[str, Any]:
+    """Act IX: Interstellar Medium Spectral Cooling & Spatial-Contrast Complement (FIRAS 6,067-Pixel
     260,881-D Decomposition & Planck Mixing Identity), Shared-Atmosphere H2 Scale-Height &
     Negative-Bias Ram / 7-Term Photoemission Stratification, and SCOPE/H + Tulip-Twist Holonomy.
     """
-    # 1. Interstitial Medium Spectral Cooling & Spatial-Contrast Complement (FIRAS LOWF)
+    # 1. Interstellar Medium Spectral Cooling & Spatial-Contrast Complement (FIRAS LOWF)
     firas_cc = json.loads((NORMS_ROOT / "firas_common_contrast_return_results.json").read_text())
     firas_pt = json.loads((NORMS_ROOT / "firas_physical_template_return_results.json").read_text())
 
@@ -1042,9 +1042,9 @@ def verify_act_9_interstitial_firas_h2_ram_stratification_and_h_holonomy() -> di
     assert len(h_sieve[0]["aspect_relative_whole"]["whole_relative_NOT"]) == 3
 
     return {
-        "act": "IX_interstitial_firas_h2_ram_stratification_and_h_holonomy",
+        "act": "IX_interstellar_firas_h2_ram_stratification_and_h_holonomy",
         "status": "VERIFIED",
-        "firas_interstitial_cooling_and_contrast_complement": {
+        "firas_interstellar_cooling_and_contrast_complement": {
             "pixels": 6067,
             "frequency_bins": 43,
             "total_catalog_dimension": 260881,
@@ -1472,11 +1472,11 @@ def _eop_peak_near(
     idx_sub = np.flatnonzero(mask)
     best_i = idx_sub[int(np.argmax(spec[idx_sub]))]
     amp = float(spec[best_i])
-    bg = float(np.median(spec[bg_mask])) if np.any(bg_mask) else float("nan")
+    bg = float(np.median(spec[bg_mask])) if np.any(bg_mask) else None
     return {
         "peak_period_d": float(1.0 / freqs_cpd[best_i]),
         "amplitude_ms": amp,
-        "snr_vs_local_bg": amp / bg if bg > 0 else float("nan"),
+        "snr_vs_local_bg": (amp / bg if (bg is not None and bg > 0) else None),
     }
 
 
@@ -1755,7 +1755,7 @@ def main() -> int:
     act6 = verify_act_6_cosmic_ray_muon_cmb_and_hamming_yukawa_closure()
     act7 = verify_act_7_all_to_all_488_body_formation_r_topographies_and_30_kbos()
     act8 = verify_act_8_shared_photon_lensing_bowl_and_factorized_context_join()
-    act9 = verify_act_9_interstitial_firas_h2_ram_stratification_and_h_holonomy()
+    act9 = verify_act_9_interstellar_firas_h2_ram_stratification_and_h_holonomy()
     act10 = verify_act_10_one_planet_sol_photon_wake_holobody()
     act11 = verify_act_11_many_directional_3d_heliosphere_and_70_interrelated_cores()
 

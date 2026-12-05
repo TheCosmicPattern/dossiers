@@ -6661,7 +6661,7 @@
       ],
       "role_coordinate_projection": {
         "scene": "interaction_constitution:alphabet_encoding_return",
-        "state_tuple": "Observer inside projection q_obs on alphabet_encoding_return (|K| = 117), I - I^T = 0, & 80 standardized concepts",
+        "state_tuple": "Observer inside projection q_obs on alphabet_encoding_return (|K| = 117), I - I^T = 0, & 81 standardized concepts",
         "role_coordinate": "O(BLINDSPOT; q_obs) = (ker(q_obs), p_k = N*z_k - S, symmetric_coincidence I(f, g) == I(g, f))",
         "role_variation": "Case-family projection q_obs on |K| = 117 cannot detect 0x20 case flips inside ker(q_obs) (U = 1) without orthogonal codepoint witness"
       },
@@ -11497,7 +11497,6 @@
       ],
       "/": [
         "OP-SLASH",
-        "OP-NORM-SCENE",
         "OP-NORM-SCENE",
         "CONCEPT-DESCRIPTION-AS-SUBJECT-16-NOTS",
         "CONCEPT-SUBSTRATE-BLINDSPOT-AND-JARGON-CODEX",

@@ -10,7 +10,7 @@
 
 - **Misunderstanding Addressed:** Treating an equal-energy shell $q^2 + p^2 = \text{const}$ or a centered zero-sum display $\sum E(h) = 0$ as if all states in that shell were identical, or discarding the conserved total $d = \sum y(h)$ and the omitted layer cuts `{3, 6, 9}` after centering.
 - **Space Bridged:** Between a centered equilibrium display $E(h) = m y(h) - d$ (summing to $0$) and the uncentered state $(y_0, \dots, y_{m-1})$; between equal-energy shells $(q^2 + p^2)/2$ and velocity/damping `(p, -q - p)`; and across the `{3, 6, 9}` layer-break cuts (`1/3, 2/3, 1`) interlocking `[10, 6, 4]`, `[8, 4, 4]`, and `[7, 4, 3]`.
-- **Concrete Picture (`5/2` Energy Shell` & `999,999` Carry Inverse):**
+- **Concrete Picture (`5/2 Energy Shell` & `999,999 Carry Inverse`):**
   1. On `passive_storage_balance` (`|K| = 25`), `(-2, -1)` and `(-2, 1)` sit on the exact same energy shell `5/2` (`U = 7` aliases at anchor) yet move in opposite directions (`p = -1` vs. `+1`).
   2. Centering `y = (1, 4, 2, 8, 5, 7)` (sum `d = 27`, `m = 6`) gives `E = (-21, -3, -15, 21, 3, 15)` summing to `0`, from which $y(h) = (E(h) + d)/m$ reconstructs `y` **only** if `d = 27` is retained alongside `E`.
 - **Reason:** Centering $E(h) = m y(h) - d$ kills uniform shifts $y \mapsto y + c$, and energy $(q^2+p^2)/2$ kills velocity sign $p \mapsto -p$.

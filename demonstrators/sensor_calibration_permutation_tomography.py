@@ -494,7 +494,7 @@ def reconstruct_divisor_circulation_weights(
     f_circ: Sequence[Fraction],
     class_totals_s: Sequence[Fraction],
 ) -> Tuple[Fraction, ...]:
-    """Parameter-free constructive joint inverse (CYCLOMETRY_OPERATOR_RETURN.md eqs. 12b-12c)
+    """Parameter-free constructive joint inverse for divisor circulation weights
     for proper divisor b | m (ell = m // b):
       1. Total mass s = sum_t F(t) / G(1) with G(1) = (b - 1) * m / 2, pinning S_0 = s - sum_{j>=1} S_j.
       2. Window sums B_t = (s - F((t + ell) mod m) + F(t)) / b.

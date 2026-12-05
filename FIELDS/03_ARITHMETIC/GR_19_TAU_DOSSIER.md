@@ -61,7 +61,7 @@ $$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{
 
 - **Uppercase Scientific & Structural Nature**: Uppercase Tau `Τ` (`U+03A4`, `G_U = 0x24 = '$'`): mechanical tension/traction header and `StateField` `$`-view (`0x24`) twin.
 - **Lowercase Scientific & Local Nature**: Lowercase tau `τ` (`U+03C4`, `G_U = 0x44 = 'D'`): divisor count $\tau(n) = \sum_{d\mid n} 1$, proper time / relaxation lifetime $\tau$, mechanical torque $\tau$, Ramanujan $\tau(n)$, and step-reversal involution $\tau(x,d) = (x+d, -d)$.
-- **Case-Seam, Typeface & Common `LingCode` Convergence ([Field 07 Atlas](../07_LINGCODE/00_COMMON_LINGCODE_ATLAS.md) · [LingCode Spec](../07_LINGCODE/01_LINGCODE_GRAMMAR_AND_READHEAD_SPECIFICATION.md))**: Post-seam `XOR = 0x60` (`Τ=0x24='$', s=2, c=0x26` $\leftrightarrow$ `τ=0x44='D', s=3, c=0x40`); `LingCode` strictly separates arithmetic divisor count $\tau(6)=4$ from kinetic lifetime $\tau = 1/k$.
+- **Case-Seam, Typeface & Common `LingCode` Convergence ([Field 07 Atlas](../07_LINGCODE/00_COMMON_LINGCODE_ATLAS.md) · [LingCode Spec](../07_LINGCODE/01_LINGCODE_GRAMMAR_AND_READHEAD_SPECIFICATION.md))**: Post-seam `XOR = 0x60` (`Τ=0x24='$', s=5, c=0x34` $\leftrightarrow$ `τ=0x44='D', s=4, c=0x4C`); `LingCode` strictly separates arithmetic divisor count $\tau(6)=4$ from kinetic lifetime $\tau = 1/k$.
 - **Cross-Field Pullback Placement**: Home macro-field: **[Field 03 · Arithmetic](00_ARITHMETIC_ATLAS.md)**; equation scene(s): `interaction_constitution:port_dual_transport` ([Field 08 · Physics](../08_PHYSICS/00_PHYSICS_ATLAS.md)); typed operation(s): `tau` ([Field 03 · Arithmetic](00_ARITHMETIC_ATLAS.md)).
 
 ## 4. Typed Greek Operation Witness & Null-Place Regime (`tau`)

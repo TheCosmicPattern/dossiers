@@ -46,7 +46,7 @@ $$\mathcal{E}_F \;=\; \mathrm{Sh}(\mathcal{C}_F, J_F), \qquad 0 \longrightarrow 
 ## 3. CLI Verification & Cross-Field Lookup
 
 ```bash
-# Verify all 8 Macro-Field bijections, Vieta Galois trace (=32), SI case-space squares, and LingCode 4-lane readhead:
+# Verify all 8 Macro-Field bijections, Vieta Galois trace (=32), SI case-space squares, and LingCode 6-lane (F,L,S,R,residual,prev) readhead:
 python3 -B -W error methodologies/functionality_fields_topos_data.py --self-test
 
 # Run the standalone UTF-8 Homograph, SI Case-Space & LingCode Readhead Demonstrator:

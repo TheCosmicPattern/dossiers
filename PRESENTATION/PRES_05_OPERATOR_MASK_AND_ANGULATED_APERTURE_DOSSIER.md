@@ -8,7 +8,7 @@
 
 ## 1. Overview, Intuition & Concrete Witness (`M[x]` Enclosing Aperture & `ker(M)`)
 
-- **Mathematical Insight (`PRES-05-OPERATOR-MASK-APERTURE`)**: Boundary-mask framing (Spatial Displacement `5`) maps `[8,4,4]` floor `0000` and 4-bit ceiling `1111` (which extends into a wider 5-bit boundary mask) across the angular aperture `Angle A x Angle B` and full-reptend orbit `142857 -> 9999999` so masks bound domains cleanly without metric assumptions (`ancilla_counterexample`).
+- **Mathematical Insight (`PRES-05-OPERATOR-MASK-APERTURE`)**: Boundary-mask framing (Spatial Displacement `5`) maps `[8,4,4]` floor `0000` and 4-bit ceiling `1111` (which extends into a wider 5-bit boundary mask) across the angular aperture `Angle A x Angle B` and full-reptend orbit `142857 -> 999999` so masks bound domains cleanly without metric assumptions (`ancilla_counterexample`).
 - **7-Bit Complement & Parity Geometry**: `0x50` ('P') $\oplus \mathtt{0x7F} = \mathtt{0x2F}$ ('/'; `80 + 47 = 127`, bit-weights `2 + 5 = 7`) — distinct from carrier exclusion ($E = 1$).
 - **Concrete Picture (`PRES-05-OPERATOR-MASK-APERTURE` on `ancilla counterexample`)**: Enclosing `x` inside bars `|x|`, floor brackets `floor(x)`, or partial trace `Tr_B(rho)` acts as a deliberate aperture mask: it extracts an invariant magnitude or marginal while folding sign, fractional part, or Bell entanglement into `ker(M)`.
 

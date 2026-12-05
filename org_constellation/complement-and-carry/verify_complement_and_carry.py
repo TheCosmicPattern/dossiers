@@ -224,11 +224,9 @@ def verify_all() -> Dict[str, object]:
             W_ext, M_ext, u_ext, v_ext, _ = run_class(r_bits + (1,))
             eta_f = u_ext // W
             xi_f = v_ext // 3
-            assert (v + M * eta_f) == ((u_ext >> m_len) & 1) * 0 + (v + M * eta_f)
-            # At cut j = m_len of r_bits + (1,), W_b = 2, M_b = 3, u_b = 1 (odd step), v_b = 2:
-            # v_a + M_a * eta == u_b + W_b * xi = 1 + 2 * xi => xi == ((-1)^m_len * (v + M*eta + 2)) ...
-            # Direct closed-form mod-3 front carry: 1 + 2*xi == v + M*eta (mod 3); since k_odd >= 1 => 3 | M,
-            # when k_odd >= 1, 1 + 2*xi == v (mod 3) => xi mod 3 == (2 * (v - 1)) % 3 == (1 - v) % 3!
+            assert (v + M * eta_f) == (1 + 2 * xi_f)
+            # At cut j = m_len of r_bits + (1,), W_b = 2, M_b = 3, u_b = 1, v_b = 2:
+            # 1 + 2*xi == v + M*eta; since k_odd >= 1 => 3 | M, 1 + 2*xi == v (mod 3) => xi mod 3 == (1 - v) % 3.
             if k_odd >= 1:
                 assert (1 + 2 * xi_f - v) % 3 == 0
                 assert (xi_f % 3) == ((1 - v) % 3)

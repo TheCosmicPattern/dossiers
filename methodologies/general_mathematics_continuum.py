@@ -451,7 +451,6 @@ def verify_cohomology_heaps_and_duhamel_zippers() -> Dict[str, Any]:
         for rho in range(m):
             c_mr = (d + rho) // m
             nxt = (rho + d) % m
-            M_mat[nxt][rho] = Fraction(1) - Fraction(0)  # placeholder
             M_mat[nxt][rho] = t_val * (z_val ** c_mr)
         I_minus = [
             [Fraction(1 if r == c else 0) - M_mat[r][c] for c in range(m)]
@@ -990,12 +989,7 @@ def verify_continuous_limits_and_systems_bridges() -> Dict[str, Any]:
     import math
     L = 200
     s_half = 0.5
-    ratio = 1.0
-    for j in range(L):
-        ratio *= (j + 1) / (s_half + j)
-    gamma_est = (ratio / L) * (L ** s_half)  # (L! / prod(s+j)) / L * L^s
-    # Note standard Euler product for Gamma(s) uses (L-1)! * (L-1)^s / prod_{j=0}^{L-1}(s+j)
-    # Let's compute exact Euler product:
+    # Standard Euler product for Gamma(s): (L-1)! * (L-1)^s / prod_{j=0}^{L-1}(s+j)
     euler_prod = ((L - 1) ** s_half) / s_half
     for j in range(1, L):
         euler_prod *= j / (s_half + j)

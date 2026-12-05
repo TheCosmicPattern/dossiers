@@ -89,7 +89,7 @@ SCIENTIFIC_CASE_AND_LINGCODE_PROFILES: Dict[str, Tuple[str, str, str]] = {
     "LAT-D": (
         "Electric displacement $\\mathbf{D}$, spatial rendering dimension $D = 3$ (chart-specific coordinate), diffusion tensor $D$, and differential operator $D$",
         "Discrete Hamming minimum distance $d = 3$ (basis-independent invariant), upright differential $\\mathrm{d}x$ (`ISO 80000-2`), divisor $d \\mid n$, and step offset $d$",
-        "`'D'=0x44 (s=3, c=0x40)` vs. `'d'=0x64 (s=5, c=0x74)`: `LingCode` strictly separates basis-independent minimum distance `d` from ambient chart dimension $D = \\Phi_6 - \\Phi_2$; in `G_U`, `0x44 = 'D'` is the 7-bit twin of Greek `τ` (`U+03C4`) and transport delta `0x34 ^ 0x70 = 0x44`.",
+        "`'D'=0x44 (s=4, c=0x4C)` vs. `'d'=0x64 (s=2, c=0x66)`: `LingCode` strictly separates basis-independent minimum distance `d` from ambient chart dimension $D = \\Phi_6 - \\Phi_2$; in `G_U`, `0x44 = 'D'` is the 7-bit twin of Greek `τ` (`U+03C4`) and transport delta `0x34 ^ 0x70 = 0x44`.",
     ),
     "LAT-E": (
         "Electric field $\\mathbf{E}$, irradiance $E(t)$ (`W m^-2`), total energy $E$, expectation $\\mathbb{E}$, and SI prefix exa $\\mathrm{E}$ (`10^{18}`)",
@@ -163,7 +163,7 @@ SCIENTIFIC_CASE_AND_LINGCODE_PROFILES: Dict[str, Tuple[str, str, str]] = {
     ),
     "LAT-S": (
         "Thermodynamic entropy $S = k_B \\ln \\Omega$, classical action $S = \\int L\\,\\mathrm{d}t$, Poynting vector $\\mathbf{S}$, upright siemens $\\mathrm{S}$, and `MathClass` Space tag `'S'` (`0x53`)",
-        "Canonical section $s : I \\hookrightarrow K$ ($q \\circ s = \\mathrm{id}$), upright SI base unit second $\\mathrm{s}$, Laplace frequency $s$, Krauss damping $s$, and tetrahedral slice index $s$",
+        "Canonical section $s : I \\hookrightarrow K$ ($q \\circ s = \\mathrm{id}$), upright SI base unit second $\\mathrm{s}$, Laplace frequency $s$, Kraus damping $s$, and tetrahedral slice index $s$",
         "`'S' ^ ',' = 0x7F` pairs summation/slice `S` with tuple comma `,`; in the reversible 6-lane byte reader, lane `S` tracks carry-accumulated sum `(S + b + (F & b)) mod 256`, separating space runs `0` vs. `4` where `(F, L)` has period 4.",
     ),
     "LAT-T": (
@@ -296,7 +296,7 @@ SCIENTIFIC_CASE_AND_LINGCODE_PROFILES: Dict[str, Tuple[str, str, str]] = {
     "GR-tau": (
         "Uppercase Tau `Τ` (`U+03A4`, `G_U = 0x24 = '$'`): mechanical tension/traction header and `StateField` `$`-view (`0x24`) twin",
         "Lowercase tau `τ` (`U+03C4`, `G_U = 0x44 = 'D'`): divisor count $\\tau(n) = \\sum_{d\\mid n} 1$, proper time / relaxation lifetime $\\tau$, mechanical torque $\\tau$, Ramanujan $\\tau(n)$, and step-reversal involution $\\tau(x,d) = (x+d, -d)$",
-        "Post-seam `XOR = 0x60` (`Τ=0x24='$', s=2, c=0x26` $\\leftrightarrow$ `τ=0x44='D', s=3, c=0x40`); `LingCode` strictly separates arithmetic divisor count $\\tau(6)=4$ from kinetic lifetime $\\tau = 1/k$.",
+        "Post-seam `XOR = 0x60` (`Τ=0x24='$', s=5, c=0x34` $\\leftrightarrow$ `τ=0x44='D', s=4, c=0x4C`); `LingCode` strictly separates arithmetic divisor count $\\tau(6)=4$ from kinetic lifetime $\\tau = 1/k$.",
     ),
     "GR-upsilon": (
         "Uppercase Upsilon `Υ` (`U+03A5`, `G_U = 0x25 = '%'`, plus `U+03D2 ϒ` hooked symbol): Latin `{U, V, W, Y}` historical divergence root, bottomonium $\\Upsilon$, and `StateField` `%`-view (`0x25`) twin",
@@ -397,7 +397,7 @@ FUNCTIONALITY_FIELDS_8: Tuple[Dict[str, Any], ...] = (
         "lawvere_tierney_modality": (
             r"$j_{\mathrm{rel}}$: separates realized common-source incidence $R \subseteq \prod_i I_i$ from "
             r"impossible Cartesian box pairs $N(R) = (\prod_i I_i) \setminus R$, maintains join-before-projection "
-            r"$\pi_{AC}(R_{AB} \bowtie R_{BC}) \subsetneq \pi_{AC}$, and tracks telescoping calibration & feedforward coboundaries."
+            r"$\pi_{AC}(R_{AB} \bowtie R_{BC}) \subsetneq \pi_A(R_{AB}) \times \pi_C(R_{BC})$, and tracks telescoping calibration & feedforward coboundaries."
         ),
         "hosted_scenes": (
             "interaction_constitution:admission_joint_parameters",
@@ -499,7 +499,7 @@ FUNCTIONALITY_FIELDS_8: Tuple[Dict[str, Any], ...] = (
         "peer_corpus_links": (
             "**Presentation Logic Suite**: [`PRES_15` (`WITH / AND`)](dossier://PRESENTATION/PRES_15_RELATION_AND_COINCIDENCE_WITH_AND_DOSSIER.md), [`PRES_16` (`Not / Unresolved`)](dossier://PRESENTATION/PRES_16_EXCLUSION_AND_ALIASING_NOT_NT_DOSSIER.md), [`PRES_17` (`WHETHER / OR`)](dossier://PRESENTATION/PRES_17_ALTERNATIVE_AND_CLOSURE_WHETHER_OR_DOSSIER.md), [`PRES_19` (`Mutual Blocking to Zero`)](dossier://PRESENTATION/PRES_19_FIEFDOM_AS_FRAME_PRESENTATIONS_AND_R_MUTUAL_BLOCKING_TO_ZERO_DOSSIER.md)",
             "**Symbolic Operators**: [`()` (`OP-PAREN`)](dossier://OPERATORS/OP_01_PAREN_ENCLOSURE_DOSSIER.md), [`&` (`OP-AMPERSAND`)](dossier://OPERATORS/OP_06_AMPERSAND_BIT_AND_OVERLAP_DOSSIER.md), [`^` (`OP-CARET`)](dossier://OPERATORS/OP_07_CARET_BIT_XOR_SURFACE_DOSSIER.md), [`|` (`OP-PIPE`)](dossier://OPERATORS/OP_16_PIPE_OR_DIVIDES_CONDITION_DOSSIER.md), [`!` (`OP-BANG`)](dossier://OPERATORS/OP_09_BANG_NOT_COMPLEMENT_DOSSIER.md), [`?` (`OP-QUESTION`)](dossier://OPERATORS/OP_10_QUESTION_INTERROGATIVE_PROBE_DOSSIER.md), [`<` (`OP-LT`)](dossier://OPERATORS/OP_14_LT_ORDER_BRA_DOSSIER.md), [`>` (`OP-GT`)](dossier://OPERATORS/OP_15_GT_ORDER_KET_DOSSIER.md)",
-            "**Concept Dossiers**: [`IMPLICATION_4096_AND_COMPLETION`](dossier://CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md) (`2^{12}=4096` FCA & `18`-rule Duquenne-Guigues basis), [`DTT_TOPOS_AUGMENTATION`](dossier://CONCEPTS/DTT_TOPOS_AUGMENTATION_AND_OPERATOR_DISSOLUTION_DOSSIER.md)",
+            "**Concept Dossiers**: [`IMPLICATION_4096_AND_COMPLETION`](dossier://CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md) (`2^{12}=4096` FCA & `16`-rule Duquenne-Guigues basis), [`DTT_TOPOS_AUGMENTATION`](dossier://CONCEPTS/DTT_TOPOS_AUGMENTATION_AND_OPERATOR_DISSOLUTION_DOSSIER.md)",
         ),
         "role_files": (
             ("LAT-B", "LAT_B_DOSSIER.md", "LAT-B (b/B)"),
@@ -523,7 +523,7 @@ FUNCTIONALITY_FIELDS_8: Tuple[Dict[str, Any], ...] = (
             ),
             (
                 "`GR-gamma` (`γ/Γ` `Gamma_overlap` $2\\,\\mathrm{wt}(x\\mathbin{\\&}y)$) $\\leftrightarrow$ `GR-iota` (`ι/Ι` `Iota_incidence` $x\\mathbin{\\&}y$ vs. $\\mathrm{wt}(x\\cup y)$)",
-                "Weight-and-overlap identity (`v14`, `|K|=256`) + `LAT-B` Boolean carrier",
+                "Weight-and-overlap identity (`|K|=256`) + `LAT-B` Boolean carrier",
                 "$\\mathrm{wt}(x) + \\mathrm{wt}(y) - \\mathrm{wt}(x \\oplus y) = 2\\,\\mathrm{wt}(x \\mathbin{\\&} y)$ retains the exact bitwise carry overlap dropped by pure XOR.",
             ),
         ),
@@ -599,12 +599,12 @@ FUNCTIONALITY_FIELDS_8: Tuple[Dict[str, Any], ...] = (
         "juxtaposed_dualities": (
             (
                 "`LAT-Q` (`q/Q` floor quotient $\\lfloor br/m \\rfloor$) $\\leftrightarrow$ `GR-rho` (`ρ/Ρ` `rho` residue $(br)\\bmod m$)",
-                "`OneObjectWindow` `(m, b)` + `rho` (`|K|=105`)",
+                "`OneObjectWindow` `(m, b)` + `rho` (`|K|=112`)",
                 "Jointly $(\\lfloor br/m\\rfloor, (br)\\bmod m)$ reconstruct $br = m\\lfloor br/m\\rfloor + ((br)\\bmod m)$ without primitive `mod`, while absorber $r=0$ pools all $21$ pairs $(b,m)$.",
             ),
             (
                 "`GR-zeta` (`ζ/Ζ` divisor cumulation $\\zeta$) $\\leftrightarrow$ `GR-mu` (`μ/Μ` Möbius exactification $\\mu$)",
-                "`zeta` (`|K|=24`) $\\leftrightarrow$ `mu` (`|K|=24`)",
+                "`zeta` (`|K|=16`) $\\leftrightarrow$ `mu` (`|K|=16`)",
                 "$C(n) = \\sum_{d\\mid n} E(d) \\iff E(n) = \\sum_{d\\mid n} \\mu(n/d) C(d)$: $\\mu \\in \\{-1,0,+1\\}$ annihilates square-divisible quotients and closes equal-totient fibers $\\varphi \\in \\{4\\}$ to singletons.",
             ),
             (
@@ -685,7 +685,7 @@ FUNCTIONALITY_FIELDS_8: Tuple[Dict[str, Any], ...] = (
             ),
             (
                 "`LAT-F` (`f/F` hex ceiling `15` & $\\mathbb{F}_q$) $\\leftrightarrow$ `LAT-G` (`g/G` generator matrix $G$ & 16th-slot `'G'`)",
-                "`123456789ABCDEF{0|G}` + Spatial Hex `v16`",
+                "`123456789ABCDEF{0|G}` + Spatial Hex",
                 "`'A'..'F'` carry defined hex values `10..15` (generated as negative mod-16 flows between `142857` digits), whereas `'G'` vs. `'0'` at index `15` separates ordinal seat from numeral value.",
             ),
             (
@@ -1006,12 +1006,12 @@ FUNCTIONALITY_FIELDS_8: Tuple[Dict[str, Any], ...] = (
         "juxtaposed_dualities": (
             (
                 "**`8a` Port-Hamiltonian**: `LAT-C` ($Cv^2/2$) + `LAT-L` ($Li^2/2$) + `LAT-M` $\\leftrightarrow$ `GR-zeta` (damping) + `GR-eta` / `GR-sigma` (`-p^2`)",
-                "`rlc_mechanical_return` (`|K|=144`), `port_dual_transport` (`|K|=75`), `passive_storage_balance` (`|K|=25`), `power_preserving_interconnection` (`|K|=27`), `energy_coercive_bound` (`|K|=36`)",
+                "`rlc_mechanical_return` (`|K|=144`), `port_dual_transport` (`|K|=75`), `passive_storage_balance` (`|K|=25`), `power_preserving_interconnection` (`|K|=50`), `energy_coercive_bound` (`|K|=36`)",
                 "Instantaneous stored energy $E = \\frac{1}{2}(Cv^2 + Li^2)$ hides current sign $\\pm i$ and $(r,u)$ dissipation until trajectory derivatives $(i/C, (u-v-ri)/L, ui-ri^2, i)$ close the port.",
             ),
             (
                 "**`8b` Gauge, Maxwell & Coenergy**: `LAT-Z` ($\\oint E\\cdot\\mathrm{d}l = 0$) + `LAT-X` ($E\\times B$) + `LAT-G` $\\leftrightarrow$ `GR-phi` ($\\Phi$) + `GR-lambda` ($\\lambda(i)$)",
-                "`holonomy_not_emission` (`|K|=4`), `maxwell_flux_bound` (`|K|=81`), `cycle_flux_return` (`|K|=16`), `nonlinear_energy_coenergy` (`|K|=8`), `sensor_law_not_storage_law` (`|K|=8`)",
+                "`holonomy_not_emission` (`|K|=4`), `maxwell_flux_bound` (`|K|=81`), `cycle_flux_return` (`|K|=27`), `nonlinear_energy_coenergy` (`|K|=9`), `sensor_law_not_storage_law` (`|K|=20`)",
                 "Zero loop circulation $\\oint E\\cdot\\mathrm{d}l = 0$ does not imply zero Poynting emission $E\\times B$ ($(\\lvert E\\rvert^2 + \\lvert B\\rvert^2)^2 - 4(E\\times B)^2 \\ge 0$), and nonlinear $W(i) \\ne W^*(i)$ satisfies $W + W^* = i\\,\\lambda(i)$.",
             ),
             (
@@ -1021,12 +1021,12 @@ FUNCTIONALITY_FIELDS_8: Tuple[Dict[str, Any], ...] = (
             ),
             (
                 "**`8d` Quantum & QEC**: `LAT-E` + `LAT-L` + `LAT-S` (Kraus $K_0^*K_0+K_1^*K_1=I_2$) $\\leftrightarrow$ `GR-omega` ($\\omega$) + `GR-theta` + `GR-psi` + `GR-rho`",
-                "`quantum_context_return` (`|K|=7`), `quantum_channel_admission` (`|K|=21`), `quantum_gram_bound` (`|K|=8`)",
+                "`quantum_context_return` (`|K|=7`), `quantum_channel_admission` (`|K|=21`), `quantum_gram_bound` (`|K|=36`)",
                 "Projective $z$-measurement collapses the $5$-state equatorial Bloch fiber $(x/2,-y/2)$, and damping $s=0$ maps all $7$ states to $(0,0,1)$ (`|H|=9`) unless pre-channel state or Kraus jump $K_1$ is retained.",
             ),
             (
                 "**`8e` 7-Axis SI Constant Lattice**: `LAT-C` ($c$) + `LAT-E` ($e$) $\\leftrightarrow$ `GR-alpha` ($\\alpha$) + `GR-epsilon` ($\\varepsilon_0$) + `GR-mu` ($\\mu_0$) + `LAT-K` ($k_B$)",
-                "`dependent_constants` (`|K|=16`), `cosmological_units` (`|K|=16`), `atomic_dependencies` (`|K|=16`)",
+                "`dependent_constants` (`|K|=16`), `cosmological_units` (`|K|=48`), `atomic_dependencies` (`|K|=24`)",
                 "In $\\mu_0\\varepsilon_0 = 1/c^2$, coupling $2\\alpha h/e^2$ cancels identically (`|H(p)|=8`), and unimodular $\\hbar$-elimination ($\\det U = +1$ over $\\mathbb{Z}$) yields $15\\sigma_{\\mathrm{SB}} e^4 m_e c = 16\\pi^5 k_B^4 \\varepsilon_0^2 R_\\infty$.",
             ),
         ),

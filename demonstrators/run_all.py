@@ -12,7 +12,7 @@ Evaluation Order (Subprocess Isolation & Flag Forwarding Precedence):
   - `discover_demonstrators()` enumerates and lexicographically orders all standalone `*.py`
     modules FIRST, then spawns each script in an isolated child process inheriting `-B` (zero
     `.pyc` write pollution) and every active `-W` warning filter (`sys.warnoptions`) BEFORE
-    -collecting exit codes and stdout line counts. Importing all 19 scripts in a single shared
+    collecting exit codes and stdout line counts. Importing all 19 scripts in a single shared
     interpreter process would share module state and mask `-W error` compile-time escape warnings.
 
 Minimal Interface (Zero Intra-Repo Coupling):

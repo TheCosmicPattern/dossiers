@@ -1288,7 +1288,7 @@ def _load_workspace_modules() -> dict[str, Any]:
 
 def build_complete_implicative_atlas() -> dict[str, Any]:
     """Build the complete, machine-queryable Implicative Dossier Atlas across all 139 dossiers,
-    33 checked equation scenes, 21 Greek operations, 16 `[8,4,4]` seats, 55 jargon loci,
+    33 checked equation scenes, 21 Greek operations, 16 `[8,4,4]` seats, 81 jargon loci,
     closed-form integer invariants, and the 9 `Q/` companion formulations.
     """
     mods = _load_workspace_modules()

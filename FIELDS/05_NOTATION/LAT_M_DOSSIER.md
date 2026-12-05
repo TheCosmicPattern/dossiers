@@ -10,7 +10,7 @@
 - **Space Bridged:** Between stored energy `(0.5*(C*v^2 + L*i^2), v)` and signed dynamical rates `(i/C, (u - v - r*i)/L, i)`, and across SI prefix/space boundaries (`ms`, `Ms`, `m s`, `M s`).
 - **Concrete Picture (`Sign-Blind Energy` & `SI Prefix Collision`):**
   1. Knowing total RLC energy and capacitor voltage `v` isolates kinetic/inductive storage `0.5*L*i^2`, but leaves `i` vs. `-i` and `(r, u)` completely unresolved (`U = 15` aliases at anchor) until the signed rate `di/dt = (u - v - r*i)/L` breaks the symmetry (`|H(Omega)| = 1` for `i != 0`).
-  2. In SI metrology, `ms` (`10^-3 s`), `Ms` (`10^6 s`), and `m s` (meter-second) are distinct physical quantities, yet `Ms` and `m s` share the same unordered byte checksum (`0x4D ^ 0x73 == 0x6D ^ 0x20 ^ 0x73`? No: `'M'^'s' = 0x3E` and `'m'^' '^'s' = 0x3E`), while `M s` is syntactically invalid.
+  2. In SI metrology, `ms` (`10^-3 s`), `Ms` (`10^6 s`), and `m s` (meter-second) are distinct physical quantities, yet `Ms` and `m s` share the same unordered byte checksum (`'M' ^ 's' = 0x3E = 'm' ^ ' ' ^ 's'`), while `M s` is syntactically invalid.
 - **Reason:** Quadratic energy $i^2$ kills the sign $i \mapsto -i$ and omits $(r, u)$ dissipation, while unordered XOR collapses spacing/case swaps (`Ms` vs. `m s`).
 - **Failing Twin:** Inferring `i = +1` from `0.5*L*i^2 = 1/2` conflates `i = +1` with `i = -1`; folding case/spaces in SI units conflates `ms` (`10^-3 s`) with `Ms` (`10^6 s`).
 - **7-Bit Complement & Parity Geometry:** `0x6D` (`'m'`) $\oplus \mathtt{0x7F} = \mathtt{0x12}$ (`DC2`; `109 + 18 = 127`, bit-weights `5 + 2 = 7`) — fixed-width bitwise duality, distinct from carrier exclusion ($E = 128$).

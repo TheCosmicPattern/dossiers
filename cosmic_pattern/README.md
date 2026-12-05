@@ -9,8 +9,10 @@ Typed, zero-dependency Python `3.9+` library facade re-exporting the core mathem
 ## Installation & Doctest Verification
 
 ```bash
-# Editable install (zero external dependencies):
-python3 -m pip install --no-build-isolation --no-deps -e .
+# Install (zero external dependencies):
+python3 -m pip install .
+# Editable install (pip >= 21.3):
+# python3 -m pip install -e .
 
 # Run inline doctests:
 python3 -B -W error -m doctest cosmic_pattern/__init__.py
