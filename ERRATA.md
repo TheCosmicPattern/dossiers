@@ -28,7 +28,7 @@ Worked derivations, each small enough to check by hand, each shipping with a pro
 
 Some entries name the author's own working records — a liability ledger, a footing ledger, and the small programs that generate these pages from them. **Those are not published.** They are named so that each entry stays traceable on the author's side, and nothing here depends on your being able to open them: every claim made about *this* repository can be checked against *this* repository, with the commands in its `README.md`.
 
-On 2026-12-06 this repository has **10 open**, **33 fixed** and **1 withdrawn** entries.
+On 2026-12-06 this repository has **8 open**, **35 fixed** and **1 withdrawn** entries.
 
 A **withdrawn** entry is one the author filed and then took back, because the defect it alleged was not a defect. They are kept, with their grounds, for the same reason the fixed ones are: a reader deciding whether to trust this record is owed the times it was wrong *about itself*, not only the times the mathematics was wrong.
 
@@ -36,19 +36,7 @@ A further **7** entries concern material that is **held back and does not ship**
 
 ---
 
-## Still open (10)
-
-### `L13` — two copies of one thing had drifted apart
-
-*Severity: medium. Standing: open.*
-
-**Where.** the dossiers source tree versus its published export
-
-**What is wrong.** Two trees for one repository have diverged: shipping_pack has 22 entries in the source and 20 in the clone; README.md, CITATION.cff and .gitignore differ; the source carries CROSS_CORPUS_FINDINGS, CLOSURE_STANDALONE_FIXES, Dossier_Subset.zip and AGENTS.md that the clone does not. Which is authoritative is not recorded, and today's fixes landed in the source only.
-
-**How it is known.** ls -la of both 2026-11-29; the clone's single commit 9811465
-
-**The fix.** Declare the dossiers source tree the single source of truth; make the clone a scripted export with an explicit exclude list (AGENTS.md, .director, .claude, *.zip); record the export rule in ARCHITECTURE_AND_BIDIRECTIONAL_SYNC.md. Until then the clone is stale by every dossiers fix in this ledger.
+## Still open (8)
 
 ### `L44` — a stated result did not reproduce
 
@@ -73,18 +61,6 @@ A further **7** entries concern material that is **held back and does not ship**
 **What was done.** STILL THE AUTHOR'S CALL: either put the original reduction on this disk, or decide to re-type Layer 11's Ulysses figures onto this rebuild with tolerances derived from the reproduction's actual agreement -- legitimate and arguably better, since those tolerances would come from an independent rebuild rather than from the number being tested, but it changes what the document claims.
 
 **Where it stands now.** STILL NOT ATTEMPTED: the 11-station PSP-to-Voyager-2 ladder, which spans three missions with different instruments, cadences and coordinate conventions and needs the Parker-spiral prediction reconstructed per station.
-
-### `L51` — a front page pointed at material held back
-
-*Severity: blocker — nothing should be published while it stands. Standing: waiting on the author's decision.*
-
-**Where.** the published dossiers export: .git/config origin, plus shipping_pack/THE_COSMIC_PATTERN_PHYSICS_RESIDUAL_DISCOVERY.md, C1_Cosmic_Pattern_Physics_Residual_Discovery.tex, C1_Cosmic_Pattern_Physics_Residual_Discovery.pdf, cosmic_pattern_mass_step_and_residual_scene.py
-
-**What is wrong.** FOUND BY LOOKING AT THE REMOTES WHILE REPORTING FINAL STATE, after the author asked that the work be checked honestly by reading rather than trusted. The dossiers export clone has origin ALREADY POINTED at https://github.com/TheCosmicPattern/dossiers.git -- pre-wired, not by this session -- while still TRACKING all four HELD Tier-IV artifacts. One 'git push -u origin main' after authentication would therefore publish exactly what the tier firewall exists to withhold: the physics-residual document carrying L04 (the false algebraic equivalence), L05 (seven of nine table rows not reproducing from their own formulas), L06 (a 39-sigma miss presented as a match) and L24 (a tolerance fitted to its own result), the verifier behind them, AND C1_..._Discovery.pdf -- a COMPILED REFEREE-READY PDF, which L25 states must not be rebuilt and must not ship, and which is the single most dangerous stale artifact class because a PDF is the thing that actually gets sent. Unit X1-PHYSICS-OBSERVABLES is typed footing HELD, status HELD, blocked by four liabilities and by the absent held-out effectivity test that WORKING_PRACTICE.md requires by name for any physical attribution. THE EXISTING GATE DOES NOT CATCH THIS: release_lint.py's firewall check reports 'no downward reference from a tier-1 front door' and PASSES, because it checks that no front page REFERENCES held material -- not that the held material is ABSENT from a tree that can be pushed. Reference and presence are different properties, and only one of them was ever checked.
-
-**How it is known.** git remote -v in the clone 2026-11-29 = origin https://github.com/TheCosmicPattern/dossiers.git (fetch and push). git ls-files over the same tree returns all four held paths out of 319 tracked files. The public API reports TheCosmicPattern/dossiers as Not Found, so the repository does not exist yet or is private -- which means the push would CREATE the public repository with the held material in its first commit, and in its history permanently. release_lint.py run the same day: firewall[dossiers] PASS.
-
-**The fix.** GUARDED, NOT YET CLOSED, and the close is the author's. (a) A .git/hooks/pre-push in the clone refuses every push while any held artifact is tracked, names all four files, prints the exact two commands that fix it, and stops firing by itself once they are gone -- negative-tested against a real bare remote, which it refused. The author's origin is left exactly as configured rather than removed, because the remote is their decision and the hazard is the payload, not the pointer. (b) The same check is added to bin/sync_launch_status.py --check, so the guard survives the hook being deleted or bypassed with --no-verify; that gate is now RED for a true reason and names the one command that clears it. (c) THE CLOSE IS L13: run bin/export_dossiers.py --apply, which makes the clone a derived tree with a reviewed exclude list carrying a reason per pattern. It is left to the author because it DELETES FILES in a repository that has its own history, and its dry run reported add 2, update 3, remove 3, unchanged 310, held 10. Until it is run, dossiers is the one repository of the five that must not be pushed. Noted for the record: this is the second time a pre-existing configuration turned out to be armed -- the first was set_author.py's target list, which never reached the LICENSE copyright line (L48) -- and in both cases a gate that checked the right property would have found it, while the gate that existed checked a neighbouring one.
 
 ### `L66` — archive
 
@@ -176,7 +152,7 @@ A further **7** entries concern material that is **held back and does not ship**
 
 ---
 
-## Fixed, kept on the record (33)
+## Fixed, kept on the record (35)
 
 Recorded rather than quietly corrected, so that you can see what was wrong and judge the correction for yourself. The author's full entry for each is longer than the summary here.
 
@@ -185,6 +161,7 @@ Recorded rather than quietly corrected, so that you can see what was wrong and j
 | `L03` | who the author is, stated inconsistently | BLOCKER | One body of work carried three different author strings across its five repositories -- two variants of the author's name and one earlier form -- spread over the citation metadata, the paper front matter and the git configuration. The consequences are… |
 | `L08` | a count that had drifted from its source | MEDIUM | Claimed AXIOMS has 163 OBJECT_TYPES and 196 TERMINOLOGY_TRANSITIONS (TR01..TR196). Actual: 165 and 200. A cross-corpus synthesis citing wrong counts for its sibling undermines every other count in it. |
 | `L09` | a reader could not find the right file | MEDIUM | Filename did not match content: the file is titled "Self-Contained Mathematical Proofs & Drop-In Verification Witnesses" and holds six derivations. DOSSIERS_SHIPPING_PACK.md advertised it as the outreach playbook, so a reader following that pointer landed… |
+| `L13` | two copies of one thing had drifted apart | MEDIUM | Two trees for one repository have diverged: shipping_pack has 22 entries in the source and 20 in the clone; README.md, CITATION.cff and .gitignore differ; the source carries CROSS_CORPUS_FINDINGS, CLOSURE_STANDALONE_FIXES, Dossier_Subset.zip and AGENTS.md… |
 | `L17` | a front page pointed at material held back | HIGH | The Tier-I front page, in its first screenful, linked THE_COSMIC_PATTERN_PHYSICS_RESIDUAL_DISCOVERY.md -- Tier-IV content holding L04, L05 and L06. |
 | `L22` | something a venue requires was missing | MEDIUM | The JOSS submission needs an ORCID per author. The author name is now resolved (L03); the ORCID is the single remaining item JOSS requires before the dossiers submission can go. |
 | `L25` | a built file left behind by a correction | HIGH | Found after the first audit pass, not in it. Four compiled referee-ready PDFs were built against footings now corrected or retired: C1_Cosmic_Pattern_Physics_Residual_Discovery (carries the L04 algebra error and the L05/L06 table),… |
@@ -200,6 +177,7 @@ Recorded rather than quietly corrected, so that you can see what was wrong and j
 | `L41` | a claim stronger than the evidence | HIGH | Found after the first audit pass, not in it: found by reading the document whole for the L27 pass, not by any gate. Six statements in a Tier-II document slated to ship asserted a mechanism where a measurement was in hand. Two are the C11 failure mode exactly: a 33.33%… |
 | `L42` | a term that is not the field's term | LOW | The document said 'Interstitial Medium' twice. Interstitial medium is not a term in astrophysics. The data is FIRAS LOWF across 6,067 sky pixels and 43 frequency bins from 68.02 to 639.40 GHz, which is interstellar emission. A CMB or foreground referee… |
 | `L43` | the documented install or run command did not work | MEDIUM | The document published a verification engine and a PASS: 11/11 receipt without stating anywhere what is needed to run it. The engine imports numpy and scipy and reads a read-only source corpus at NORMS_ROOT, none of which the document mentioned -- while… |
+| `L51` | a front page pointed at material held back | BLOCKER | FOUND BY LOOKING AT THE REMOTES WHILE REPORTING FINAL STATE, after the author asked that the work be checked honestly by reading rather than trusted. The dossiers export clone has origin ALREADY POINTED at https://github.com/TheCosmicPattern/dossiers.git… |
 | `L53` | documents that correct each other, read in the wrong order | BLOCKER | I read a stack of superseding documents in FORWARD order and took the oldest layer as authoritative, then built three liabilities (L11, L18, L52), a vocabulary gate and roughly thirty declared retype pairs on top of it -- retyping the author's live… |
 | `L55` | two measurements that agree, with no test yet run on whether that agreement is a relation | MEDIUM | Two cross-layer numerical agreements SHIP with their relation status genuinely untested. (1) a 33.33% (1/3) meridional \|B_N\|/\|B\| share in Layer 11 equals the 0.3334 = 1/3 transverse spin-axis projection on the Mercury <-> Umbriel bridge in Layer 10.… |
 | `L59` | gate_gap | MEDIUM | No check asked whether a tracked file is well-formed, or how large a push is. Seven checks covered hygiene, vocabulary, counts, privacy, links and each repository's own mathematics; a data file with a trailing comma, a script that does not compile or a… |
