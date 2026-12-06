@@ -234,6 +234,6 @@ This repository is the **applied handbook, standalone demonstrator suite, and sy
 
 Released under the [Apache License, Version 2.0](LICENSE) with Section 3 patent grant and [`NOTICE`](NOTICE) prior-art disclosure. See [`CITATION.cff`](CITATION.cff), [`CONTRIBUTING.md`](CONTRIBUTING.md), and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
-## Open-Source & Iterative
+## Ongoing & Open
 
-*"The universe is open source now."* This repository is maintained like living open-source software — iterated continuously in the open as new tests, proofs, and refinements turn up, rather than waiting for a final static paper. You are welcome to use, fork, or build on anything here; if you do, linking back and feeding findings, counterexamples, or improvements back in helps make the shared work better for everyone (see [`OUTSIDE_REPORTS.md`](OUTSIDE_REPORTS.md)).
+*"The universe is open source now."* Every demonstrator, benchmark, and symbol dossier here is kept executable so it can be poked at, falsified, and improved in the open. If you extend a benchmark, spot a missing edge case, or sharpen a proof, please link back and feed your results in (see [`OUTSIDE_REPORTS.md`](OUTSIDE_REPORTS.md)).
