@@ -21,11 +21,11 @@ jobs:
         os: [ubuntu-latest, macos-latest]
         python-version: ["3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install package in editable mode & verify CLI entry points + doctests
+      - name: Install the package & verify CLI entry points + doctests
         run: |
           python3 -m pip install .
           # The install must actually install. Run the import from a
@@ -62,7 +62,7 @@ jobs:
     container:
       image: python:3.9
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Verify Python 3.9 compatibility (install, 19 demonstrators, tests)
         run: |
           python3 -m pip install .
