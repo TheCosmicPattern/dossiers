@@ -4,7 +4,7 @@
 > **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [Concept Index](README.md) \| [Dual-Coordinate 7-Bit Atlas](DUAL_COORDINATE_7BIT_AND_SCRIPT_ATLAS.md) →
 <!-- COSMIC-NAV-TOP -->
 
-> **Why This Hub Exists**: Across `dossiers/`, the four halves of one exact algebraic mechanism—quotient (`Q/`), remainder (`MOD/`), carrier relation (`R/`), and kernel residual (`RESIDUAL/`)—plus operators `/`, `%`, and `.` live in separate folders. Here they appear together as **one single split exact sequence**.
+> **Why This Hub Exists**: Across `dossiers/`, the four faces of one exact arithmetic cut—quotient (`Q/`), remainder (`MOD/`), uncollapsed local relation (`R/`), and kernel residual (`RESIDUAL/`)—plus operators `/`, `%`, and `.` live in separate folders. Here they meet as **one single split exact sequence**: the same lossless accounting (`estimate + offset + remainder == whole` in `exact-residuals`, formalized in `relational-distinction`) where dividing `10` by `7` keeps both the quotient `1` and the cycling remainder `3, 2, 6, 4, 5, 1` alive at once.
 
 ## 1. The Single Split-Exact Law
 
@@ -25,7 +25,7 @@ $$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{
 | **`MOD` (`%`)** | Kernel / remainder $r(x) = (b x) \bmod m$ | Cyclic phase inside $\{0..m-1\}$ | Winding multiple $m \cdot q$ | [`MOD/MOD_DOSSIER.md`](../MOD/MOD_DOSSIER.md) · [`OP-PERCENT`](../OPERATORS/OP_08_PERCENT_MOD_RESIDUE_DOSSIER.md) |
 | **`.` (`OP-DOT`)** | 0D radix seam (`'.' ^ 'Q' = 0x7F`) | Boundary between `Q` and fractional `MOD` | Tail remainder $r_k / m \cdot 10^{-k}$ | [`OP-DOT`](../OPERATORS/OP_18_DOT_RADIX_POINT_AND_INNER_PRODUCT_DOSSIER.md) |
 | **`/` (`OP-SLASH`)** | Exact ratio & normalized completion | Uncollapsed rational $b x / m$ | Undefined $m = 0$ singularity | [`OP-SLASH`](../OPERATORS/OP_05_SLASH_DIV_QUOTIENT_DOSSIER.md) |
-| **`R`** | Uncollapsed carrier / relational substrate | Full joint relation $R \subseteq K \times I$ | Section choice $s$ | [`R/R_DOSSIER.md`](../R/R_DOSSIER.md) |
+| **`R`** | Uncollapsed local relation / scene substrate | Full joint relation $R \subseteq K \times I$ | Section choice $s$ | [`R/R_DOSSIER.md`](../R/R_DOSSIER.md) |
 | **`RESIDUAL`** | Retained fiber $x - s(q(x)) \in \ker(q; s)$ | Addition cocycle $\kappa$ & section defect | Coarse projection $q(x)$ | [`RESIDUAL/RESIDUAL_DOSSIER.md`](../RESIDUAL/RESIDUAL_DOSSIER.md) |
 
 ## 3. Worked Arithmetic Witness (`(m, b) = (7, 10)`)
