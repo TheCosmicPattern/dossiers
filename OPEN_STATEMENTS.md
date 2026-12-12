@@ -34,14 +34,14 @@ A footing is often a phrase built around one of those words rather than the bare
 
 ## The pieces in this repository (6)
 
-| piece | tier | footing | status | its check, and what it reports |
-| :--- | :--- | :--- | :--- | :--- |
-| `C1-COSMIC-JOSS` | I | **measured** | `READY` | `make verify` |
-| `F2-BIT-BY-BIT` | I | **unconditional** | `READY` | `notebooks --check` |
-| `F3-HOMOGRAPH-SI` | I | **unconditional** | `READY` | `make demonstrators` |
-| `B1-NORDIC-BBP` | I | **unconditional** | `READY` | `test_nordic_rectangular_bbp_shrink.m` |
-| `B3-SYMPY-CONFLUENT` | I | **unconditional** | `READY` | `make demonstrators` |
-| `N1-NORMS-CLOSURE` | II | **measured** | `LAYER_1_READY` | `python3 norms_whole_exchange_closure.py -- PARTIAL: 10/11, Layer 11 partial (2 reduced tables absent, L44)` |
+| piece | what it is & where to open it | tier | footing | status | its check, and what it reports |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `C1-COSMIC-JOSS` | JOSS manuscript & 10-domain synthetic benchmark suite ([`paper/paper.md`](paper/paper.md), [`benchmarks/README.md`](benchmarks/README.md)) | I | **measured** | `READY` | `make verify` |
+| `F2-BIT-BY-BIT` | Worked bit-level guide & interactive notebooks ([`BIT_BY_BIT_GUIDE.md`](BIT_BY_BIT_GUIDE.md), [`notebooks/`](notebooks/)) | I | **unconditional** | `READY` | `notebooks --check` |
+| `F3-HOMOGRAPH-SI` | Unicode math homograph & SI unit-case sanitizer ([`demonstrators/unicode_math_homograph_sanitizer.py`](demonstrators/unicode_math_homograph_sanitizer.py)) | I | **unconditional** | `READY` | `make demonstrators` |
+| `B1-NORDIC-BBP` | Exact rectangular Marchenko–Pastur / BBP shrinker ([`shipping_pack/nordic_rectangular_bbp_shrink.m`](shipping_pack/nordic_rectangular_bbp_shrink.m)) | I | **unconditional** | `READY` | `test_nordic_rectangular_bbp_shrink.m` |
+| `B3-SYMPY-CONFLUENT` | Confluent Cauchy–Jacobi pole recovery at coalescing nodes ([`demonstrators/coalescing_nodes_divided_differences.py`](demonstrators/coalescing_nodes_divided_differences.py)) | I | **unconditional** | `READY` | `make demonstrators` |
+| `N1-NORMS-CLOSURE` | Whole-exchange norms closure check (partial: 2 reduced tables absent) | II | **measured** | `LAYER_1_READY` | `python3 norms_whole_exchange_closure.py -- PARTIAL: 10/11, Layer 11 partial (2 reduced tables absent, L44)` |
 
 The names in the first column are the author's filing labels; they carry no meaning beyond letting two documents refer to the same piece. The last column names the check and, where it was recorded, what a passing run prints: a figure such as `12/12` means *run that file and expect it to report that many of that many*, and a check whose run prints more than one such line lists each. `README.md` gives the exact command line, the interpreter it needs, and how long it takes.
 
