@@ -19,7 +19,7 @@
 ## 1. Core Mathematical Architecture: Quotients, Semigroup Gaps & Transition Residuals
 
 ### 1.1 Split-Exact Decomposition of Any Projection
-On any declared carrier $K$ with forward projection $q : K \twoheadrightarrow I$ and right-inverse section $s : I \hookrightarrow K$ ($q \circ s = \mathrm{id}_I$):
+On any implicit local domain $K$ with forward projection $q : K \twoheadrightarrow I$ and right-inverse section $s : I \hookrightarrow K$ ($q \circ s = \mathrm{id}_I$):
 
 $$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \underset{s}{\stackrel{q}{\rightleftarrows}} I \longrightarrow 0, \qquad x \;=\; s(q(x)) \;+\; \bigl(x - s(q(x))\bigr), \qquad v(x; s) := x - s(q(x)) \in \ker(q; s).$$
 
@@ -37,7 +37,7 @@ For observables $\Omega = \{O(j; -) : K \to I(j)\}_{j \in \Omega}$ and any subse
 ## 2. Negative, Zero & Domain-Boundary Distinctions
 
 At anchor $x \in K$ and reading subset $J \subseteq \Omega$ with $H(x; J) = \{x' \in K : O(J; x') = O(J; x)\}$ and $M(x) := \lvert K\rvert - \lvert H(x; \Omega)\rvert$:
-1. **Carrier Complement (`Excluded`)**: $E(x; J) := \lvert K \setminus H(x; J)\rvert$ (depends on $K$).
+1. **Scene Complement (`Excluded`)**: $E(x; J) := \lvert K \setminus H(x; J)\rvert$ (depends on $K$).
 2. **Unresolved Aliases (`Look-Alikes`)**: $U(x; J) := \lvert H(x; J) \setminus H(x; \Omega)\rvert$, satisfying $U(x; J) + E(x; J) = M(x)$.
 3. **Forbidden Joint Marginal Pairs**: $N(J) := (\prod_{j \in J} O(j; K)) \setminus O(J; K)$.
 4. **Balanced Zero (`Null Balance`)**: $C \cdot y = 0$ on a realized state $y \in K$.

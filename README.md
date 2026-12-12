@@ -204,20 +204,18 @@ For an $L$-step affine parity run taking $u + Wq$ to $v + Mq$ with binary scale 
 
 ---
 
-## Reference Documentation & How This Fits Into `TheCosmicPattern`
+## How This Repository Is Organized (Pick Your Layer)
 
 This repository is the **applied handbook, standalone demonstrator suite, and symbol-by-symbol reference** inside `TheCosmicPattern` — staged alongside `TheCosmicPattern/relational-distinction` (unified monograph and `133`-theorem Lean 4 kernel), `TheCosmicPattern/axioms` (first-principles zero-float relational axioms), `TheCosmicPattern/exact-residuals` (everyday residual diagnostics), `TheCosmicPattern/collatz` (carrier-free pure-order $3x+1$ dynamics), `TheCosmicPattern/kernels` (C99 exact weight kernels), `TheCosmicPattern/Rubicon`, `TheCosmicPattern/prismatic-lens`, `TheCosmicPattern/notes`, and `TheCosmicPattern/mathlint`.
 
-| Resource | Entry Point |
+You do not need to dig through all 47 root entries—pick the layer that matches what you want:
+
+| Layer | Start here |
 | :--- | :--- |
-| Worked bit-level guide | [`BIT_BY_BIT_GUIDE.md`](BIT_BY_BIT_GUIDE.md) & `python3 methodologies/explore.py --all` |
-| Interactive notebooks | [`notebooks/01_interactive_residual_tour.ipynb`](notebooks/01_interactive_residual_tour.ipynb) & [`02_applied_benchmarks_ml_mri_physics.ipynb`](notebooks/02_applied_benchmarks_ml_mri_physics.ipynb) |
-| Problem-first hubs | [`Split-Exact Hub`](CONCEPTS/SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md) · [`7-Bit Dual Atlas`](CONCEPTS/DUAL_COORDINATE_7BIT_AND_SCRIPT_ATLAS.md) · [`Syntax & Equilibrium`](CONCEPTS/NOTATION_SYNTAX_ORDER_AND_EQUILIBRIUM_GUIDE.md) · [`4-Stage Tomography`](CONCEPTS/ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md) |
-| MATLAB/Octave drop-in & briefs | [`shipping_pack/nordic_rectangular_bbp_shrink.m`](shipping_pack/nordic_rectangular_bbp_shrink.m) · [`E2 Bose–Fermi brief`](shipping_pack/E2_BOSE_FERMI_LETTER_BRIEF.md) · [`E3 SLAM holonomy brief`](shipping_pack/E3_SLAM_HOLONOMY_BRIEF.md) |
-| 12 continuum verifiers | [`CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md`](CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md) & [`methodologies/general_mathematics_continuum.py`](methodologies/general_mathematics_continuum.py) |
-| Topic fields & lookup index | [`FIELDS/README.md`](FIELDS/README.md) & [`ALPHABET_DOSSIER_INDEX.md`](ALPHABET_DOSSIER_INDEX.md) *(on-demand reference across 139 roles)* |
-| JOSS paper & methods | [`paper/paper.md`](paper/paper.md) ([`paper/paper.bib`](paper/paper.bib)), [`METHODS.md`](METHODS.md), & [`WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md`](WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md) |
-| Governance & contributing | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CHANGELOG.md`](CHANGELOG.md), [`SECURITY.md`](SECURITY.md), & [`ARCHITECTURE_AND_BIDIRECTIONAL_SYNC.md`](ARCHITECTURE_AND_BIDIRECTIONAL_SYNC.md) |
+| **1. Run & Read First** *(everyday entry)* | [`demonstrators/`](demonstrators/README.md) (`19` standalone zero-import scripts) · [`benchmarks/`](benchmarks/README.md) (`10` head-to-head suites) · [`BIT_BY_BIT_GUIDE.md`](BIT_BY_BIT_GUIDE.md) · [`notebooks/`](notebooks/) |
+| **2. Drop-Ins, Methods & Concept Hubs** *(deep reference)* | [`METHODS.md`](METHODS.md) · [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) · [`Split-Exact Hub`](CONCEPTS/SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md) · [`7-Bit Dual Atlas`](CONCEPTS/DUAL_COORDINATE_7BIT_AND_SCRIPT_ATLAS.md) · [`Syntax & Equilibrium`](CONCEPTS/NOTATION_SYNTAX_ORDER_AND_EQUILIBRIUM_GUIDE.md) · [`4-Stage Tomography`](CONCEPTS/ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md) · [`shipping_pack/`](shipping_pack/) (`nordic_rectangular_bbp_shrink.m`, `E2`/`E3` briefs) · [`paper/paper.md`](paper/paper.md) |
+| **3. Symbol Dossiers & Topic Fields** *(on-demand lookup)* | `MOD/`, `Q/`, `R/`, `RESIDUAL/`, `VINCULUM/`, `OFFSET/`, `ORDER/`, `UNDERSCORE/`, `PRESENTATION/`, `NOMINAL/` · [`FIELDS/README.md`](FIELDS/README.md) · [`ALPHABET_DOSSIER_INDEX.md`](ALPHABET_DOSSIER_INDEX.md) *(139 roles)* · [`12 continuum verifiers`](CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md) |
+| **4. Build Specs, Governance & Provenance** *(for auditors/maintainers)* | [`00_PROGRAM_PLAN.md`](00_PROGRAM_PLAN.md) · [`ARCHITECTURE_AND_BIDIRECTIONAL_SYNC.md`](ARCHITECTURE_AND_BIDIRECTIONAL_SYNC.md) · [`CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md`](CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md) · [`WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md`](WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md) · [`ECOSYSTEM_OUTREACH_AND_PR_PLAYBOOK.md`](ECOSYSTEM_OUTREACH_AND_PR_PLAYBOOK.md) · [`MANUAL_JARGON_AND_COINAGE_DICTIONARY.md`](MANUAL_JARGON_AND_COINAGE_DICTIONARY.md) *(archival glossary)* · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`CHANGELOG.md`](CHANGELOG.md) · [`SECURITY.md`](SECURITY.md) |
 
 ---
 
