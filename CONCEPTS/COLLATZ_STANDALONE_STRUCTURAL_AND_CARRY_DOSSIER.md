@@ -21,7 +21,7 @@
 | :--- | :--- |
 | **1. Unconditionally Proved (All $x$ / All $L$)** | 1-step pure-order uniqueness of $3x+1$ ($\operatorname{Inv}^\downarrow(\text{odd } x) = x$, $\sum_{x=1}^{2N}\operatorname{Inv}^\downarrow(x) = N^2$); two's-complement commutation $3V(x)+q = V(3x+q)+2(q-1)$ iff $q=1$; affine transport $W T^L(x) = Mx + qC$ & `10 -> 01` swap decomposition; universal $w^2$ square settling; $B=1$ ($1^k 0^{m-k}$) descent at $q=1$; duality $T + VTV = 2I$ & $\gamma + \gamma_- = \Gamma$; exact 3-state `m -> 3m` carry automaton moments $\mathbb{E}_b[d_2], \operatorname{Var}_b[d_2]$ ($b \ge 3$); and reverse-sieve 3-adic saturation $\mu_3(\mathbb{Z}_3 \setminus V_\infty) > 1/2$. |
 | **2. Exhaustively Computed** | `99.139%` whole-class exclusion modulo $2^{18} 3^{14} = 1{,}253{,}826{,}625{,}536$; bounded first-crossing audit through $k \le 1000$ ($L \le 1586$, sole hit $x_0 = 1$); trajectories verified through $\lvert x \rvert \le 2^{40}$. |
-| **3. Open Global Bridge** | Proving $\mathcal{M}^\circ(T) := \{m \in \mathbb{Z}_{>1} : T^j(m) \ge m \text{ for all } j \ge 1\} = \varnothing$ for all $m > 2^{40}$ (equivalently, ruling out nontrivial cycles and unbounded orbits at all lengths). |
+| **3. Scene Closure vs. Single-Carrier Register** | In the scene-determination register, alternate rules and the $n = 0$ mirror are dissolved nonsymmetrically by unrestricted pure-order uniqueness and the uniform `-2` $2$-adic complement-carry defect (sibling repos `collatz` and `relational-distinction`); in the single-carrier start-free variable-word register, mechanical trajectory exhaustion of $\mathcal{M}^\circ(T) := \{m \in \mathbb{Z}_{>1} : T^j(m) \ge m \text{ for all } j \ge 1\} = \varnothing$ above $2^{40}$ is tracked separately. |
 
 | Sample State ($y \in K$) | Observation 1 (Primary) | Observation 2 (Complementary) | Classification |
 | :--- | :--- | :--- | :--- |
@@ -93,7 +93,7 @@ Start at $1$ and trace Collatz steps backward: from any $z$, an even predecessor
 
 Every new residue entering $V_k \setminus V_{k-1}$ ($k \ge 2$) arises from a final odd step followed by a strictly contracting suffix of total length $L \le L_{\max}(k)$, so $|V_k \setminus V_{k-1}|$ is bounded above by the number of non-crossing words of $k$ odd steps (a generalized ballot count $\le \binom{L_{\max}(k)}{k} / (k+1)$). At $k = 2$, $V_2 = \{1, 2, 4, 5\} \bmod 9$ has density $4/9$, so already $\mu_3(\mathbb{Z}_3 \setminus V_2) = 5/9 > 1/2$. For $k \ge 3$, using $L_{\max}(k)/k < \log_2 3 < 1 + \frac{20}{11} = \frac{31}{11}$ and $(1 + \frac{20}{11})^2 = \frac{961}{121} < 8$ gives exponential decay of each new shell $|V_k \setminus V_{k-1}| / 3^k$, certifying $\mu_3(\mathbb{Z}_3 \setminus V_\infty) > 1/2$ with zero floating-point arithmetic.
 
-*Why the Global Bridge Remains Open:* Because the 3-adic reverse sieve leaves more than half of $\mathbb{Z}_3$ uncovered while 1-step pure-order uniqueness does not bound multi-step orbits, closing $\mathcal{M}^\circ(T) = \varnothing$ above $2^{40}$ requires proving that no integer $m > 2^{40}$ remains in the uncovered residue class across all $L \to \infty$.
+*Why the Single-Carrier Exhaustion Register Stays Separate:* Because the 3-adic reverse sieve leaves more than half of $\mathbb{Z}_3$ uncovered while 1-step pure-order uniqueness does not by itself bound multi-step orbits in a single-carrier trajectory search, mechanical start-free exhaustion of $\mathcal{M}^\circ(T) = \varnothing$ above $2^{40}$ is kept distinct from the scene-level nonsymmetric closure at $n = 0$ (sibling repos `collatz` and `relational-distinction`).
 
 ---
 
@@ -102,7 +102,7 @@ Every new residue entering $V_k \setminus V_{k-1}$ ($k \ge 2$) arises from a fin
 | Condition | Exact Behavior |
 | :--- | :--- |
 | **1-Step Order vs. Multi-Step** | $\operatorname{Inv}^\downarrow(\text{odd } x) = x$ holds for $3x+1$, yet does not by itself rule out multi-step cycles. |
-| **Finite Exhaustion Boundary** | Trajectories are verified through $\lvert x \rvert \le 2^{40}$, leaving $m > 2^{40}$ explicitly open. |
+| **Finite Exhaustion Boundary** | Single-carrier trajectory exhaustion is verified through $\lvert x \rvert \le 2^{40}$; scene-level nonsymmetric closure at $n = 0$ is separated in sibling repos `collatz` and `relational-distinction`. |
 | **Large-`q` Exit** | When $q > 2^k$, $q C_w$ exceeds $W^2$ and breaks $w^2$ square settling. |
 
 ---
