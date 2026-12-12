@@ -230,7 +230,7 @@ SCIENTIFIC_CASE_AND_LINGCODE_PROFILES: Dict[str, Tuple[str, str, str]] = {
     ),
     "GR-zeta": (
         "Uppercase Zeta `Ζ` (`U+0396`, `G_U = 0x16`): Latin `'Z'` homograph counterpart",
-        "Lowercase zeta `ζ` (`U+03B6`, `G_U = 0x36 = '6'`): Riemann/Hurwitz zeta $\\zeta(s)$, divisor-poset cumulation $(\\zeta f)(n) = \\sum_{d\\mid n} f(d)$ (inverse to $\\mu$), damping ratio $\\zeta$, and complex variable $\\zeta$",
+        "Lowercase zeta `ζ` (`U+03B6`, `G_U = 0x36 = '6'`): Riemann/Hurwitz zeta $\\zeta(s)$, divisor-poset cumulation $(\\zeta f)(n) = \\sum_{d\\mid n} f(d)$ (inverse to $\\mu$), damping ratio $\\zeta$, complex variable $\\zeta$, and the explicit formula read off the origin as residue $-$ archimedean $-$ chain $-$ non-chain over the divisor poset (the non-chain sum vanishing exactly for Euler products)",
         "Pre-seam `XOR = 0x20`; under `hamming7_return`, `0x36` (`'6'`) decodes at `s=2` to shared `[7,3,3]` codeword `0x34` (`'4'`/`δ`), and `{α, ζ, ω}` forms the closed `0x07/0x78/0x7F` codeword $K_3$ triangle.",
     ),
     "GR-eta": (
@@ -1118,6 +1118,26 @@ def get_role_juxtaposed_partners_summary(role_id: str) -> str:
     )
 
 
+# Results carried into a role's dossier from another work of the corpus, rendered after the role's
+# scientific-natures block.  Each entry is the subsection's Markdown, line by line, so a rebuild keeps it.
+ROLE_CARRIED_RESULTS: Dict[str, List[str]] = {
+    "GR-zeta": [
+        '### One Sum Read Off the Origin: Residue, Archimedean, Chain, Non-Chain (2026-12-10)',
+        '',
+        "The derivation is given here in full; the fuller setting is Theorem E(d) of the monograph *Relational Distinction*, and the numbers are computed by [`verify_relational_arithmetic.py`](https://github.com/TheCosmicPattern/axioms/blob/main/verification/verify_relational_arithmetic.py) in the axioms repository (`RA1`–`RA5`). It is rendered from this role's entry in `ROLE_CARRIED_RESULTS` in `methodologies/functionality_fields_topos_data.py`, so a rebuild keeps it; the statement is also kept in the monograph and in [`relations/residual_transport_and_compactification_walls.md`](https://github.com/TheCosmicPattern/axioms/blob/main/relations/residual_transport_and_compactification_walls.md) §3 of the axioms repository. The divisor poset of this dossier reads the analytic $\\zeta$ as follows. For a test $k = f \\ast f^\\#$ supported in $[-2\\varepsilon, 2\\varepsilon]$ and a lag $L > 2\\varepsilon$, Weil's explicit formula for a completed Dirichlet pair is",
+        '',
+        '$$S(L) \\;=\\; R(L) \\;-\\; A(L) \\;-\\; P^{\\mathrm{chain}}(L) \\;-\\; P^{\\mathrm{non\\text{-}chain}}(L), \\qquad P(L) \\;=\\; \\sum_{n \\ge 2}\\Lambda_c(n)\\,n^{-1/2}\\,k(\\log n - L),$$',
+        '',
+        'where $P$ is divided by whether the divisor interval $[1, n]$ is a chain (a prime power) or not, $A(L) = \\sum_a\\int e^{-2au}k(u - L)(1 - e^{-2u})^{-1}\\,du$ over the gamma shifts $a$, and $R(L) = 2\\cosh(L/2)F(\\tfrac12)F(-\\tfrac12)$ times the order of the pole.',
+        '',
+        "- **Why the sum splits this way.** With $g = k(\\cdot - L)$ and $G(w) = e^{wL}F(w)F(-w)$, integrate $G\\cdot\\Lambda'/\\Lambda(\\tfrac12 + w)$ around a strip $\\lvert\\mathrm{Re}\\,w\\rvert \\le b$: the residues give $S(L)$ minus $G(\\tfrac12) + G(-\\tfrac12) = R(L)$. The functional equation folds the left line onto the right, where $\\Lambda'/\\Lambda$ is constants $+\\ \\tfrac12\\sum_a\\psi(\\tfrac w2 + a) - \\sum_n\\Lambda_c(n)n^{-1/2 - w}$. Fourier inversion makes a constant read $g(0)$, makes $n^{-w}$ read $g(\\pm\\log n)$, and through $\\tfrac12(\\psi(\\tfrac w2 + a) - \\psi(a)) = \\int_0^\\infty e^{-2au}(1 - e^{-wu})(1 - e^{-2u})^{-1}du$ (both sides $\\pi/2$ at $a = \\tfrac14$, $w = 1$) makes the digamma read $g$ against $e^{-2au}/(1 - e^{-2u})$. Because $g$ vanishes at $0$ and on the negative axis, every constant and the whole dual side drop, leaving $-A - P$: off the origin the zeros are read from one side of the functional equation only.",
+        '- **What each term is.** $R$ is the pole read through the test; $A$ is the real place; $P^{\\mathrm{chain}}$ is the sum over single-place chains of the poset; $P^{\\mathrm{non\\text{-}chain}}$ is the sum over integers with incomparable divisors, which vanishes exactly for Euler products ($\\Lambda_c$ supported on chains).',
+        "- **What can be removed and what stays.** A test $f = h'' - h/4$ has $F(w) = (w^2 - \\tfrac14)H(w)$, so $R \\equiv 0$. $\\lvert A(L)\\rvert \\le \\lVert k\\rVert_1\\sum_a e^{-2a(L - 2\\varepsilon)}/(1 - e^{-2(L - 2\\varepsilon)})$, which is $O(e^{-L/2})$ for $\\zeta$ ($a = \\tfrac14$). The chain sum is not removed: it is the remainder the zeros are read from.",
+        '- **Failing twin.** For the Davenport–Heilbronn function with $\\varepsilon = 0.3$, in units of the diagonal entry, the chain part alone reaches at most $0.4032$ and its $16 \\times 16$ Toeplitz form has least eigenvalue $+0.2785$; the full sum, chain plus non-chain, reaches $2.6470$ and its least eigenvalue is $-2.7346$ (check `RA3` of the verifier). The non-chain term is where the broken Euler product sits.',
+    ],
+}
+
+
 def render_role_scientific_case_and_lingcode_section(
     role_id: str,
     glyphs: Sequence[str],
@@ -1160,7 +1180,7 @@ def render_role_scientific_case_and_lingcode_section(
         f"- **Case-Seam, Typeface & Common `LingCode` Convergence ([Field 07 Atlas](dossier://{lico_atlas}) · [LingCode Spec](dossier://{lico_spec}))**: {case_lico_law}",
         f"- **Cross-Field Pullback Placement**: {bridge_line}",
         "",
-    ]
+    ] + list(ROLE_CARRIED_RESULTS.get(role_id, []))
 
 
 # =============================================================================
