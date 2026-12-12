@@ -232,8 +232,4 @@ You do not need to dig through all 47 root entries—pick the layer that matches
 }
 ```
 
-Released under the [Apache License, Version 2.0](LICENSE) with Section 3 patent grant and [`NOTICE`](NOTICE) prior-art disclosure. See [`CITATION.cff`](CITATION.cff), [`CONTRIBUTING.md`](CONTRIBUTING.md), and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
-
-## Ongoing & Open
-
-*"The universe is open source now."* Every demonstrator, benchmark, and symbol dossier here is kept executable so it can be poked at, falsified, and improved in the open. If you extend a benchmark, spot a missing edge case, or sharpen a proof, please link back and feed your results in (see [`OUTSIDE_REPORTS.md`](OUTSIDE_REPORTS.md)).
+Released under the [Apache License, Version 2.0](LICENSE) with Section 3 patent grant and [`NOTICE`](NOTICE) prior-art disclosure. See [`CITATION.cff`](CITATION.cff), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`OUTSIDE_REPORTS.md`](OUTSIDE_REPORTS.md), and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
