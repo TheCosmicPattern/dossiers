@@ -16,11 +16,10 @@
   <a href="https://mybinder.org/v2/gh/TheCosmicPattern/dossiers/HEAD?labpath=notebooks%2F01_interactive_residual_tour.ipynb"><img src="https://mybinder.org/badge_logo.svg" alt="Launch Binder"></a>
 </p>
 
-**The Residual Dossiers** are zero-dependency Python (`3.9+`, standard library only) implementations and witness-backed reference specifications spanning mathematics, physics, and computing.
+**What this repository brings, checkable in `< 2.2 s` (`make verify` / `make standalone`):** `19` zero-import Python `3.9+` demonstrators (each verified alone in an empty temporary directory) and `10` deterministic head-to-head benchmarks showing what changes across imaging, ML, robotics, quantum error correction, formal logic, and compilers when you invert the canceled kernel coordinate directly instead of patching the foreground reading with heuristic regularization or $L^2$ smearing:
 
-Every routine in this repository starts from one practical observation: standard projections — integer remainder `%`, floor division `//`, carryless XOR `^`, hard singular-value truncation, modulo-$L_0$ RoPE wrapping, least-squares $L^2$ graph projection, or truncated Fock cutoffs — throw away a structured remainder. Retaining and inverting that omitted coordinate eliminates quantization drift, rectangular SVD bias, RoPE boundary jumps, $L^2$ fault smearing, and parity-rule hallucinations without adding external dependencies.
-
-Every fast path is cross-checked against arbitrary-precision `int` and `fractions.Fraction` identities, and every script in [`demonstrators/`](demonstrators/README.md) has zero intra-repository imports and is verified individually in an empty temporary directory (`make standalone`).
+- **Checkable gains over standard baselines (`benchmarks/run_benchmarks.py`):** `-26.5%` / `-29.7%` MSE on rectangular Casorati SVD (`BM-04`), `11.36` bpw headerless BF16 packing with `0` bit errors (`BM-01`), `0.0` drift across `24` orders (`BM-02`), `0` out-of-distribution RoPE wall jumps to `131,072` tokens (`BM-03`), exact `1`- and `2`-fault graph recovery with zero $L^2$ smear (`BM-05`), `0` hallucinated parity words in complement-polarized Horn closure (`BM-06`), and `0` rational pole error at coalescing `0/0` nodes (`BM-07`) — cross-checked against arbitrary-precision `int`/`Fraction` identities and mapped across `139` symbol dossiers.
+- **Explicit boundaries & where analogies stop:** synthetic benchmark domains are separated from raw clinical/production checkpoints, uniform random data expands above `16` bpw under Fano-Octave escape prefixes, cross-wall `WAY`-RoPE requires the octave parity index $k$, and algebraic Collatz bounds are separated from single-carrier trajectory status (`## Scope, Tradeoffs & Non-Claims`).
 
 ---
 
