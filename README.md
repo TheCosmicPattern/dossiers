@@ -110,16 +110,16 @@ Run `python3 -B -W error benchmarks/run_benchmarks.py` (`< 2.2 s`) — full defi
 
 | ID | Domain | Baseline | Split-Exact Method | Deterministic Test Bench Result |
 | :--- | :--- | :--- | :--- | :--- |
-| `BM-01` | BF16 weight compression | `zlib -9` (`12.80` bpw), `lzma` (`11.98` bpw) | Headerless Fano-Octave `[8,4,4]` & `.rxp13` | `11.36` bpw on 8,192 synthetic weights (`0` bit errors, `0` tables) |
-| `BM-02` | Associative `GEMV` & SwiGLU | `FP32` MAC (`2.0` order drift) & zero-fill top $k$ | Bitplane `popcount` + carry-save tail + 4-bit sketch | `0.0` drift across `24` orders; `5.13x` lower synthetic $L^2$ error at `87.5%` skip |
-| `BM-03` | `128K` `RoPE` & `KV` eviction | Modulo $`L_0`$ jump (`2047`) & hard `KV` drop | `WAY`-folded `RoPE` + softmax LSE $`Q_{h,s}`$ + `ResCarry` | `0` OOD angles to `131,072` tokens; `8/8` synthetic multi-clause recall |
-| `BM-04` | Rectangular Casorati `SVD` & `FD` | Hard MP cutoff ($S < \lambda_+ \to 0$) & `0.20 mm` `FD` | Rectangular BBP $\eta_{\mathrm{GD}} = \theta c_U c_V$ + `[8,4,4]` sieve | `-26.5%` / `-29.7%` MSE on synthetic `512x48` patches; catches `0.19 mm` drift |
-| `BM-05` | Graph faults & gauge holonomy | Moore–Penrose $L^2$ pseudoinverse (`(29/8, 51/8)`) | Stoer–Wagner $d_{\min} = \lambda(G)$ + Cayley $\mathrm{SO}(3,\mathbb{Q})$ | Exact `(3, 7)` 1- & 2-fault recovery (`0` smearing) + `6/6` $K_4$ fault matrices |
-| `BM-06` | Horn closure & schema repair | Unpolarized AND-Horn (`28` & `36` false words) | Complement lift $\iota(x) = (x, \mathbf{1}_n \oplus x)$ | `0` hallucinated parity words on every binary relation; `16/16` $\Delta = \det H$ |
-| `BM-07` | Confluent rational poles | Divided differences (`397.21` pole error) | Confluent Cauchy–Jacobi Hankel + `{0,1}` $\Phi_n$ test | `0` rational pole error at coalesced nodes; `73/120` binary $\Phi_n$ classified |
-| `BM-08` | Stream journaling & jitter | `2.0x` parity bloat & `15/15` missed slips | `1.000x` 2-byte `EpochInverse` + `aft ^ un` retiming | `1.000x` ratio, $O(1)$ 2-byte seek, `15/15` nonzero `[8,4,4]` codeword slips caught |
-| `BM-09` | Multi-radix parity & $\mathcal{F}_{b,p}$ | Single-plane $b=2^k$ & unguarded $b^N-1$ sum | Odd-prime $\chi(ab^j)=\chi(a)(-1)^{Hj}$ + $K_N$ guard | `45,644` $\chi$-orbit checks, `42 = 21 + 21` dual planes, exact $K_N$ boundary |
-| `BM-10` | Sensor calibration arbitrage | Unconstrained `10`-sensor panel | `77 / 140 / 168` arbitrage + $b' = b + mh$ shear | `9` sensors suffice under conservation (`792/1,232` uniform, `0` hub bias) |
+| **BM&#8209;01** | BF16 weight compression | `zlib -9` (`12.80` bpw), `lzma` (`11.98` bpw) | Headerless Fano-Octave `[8,4,4]` & `.rxp13` | `11.36` bpw on 8,192 synthetic weights (`0` bit errors, `0` tables) |
+| **BM&#8209;02** | Associative `GEMV` & SwiGLU | `FP32` MAC (`2.0` order drift) & zero-fill top $k$ | Bitplane `popcount` + carry-save tail + 4-bit sketch | `0.0` drift across `24` orders; `5.13x` lower synthetic $L^2$ error at `87.5%` skip |
+| **BM&#8209;03** | `128K` `RoPE` & `KV` eviction | Modulo $`L_0`$ jump (`2047`) & hard `KV` drop | `WAY`-folded `RoPE` + softmax LSE $`Q_{h,s}`$ + `ResCarry` | `0` OOD angles to `131,072` tokens; `8/8` synthetic multi-clause recall |
+| **BM&#8209;04** | Rectangular Casorati `SVD` & `FD` | Hard MP cutoff ($S < \lambda_+ \to 0$) & `0.20 mm` `FD` | Rectangular BBP $\eta_{\mathrm{GD}} = \theta c_U c_V$ + `[8,4,4]` sieve | `-26.5%` / `-29.7%` MSE on synthetic `512x48` patches; catches `0.19 mm` drift |
+| **BM&#8209;05** | Graph faults & gauge holonomy | Moore–Penrose $L^2$ pseudoinverse (`(29/8, 51/8)`) | Stoer–Wagner $d_{\min} = \lambda(G)$ + Cayley $\mathrm{SO}(3,\mathbb{Q})$ | Exact `(3, 7)` 1- & 2-fault recovery (`0` smearing) + `6/6` $K_4$ fault matrices |
+| **BM&#8209;06** | Horn closure & schema repair | Unpolarized AND-Horn (`28` & `36` false words) | Complement lift $\iota(x) = (x, \mathbf{1}_n \oplus x)$ | `0` hallucinated parity words on every binary relation; `16/16` $\Delta = \det H$ |
+| **BM&#8209;07** | Confluent rational poles | Divided differences (`397.21` pole error) | Confluent Cauchy–Jacobi Hankel + `{0,1}` $\Phi_n$ test | `0` rational pole error at coalesced nodes; `73/120` binary $\Phi_n$ classified |
+| **BM&#8209;08** | Stream journaling & jitter | `2.0x` parity bloat & `15/15` missed slips | `1.000x` 2-byte `EpochInverse` + `aft ^ un` retiming | `1.000x` ratio, $O(1)$ 2-byte seek, `15/15` nonzero `[8,4,4]` codeword slips caught |
+| **BM&#8209;09** | Multi-radix parity & $\mathcal{F}_{b,p}$ | Single-plane $b=2^k$ & unguarded $b^N-1$ sum | Odd-prime $\chi(ab^j)=\chi(a)(-1)^{Hj}$ + $K_N$ guard | `45,644` $\chi$-orbit checks, `42 = 21 + 21` dual planes, exact $K_N$ boundary |
+| **BM&#8209;10** | Sensor calibration arbitrage | Unconstrained `10`-sensor panel | `77 / 140 / 168` arbitrage + $b' = b + mh$ shear | `9` sensors suffice under conservation (`792/1,232` uniform, `0` hub bias) |
 
 ---
 
