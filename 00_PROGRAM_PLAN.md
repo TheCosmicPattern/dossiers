@@ -48,14 +48,14 @@ At anchor $x \in K$ and reading subset $J \subseteq \Omega$ with $H(x; J) = \{x'
 
 ---
 
-## 3. Repository Inventory (`157` Standalone Files · `139` Indexed Roles · `19` Demonstrators)
+## 3. Repository Inventory (`164` Standalone Dossiers & Guides · `139` Indexed Roles · `19` Demonstrators)
 
 | Category | Count | Key Files |
 | :--- | ---: | :--- |
 | **Root Guides, Proofs, Bit Walkthrough, Sync, Spec, Ledger & Master Index** | `10` | [`WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md`](WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md), [`README.md`](README.md), [`BIT_BY_BIT_GUIDE.md`](BIT_BY_BIT_GUIDE.md), [`METHODS.md`](METHODS.md), [`ARCHITECTURE_AND_BIDIRECTIONAL_SYNC.md`](ARCHITECTURE_AND_BIDIRECTIONAL_SYNC.md), [`ECOSYSTEM_OUTREACH_AND_PR_PLAYBOOK.md`](ECOSYSTEM_OUTREACH_AND_PR_PLAYBOOK.md), [`00_PROGRAM_PLAN.md`](00_PROGRAM_PLAN.md), [`CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md`](CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md), [`MANUAL_JARGON_AND_COINAGE_DICTIONARY.md`](MANUAL_JARGON_AND_COINAGE_DICTIONARY.md), [`ALPHABET_DOSSIER_INDEX.md`](ALPHABET_DOSSIER_INDEX.md) |
 | **Standalone Reference Demonstrators (`demonstrators/`)** | `19` | [`demonstrators/README.md`](demonstrators/README.md), [`demonstrators/run_all.py`](demonstrators/run_all.py), and `19` zero-import verification scripts |
 | **Foundational Core** | `10` | [`MOD`](MOD/MOD_DOSSIER.md), [`Q`](Q/Q_DOSSIER.md), [`R`](R/R_DOSSIER.md), [`RESIDUAL`](RESIDUAL/RESIDUAL_DOSSIER.md), [`UNDERSCORE`](UNDERSCORE/UNDERSCORE_DOSSIER.md), [`PRESENTATION`](PRESENTATION/PRESENTATION_DOSSIER.md), [`OFFSET`](OFFSET/OFFSET_DOSSIER.md), [`ORDER`](ORDER/ORDER_DOSSIER.md), [`VINCULUM`](VINCULUM/VINCULUM_DOSSIER.md), [`NOMINAL`](NOMINAL/NOMINAL_DOSSIER.md) |
-| **Concepts & Parameter-Free Continuation (`CONCEPTS/`)** | `23` | [`GENERAL_CONTINUATION...`](CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md), [`IMPLICATION_4096...`](CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md), [`00_SCENE_AND_INDEX_ATLAS.md`](CONCEPTS/00_SCENE_AND_INDEX_ATLAS.md), ISO standards, PRCT, DTT/Topos |
+| **Concepts & Parameter-Free Continuation (`CONCEPTS/`)** | `30` | [`CONCEPTS/README.md`](CONCEPTS/README.md), [`GENERAL_CONTINUATION...`](CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md), [`IMPLICATION_4096...`](CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md), [`00_SCENE_AND_INDEX_ATLAS.md`](CONCEPTS/00_SCENE_AND_INDEX_ATLAS.md), ISO standards, PRCT, DTT/Topos |
 | **`PRESENTATION/` Two-Dimensional Architecture** | `20` | [`00_PRESENTATION...`](PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md) + `PRES_01..PRES_19` |
 | **`NUMERALS/`, `OPERATORS/`, & Functionality Fields `FIELDS/01..08/`** | `94` | `13` Numeral, `21` Operator, and `60` [`FIELDS/README.md`](FIELDS/README.md) files (`51` co-hosted Latin, Greek & `VAR-*` role dossiers + `8` macro-field atlases + [`01_LINGCODE_GRAMMAR_AND_READHEAD_SPECIFICATION.md`](FIELDS/07_LINGCODE/01_LINGCODE_GRAMMAR_AND_READHEAD_SPECIFICATION.md)) |
 
