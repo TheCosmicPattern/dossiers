@@ -86,14 +86,15 @@ Architectural Notes:
       Advancing continual state across step j requires 1 bit b_j; joining split segments
       r = a | b requires 2 integer seam carries (eta, xi); disambiguating Delta_r inside
       (-k/3, mu) modulo 2*mu requires 1 horizon bit h = ((C + M*u_r) >> m) & 1.
-  - SCOPE GUARD (Structural Determination vs. Open Statements A & B):
+  - SCOPE GUARD (Scene-Determination vs. Classical Single-Carrier Exhaustion):
       Every algebraic identity, single-scene collapse, analytic k=1,2 exclusion, 47-odd-run
       bound, falsification separation (3x+q and -Z), and conditional length certificate
       (L <= 17,087,914 positive; L <= 10,444,046 negative under |x| <= 2^40) is proved.
-      Open Statement A (unconditional closure of (S): mu*u > C across all unbounded lengths
-      m -> infinity above |x| <= 2^40) and Open Statement B (absence of integer cycles above
-      |x| <= 2^40, L >= 17,087,915 positive or L >= 10,444,047 negative) remain open and are
-      NOT falsely claimed here.
+      In the scene-determination register, the structural Collatz rule closes nonsymmetrically
+      at n = 0; in the classical single-carrier variable-word register, Open Statement A
+      (unbounded first-crossing descent mu*u > C above |x| <= 2^40) and Open Statement B
+      (cycle exclusion above |x| <= 2^40, L >= 17,087,915 positive / L >= 10,444,047 negative)
+      remain open and are NOT claimed here.
 
 License: Apache-2.0 (pure Python 3.9+ standard library, zero external dependencies).
 """
@@ -1488,8 +1489,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         f"L <= {s6['denjoy_koksma_settled_negative_cycle_length']:,d} (neg DK; {s5['settled_lengths_conditional_on_2_40']['negative']:,d} elem)"
     )
     print(
-        "Scope Guard: Open Statements A & B (unconditional global closure of (S) and cycle "
-        "exclusion above |x| <= 2^40) remain open conjectures and are NOT claimed."
+        "Scope Guard: Structural rule selection closes nonsymmetrically at n = 0; in the classical "
+        "single-carrier variable-word register, Open Statements A & B above |x| <= 2^40 remain open and are NOT claimed."
     )
     return 0
 
