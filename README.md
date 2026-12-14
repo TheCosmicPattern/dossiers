@@ -1,4 +1,4 @@
-# The Cosmic Pattern — The Residual Dossiers
+# The Residual Dossiers
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/cosmic_pattern_hero.svg">
