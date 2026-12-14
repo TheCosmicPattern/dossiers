@@ -92,7 +92,7 @@ Instead of treating a projection kernel as discarded noise, every demonstrator k
 
 1. **Window / 9s complement** ($(s - 1) - h$, $\mathtt{0x7F} \oplus c = 127 - c$): reflects inside a fixed window $\{0, \dots, s-1\}$.
 2. **Period / All's complement** ($s - t$, $(-x) \bmod 2^w$): reflects across the full period $s$, removing wrap jumps ($`u(s, t) = t(s-t)`$).
-3. **Whole's complement** ($K \setminus H(x; J)$, zero-sum balance $`T(s, r, h_0) = -\sum_{h \ne h_0} T(s, r, h)`$): radix-free, pinning any missing entry from the surrounding balance.
+3. **Whole's complement** ($K \setminus H(x; J)$, zero-sum balance $T(s, r, h_0) = -\sum_{h \ne h_0} T(s, r, h)$): radix-free, pinning any missing entry from the surrounding balance.
 
 On an 8-bit register or odometer, Window and Period disagree by the exact `+1` carry (`-(-128) = -128` when dropped), while Whole's complement resolves the balance with no numeral base at all. The full derivation and all ten foundational symbol roles (`MOD`, `Q`, `VINCULUM`, `UNDERSCORE`, `OFFSET`, `ORDER`, `PRESENTATION`, `R`, `RESIDUAL`, `NOMINAL`) live in [`CONCEPTS/SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md`](CONCEPTS/SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md) and [`NOMINAL/NOMINAL_DOSSIER.md`](NOMINAL/NOMINAL_DOSSIER.md).
 
@@ -150,7 +150,7 @@ Every algorithm here operates under explicit hypotheses:
 
 ## Workshop Neighbors, Citation & License
 
-Part of [`TheCosmicPattern`](https://github.com/TheCosmicPattern) — applying the theory in [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`139` Lean 4 theorems) and [`axioms`](https://github.com/TheCosmicPattern/axioms) alongside [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals), [`kernels`](https://github.com/TheCosmicPattern/kernels), and [`notes`](https://github.com/TheCosmicPattern/notes) (which compiles the `E2`/`E3` LaTeX letters byte-for-byte with this repo).
+Part of [`TheCosmicPattern`](https://github.com/TheCosmicPattern) — applying the theory in [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`147` Lean 4 theorems) and [`axioms`](https://github.com/TheCosmicPattern/axioms) alongside [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals), [`kernels`](https://github.com/TheCosmicPattern/kernels), and [`notes`](https://github.com/TheCosmicPattern/notes) (which compiles the `E2`/`E3` LaTeX letters byte-for-byte with this repo).
 
 ```bibtex
 @software{TheCosmicPattern2026CosmicPattern,
