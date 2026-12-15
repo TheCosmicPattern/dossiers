@@ -1,5 +1,11 @@
 # The Residual Dossiers
 
+**On the supplied graph faults, least squares spreads the error; retaining the cycle evidence recovers the healthy potentials with `0` smearing. On the parity-code examples, ordinary AND-Horn closure invents `28` or `36` words; retaining each bit’s complement reduces that count to `0`. On `8,192` synthetic BF16 weights, lossless packing takes `11.36` bits per weight with `0` bit errors.** These are applications of the same question: what did this reading leave out, and what becomes recoverable when it is carried along?
+
+Run `python3 -B -W error benchmarks/run_benchmarks.py`; [the benchmark definitions](benchmarks/README.md) give each baseline and witness. The compression figure belongs to the declared synthetic exponent distribution; graph recovery requires enough redundancy for the fault count; Horn “hallucinations” are extra binary words admitted by a rule closure. Each result keeps its own domain and inverse.
+
+The dossiers connect these calculations to rectangular SVD shrinkage, RoPE boundary coordinates, Fock-cutoff corrections, and coalescing-pole inversion. Their [`19` standalone demonstrators](demonstrators/README.md) run independently with Python `3.9+` and no third-party packages; the [symbol and field references](FIELDS/README.md) carry the definitions and proof paths behind them.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/cosmic_pattern_hero.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/cosmic_pattern_hero_light.svg">
@@ -16,7 +22,6 @@
   <a href="https://mybinder.org/v2/gh/TheCosmicPattern/dossiers/HEAD?labpath=notebooks%2F01_interactive_residual_tour.ipynb"><img src="https://mybinder.org/badge_logo.svg" alt="Launch Binder"></a>
 </p>
 
-Hard SVD cutoffs bias rectangular MRI patches, $L^2$ solvers smear a single broken sensor link across healthy nodes, RoPE wraps jump past context length, odd Fock cutoffs skew bosonic QEC simulations, and divided differences blow up at `0/0` coalescing poles. Rather than patching those failures from outside with heuristic regularization, this repository collects **`19` standalone, zero-import Python `3.9+` demonstrators** (each verified alone in an empty directory), **`10` deterministic benchmarks**, and **`139` symbol dossiers** (`12` continuum pillars across `8` scientific fields) that invert the canceled cross-reading coordinate directly.
 
 ---
 
