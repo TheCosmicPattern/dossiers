@@ -44,6 +44,10 @@ Levels 9 and 6 lasting 1 and 2 time units give offset 7. The gate substitutes th
 
 With [changing damping](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-changes-while-the-returned-power-stays-the-same) the gate reverses the signed shift while preserving all powers. It also substitutes the uncertainty of a matched interval for an isolated match. At a heating junction it exchanges impedances among the same waves. The change must appear in the integrated response inside the span. Independent decimal logarithms check the rational enclosure.
 
+For a [moving reference](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-recording-reference-moves), the observation patterns through six branches include records with no complete branch. The gate replaces a known collective force by an unresolved one when every midpoint is missing. The test must reject that substitution even though each individual force really is unresolved.
+
+At the [four returning waves](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#can-the-returning-waves-fix-a-moving-reference) removing the return equations preserves both local balances. The joint test must lose the unique solution. It also checks the free and inconsistent cases, an unrecorded channel, reordered contacts, the transposed carry differences and the generated [residual argument](../RESIDUAL/RESIDUAL_DOSSIER.md).
+
 The [thermal match](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-initial-heats-permit-the-recorded-motion) test keeps the entire power history and reverses the wave after its zero. The gate must catch acceptance of the resulting velocity jump. At a quiet interval it checks the slopes where the motion enters and leaves, including changes of clock.
 
 For a [gap in the signed record](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-can-move-inside-a-gap-in-the-signed-record), exchanging pulses keeps every duration with its amplitude, preserves the displacement and leaves the final heat unchanged. The gate requires a failure in the integrals weighted by the heat actually present during each pulse.

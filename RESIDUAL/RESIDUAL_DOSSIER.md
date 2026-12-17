@@ -10,7 +10,7 @@
 
 - **Mathematical Insight (`FOUNDATIONAL-RESIDUAL`)**: Formalizes `r(x; s) = x - s(q(x))` across binary addition carries, section coboundaries `kappa`, pinned `[7,4,3]` differences `nabla_r f`, and `280/d` unblinders (`'r' ^ CR = 0x7F`, `114 ^ 13 = 127`, `alphabet_encoding_return`).
 - **7-Bit Complement & Parity Geometry**: `0x35` ('5') $\oplus \mathtt{0x7F} = \mathtt{0x4A}$ ('J'; `53 + 74 = 127`, bit-weights `4 + 3 = 7`) — distinct from carrier exclusion ($E = 115$).
-- **Concrete Picture (`FOUNDATIONAL-RESIDUAL` on `alphabet encoding return`)**: Whenever a projection `q(x)` compresses `x` (such as case-family grouping on `alphabet_encoding_return`, `|K| = 117`) and section `s(q(x))` picks a canonical representative, the residual `r(x; s) = x - s(q(x))` retains the exact omitted case or kernel coordinate so `s(q(x)) + r(x; s) = x`.
+- **Concrete Picture (`FOUNDATIONAL-RESIDUAL` on `alphabet encoding return`)**: At the family of `R` and `r` the codepoints are 82 and 114. Either may represent the family. Displacement zero is possible at either letter, yet their separation of 32 survives every shared choice. A singleton also has displacement zero. The surrounding alternatives distinguish these zeros. The 117 inscriptions need no group operation.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Logic · Arithmetic · Description) |
 |---|---|---|
@@ -32,11 +32,11 @@
 | **Identifier & Notation** | `FOUNDATIONAL-RESIDUAL` (`RESIDUAL`) — **Section Fiber $x - s(q(x))$, Addition Cocycle $\kappa_s$, Pinned Code Residual $\nabla_r f$** |
 | **7-Bit Code & XOR Mirror** | `low7 = 0x35` (`53`, `0b0110101`, 4-bit codeword `0100`) $\leftrightarrow$ `0x4A` (`74` = `'J'`; `53 + 74 = 127`, bit weight `4 + 3 = 7`) |
 | **Verification Domain ($K$)** | `interaction_constitution:alphabet_encoding_return` ($\lvert K \rvert = 117$, $\lvert H(p) \rvert \in [1, 2]$, $\lvert H(\Omega) \rvert \in [1, 1]$; anchor `('U+03B5', 949)`) |
-| **Evaluated Coordinate $O(x)$** | **State**: `('r', 114) in alphabet_encoding_return (\|K\| = 117) & x in K with projection q : K ->> I_p, section s : I_p -> K` \| **Evaluation**: `O(RESIDUAL; x, s) = r(x; s) = x - s(q(x)) in ker(q; s) reconstructing x = s(q(x)) + r(x; s)` \| **Difference**: `'r' (0x72) ^ CR (0x0D) == 0x7F; in alphabet_encoding_return, r(x; s) is 0 on U = 0 singletons and carries the 0x20 case bit on U = 1 letters` |
-| **Forward Projection ($q : K \twoheadrightarrow I_p$)** | The residual map $r(x; s) = x - s(q(x)) \in \ker(\pi)$ (or bitwise error leader $\epsilon(w) = w \oplus \kappa(w)$ in `hamming7_return`, or operation commutator defect $R_{(O,q)}(a,x) = q(O_a(x)) - \widehat{O}_a(q(x))$). |
+| **Evaluated Coordinate $O(x)$** | **State**: `('r', 114) in alphabet_encoding_return (\|K\| = 117), with case family q and a representative s per family` \| **Evaluation**: `Codepoint displacement x - s(q(x)). With the same section the codepoint is s(q(x)) + displacement` \| **Difference**: `'r' (0x72) ^ CR (0x0D) == 0x7F. Relative to R, r has displacement 32. Relative to r, R has displacement -32. Singletons have displacement 0 under either choice` |
+| **Forward Projection ($q : K \twoheadrightarrow I_p$)** | For an additive quotient $q$, the residual $r(x;s)=x-s(q(x))$ belongs to $\ker q$. With syndrome as quotient, the selected representative is the error leader and the residual is the codeword. For an operation, the separate comparison is $R_{(O,q)}(a,x)=q(O_a(x))-\widehat O_a(q(x))$. |
 | **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Zero-quotient fiber inclusion $\iota : \ker(\pi) \hookrightarrow X$ (setting $\pi(x) = 0$ so $r(s; \iota(k)) = k - s(0) = k$ when $s(0) = 0$). |
-| **Kernel Residual ($\ker(q; s)$)** | The primary quotient coordinate $\pi(x) \in Y$ (or codeword center $\kappa(w) \in C_7$) stripped away to isolate $r(x; s) = x - s(q(x))$. Neither $\pi(x)$ alone nor $r(x; s)$ alone reconstructs the source; only $x = s(\pi(x)) + r(x; s)$ (`word = codeword ^ leader`) is lossless. |
-| **Annihilator ($C \cdot E = 0$) & Closure** | The residual map $r(x; s) = x - s(q(x)) = (I - s \circ \pi)(x)$ is the **complementary idempotent projector** $Q_s = I - P_s$ to the section projector $P_s = s \circ \pi$ ($P_s^2 = P_s, Q_s^2 = Q_s, P_s Q_s = 0$ when $s$ is linear): it annihilates the entire section image $\mathrm{im}(s)$ ($r(s; s(y)) = s(y) - s(\pi(s(y))) = 0$) and isolates the kernel fiber $\ker(\pi)$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (adjoin Obs 2 to set $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
+| **Kernel Residual ($\ker(q; s)$)** | In the full product $Y\times\ker q$, omitting the quotient leaves all of $Y$ free. Omitting the residual leaves all of $\ker q$ free. On a restricted relation retain just the combinations present there. |
+| **Annihilator ($C \cdot E = 0$) & Closure** | For $P=s\circ q$ and $Q=I-P$, $Q(P(x))=0$ and $P(Q(x))=s(0)$ in the additive setting. The two compositions agree exactly for a normalized section. See section 3. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (adjoin Obs 2 to set $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Euclidean remainder $x - k\lfloor x/k \rfloor = x \bmod k$, section addition cocycle $\kappa_s(y_1, y_2) = s(y_1) + s(y_2) - s(y_1 + y_2)$, Hamming coset-distance weight enumerator \| **Complementary**: Section floor quotient $\lfloor x/k \rfloor$ nulled by $r_s$, identically zero residual $0$ on the section image $\mathrm{im}(s)$ \| `python3 methodologies/implicative_math_engine.py --lookup "FOUNDATIONAL-RESIDUAL"` |
 
 $$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
@@ -46,7 +46,7 @@ $$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{
 ### Domain & Projection Structure
 
 - **Full Domain ($K$)**: Unites the **eight explicit mathematical residual structures** (with archival preimages under `RESIDUAL/`): 
-  1. **The Section Fiber & Cocycle Residual**: For any quotient projection $\pi : X \twoheadrightarrow Y$ and section $s : Y \hookrightarrow X$ ($\pi \circ s = \mathrm{id}_Y$), the section change of coordinates is the bijection:
+  1. **The Section Fiber & Cocycle Residual**: For a surjective homomorphism of abelian groups $\pi : X \twoheadrightarrow Y$ and any section $s$ ($\pi \circ s = \mathrm{id}_Y$), the change of coordinates is the bijection
 
      $$D_s : X \stackrel{\sim}{\longrightarrow} Y \times \ker(\pi), \qquad D_s(x) = \bigl(\pi(x),\, r(x; s)\bigr), \qquad r(x; s) := x - s(\pi(x)) \in \ker(\pi),$$
 
@@ -58,9 +58,9 @@ $$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{
   6. **Mahalanobis Pythagorean `retained_split` Decomposition**: For block covariance $C = \begin{smallmatrix} C_{II} & C_{IJ} \\ C_{JI} & C_{JJ} \end{smallmatrix} \succ 0$ and error $e = (e_I, e_J)$, total quadratic distance splits orthogonally into visible marginal distance plus Schur-complement retained residual $e^T C^{-1} e = e_I^T C_{II}^{-1} e_I + (e_J - C_{JI} C_{II}^{-1} e_I)^T (C / C_{II})^{-1} (e_J - C_{JI} C_{II}^{-1} e_I)$; 
   7. **Carrier-Touch Coboundary Cancellation**: Under the `[8,4,4]` parity split $\mathbb{F}_2^8 = E_8 \oplus O_8$ ($|E_8| = |O_8| = 128$, $E_8 = C_8 \oplus Q_8$ with $|C_8| = 16$ codewords), unreferenced transitions across the 54-step walk leave $42$ steps in odd-parity $O_8$ alongside $12$ in $E_8$. Re-referencing via the coboundary $\Delta w_t = w_t \oplus w_{t-1}$ cancels intermediate excursions around closed cycles ($\bigoplus \Delta w_t = 0$), placing $42/54$ steps in $E_8$ and isolating only the 12 genuine branch-entry punctures in $O_8$; 
   8. **Retained Distinction Column (`ε` in `methodologies/alphabet_return_registry.json`)**: Every one of the 56 alphabet/variant entries records the exact mathematical distinction `ε` that would be lost if its fiber were collapsed.
-- **Forward Projection ($q : K \twoheadrightarrow I_p$)**: The residual map $r(x; s) = x - s(q(x)) \in \ker(\pi)$ (or bitwise error leader $\epsilon(w) = w \oplus \kappa(w)$ in `hamming7_return`, or operation commutator defect $R_{(O,q)}(a,x) = q(O_a(x)) - \widehat{O}_a(q(x))$).
+- **Forward Projection ($q : K \twoheadrightarrow I_p$)**: For an additive quotient $q$, the residual $r(x;s)=x-s(q(x))$ belongs to $\ker q$. With syndrome as quotient, the selected representative is the error leader and the residual is the codeword. For an operation, the separate comparison is $R_{(O,q)}(a,x)=q(O_a(x))-\widehat O_a(q(x))$.
 - **Right-Inverse Section ($s : I_p \hookrightarrow K$)**: Zero-quotient fiber inclusion $\iota : \ker(\pi) \hookrightarrow X$ (setting $\pi(x) = 0$ so $r(s; \iota(k)) = k - s(0) = k$ when $s(0) = 0$).
-- **Kernel Residual ($\ker(q; s)$)**: The primary quotient coordinate $\pi(x) \in Y$ (or codeword center $\kappa(w) \in C_7$) stripped away to isolate $r(x; s) = x - s(q(x))$. Neither $\pi(x)$ alone nor $r(x; s)$ alone reconstructs the source; only $x = s(\pi(x)) + r(x; s)$ (`word = codeword ^ leader`) is lossless.
+- **Kernel Residual ($\ker(q; s)$)**: In the full product $Y\times\ker q$, omitting the quotient leaves all of $Y$ free. Omitting the residual leaves all of $\ker q$ free. On a restricted relation retain just the combinations present there.
 
 ## 3. Scene Relations, Co-Present Coordinates & Involutions
 
@@ -80,44 +80,49 @@ $$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{
 
 ### Involutions, Complements & Annihilators
 
-#### Dissolving `ker`: The Rest's Exclusions & the Three Distinct Complements
+#### Three distinct complements
 
-Writing $\ker(q; s)$ is compact algebraic shorthand, not an external container bolted onto a map. Its concrete origin is **what the rest of the balanced whole leaves determined**:
-- In any zero-sum row of $T(s, r, h) = u(s, h) - u(s, (r - h) \bmod s)$ ($u(s, t) = t(s - t)$), omitting any single entry $h_0$ leaves it uniquely fixed by the negative of the rest: $T(s, r, h_0) = -\sum_{h \ne h_0} T(s, r, h) = -T(s, r, (r - h_0) \bmod s)$.
-- On any relational table $R$, the surviving fiber $\mathrm{Allowed}_q(y) = U(R) \setminus N(R)$ is exactly what the surrounding equations do not exclude.
-- Across arithmetic, hardware, and relational scenes, **three distinct complements** operate side by side — and their pairwise disagreements *are* the carries, cocycles, and residuals:
-  1. **Window / 9s Complement** ($(s - 1) - h$, $9 - d$, $\mathtt{0x7F} \oplus c = 127 - c$): reflects inside a fixed finite window $\{0, \dots, s-1\}$ ($0 \leftrightarrow s - 1$; $\rho(d, h) + \rho(s-d, s-1-h) = s - 1$).
-  2. **Period / All's Complement** ($s - t$, $(r - h) \bmod s$, $(-x) \bmod 2^w$): reflects across the full period $s$ ($0 \leftrightarrow 0$), removing wrap jumps ($u(s, (r-h)\bmod s) = u(s, \lvert r-h\rvert)$; Window $+ 1 =$ Period is the two's-complement carry).
-  3. **Whole's Complement** ($K \setminus H(x; J)$, $-\sum_{h \ne h_0} T(s, r, h)$, $E(y)_h = s y_h - \sum_k y_k$): carrier-relative and radix-free, determining each element from the rest of the declared whole ($C(s, r, h) = s\lfloor(r+h)/s\rfloor - r = h - ((r+h)\bmod s)$ satisfies $C(s)^2 = \frac{s}{2} T(s)$ and $T(r, h) - T(h, r) = h - r$).
+* In a window of size $n$, the complement of $h$ is $n-1-h$. Examples include $9-h$ and `0x7F ^ h` on seven bits. With $\rho(d,h)=(dh)\bmod n$, the complement of the **output** is $n-1-\rho(d,h)$.
+* In a period, $-h\bmod n$ differs by one modulo $n$ from the window complement. At zero this is the wrap of the two's-complement carry. Relative to $r$ the corresponding position is $(r-h)\bmod n$.
+* In a set $K$ of admissible occurrences the complement of the compatible set $H$ is $K\setminus H$. At the epsilon inscription $|H|=2$, so the 116 other occurrences include one unresolved alternative and 115 exclusions. Intersect the constraints on those same occurrences. A combination of separate margins may never occur.
 
-**Projector-Residual Complement Decomposition (`P_s + Q_s = I`)**: The section projection $P_s(x) = s(\pi(x))$ (`codeword` $\kappa(w)$) and residual projection $Q_s(x) = x - s(\pi(x))$ (`leader` $\epsilon(w) = w \oplus \kappa(w)$) satisfy:
+The same distinction occurs in a balanced row. Write $u(t)=t(n-t)$ on one period,
 
-$$P_s(x) + Q_s(x) = x \quad (\text{or } \kappa(w) \oplus \epsilon(w) = w), \qquad P_s \circ Q_s = 0, \qquad Q_s \circ P_s = 0.$$
+$$C_{rh}=h-((r+h)\bmod n),\qquad T_{rh}=u(h)-u((r-h)\bmod n).$$
 
-Because `0x7F = 127` is a codeword in `SHARED_733_CORE` (`syndrome(0x7F) = 0`), flipping all 7 bits of $w$ complements the codeword center $\kappa(0x7F \oplus w) = 0x7F \oplus \kappa(w)$ while leaving the residual leader $\epsilon(0x7F \oplus w) = \epsilon(w)$ invariant across all $w \in \{0..127\}$.
+Each row of $T$ sums to zero by permutation. Any omitted entry is the negative sum of the rest and also the negative of the entry at $(r-h)\bmod n$. The [carry calculation](../demonstrators/dirichlet_greens_carry_and_schur_memory.py) has $2C^2=nT$. Transposition exposes different displacements at the two orders
 
-#### The Carrier as a Locality Reader, Not a Standalone Substance
+$$C_{rh}-C_{hr}=h-r,\qquad T_{rh}-T_{hr}=u(h)-u(r).$$
 
-A carrier $K$ is neither the whole relation nor a self-standing object; it is one **locality reading** an observer records, focusing on a single relational phase through a chosen section:
+Indeed the wrapped sum is common in $C$ and $u((r-h)\bmod n)=u(|r-h|)$ in $T$. At $n=5,r=1,h=4$ the differences are 3 and 0. The latter zero records equal heights at distinct places. More generally $E(y)_h=ny_h-\sum_k y_k=\sum_k(y_h-y_k)$ records differences to the entire family. Over the rationals, $E(y)_h-E(y)_j=n(y_h-y_j)$, so exactly the common translation remains free. In characteristic dividing $n$ that recovery fails.
 
-- **Selective cancellation ($C \cdot E = 0$).** The quotient $\pi$ performs the selective cancellation that makes a distinction legible; its validity is relational because the residual $r$ and peer readers reconstruct the whole ($x = s(\pi(x)) + r$). Window, Period, and **Whole's Complement** (carrier-relative, radix-free) above are three distinct cancellation laws whose pairwise disagreements generate carries, cocycles, and residuals. Carrier exclusion ($E = 115$ on `alphabet_encoding_return`) is a cancellation's *excluded set*, not the carrier itself.
-- **Dual idempotents ($P_s + Q_s = I$).** Carrier projection $P_s$ (section/codeword) and residual projection $Q_s$ (kernel/leader) are complementary idempotents ($P_s + Q_s = I$, $P_s Q_s = 0$), neither ontologically prior.
-- **Section choice and coboundary.** The right-inverse sections $s, s'$ of §4 parameterize distinct continuations; switching sections shifts the residual by the exact **section-change coboundary** $r(x; s') - r(x; s) = s(\pi(x)) - s'(\pi(x))$ (§4) with 2-cocycle $\kappa(y_1, y_2; s)$. The cohomology class $[\kappa_s] \in H^2(I_p; \ker q)$ is chart-independent; the representative records which section was fixed.
+#### A moving reference and the displacements it excludes
 
-**Corollary (explicit columns over opaque names).** Naming a relation only by an eponym or bare label leaves its active section implicit; replacing opaque labels with explicit indexed coordinates makes the active section and its cancellation law checkable.
+Which distinctions remain available as the reference itself varies? For an arbitrary relation retain the full set of compatible occurrences. A proposed quantity is common exactly where all its values on that set agree. Include which occurrences can coexist even when the representation has a familiar name.
 
-#### Dissolution Retains the Remainder (Never Coerced to Null)
+For additive coordinates let $H$ now denote the **allowed changes** between compatible records. A linear functional $L$ has the same value throughout exactly when $L(h)=0$ for every such change. This follows from $L(x')-L(x)=L(x'-x)$. The admissible changes need not fill a plane. For an arbitrary common shift all coefficients must sum to zero. For [three incompletely recorded waves](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-recording-reference-moves) the changes of force coordinates are $(-h,-h,h)$ and the weights $1,2,3$ cancel them. No individual coordinate is fixed.
 
-Dissolving an isolated projection never erases the kernel residual $r(x; s)$ or coerces it to numeric `0` or boolean `False`. By the split-exact decomposition $x = s(q(x)) + r(x; s)$ (§2) and the boundary table (§6), the residual is the **kept coordinate** encoding the exact mathematical distinction lost if the fiber were collapsed:
+For an additive quotient $q$ and a section $s$, put $P=s\circ q$ and $Q(x)=x-P(x)$. The relations $qP=q$ and $qQ=0$ imply
 
-- **Nonzero kept residual (`ε(arc)`).** When a subobject classifier sends an off-scene distinction outside a given projection, its target is the **kernel-residual seat** $r \in \ker(q; s)$, not an empty null. A concrete witness is the circle closure defect ([`CONCEPTS/PI_DOSSIER.md`](../CONCEPTS/PI_DOSSIER.md) §1–§2) between the rational approximation $22/7 = 3.\overline{142857}$ and the continuum circle $\pi = 3.141592\ldots$, whose positive residual $22/7 - \pi = 0.0012645\ldots$ is guaranteed nonzero by the irrationality of $\pi$.
-- **Nonsymmetric separation of aliased readings.** Where a symmetric count $\Sigma = \tfrac{1}{2}(J + J^\top)$ aliases two states, the antisymmetric offset $\Pi = \tfrac{1}{2}(J - J^\top)$ separates them ([`demonstrators/prime_constants_lenses_and_ideal_splitting.py`](../demonstrators/prime_constants_lenses_and_ideal_splitting.py)). Treating an unresolved fiber $U$ by projecting marginals independently before joining fabricates impossible pairs (`SCENE_DOSSIER` §6); join first, evaluate $U + E = M$, and retain the remainder.
+$$P+Q=I,\quad P^2=P,\quad Q\circ P=0,\quad P\circ Q=s(0),\quad Q^2(x)=Q(x)-s(0).$$
 
-Operational rule: **never zero a residual to claim closure.** When an off-projection distinction falls outside a chosen chart, record it explicitly at its kernel-residual seat $r$ alongside the section that holds it.
+Here $s(0)$ in a composition denotes a constant map. Normalization $s(0)=0$ suffices for complementary idempotents even when the section is nonlinear. Modulo three choose representatives $(3,1,2)$. At $x=4$ the representative is 1 and the residual is 3. Its own representative is 3 and its residual is zero. Reconstruction holds throughout. Changing the section by $\eta$ shifts the residual by $-\eta(q(x))$. Section 4 exhibits the same change in the addition law. Its cocycle representative varies while its cohomology class persists.
+
+In `hamming7_return` the syndrome section selects the leader $\epsilon$ and the residual is the codeword $\kappa=w\oplus\epsilon$. Alternatively, for the set partition by **decoded codeword**, the representative is the codeword itself and the displacement is the leader. Since `0x7F` has zero syndrome, complementing all seven bits preserves the leader and complements the codeword for every word. The parity of the word reverses.
+
+#### Which zero is present?
+
+On the section itself the residual really is zero. It still identifies the chosen occurrence within its fiber. In the circle comparison the offset is strictly positive for a different reason
+
+$$\varepsilon_{\rm arc}=\frac{22}{7}-\pi=\int_0^1\frac{x^4(1-x)^4}{1+x^2}\,dx>0.$$
+
+Polynomial division leaves the remainder $-4/(1+x^2)$ whose integral is $-4\arctan(1)$. The recurring digits 142857 belong to the rational approximation. See [the circle calculation](../CONCEPTS/PI_DOSSIER.md). The comparison requires neither rounding nor a rule that every residual be nonzero.
+
+In the [directional calculation](../demonstrators/prime_constants_lenses_and_ideal_splitting.py), $\Sigma=(J+J^\top)/2$ can agree while $\Pi=(J-J^\top)/2$ differs. Together they retain $J=\Sigma+\Pi$. A zero skew part asserts symmetry on the measured entries. A missing reverse entry leaves that assertion undecided unless the rest already forces it.
 
 ## 4. Section-Change Coboundary Law `r(x; s') - r(x; s) = s(q(x)) - s'(q(x))`
 
-For any projection $q : K \twoheadrightarrow I_p$ and any two right-inverse sections $s, s' : I_p \hookrightarrow K$ ($q \circ s = q \circ s' = \mathrm{id}_{I_p}$), switching sections shifts the residual by an exact quotient-dependent coboundary while keeping total reconstruction $s(q(x)) + r(x; s) = x$ invariant:
+For a surjective homomorphism of abelian groups $q:K\twoheadrightarrow I_p$ with sections $s,s'$, the residual and addition law depend on the chosen representatives. Reconstruction $s(q(x))+r(x;s)=x$ is independent of that choice.
 
 $$r(x; s') - r(x; s) = s(q(x)) - s'(q(x)) \in \ker(q), \qquad \kappa(y_1, y_2; s') - \kappa(y_1, y_2; s) = \eta(y_1) + \eta(y_2) - \eta(y_1 + y_2) \quad (\eta = s' - s).$$
 
@@ -197,7 +202,7 @@ $$U(x; a) + E(x; a) = 1 + 115 = 116 = M(x), \qquad \frac{1}{116} + \frac{115}{11
 
 - **Answer 1**: $U(x; a) = |H(p)| - |H(\Omega)| = 2 - 1 = 1$ and $E(x; a) = |K| - |H(p)| = 117 - 2 = 115$, with $1 + 115 = 116 = M(x)$ (`1/116 + 115/116 = 1`).
 - **Answer 2**: The global regime is **Strict Refinement (Obs 2 -> Obs 1, forward fails)** (`Obs 1 => Obs 2: False`, `Obs 2 => Obs 1: True`). Out of $|U(R)| = 7839$ marginal grid combinations, $|A(R)| = 117$ occur, leaving **$|N(R)| = 7722$** impossible joint output pairs.
-- **Answer 3**: `FOUNDATIONAL-RESIDUAL` evaluates `O(RESIDUAL; x, s) = r(x; s) = x - s(q(x)) in ker(q; s) reconstructing x = s(q(x)) + r(x; s)` with variation law `'r' (0x72) ^ CR (0x0D) == 0x7F; in alphabet_encoding_return, r(x; s) is 0 on U = 0 singletons and carries the 0x20 case bit on U = 1 letters`. Its 7-bit ASCII mirror is `0x7F ^ 0x35 = 0x4A` (`74` = `'J'`, `53 + 74 = 127`, bit weight `4 + 3 = 7`), acting inside the fixed 128-code register $\mathbb{F}_2^7$, whereas carrier exclusion $K \setminus H(x; a)$ (`E = 115`) depends strictly on the declared domain $K$.
+- **Answer 3**: `FOUNDATIONAL-RESIDUAL` evaluates `Codepoint displacement x - s(q(x)). With the same section the codepoint is s(q(x)) + displacement` with variation law `'r' (0x72) ^ CR (0x0D) == 0x7F. Relative to R, r has displacement 32. Relative to r, R has displacement -32. Singletons have displacement 0 under either choice`. Its 7-bit ASCII mirror is `0x7F ^ 0x35 = 0x4A` (`74` = `'J'`, `53 + 74 = 127`, bit weight `4 + 3 = 7`), acting inside the fixed 128-code register $\mathbb{F}_2^7$, whereas carrier exclusion $K \setminus H(x; a)$ (`E = 115`) depends strictly on the declared domain $K$.
 - **Answer 4**: Subtracting $r(x; s) = x - s(q(x))$ from $r(x; s') = x - s'(q(x))$ cancels $x$ identically and leaves the exact kernel coboundary $r(x; s') - r(x; s) = s(q(x)) - s'(q(x)) \in \ker(q)$, preserving lossless reconstruction $s'(q(x)) + r(x; s') = x$ and the cohomology class $[\kappa_s] \in H^2(I_p; \ker q)$.
 - **Answer 5**: Because $\kappa_s(ph + au) - \kappa_s(ph)$ telescopes across $a$ transported phases rather than $a$ copies of $\kappa_s(h + u) - \kappa_s(h)$, $O_s(m, au, ph) = a\,O_{\mathrm{can}}(m, u, h) + (\kappa_s(ph + au) - \kappa_s(ph))/m$ (`22,638` & `67,914` verified instances). Block LDU inversion of $C$ splits $e^T C^{-1} e$ orthogonally into $e_I^T C_{II}^{-1} e_I$ (`visible`) plus $(e_J - C_{JI} C_{II}^{-1} e_I)^T (C / C_{II})^{-1} (e_J - C_{JI} C_{II}^{-1} e_I)$ (`retained`).
 

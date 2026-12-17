@@ -572,6 +572,132 @@ def _mean_wave(waves,zs):
     return mean
 
 
+def relative_forces(incoming, outgoing, impedances):
+    """All normalized branch forces under one unknown common recording shift.
+
+    Inputs are simultaneous polynomial records. None means unrecorded.
+    Each force is the corresponding entry of 'terms' plus the indicated
+    components of the free functions in 'directions'. 'level' means the
+    common recorded midpoint, an integer key an entirely unobserved branch.
+    'mean' is None exactly when these observations leave its value free.
+    """
+    zs = tuple(map(_exact,impedances))
+    def channels(values):
+        return tuple(None if x is None else _poly(x) for x in values)
+    x,y = channels(incoming),channels(outgoing)
+    if not zs or min(zs)<=0 or len(x)!=len(zs) or len(y)!=len(zs):
+        raise ValueError("one slot per positive impedance in both records")
+    levels = {_scale(_add(a,b),Fraction(1,2)) for a,b in zip(x,y)
+              if a is not None and b is not None}
+    if len(levels)>1:
+        raise ValueError("recorded midpoints disagree")
+    level = next(iter(levels),None)
+    terms, slopes, directions = [],[],{}
+    for i,(a,b) in enumerate(zip(x,y)):
+        if a is None and b is None:
+            terms.append((Fraction(0),))
+            slopes.append(0)
+            directions[i] = tuple(int(i==j) for j in range(len(zs)))
+        else:
+            # X_i=M+f_i and Y_i=M-f_i. A missing M is a variable.
+            sign = 1 if a is not None else -1
+            terms.append(_scale(_add(a if a is not None else b,
+                                     level if level is not None else (0,),-1),sign))
+            slopes.append(-sign)
+    if level is None:
+        directions["level"] = tuple(slopes)
+    weights = {key:sum(z*s for z,s in zip(zs,row))/sum(zs)
+               for key,row in directions.items()}
+    intercept = _mean_wave(terms,zs)
+    return dict(level=level,terms=tuple(terms),directions=directions,
+                weights=weights,intercept=intercept,
+                mean=None if any(weights.values()) else intercept)
+
+
+def relative_heat(rows, impedances):
+    """Exact increments of d squared, for free incident waves and d'=d V².
+
+    Rows (end, incoming, outgoing, seconds per tick) span one record.
+    Integrate twice the square of the signed collective force. Unknown
+    initial heat remains additive in d squared. No interpolation over gaps.
+    """
+    zs = tuple(impedances)
+    def records():
+        for end,x,y,rate in rows:
+            f = relative_forces(x,y,zs)["mean"]
+            if f is None:
+                raise ValueError("unresolved collective force on a span")
+            yield end,_scale(_product(f,f),2),rate
+    return elapsed_record(records())[2]
+
+
+def reference_levels(contacts, returns, impedances):
+    """Affine family of all recording levels and normalized forces at contacts.
+
+    contacts[t] = (X, Y, V, d), with None for any absent channel.
+    Each (t,u,i) in returns asserts A_i(u) = -B_i(t) at a known round trip.
+    Keys (t,None) denote M, (t,i) denote f_i. The answer is a particular
+    solution and independent changes, or None if jointly incompatible.
+    The supplied velocities and positive ratios are candidates. These
+    finite equalities do not interpolate missing waves or certify heating.
+    """
+    zs = tuple(map(_exact,impedances))
+    if not zs or min(zs)<=0:
+        raise ValueError("positive branch impedances required")
+    branches = range(len(zs))
+    variables = [(t,i) for t in contacts for i in (None,*branches)]
+    rows = []
+
+    def require(terms, value):
+        row = dict.fromkeys(variables,Fraction(0))
+        for key,coefficient in terms:
+            row[key] += coefficient
+        rows.append([*row.values(),value])
+
+    for t,(x,y,v,d) in contacts.items():
+        v,d = _exact(v),_exact(d)
+        if len(x)!=len(zs) or len(y)!=len(zs) or d<=0:
+            raise ValueError("one slot per branch and a positive damping ratio")
+        for sign,waves in ((1,x),(-1,y)):
+            for i,a in enumerate(waves):
+                if a is not None:
+                    require([((t,None),1),((t,i),sign)],_exact(a))
+        require([((t,i),z) for i,z in enumerate(zs)],sum(zs)*d*v)
+    for t,u,i in returns:
+        if type(i) is not int or i not in branches or t not in contacts or u not in contacts:
+            raise ValueError("unknown contact or return branch")
+        require([((t,i),1),((u,i),-1)],_exact(contacts[t][2])+_exact(contacts[u][2]))
+
+    # Elimination is only a choice of coordinates on the simultaneous solutions.
+    pivots = {}
+    for j,key in enumerate(variables):
+        k = len(pivots)
+        p = next((i for i in range(k,len(rows)) if rows[i][j]),None)
+        if p is None:
+            continue
+        rows[k],rows[p] = rows[p],rows[k]
+        pivot = [a/rows[k][j] for a in rows[k]]
+        for i,row in enumerate(rows):
+            if i!=k and row[j]:
+                rows[i] = [a-row[j]*b for a,b in zip(row,pivot)]
+        rows[k] = pivot
+        pivots[key] = k
+    if any(row[-1] for row in rows[len(pivots):]):
+        return None
+    point = dict.fromkeys(variables,Fraction(0))
+    for key,i in pivots.items():
+        point[key] = rows[i][-1]
+    changes = []
+    for j,key in enumerate(variables):
+        if key not in pivots:
+            direction = dict.fromkeys(variables,Fraction(0))
+            direction[key] = Fraction(1)
+            for target,i in pivots.items():
+                direction[target] = -rows[i][j]
+            changes.append(direction)
+    return point,tuple(changes)
+
+
 def match_departure(waves, impedances, clock, tick=0):
     """Leading support velocity on the right of a known thermal match.
 
@@ -729,9 +855,9 @@ def verify_section1_carry_shift_factorization() -> Dict[str, Any]:
     - Reflection-summation hierarchy (C^m)(r, h) - (C^m)(r, h-1) == s*(C^(m-1))(r, s-h);
     - Two-way recovery of C and K from T, cyclic second-difference impulses, and 3:1 Frobenius split.
 
-    Evaluation Order: Applying u(s, t) = t*(s - t) to (r - h) mod s MUST precede
-    differencing against u(s, h); linear differencing h - ((r - h) mod s) suffers a
-    size-s modular wrap jump whenever r < h.
+    The wrapped separation and its absolute value have the same height u.
+    The transposed difference is h-r for C and u(h)-u(r) for T. Using
+    h - ((r - h) mod s) instead would retain a size-s wrap at r < h.
     Minimal Interface: Recovering C(s, r, h) from T(s) uses only 2 reflected entries
     T(s, r, s - h) and T(s, r, s - 1 - h).
     """
@@ -757,6 +883,8 @@ def verify_section1_carry_shift_factorization() -> Dict[str, Any]:
                 assert u_comp(s, (r + h) % s) == u_comp(s, abs(s - r - h))
                 assert c_mat[r][h] == h - ((r + h) % s)
                 assert t_mat[r][h] == u_comp(s, h) - u_comp(s, mod_diff)
+                assert c_mat[r][h]-c_mat[h][r] == h-r
+                assert t_mat[r][h]-t_mat[h][r] == (h-r)*(s-h-r)
                 assert t_mat[r][h] == 2 * k_mat[r][h] - u_comp(s, r)
                 assert cct[r][h] == s * k_mat[r][h]
                 assert 2 * c_sq[r][h] == s * t_mat[r][h]
