@@ -389,7 +389,7 @@ ROLE_BREAKTHROUGHS_2026: Dict[str, Dict[str, str]] = {
     # 5. CONCEPTS, CONSTRUCTS & STANDARDS (22: CONCEPT-*)
     # =========================================================================
     "CONCEPT-SCENE": {
-        "aha": "Proves at five structural levels that a finite observation scene is a self-complementing bit-flip partition (`1(!H) = 1(K) ^ 1(H)` and 7-bit complement `0x7F ^ word7`), where normalized ambiguity plus exclusion `U/M + E/M = 1` holds across all `33` checked scenes.",
+        "aha": "Which distinctions remain when the description changes? Across the 33 finite tables the unresolved and excluded occurrences account for the entire difference between the full record and no observation. Thus `U + E = M`, including when M is zero. Only for positive M does division yield `U/M + E/M = 1`.",
         "world_2026": "Classifies finite observation benchmarks into five exact null-place archetypes (`1 + 1 + 4 + 16 + 11 = 33`) conserving `U/M + E/M = 1`.",
     },
     "CONCEPT-INDEX": {
