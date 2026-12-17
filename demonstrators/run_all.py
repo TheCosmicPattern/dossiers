@@ -63,16 +63,9 @@ def run_single_demonstrator(script_path: Path) -> Tuple[str, int, float, int, st
     return script_path.name, proc.returncode, elapsed_ms, out_lines, err_msg
 
 
-def main(argv: Optional[Sequence[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Run all standalone demonstrators.")
-    parser.add_argument(
-        "--sequential",
-        action="store_true",
-        help="Execute demonstrators sequentially instead of concurrently.",
-    )
-    args = parser.parse_args(argv)
-
-    expected_names = [
+def required_demonstrators() -> List[str]:
+    """Names required both in this tree and in the isolated export."""
+    return [
         "boson_fermion_stabilizer_and_symplectic_pauli.py",
         "coalescing_nodes_divided_differences.py",
         "collatz_seam_carry_and_horizon_bit.py",
@@ -93,6 +86,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "spiked_casorati_svd_and_fd_epoch_sieve.py",
         "unicode_math_homograph_sanitizer.py",
     ]
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description="Run all standalone demonstrators.")
+    parser.add_argument(
+        "--sequential",
+        action="store_true",
+        help="Execute demonstrators sequentially instead of concurrently.",
+    )
+    args = parser.parse_args(argv)
+    expected_names = required_demonstrators()
     scripts = discover_demonstrators()
     found_names = [s.name for s in scripts]
     if found_names != expected_names:
@@ -112,6 +114,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     print("-" * 88)
     failures: List[Tuple[str, int, str]] = []
     for idx, (name, rc, ms, n_lines, err_msg) in enumerate(results, start=1):
+        if rc == 0 and not n_lines:
+            rc, err_msg = 1, "No demonstration output"
         status = "PASS" if rc == 0 else f"FAIL({rc})"
         print(f"{idx:>2} | {name:<48} | {status:<6} | {ms:>10.1f} | {n_lines:>9}")
         if rc != 0:
