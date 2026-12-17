@@ -249,6 +249,22 @@ The seven physical single-seat flips change the Hamming syndrome by the seven di
 
 The jumps of $d_r$ with boundary $d_7=10$ mark one-based seats $\{3,5,7\}$. Their XOR is 1. The unique single-seat correction toggles seat 1, returning the quartet $\{1,3,5,7\}$. Its complement $\{2,4,6\}$ is a Fano line. Thus the omitted digits, the jump seats and the line are connected by explicit operations. To reverse them complement, toggle seat 1 and take $d_{i-1}+1$ at each returned jump seat $i$.
 
+### Which simultaneous changes are invisible?
+
+Number the bits of a seven-bit word from 1 at the low end. Its syndrome is the XOR of the indices of its set bits. The corrected jump word above is $1+4+16+64=85$. There is a second route to these same bits. The ASCII words for H, X, E have syndromes 3, 6, 5 and combined XOR $72\oplus88\oplus69=85$. Every proper nonempty selection has nonzero syndrome. Adding this entire change by XOR takes 8 to 93. Both words are invariant under reversal and have syndrome 4. In fact the complete list with those properties is 8, 34, 93 and 119. In a palindrome the contributions of the outer positions are $1\oplus7=6$, $2\oplus6=4$, $3\oplus5=6$, with 4 from the middle. The two choices contributing 6 must agree and exactly one choice contributing 4 is present. This explains the four words without assigning priority to a particular one.
+
+There is a further placement issue in the [executable calculation](org_constellation/ascii-hamming-silicon/verify_ascii_hamming_silicon.py). Its eight-bit convention reserves bit 0 for an additional parity check. There the corrected quartet is 170 and its complement **within positions 1 through 7** is 84. Shifting both words down one place returns 85 and 42. The same integer written without its bit positions can change the test.
+
+For any finite family of occurrences let $s_i$ denote the syndrome of occurrence $i$. Index the jointly permitted selections by $\mathcal A$. The expression
+
+$$\frac18\sum_{a\in\mathbb F_2^3}\sum_{S\in\mathcal A}(-1)^{a\cdot(\bigoplus_{i\in S}s_i)}\prod_{i\in S} z_i$$
+
+retains exactly the selections with zero combined syndrome. At a nonzero bit of a combined syndrome, toggling the corresponding bit of $a$ reverses the sign, so the sum vanishes. Otherwise all signs agree. Keep each monomial attached to its actual selection. For independently available occurrences the inner sum factors as $\prod_i(1+(-1)^{a\cdot s_i}z_i)$. Using this product for an arbitrary family would admit forbidden combinations. Replacing the three-bit check by any $r$ independent binary checks changes the divisor to $2^r$ and the summation to the corresponding binary space.
+
+Take the 25 lowercase code points U+03B1 through U+03C9 once each, including both forms of sigma. Use their low seven bits. The counts by syndrome 0 through 7 are $2,2,3,2,4,4,4,4$. Among triples **17** have a common syndrome, by summing the binomial coefficients of order three. In contrast **294** have zero combined syndrome, by taking the degree-three coefficient with all $z_i=z$. Of these, 58 contain one zero and a repeated nonzero syndrome. The other 236 have three distinct nonzero syndromes. None of the 17 belongs to the 294. A common syndrome repeated three times has that same syndrome as its XOR, and there are only two zero occurrences. With the 24 uppercase code points also present the corresponding counts become 220 and 2,324.
+
+At the actual change of case, final sigma goes from the low word 66 to 35 with no change of syndrome. Ordinary sigma goes from 67 to the same 35 with a syndrome change of 1. Counting only the uppercase destinations would identify these different occurrences. Keeping only the change in syndrome would identify the first change with no change at all.
+
 ## 4. Transfer obligations in the residual-transport draft
 
 The earlier scratchpad reported the following comparisons. Each requires its own hypotheses and witness. Lemma 2.1 (Hankel-PSD ⟺ real/positive atoms), Lemma 2.2 (the exact

@@ -204,6 +204,29 @@ def verify_decimal_returns() -> Set[Tuple[int, ...]]:
     z = sum(1<<i for i in jumps)
     assert syn8(z) == (1,1)
     assert (z ^ 2 ^ 254) == 84 and syn8(84) == (1,0)
+    assert (z ^ 2) >> 1 == ord("H") ^ ord("X") ^ ord("E") == 8 ^ 93 == 85
+    assert (z ^ 2 ^ 254) >> 1 == 42
+    def syndrome(v):
+        return syn8((v & 127) << 1)[1]
+    assert [v for v in range(128) if syndrome(v)==4 and
+            f"{v:07b}"==f"{v:07b}"[::-1]]==[8,34,93,119]
+    assert [syndrome(v) for v in (66,67,35)]==[5,4,5]
+    assert chr(0x3c2).upper()==chr(0x3c3).upper()==chr(0x3a3)
+    from math import comb
+    lower = list(range(0x3b1,0x3ca))
+    upper = sorted({ord(chr(x).upper()) for x in lower})
+    assert len(upper)==24
+    for letters,want in ((lower,(17,294)), (lower+upper,(220,2324))):
+        labels = list(map(syndrome,letters))
+        triples = list(itertools.combinations(labels,3))
+        same = sum(a==b==c for a,b,c in triples)
+        zero = sum((a^b^c)==0 for a,b,c in triples)
+        assert (same,zero)==want
+        if letters==lower:
+            assert sum((a^b^c)==0 and 0 in (a,b,c) for a,b,c in triples)==58
+        weights = [sum(popcount(s&a)%2 for s in labels) for a in range(8)]
+        assert 8*zero==sum((-1)**j*comb(w,j)*comb(len(labels)-w,3-j)
+                           for w in weights for j in range(4))
     binary = {v for v in range(256) if syn8(v) == (0,0)}
     for v in binary:
         assert (v^255) in binary
