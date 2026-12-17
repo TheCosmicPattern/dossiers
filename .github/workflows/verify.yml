@@ -52,11 +52,19 @@ jobs:
         run: |
           python3 -B -W error methodologies/generate_visual_assets.py --check
           python3 -B -W error methodologies/generate_notebooks.py --check
-          python3 -B -W error methodologies/word_implication_scene_immune.py --self-test --audit-all > /dev/null
-          python3 -B -W error methodologies/implicative_math_engine.py --self-test > /dev/null
-          python3 -B -W error methodologies/completion_of_understanding.py --self-test --audit-all > /dev/null
+          audit() {
+            report="$RUNNER_TEMP/$(basename "$1").log"
+            if ! python3 -B -W error "$@" > "$report"; then
+              cat "$report"
+              return 1
+            fi
+            test -s "$report"
+          }
+          audit methodologies/word_implication_scene_immune.py --self-test --audit-all
+          audit methodologies/implicative_math_engine.py --self-test
+          audit methodologies/completion_of_understanding.py --self-test --audit-all
           python3 -B -W error methodologies/cleanroom_and_sync_gate.py --sync-check --cleanroom
-          for f in methodologies/toybox/tb*.py org_constellation/*/*.py; do python3 -B -W error "$f" > /dev/null; done
+          for f in methodologies/toybox/tb*.py org_constellation/*/*.py; do audit "$f"; done
 
   verify-py39:
     runs-on: ubuntu-latest

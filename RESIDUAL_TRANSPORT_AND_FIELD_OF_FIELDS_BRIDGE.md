@@ -6,7 +6,7 @@ In [the eight fields](FIELDS/README.md) the adjoint identity $\epsilon_2(Tx,c')=
 
 ## 1. What the two orientations of the decimal gap recover
 
-For $r=0,\ldots,6$ read $d_r=\lfloor10r/7\rfloor$. In order these are $V=(0,1,2,4,5,7,8)$. Their occupancy word is `1110110110`. Let $G=\{3,6,9\}$ be the omitted digits, $g$ their indicator and $C(d)=9-d$. Keep the two readings on the **same** digit.
+**Reference State** — For $r=0,\ldots,6$ read $d_r=\lfloor10r/7\rfloor$. In order these are $V=(0,1,2,4,5,7,8)$. Their occupancy word is `1110110110`. Let $G=\{3,6,9\}$ be the omitted digits, $g$ their indicator and $C(d)=9-d$. Keep the two readings on the **same** digit.
 
 | $g(d)$ | $g(Cd)$ | Compatible originals | Count |
 |---|---|---|---|
@@ -15,7 +15,7 @@ For $r=0,\ldots,6$ read $d_r=\lfloor10r/7\rfloor$. In order these are $V=(0,1,2,
 | 0 | 1 | 0 | 1 |
 | 1 | 0 | 9 | 1 |
 
-The union $G\cup C(G)$ gives the four multiples of three. The intersection gives exactly the excluded representatives of the predicate “not congruent to 3 or 6 modulo 9”. The signed difference $g-g\circ C=e_9-e_0$ recovers which endpoint was omitted. Reducing modulo nine before taking this difference identifies the two endpoints. Even keeping both readings leaves 3 and 6 tied. Their order supplies the remaining sign. The [Collatz predecessor sieve](CONCEPTS/COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md) has a different test, already excluding 2 modulo 9.
+The union $G\cup C(G)$ gives the four multiples of three. The intersection consists of the digits congruent to 3 or 6 modulo nine. The signed difference $g-g\circ C=e_9-e_0$ recovers which endpoint was omitted. Reducing modulo nine before taking this difference identifies the two endpoints. Both 3 and 6 have record (1,1). Their numerical order distinguishes them when retained. The [Collatz predecessor sieve](CONCEPTS/COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md) has a different test, already excluding 2 modulo 9.
 
 This extends to $B=3h+1$, $m=B-3$, $h\ge2$. Digit $d$ occurs iff $[md/B,m(d+1)/B)$ contains an integer. Its count is $1-\lfloor3(d+1)/B\rfloor+\lfloor3d/B\rfloor$. The omissions are $h,2h,3h$, their reflected intersection $h,2h$ and their signed discrepancy $e_{3h}-e_0$.
 
@@ -27,7 +27,19 @@ For a fixed digit d retain the **set of starts excluding it**, $S_d=\{s:d\in s+G
 
 For any B and omission set G, equality of two such sets means exactly that the displacement between the digits preserves G. Every orbit of that translation has the same length, which divides B and also divides the size of G. Here B is one more than a multiple of three and G has size three. Hence only the identity translation preserves G. The entire family determines every digit when the starts are labelled. Equivalently, the sum of the three excluding starts is $3d-\sum G$ modulo B, and three is invertible there. If starts share an unknown shift, subtracting the sums still determines every relative displacement. For a contrasting case, take B equal to nine and G equal to {0,3,6}. Translation by three now preserves every exclusion set.
 
-Changing scale requires a further choice. At width kB, pulling G back by reduction gives k copies of each excluded residue. Every displacement by B preserves this enlarged set, so there are k indistinguishable lifts per original digit. Marking a single lift in each excluded residue can destroy that symmetry. For example, retaining exactly {3,6,9} at width twenty leaves no nonidentity translation by the same orbit argument. A finer grid alone supplies no new evidence. Compare the [joint subdivision calculation](https://github.com/TheCosmicPattern/exact-residuals/blob/724c458b761cc23d2ab2ad3fe2929b09d925e6b8/docs/PROOFS_AND_PLAYBOOKS.md#which-alignments-survive-a-change-of-subdivision).
+Changing scale requires a further choice. For the family B = 3h + 1, pulling G back to width kB by reduction gives k copies of each excluded residue. Every displacement by B preserves this enlarged set, and any symmetry reduces to a symmetry of G. Thus there are exactly k indistinguishable lifts per original digit. Marking a single lift in each excluded residue can destroy that symmetry. For example, retaining exactly {3,6,9} at width twenty leaves no nonidentity translation by the same orbit argument. Compare the [joint subdivision calculation](https://github.com/TheCosmicPattern/exact-residuals/blob/724c458b761cc23d2ab2ad3fe2929b09d925e6b8/docs/PROOFS_AND_PLAYBOOKS.md#which-alignments-survive-a-change-of-subdivision).
+
+### Distinct Negative, Zero & Boundary Conditions
+
+Now let the excluded set itself vary. Keep every count at every proper divisor of ten, including the counts of retained digits. Each occupied residue of the exclusions modulo five has an odd lift and an even lift. Exactly one must be even. The complete list follows.
+
+| Excluded digits | Even, odd | Counts at residues 0 through 4 | Consecutive exclusions on the ten-cycle |
+|---|---|---|---|
+| 1, 3, 4 | 1, 2 | 0, 1, 0, 1, 1 | 3 and 4 |
+| 1, 8, 9 | 1, 2 | 0, 1, 0, 1, 1 | 8 and 9 |
+| 3, 6, 9 | 1, 2 | 0, 1, 0, 1, 1 | none |
+
+Every translated coarse count agrees. Zero adjacent exclusions determines the original arrangement among these possibilities. The arithmetic fixes it independently. At arbitrary width n the [integer reconstruction proof](https://github.com/TheCosmicPattern/exact-residuals/blob/c09c92b1750ffe919a2a1fe2ecd1b657a15a06c0/docs/PROOFS_AND_PLAYBOOKS.md#what-survives-every-proper-subdivision) gives φ(n) independent signed variations invisible to the proper reductions. The decimal example has four such directions but just three admissible binary arrangements at these counts.
 
 ## 2. Seven, eight and ten positions with an explicit inverse
 
@@ -64,3 +76,17 @@ For $\lambda>0$ and $I(a)=a-1-\log a$ on $a>0$, subtracting gives $I((1+\lambda)
 ## Witnesses
 
 The [executable checks](org_constellation/ascii-hamming-silicon/verify_ascii_hamming_silicon.py) test the finite digit and code constructions in §§1–3, including the inverse on 4,096 words. The transfer questions in §4 require separate proofs.
+
+### Verification Questions
+
+<details>
+<summary>Does keeping every translated count modulo five and two also keep the full translated exclusion sets?</summary>
+
+No. Replace 3 and 6 by 8 and 1, retaining 9. Both residues modulo five persist. The odd and even assignments exchange, so the totals by parity persist too. Yet digit 3 is excluded at start zero in just one of these arrangements. Keeping which parity belongs to each residue fixes all ten occupancies by the Chinese remainder theorem.
+</details>
+
+<details>
+<summary>Can a zero syndrome distinguish a punctual window from every delayed window?</summary>
+
+All eight lanes arriving one tick late and all arriving on time have zero syndrome. The affected masks distinguish these windows. All eight arriving one tick early leave the late mask unchanged. The [signed arrival tests](tests/test_recovery.py) keep the next tick on each lane as an independent check.
+</details>
