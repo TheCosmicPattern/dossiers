@@ -189,6 +189,30 @@ For example, consider the circular list $-3,1,-2,-3,4,2,3,-2$. Its sum is zero. 
 
 The rule fixes the destination of each recovered start. In a finite balanced multiset the moving steps therefore form whole cycles with multiplicities. Following any edge eventually repeats a state, and removing one copy of that cycle preserves balance. Repeat until empty. The observations leave the number and placement of fixed steps, labels of repeated occurrences and any choice of where to begin a cycle open. No assertion about eventual return of an arbitrary start enters the proof.
 
+### What survives a change of rule?
+
+Keep the transfers $h=u-T(u)$ on integers and change the rule to $T_q(u)=u/2$ on even inputs and $(3u+q)/2$ on odd inputs, for **any odd integer** $q$. The same unordered reconstruction holds. The preceding proof can fail even on three terms.
+
+At $q=13$ use $h=-4,-1,-3$. Even starts $-8,-2,-6$ arrive at $-4,-1,-3$. Odd starts $-5,-11,-7$ arrive at $-1,-10,-4$. The transfers at the arrivals are respectively $(-2,-6,-5)$ and $(-6,-5,-2)$. Thus the next transfer counts agree. Even the changes from one choice to the other form a closed circuit on those three labels. At the original integers the arrival and departure counts differ.
+
+**Proof using the whole balance.** Suppose two finite collections have identical crossing and carry data. Remove all fixed steps. Write $z(u)$ for the difference of their start counts. Equality of the excesses gives $z(v)=\sum_{T_q(u)=v}z(u)$. Equality of the nonzero transfer counts gives $z(2h)+z(-2h-q)=0$. The first equation also holds for $w=|z|$. Indeed $|z(v)|\le\sum_{T_q(u)=v}|z(u)|$ everywhere and both sides have the same finite sum. Thus every sum against $w$ is unchanged on replacing $u$ by $T_q(u)$.
+
+Apply this to the functions $u$ and $u^2$. The two possible starts of transfer $h$ have identical weight $w(2h)$ and their sum is $-q$. Their arrivals are obtained by subtracting $h$ from each. Consequently
+
+$$0=\sum_{h\ne0} 2h\,w(2h),\qquad 0=\sum_{h\ne0}(2h^2+2qh)\,w(2h).$$
+
+Subtract $q$ times the first identity from the second. What remains is a sum of nonnegative terms, strictly positive at any changed moving start. Hence no such change exists. The proof works at any reference because translating the squared values adds only a first moment and a constant. The transfer identity specific to $q=1$ has disappeared.
+
+For computation use the original integer equations directly. For every observed nonzero $h$, take the column $e_v-e_u$ at each admissible start $u$, together with one unit in the row for its transfer. Solve for the counts with right side $(g,N)$. The same proof for real differences proves independence. Check nonnegative integrality and every original row. Empty records and the two loops at $0,-q$ retain their previous interpretation.
+
+### How much of this needs arithmetic?
+
+For a deterministic rule on any set with any labels on its steps, suppose the observations are the excess at each state and the total count at each label. Ignore steps declared outside the problem throughout. There is a precise criterion for uniqueness on all finite multisets. For each permitted finite directed cycle without repeated vertices, count the occurrences of each label. Include every cycle once up to rotation. **These vectors must be linearly independent over the rationals.** There is no bound on how many states a label may occupy.
+
+Indeed, for a difference invisible to the excess observations, the absolute counts are balanced by the same inequality as above. They lie on a finite union of cycles. In a deterministic rule those cycles are disjoint, and the original signed difference is constant around each one. Equality of labelled counts is therefore a dependence of their vectors. Conversely clear denominators in any nontrivial finite dependence. The positive and negative parts give different whole collections with equal excesses and equal label counts. For example two disjoint cycles with identical label counts can trade an entire traversal. For the signed shortcut rules the preceding square calculation rules out every such dependence on moving cycles, without enumerating them or assuming how many exist.
+
+For arbitrary simultaneous finite incidences with additive observations the underlying criterion is independence of the columns of the complete observation matrix over the rationals, when its entries are rational and multiplicities unrestricted. The same clearing of denominators proves both directions. Only the reduction to disjoint cycles uses determinism. With joint exclusions on multiplicities the exact obstruction is a nonzero null vector that is a difference of two **admissible** collections. With nonlinear observations even the matrix representation needs a separate justification.
+
 ### Where a vacancy and a carry give the same information
 
 At place 0 the contributions to B + D are 2 and 0. Those to C + C are 1 and 1. One vacancy disappears and one binary carry appears. Place 6 has the same exchange with the contributors reversed. Yet the total first-column carry **falls** by two. At 1, 2, 4 and 5 a 3 and a 1 become two 2s. Each such place loses one first-column carry. At 3, 7, 8 and 9 both contributors must be vacant. The changes at the other places explain the reversal.

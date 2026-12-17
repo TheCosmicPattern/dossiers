@@ -151,6 +151,37 @@ class Recovery(unittest.TestCase):
         with self.assertRaises(TypeError):
             string.contact_polynomial([1,0.0])
 
+    def test_offset_incidence(self):
+        from itertools import combinations_with_replacement
+        def check(q,items):
+            def step(x):
+                return (3*x+q)//2 if x%2 else x//2
+            arrivals = list(map(step,items))
+            shifts = [x-y for x,y in zip(items,arrivals)]
+            g = Counter(arrivals)
+            g.subtract(items)
+            c = Counter(shifts)
+            c.update(g)
+            c.pop(0,None)
+            expected = dict(Counter(x for x in items if x!=step(x)))
+            self.assertEqual(collatz.recover_odd_offset_starts(dict(c),dict(g),q),
+                             expected,"offset incidence at the original integers")
+            if q==1:
+                self.assertEqual(collatz.recover_moving_starts(dict(c),dict(g)),expected)
+            return Counter(shifts),Counter(y-step(y) for y in arrivals),g
+        even = check(13,[-8,-2,-6])
+        odd = check(13,[-5,-11,-7])
+        self.assertEqual(even[:2],odd[:2])
+        self.assertNotEqual(even[2],odd[2])
+        for q in range(-15,16,2):
+            for items in combinations_with_replacement(range(-4,5),3):
+                check(q,items)
+            check(q,[0,-q,q,2*q,0,-q,2*q,q])
+        with self.assertRaisesRegex(ValueError,"original integers"):
+            collatz.recover_odd_offset_starts({1:1}, {}, 13)
+        with self.assertRaises(ValueError):
+            collatz.recover_odd_offset_starts({}, {}, 2)
+
     def test_unordered_steps(self):
         from itertools import combinations_with_replacement
         def check(inputs):

@@ -180,6 +180,68 @@ def recover_moving_starts(incidence: Dict[int, int],
     return starts
 
 
+def recover_odd_offset_starts(incidence: Dict[int, int],
+                              excess: Dict[int, int], q: int) -> Dict[int, int]:
+    """Solve the original balance equations for any odd q, including q=1.
+
+    The unknowns are counts of odd starts. Each column replaces one even
+    start by an odd start at the same transfer. Exact sparse elimination
+    uses no assumed ordering of the steps.
+    """
+    from collections import Counter
+    if type(q) is not int or q % 2 != 1:
+        raise ValueError("odd integer offset required")
+    if any(type(v) is not int for record in (incidence, excess)
+           for item in record.items() for v in item) or incidence.get(0, 0):
+        raise ValueError("integer records without a zero coefficient required")
+    totals = {}
+    rhs = Counter(excess)
+    equations = {}
+    for h in set(incidence).union(excess):
+        count = incidence.get(h, 0) - excess.get(h, 0)
+        if not h or not count:
+            continue
+        totals[h] = count
+        rhs[h] -= count
+        rhs[2*h] += count
+        for z, sign in ((-3*h-q,1), (-2*h-q,-1), (h,-1), (2*h,1)):
+            equations.setdefault(z, Counter())[h] += sign
+    # Every original row participates, including rows without unknowns.
+    pivots = {}
+    for z in set(equations).union(rhs):
+        row = {h:Fraction(v) for h,v in equations.get(z,{}).items() if v}
+        value = Fraction(rhs[z])
+        while row:
+            h = min(row)
+            factor = row.pop(h)
+            if h not in pivots:
+                pivots[h] = ({j:v/factor for j,v in row.items()}, value/factor)
+                break
+            other, fixed = pivots[h]
+            value -= factor*fixed
+            for j, v in other.items():
+                row[j] = row.get(j, 0)-factor*v
+                if not row[j]:
+                    del row[j]
+        else:
+            if value:
+                raise ValueError("incompatible arrivals at the original integers")
+    if pivots.keys() != totals.keys():
+        raise ArithmeticError("dependent transfer columns")
+    odds, starts = {}, {}
+    for h in sorted(pivots, reverse=True):
+        row, value = pivots[h]
+        odd = value - sum(v*odds[j] for j,v in row.items())
+        if odd.denominator != 1 or not 0 <= odd <= totals[h]:
+            raise ValueError("invalid multiplicities")
+        odds[h] = int(odd)
+        if odd:
+            starts[-2*h-q] = int(odd)
+        if odd < totals[h]:
+            starts[2*h] = totals[h] - int(odd)
+    return starts
+
+
 def step_radix_b(x: int, b: int) -> int:
     """Base-b remainder-retaining step: x/b if b | x, else x + floor(x/b) + 1."""
     q, r = divmod(x, b)

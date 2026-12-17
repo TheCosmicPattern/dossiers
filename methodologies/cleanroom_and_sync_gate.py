@@ -272,6 +272,14 @@ def require_rejected_results() -> bool:
     recover_signed = tests.decimal_check.recover_signed_incidence
     moving = tests.collatz.recover_moving_starts
     polynomial = tests.string.contact_polynomial
+    offset_inverse = tests.collatz.recover_odd_offset_starts
+
+    def substitute_offset_starts(incidence,excess,q):
+        result = offset_inverse(incidence,excess,q)
+        if q==13 and result=={-8:1,-2:1,-6:1}:
+            observed.append(q)
+            return {-5:1,-11:1,-7:1}
+        return result
 
     def lose_sign(modes):
         if tuple(modes)==(0,2,0,-2):
@@ -341,6 +349,8 @@ def require_rejected_results() -> bool:
         return record
 
     for case, module, name, fault, contact, reason in (
+        ("test_offset_incidence", tests.collatz, "recover_odd_offset_starts",
+         substitute_offset_starts, 13, "offset incidence at the original integers"),
         ("test_string_contacts", tests.string, "contact_polynomial",
          lose_sign, (0,2,0,-2), "locations from signed amplitudes"),
         ("test_unordered_steps", tests.collatz, "recover_moving_starts",
@@ -387,6 +397,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_signed_incidence",
         "test_recovery.Recovery.test_unordered_steps",
         "test_recovery.Recovery.test_string_contacts",
+        "test_recovery.Recovery.test_offset_incidence",
         "test_recovery.Recovery.test_false_successes",
         "test_recovery.Recovery.test_boundary",
         "test_recovery.Recovery.test_bit_omissions",
