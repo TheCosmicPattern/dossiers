@@ -58,7 +58,9 @@ The inventory check reverses a link at fixed counts and compares native records 
 
 The [alphabet comparison](../CONCEPTS/SCENE_DOSSIER.md#which-distinctions-depend-on-the-description) uses all 64 selections of the six native observations. It checks the exact classes of occurrences, including a repeated inscription and a change of parity assignments that preserves their counts.
 
-The clean-room check withholds the scene, residual, projector, presentation and magnetic sensor pages, the master index and the cross-domain ledger from a disposable copy. The shipped generator must reproduce each file byte for byte. A successful command that leaves the old pages untouched cannot pass. This checks reproducibility on those seven pages. Review mathematical changes and every other regeneration difference separately.
+Adding the three-bit syndrome of the seven-bit word leaves the full distinctions unchanged. The test checks all 128 selections of the enlarged family and every linear bit of the syndrome. In the separate oscillator calculation it verifies the signs and relative magnitudes at each energy, including all five accelerations compatible with zero instantaneous energy rate.
+
+The clean-room check withholds the scene, residual, projector, presentation, sigma, eta, Q and magnetic sensor pages, the master index and the cross-domain ledger from a disposable copy. The shipped generator must reproduce each file byte for byte. A successful command that leaves the old pages untouched cannot pass. This checks reproducibility on those ten pages. Review mathematical changes and every other regeneration difference separately.
 
 To run the 19 demonstrations, check the reported counts and test the exported files in isolation, use
 

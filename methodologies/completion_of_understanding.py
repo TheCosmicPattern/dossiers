@@ -1100,6 +1100,37 @@ def render_reader_entryway_and_microtable(
             "",
             "Exchange the parity labels of σ and ς in the record. The parity totals and the sizes of all 67 classes by role and parity survive. Now Σ shares a class with ς instead of σ. The original equivalence depends on which occurrences share a distinction, even when every class size agrees.",
             "",
+            "### When can a redundant observation become essential?",
+            "",
+            "For finitely many observations, a place belongs to some inclusion-minimal sufficient selection exactly when it belongs to some inclusion-minimal nonempty disagreement set.",
+            "",
+            "Indeed, deleting that place from a minimal selection misses a disagreement. Shrink that disagreement to a minimal one. Its only meeting with the selection must still be the deleted place. Conversely, take a minimal disagreement containing the place. Keep the place and everything outside that disagreement. Any missed disagreement would be a proper nonempty subset of the minimal one. Shrink this sufficient selection. The place must remain, since it alone meets the original disagreement.",
+            "",
+            "Adjoin the [three-bit check on the same inscriptions](../FIELDS/06_DESCRIPTION/GR_18_SIGMA_DOSSIER.md#which-forms-share-a-zero-change). It is computed from the code point, so the full records distinguish exactly the same occurrences. Yet parity now belongs to a minimal selection. The minimal disagreement sets all include inscription and code point. Their remaining entries are",
+            "",
+            "- flags and check (S and s),",
+            "- role and case relation (D and Z),",
+            "- parity, flags and case relation (Σ and ς).",
+            "",
+            "For different roles, case relations also differ in this table. Within a role, ordinary upper and lower forms differ in flags and check. The remaining possibilities involve final sigma and differ in parity, flags and case relation. Each displayed example attains its set exactly. The four earlier minimal selections remain and two more suffice minimally, **case relation with check** and **role with parity and check**. Of 128 selections, 113 suffice. The only new choices beyond the 54 earlier selections with or without the check are four containing case relation and check without flags, inscription or code point, and one containing just role, parity and check.",
+            "",
+        ])
+    if role_id == "GR-sigma":
+        lines.extend([
+            "### Which forms share a zero change?",
+            "",
+            "In the [117 alphabet occurrences](../../CONCEPTS/SCENE_DOSSIER.md#when-can-a-redundant-observation-become-essential), take the low seven bits of each code point. The check is the XOR of the positions of the set bits, counting from one at the least significant bit.",
+            "",
+            "| Form | Code point | Parity | Check |",
+            "|---|---|---|---|",
+            "| Σ | 931 | odd | 5 |",
+            "| σ | 963 | odd | 4 |",
+            "| ς | 962 | even | 5 |",
+            "",
+            "Uppercasing has the same destination for all three. Capital and ordinary sigma agree in parity. Capital and final sigma agree in check. Together the two observations distinguish all three within the role. The two agreements meet at Σ even without a preferred direction of comparison.",
+            "",
+            "How small can the extra record alongside role be? Three forms require at least two binary places at fixed width. Parity and **one** linear bit of the check suffice across all 117 entries. For ordinary upper and lower forms the low words differ by XOR 32 or 96. The corresponding checks differ by XOR 6 or 1. A bit linear over the binary field must be one on both differences. Exactly two work, the low check bit XOR either of the other bits. Parity separates final sigma. All remaining roles occur singly. This proves minimal width for this table, with role available.",
+            "",
         ])
     return lines
 
@@ -1418,6 +1449,18 @@ def render_ambiguity_boundary_and_scope_section(
         three_step_line = (
             "- **Change of description**: The detailed column alone distinguishes all 117 entries. "
             "Even its inscription alone suffices. The selections in Section 1 describe all alternatives available in the six native observations."
+        )
+    elif primary_scene_ref == "interaction_constitution:passive_storage_balance":
+        precedence_and_minimal_line = (
+            f"- **Shared occurrence**: Of `{used_prod}` combinations of energy and detailed record, "
+            f"`{att_joint}` occur and `{nm_cnt}` are excluded. At energy 5/2 all eight sign and position choices for magnitudes 1 and 2 occur. "
+            "With energy available, three further bits suffice at fixed width and two cannot suffice. "
+            "Use the signs of q and p (zero counts as nonnegative) and whether the magnitude of q exceeds that of p. "
+            "At each energy in this grid the unordered magnitudes are unique."
+        )
+        three_step_line = (
+            "- **Change of description**: The velocity vector alone distinguishes all 25 states. "
+            "For components (v,w) the state is (−v−w,v). With energy, its rate and p alone, opposite nonzero values of q remain possible."
         )
 
     return [

@@ -268,8 +268,8 @@
     },
     "manual_jargon_dictionary_families": 81,
     "active_markdown_files_scanned": 165,
-    "at_rest_symmetric_co_incidence_pairs": 1907,
-    "non_coincident_file_pairs": 11623,
+    "at_rest_symmetric_co_incidence_pairs": 1908,
+    "non_coincident_file_pairs": 11622,
     "radial_asymmetry_defects_I_minus_IT": 0,
     "indexed_markdown_paths": [
       "00_PROGRAM_PLAN.md",
@@ -438,8 +438,8 @@
       "VINCULUM/VINCULUM_DOSSIER.md",
       "WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md"
     ],
-    "inline_link_directions": 2642,
-    "mutual_inline_link_pairs": 735,
+    "inline_link_directions": 2644,
+    "mutual_inline_link_pairs": 736,
     "one_way_inline_links": [
       [
         "00_PROGRAM_PLAN.md",
