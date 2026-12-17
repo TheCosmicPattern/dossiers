@@ -1,5 +1,6 @@
 """Check the evidence used by the running demonstration, including its omissions."""
 from collections import Counter
+from fractions import Fraction as F
 from pathlib import Path
 import sys
 import unittest
@@ -63,6 +64,40 @@ class Recovery(unittest.TestCase):
 
     def test_actual_calls(self):
         self.check_calls(demo.verify_si_case_space_mathml_and_lingcode_readhead)
+
+    def test_relative_dilation(self):
+        # Keep actual events fixed across changes to one recurrence period.
+        # Each returned schedule becomes the next reference, even across a reversal.
+        for scale in (F(1), F(1,2), F(7,3)):
+            for change in (1, 2):
+                expected = (F(0),)*8
+                previous = None
+                for step, tick in enumerate((0, 3, 5, 10)):
+                    periods = (F(3,2)*change,) + (F(3,2),)*7
+                    arrivals = tuple(tick+r for r in (F(-1,2),F(1,2),0,-3,3,-1,1,0))
+                    # Local clock origins and rates differ. Periods have no origin.
+                    rates = tuple(scale*(i+1) for i in range(8))
+                    def times(xs):
+                        return tuple(x*k-i for i,(x,k) in enumerate(zip(xs,rates)))
+                    inputs = times(expected) if previous is None else previous
+                    self.assertEqual(inputs, times(expected))
+                    result = timing.retime_window8(times(arrivals), inputs,
+                              tuple(k*p for k,p in zip(rates, periods)), section=step)
+                    expected_next = tuple(a+p for a,p in zip(arrivals,periods))
+                    self.assertEqual(result["untime_next"], times(expected_next),
+                                     f"continuation scale={scale} period={change} event={step}")
+                    mask = 0
+                    for i,(a,e,p,k) in enumerate(zip(arrivals,expected,periods,rates)):
+                        delta = a-e
+                        q,u = result["cycles_and_phase"][i]
+                        self.assertEqual(q*p+u/k, delta)
+                        self.assertTrue(0 <= u < k*p)
+                        self.assertEqual(result["residual"][i], k*delta)
+                        mask |= int(a!=e)<<i
+                    self.assertEqual(result["affected"],mask)
+                    expected, previous = expected_next, result["untime_next"]
+        with self.assertRaises(TypeError):
+            timing.retime_window8([0.5]*8,[0]*8,[1]*8)
 
     def test_signed_arrivals(self):
         # Select supports directly from their even size and zero XOR of lane indices.

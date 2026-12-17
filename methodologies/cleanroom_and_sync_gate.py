@@ -257,6 +257,15 @@ def require_rejected_results() -> bool:
     retime = tests.timing.retime_window8
     observed = []
 
+    def delayed_error(arrivals, expected, periods, section):
+        from fractions import Fraction
+        record = retime(arrivals, expected, periods, section)
+        if section == 2 and periods[0] == Fraction(3,2) and periods[1] == Fraction(3,2):
+            observed.append(arrivals[0])
+            ticks = record["untime_next"]
+            record["untime_next"] = (ticks[0]+periods[0],) + ticks[1:]
+        return record
+
     def wrong_scalar(*args):
         cp = inverse(*args)
         if cp == 0xFFFF:
@@ -273,6 +282,8 @@ def require_rejected_results() -> bool:
         return record
 
     for case, module, name, fault, contact, reason in (
+        ("test_relative_dilation", tests.timing, "retime_window8", delayed_error, 9/4,
+         "continuation scale=1/2 period=2 event=2"),
         ("test_actual_calls", tests.demo, "recover_three_byte", wrong_scalar, 65535,
          "incorrect inverse at"),
         ("test_signed_arrivals", tests.timing, "retime_window8", wrong_tick, 99,
@@ -300,6 +311,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_boundary",
         "test_recovery.Recovery.test_bit_omissions",
         "test_recovery.Recovery.test_signed_arrivals",
+        "test_recovery.Recovery.test_relative_dilation",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_public_api_exports_and_doctests",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_core_library_calls",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_github_community_and_joss_files_present",

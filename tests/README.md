@@ -18,6 +18,8 @@ At nine omitted scalar bits the prefix has 120 possible values. For each prefix 
 
 For timing, each of the sixteen masks with even weight and zero XOR of lane indices has zero syndrome. One means all arrivals were punctual. Each other mask permits early and late arrivals at the same affected lanes. The test compares two opposite signed schedules for every mask under all sixteen choices of section, including the repeated punctual control. It checks the actual 512 calls against an independently enumerated multiset. A different section changes the decomposition of the mask while each next tick remains the measured arrival plus that lane’s period.
 
+The [signed quotient calculation](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-exclusions-move-together) continues the timing check through four arrivals. The release gate also changes a later return by one entire period at a contracted clock rate. That fault preserves the phase. Acceptance requires observing its consequence on the actual schedule. Integer ticks and exact rational ticks are supported. A floating approximation requires an explicit conversion outside this calculation.
+
 To run the 19 demonstrations, check the reported counts and test the exported files in isolation, use
 
 ```bash

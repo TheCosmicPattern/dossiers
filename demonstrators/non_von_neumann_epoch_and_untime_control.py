@@ -59,6 +59,7 @@ License: Apache-2.0
 from __future__ import annotations
 
 import argparse
+from fractions import Fraction
 import json
 import sys
 import time
@@ -622,9 +623,9 @@ def rx_continuous_inv_step(
 # ============================================================================
 
 def retime_window8(
-    arrivals: Sequence[int],
-    expected: Sequence[int],
-    periods: Sequence[int],
+    arrivals: Sequence[int | Fraction],
+    expected: Sequence[int | Fraction],
+    periods: Sequence[int | Fraction],
     section: int = 0,
 ) -> Dict[str, object]:
     """Exact 8-lane arrival-jitter feedforward (`complement_window.retime`) & Law 4 rescue.
@@ -640,8 +641,16 @@ def retime_window8(
       but give next ticks 106 and 108. The mask is derived. Each next tick needs
       only the arrival and period. Expected ticks also determine the diagnostic.
     """
-    assert len(arrivals) == len(expected) == len(periods) == 8
-    residual = tuple(int(a - e) for a, e in zip(arrivals, expected))
+    if not len(arrivals) == len(expected) == len(periods) == 8:
+        raise ValueError("eight complete timing records required")
+    if any(type(x) not in (int, Fraction) for row in (arrivals, expected, periods) for x in row):
+        raise TypeError("use integer or exact rational ticks")
+    if any(p <= 0 for p in periods):
+        raise ValueError("positive recurrence periods required")
+    residual = tuple(a - e for a, e in zip(arrivals, expected))
+    # The sign of the residual, parity of whole periods and residual phase
+    # belong to the same occurrence. A zero phase may be many periods late.
+    cycles = tuple(divmod(r, p) for r, p in zip(residual, periods))
     affected = 0
     for i, r_val in enumerate(residual):
         if r_val != 0:
@@ -654,16 +663,17 @@ def retime_window8(
 
     # Syndrome-only detector (`base_leader`) vs full `(aft ^ un)` untime return:
     syndrome_only_next = tuple(
-        int(e + (r if ((base_leader >> i) & 1) else 0) + p)
+        e + (r if ((base_leader >> i) & 1) else 0) + p
         for i, (e, r, p) in enumerate(zip(expected, residual, periods))
     )
     untime_next = tuple(
-        int(e + (r if ((returned >> i) & 1) else 0) + p)
+        e + (r if ((returned >> i) & 1) else 0) + p
         for i, (e, r, p) in enumerate(zip(expected, residual, periods))
     )
     law4_codeword_slip = bool(affected != 0 and syn4 == 0)
     return {
         "residual": residual,
+        "cycles_and_phase": cycles,
         "affected": affected,
         "syn4": syn4,
         "aft": aft,

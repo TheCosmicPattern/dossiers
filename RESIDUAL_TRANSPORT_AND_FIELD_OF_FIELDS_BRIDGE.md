@@ -41,6 +41,22 @@ Now let the excluded set itself vary. Keep every count at every proper divisor o
 
 Every translated coarse count agrees. Zero adjacent exclusions determines the original arrangement among these possibilities. The arithmetic fixes it independently. At arbitrary width n the [integer reconstruction proof](https://github.com/TheCosmicPattern/exact-residuals/blob/c09c92b1750ffe919a2a1fe2ecd1b657a15a06c0/docs/PROOFS_AND_PLAYBOOKS.md#what-survives-every-proper-subdivision) gives φ(n) independent signed variations invisible to the proper reductions. The decimal example has four such directions but just three admissible binary arrangements at these counts.
 
+### Which exclusions move together?
+
+Take any integer lift x of a gap and any reference t. Write the signed displacement as
+
+$$x-t=mq+u,\qquad 0\le u<m.$$
+
+The sign is negative exactly for q below zero. Equality requires both q and u zero. For odd m the parity of the displacement is the parity of q+u. At even m it is the parity of u alone. In both cases the parity of q **at that remainder** determines the lift modulo 2m, since its address is u plus m times that parity. Changing the lift by 2m can change its sign. A circular address alone has no intrinsic positive or negative representative.
+
+At t = 0 and m = 5 the three rows above all have remainders 1, 3, 4. In that order their quotient parities are 000, 011 and 101. This association already distinguishes every row without the adjacency test. At t = 5 the last row has displacements 1, −2, 4 in remainder order. The middle displacement has quotient −1 and remainder 3. At t = 6 the same row contains an actual zero. All choices of t work. The [check](org_constellation/ascii-hamming-silicon/verify_ascii_hamming_silicon.py) uses both directions and all ten references.
+
+Reversal changes (q,u) to (−q,0) when u vanishes and to (−q−1,m−u) elsewhere. Thus the zero remainder determines precisely where reversal preserves quotient parity. For any family of signed contributions with common width m, the quotient of their sum equals the sum of their quotients plus the whole part of the sum of their remainders divided by m. The correction can exceed one. For the three gaps at t = 0 the remainders total eight. Their joint contribution to the quotient is one even in the first row where every individual quotient vanishes.
+
+The same identities hold for a positive rational period and exact rational times, with parity attached to the integer quotient. At each lane of the [recurring window](demonstrators/non_von_neumann_epoch_and_untime_control.py), let x be arrival and t expectation. In a common change of units on that lane, x and t become ax+b and at+b while m becomes am, with a positive. Then q is fixed and u becomes au. The next expectation x+m transforms by exactly the same rule. This continues through any number of arrivals by substitution. Cross-lane comparison still needs the clock correspondences.
+
+Change just one period instead. For arrivals −½, 5/2, 9/2, 19/2 starting at expectation zero, periods 3/2 and 3 give respective signed deviations (−½, 3/2, ½, 7/2) and (−½, 0, −1, 2). At the second contact both phases vanish. One arrival is a whole period late and the other punctual. At the next contact the signs differ. These stipulated times test the arithmetic of the schedule. The decimal inscription alone specifies no physical clock.
+
 ## 2. Seven, eight and ten positions with an explicit inverse
 
 The binary Hamming check uses the seven nonzero triples. Append seat zero and a row of ones for overall parity. This gives the self-dual binary $[8,4,4]$ since the four independent rows are mutually orthogonal, three columns are independent and columns 0 through 3 sum to zero. Puncturing seat zero returns $[7,4,3]$. The proposed $[10,6,4]$ cannot be binary, even without linearity. Puncturing once would give 64 length-nine words at distance at least three. Their disjoint radius-one balls would require $64\cdot10>512$ positions. With binary columns $(1,x)$ for four-bit $x=0,\ldots,9$ one obtains $[10,5,4]$, and adding $x=10$ gives $[11,6,4]$. Rank five follows from zero and the four unit vectors. The same parity and square argument gives distance four.
