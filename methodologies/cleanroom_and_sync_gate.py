@@ -282,6 +282,13 @@ def require_rejected_results() -> bool:
     echo_inverse = tests.string.incident_from_echo
     heated = tests.string.heated_junction
     departure = tests.string.match_departure
+    match = tests.string.thermal_match
+
+    def accept_cusp(rows,zs,tick):
+        if tick==Fraction(1,2) and len(rows)==2 and rows[-1][1]==[(-tick,1)]:
+            observed.append("unsigned cusp")
+            return (Fraction(1,24),1)
+        return match(rows,zs,tick)
 
     def drop_contact_rate(waves,zs,clock,tick=0):
         if tick == Fraction(1,2):
@@ -433,6 +440,8 @@ def require_rejected_results() -> bool:
 
     from fractions import Fraction
     for case, module, name, fault, contact, reason in (
+        ("test_heated_contact", tests.string, "thermal_match",
+         accept_cusp, "unsigned cusp", "incompatible velocity at equal power"),
         ("test_heated_contact", tests.string, "match_departure",
          drop_contact_rate, "contact clock", "signed departure on the contact clock"),
         ("test_heated_contact", tests.string, "heated_junction",

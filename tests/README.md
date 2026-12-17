@@ -44,6 +44,8 @@ Levels 9 and 6 lasting 1 and 2 time units give offset 7. The gate substitutes th
 
 With [changing damping](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-changes-while-the-returned-power-stays-the-same) the gate reverses the signed shift while preserving all powers. It also substitutes the uncertainty of a matched interval for an isolated match. At a heating junction it exchanges impedances among the same waves. The change must appear in the integrated response inside the span. Independent decimal logarithms check the rational enclosure.
 
+The [thermal match](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-initial-heats-permit-the-recorded-motion) test keeps the entire power history and reverses the wave after its zero. The gate must catch acceptance of the resulting velocity jump. At a quiet interval it checks the slopes where the motion enters and leaves, including changes of clock.
+
 The [offset test](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-survives-a-change-of-rule) changes the odd rule through positive and negative offsets. At 13 the deliberate replacement has the correct transfer counts even at the arrivals. The counts at the original integers expose the error. At 1 the elimination and the direct shortcut calculation must agree.
 
 To run the 19 demonstrations, check the reported counts and test the exported files in isolation, use
