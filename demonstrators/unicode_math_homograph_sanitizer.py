@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 r"""Chiral UTF-8 Homograph Sanitizer, Printable Affine 6-Flat, Linear Section q_sec & Augmentation Puncture.
 
-Verifies four linked finite-field, coding-theoretic, and Unicode parser theorems
+Checks five families of finite-field, coding and notation claims
 in pure standard-library Python (zero external packages):
 
   1. Chiral UTF-8 Carry-Seam Separation vs. Naive `ord(c) & 0x7F` Low-Bit Collision:
@@ -12,7 +12,8 @@ in pure standard-library Python (zero external packages):
        high-bit invariants) that `[8,4,4]` `EpochInverse` separates losslessly at `1B/B`
        (`0` collisions, `0` bit errors on round-trip).
      - Preserves unpaired Greek technical symbol branches (`U+03D1..U+03F5`) against
-       `NFKC` / PEP-3131 `ast.parse` `3 -> 1` collapse and resolves the Greek `Omicron/Pi`
+       compatibility folding. Python merges the two lowercase phi spellings. The
+       uppercase form joins them only with case folding. Tests the Greek `Omicron/Pi`
        (`U+039F -> U+03A0`) bitwise `0x20` carry seam via `m - c = e - 2 * (c & e)`.
 
   2. Self-Dual Printable Affine 6-Flat `A_64 = [0x20, 0x5F]`, Orthogonal `F_2^3 x F_2^3`
@@ -48,8 +49,9 @@ in pure standard-library Python (zero external packages):
      - Proves SI `Ms` (`10^6 s`) and `m s` (`m * s`) co-alias on `(F=62, H=6, c=30)` while `ms`
        co-aliases grammatically invalid `M s` at `(30, 0, 30)`, and separates them via the
        bijective 4-lane continuous readhead `(F, L, S, R)` (`11 * 163 === 1 mod 256`).
-     - Proves 3-byte UTF-8 MathML3 invisible operators `U+2061..2064` recover uniquely from
-       `(cp >> 6, U_utf8_xor7, H_std(cp & 0x7F))`, proves 1-bit case closure `R_P(x)` across
+     - Recovers all three-byte UTF-8 scalars, including U+2061..2064, from
+       `(cp >> 9, U_utf8_xor7, H_std(cp & 0x7F))`. Dropping another prefix bit
+       admits a collision. Tests the extra case bit for `R_P(x)` across
        all `52` ASCII letters, and verifies `COSINE` vs. `cosine -> cos | in | e` parity-zero cuts,
        `X^i N^j OR` Boolean word modulation, `-ING ^ -ED == 'A'/'a'`, and `16`-codeword
        cross-script case-center partition (`6 + 2 + 5 + 2 + 1 = 16`).
@@ -72,6 +74,9 @@ import sys
 import time
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 import unicodedata
+
+if not __debug__:
+    raise SystemExit("Verification requires assertions. Run without -O or PYTHONOPTIMIZE.")
 
 sys.dont_write_bytecode = True
 
@@ -176,7 +181,11 @@ def epoch_utf8_decode(journal: bytes) -> bytes:
 
 
 def canonicalize_math_identifiers(text: str, ascii_safe_tokens: bool = False) -> str:
-    """Preserve unpaired Greek variants and styled math posture BEFORE NFKC folding."""
+    """Display variants before folding. Generated labels can coincide with user names.
+
+    Keep the raw source for identity. This display is neither a parser nor an
+    injective renaming of arbitrary programs.
+    """
     nfc = unicodedata.normalize("NFC", text)
     out: List[str] = []
     n = len(nfc)
@@ -234,9 +243,10 @@ def verify_utf8_homograph_and_carry_seams() -> Dict[str, object]:
     assert continuation_invariant_ok
     assert len(journals) == len(all_distinct_glyphs) and roundtrip_errors == 0
 
-    # 3. NFKC / PEP-3131 AST 3 -> 1 variant collapse vs branch preservation:
+    # 3. Identifier normalization and case folding have different fibres.
     for var_cp, (_tag, low_cp) in TECHNICAL_GREEK_VARIANTS.items():
         tri = (chr(low_cp - 32), chr(low_cp), chr(var_cp))
+        assert len({ast.parse(c, mode="eval").body.id for c in tri}) == 2
         assert len({unicodedata.normalize("NFKC", c).casefold() for c in tri}) == 1
         assert len({canonicalize_math_identifiers(c) for c in tri}) == 3
 
@@ -250,6 +260,8 @@ def verify_utf8_homograph_and_carry_seams() -> Dict[str, object]:
         if isinstance(n, ast.Name)
     }
     assert raw_names == {"\u03c6", "t", "n"} and safe_names == {"var_phi", "\u03c6", "t", "n"}
+    assert canonicalize_math_identifiers("\u03d5", True) == canonicalize_math_identifiers("var_phi", True)
+    assert epoch_utf8_encode("\u03d5".encode()) != epoch_utf8_encode(b"var_phi")
 
     # 4. Chiral signed-difference `low - up == e - 2 * (up & e) == 32` across Greek U+039F/U+03A0 seam:
     pre_seam_xor32 = 0
@@ -596,7 +608,8 @@ def rx_4lane_step(state: Tuple[int, int, int, int], b: int) -> Tuple[int, int, i
     """Bijective 4-lane continuous readhead step `(F, L, S, R) -> (F', L', S', R')` on `(Z/256Z)^4`.
     Evaluation Order: Compute `f_next = f ^ b` and carry overlap `f & b` from pre-step `f` FIRST
     before updating `S` and `R`; using post-step `f_next & b` corrupts carry parity.
-    Minimal Interface: 4 bytes of state invert every input byte losslessly via `11 * 163 == 1 (mod 256)`.
+    For each known byte the previous state is unique since 11 * 163 == 1 (mod 256).
+    With the byte unspecified, every final state admits 256 different predecessors.
     """
     f, l_lane, s_lane, r_lane = state
     b8 = b & 0xFF
@@ -617,6 +630,27 @@ def rx_4lane_inv_step(next_state: Tuple[int, int, int, int], b: int) -> Tuple[in
     s_prev = (s_next - b8 - (f_prev & b8)) & 0xFF
     r_prev = (((163 * ((r_next - 7) & 0xFF)) & 0xFF) ^ f_next) & 0xFF
     return (f_prev, l_prev, s_prev, r_prev)
+
+
+def recover_three_byte(prefix: int, folded: int, syndrome: int) -> int:
+    """Inverse on attained records. The prefix is the scalar shifted right nine bits.
+
+    In a block of 512, toggling the low six bits changes the last UTF-8
+    byte. Toggling the next three changes the second byte. At unchanged
+    byte XOR the only possible changes are generated by 0x41, 0x82, 0x104.
+    They give independent syndrome changes 6, 2 and 3 in this bit convention.
+    """
+    base = prefix << 9
+    if not (0x800 <= base < 0x10000) or 0xD800 <= base < 0xE000:
+        raise ValueError("invalid three-byte scalar block")
+    a, b, c = chr(base).encode("utf-8")
+    low = folded ^ ((a ^ b ^ c) & 127)
+    if not 0 <= low < 64 or not 0 <= syndrome < 8:
+        raise ValueError("incompatible fold or syndrome")
+    # The syndrome differences indexed by the three unknown bits are
+    # 0,6,2,4,3,5,1,7. Invert this permutation on their common contact.
+    high = (0, 6, 2, 4, 3, 5, 1, 7)[syndrome ^ syn7_std(low)]
+    return base | (high << 6) | (low ^ high)
 
 
 def verify_si_case_space_mathml_and_lingcode_readhead() -> Dict[str, object]:
@@ -648,15 +682,30 @@ def verify_si_case_space_mathml_and_lingcode_readhead() -> Dict[str, object]:
     sample_state = (0x52, 0x2D, 0x34, 0x4B)
     for b_val in range(256):
         assert rx_4lane_inv_step(rx_4lane_step(sample_state, b_val), b_val) == sample_state
+    predecessors = [rx_4lane_inv_step(sample_state, b) for b in range(256)]
+    assert len(set(predecessors)) == 256
+    assert all(rx_4lane_step(st, b) == sample_state for b, st in enumerate(predecessors))
 
     # 2. 3-byte UTF-8 MathML3 invisible operators `U+2061..2064` scalar recovery:
-    inv_op_triples = set()
-    for cp in range(0x2060, 0x2070):
-        u8 = chr(cp).encode("utf-8")
-        assert len(u8) == 3
-        u_xor7 = (u8[0] ^ u8[1] ^ u8[2]) & 0x7F
-        inv_op_triples.add((cp >> 6, u_xor7, syn7_std(cp & 0x7F)))
+    def record(cp, drop):
+        a, b, c = chr(cp).encode("utf-8")
+        return cp >> drop, (a ^ b ^ c) & 127, syn7_std(cp)
+
+    count = 0
+    for cp in range(0x800, 0x10000):
+        if 0xD800 <= cp < 0xE000:
+            continue
+        assert recover_three_byte(*record(cp, 9)) == cp
+        count += 1
+    assert count == 61440
+    inv_op_triples = {record(cp, 9) for cp in range(0x2060, 0x2070)}
     assert len(inv_op_triples) == 16
+    # The original 16 examples never needed the syndrome.
+    assert len({r[:2] for r in inv_op_triples}) == 16
+    assert record(0x2061, 7)[:2] == record(0x2020, 7)[:2]
+    assert record(0x2061, 7)[2] != record(0x2020, 7)[2]
+    assert record(0x2061, 10) == record(0x22AA, 10)
+    assert record(0x2061, 9) != record(0x22AA, 9)
 
     # 3. 52-letter 1-bit functional-alphabet closure `R_P(x) = (x ^ rotl7(x,1), syn7(x))`:
     ascii52 = [ord(c) for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"]
@@ -706,6 +755,8 @@ def verify_si_case_space_mathml_and_lingcode_readhead() -> Dict[str, object]:
     return {
         "si_ms_Ms_square_separated_by_4lane": True,
         "u2060_u206f_3byte_recovered": len(inv_op_triples),
+        "three_byte_scalars_recovered": count,
+        "predecessors_without_input_byte": len(set(predecessors)),
         "ascii_52_1bit_closure": len(closed_52),
         "cosine_har_segments": [seg for seg, _ in _har_cuts("cosine")],
         "case_center_16_partition": [6, 2, 5, 2, 1],
@@ -771,7 +822,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         f"r=4 ({r4_cnt} pairs, |I^2|=2048) exact (wt <= 2)"
     )
     print(
-        f"5. SI Case-Space & LingCode:  Ms/m s separated by 4-lane (256/256 invertible), "
+        f"5. SI Case-Space & LingCode:  Ms/m s separated. Known byte inverts the state, "
+        f"unknown byte admits {s5['predecessors_without_input_byte']} predecessors. "
+        f"Three-byte scalars recovered={s5['three_byte_scalars_recovered']}, "
         f"U+206x={s5['u2060_u206f_3byte_recovered']}/16, R_P={s5['ascii_52_1bit_closure']}/52, "
         f"cosine={s5['cosine_har_segments']}, centers={s5['case_center_16_partition']}"
     )

@@ -17,8 +17,8 @@ Evaluation Order (Subprocess Isolation & Flag Forwarding Precedence):
 
 Minimal Interface (Zero Intra-Repo Coupling):
   - Each demonstrator communicates with `run_all.py` solely through `(returncode, stdout, stderr)`
-    and runs with `cwd=DEMONSTRATORS_DIR` and zero intra-repository imports, proving every script
-    can be copied standalone into an outside project.
+    and runs with `cwd=DEMONSTRATORS_DIR`. Success here does not establish portability.
+    An independent run outside this tree must also exclude sibling files.
 """
 from __future__ import annotations
 
@@ -31,6 +31,9 @@ import time
 from typing import List, Optional, Sequence, Tuple
 
 sys.dont_write_bytecode = True
+
+if not __debug__:
+    raise SystemExit("The suite requires assertions. Run without -O or PYTHONOPTIMIZE.")
 
 DEMONSTRATORS_DIR = Path(__file__).resolve().parent
 EXCLUDED_NAMES = {"run_all.py", "__init__.py"}
@@ -92,7 +95,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ]
     scripts = discover_demonstrators()
     found_names = [s.name for s in scripts]
-    assert found_names == expected_names, f"Expected exact 19 demonstrators {expected_names}, found {found_names}"
+    if found_names != expected_names:
+        raise SystemExit(f"Expected exactly these 19 demonstrators {expected_names}, found {found_names}")
 
     suite_t0 = time.perf_counter()
     if args.sequential:
