@@ -3,6 +3,11 @@
 All notable changes to this repository are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Corrected
+- The [presentation deck](PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md#which-distinctions-persist-while-the-description-changes) now compares all 72 addresses. The former seven-plus-three count did not establish a correspondence with the presentation headings. The arithmetic checks concern the code. The deck calculation retains every set of addresses that still coincide.
+
 ## [1.4.0] - 2026-11-20
 
 ### Added
