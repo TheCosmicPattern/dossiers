@@ -393,6 +393,23 @@ class Recovery(unittest.TestCase):
         self.assertEqual(Counter(map(len, classes(switched, (0, 3)))),
                          Counter(map(len, classes(alphabet, (0, 3)))))
         self.assertNotEqual(classes(switched, (0, 3)), classes(switched, (5,)))
+        extended = []
+        for x, v in alphabet:
+            check = laws.hamming7_syndrome(x[1] % 128)
+            expected = sum(1 << j for j, m in enumerate((85, 102, 120))
+                           if bin(x[1] & m).count("1") % 2)
+            self.assertEqual(check, expected, x)
+            extended.append((x, v + (check,)))
+        complete = classes(extended, range(7))
+        self.assertEqual(complete, classes(alphabet, range(6)))
+        sufficient = {mask for mask in range(128)
+                      if classes(extended, {i for i in range(7) if mask & (1 << i)}) == complete}
+        self.assertEqual(len(sufficient), 113)
+        self.assertEqual({m for m in sufficient if not any(
+            m != n and m & n == n for n in sufficient)}, {2, 4, 17, 48, 73, 96})
+        self.assertEqual({mask for mask in range(8) if len({
+            (v[0], v[3], bin(mask & v[6]).count("1") % 2)
+            for _, v in extended}) == 117}, {3, 5})
         scene = builder.DOSSIERS_ROOT/"CONCEPTS/SCENE_DOSSIER.md"
         self.assertIn("All 54 retain", scene.read_text(encoding="utf-8"))
         # Compare the whole native record at every occurrence. The builder
@@ -405,6 +422,18 @@ class Recovery(unittest.TestCase):
             totals.update(sizes)
             self.assertEqual(min(sizes),1,name)
             mixed += min(sizes)==1<max(sizes)
+            if name == "interaction_constitution:passive_storage_balance":
+                energies = Counter()
+                codes = set()
+                for (q, p), (energy, (v, w), rate, momentum) in raw:
+                    self.assertEqual((energy, rate, momentum), (F(q*q+p*p, 2), -p*p, p))
+                    self.assertEqual((-v-w, v), (q, p))
+                    energies[energy] += 1
+                    codes.add((energy, q < 0, p < 0, abs(q) > abs(p)))
+                self.assertEqual(len(codes), 25)
+                self.assertEqual(energies, {0:1, F(1,2):4, 1:4, 2:4, F(5,2):8, 4:4})
+                self.assertEqual({w for _, (_, (_, w), rate, _) in raw if rate == 0},
+                                 {-2, -1, 0, 1, 2})
             if name=="magnetic:sensor_law_not_storage_law":
                 records = dict(raw)
                 for offset in (0,5):

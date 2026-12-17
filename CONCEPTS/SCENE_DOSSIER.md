@@ -44,6 +44,20 @@ The inclusion-minimal sufficient selections are therefore **inscription**, **cod
 
 Exchange the parity labels of σ and ς in the record. The parity totals and the sizes of all 67 classes by role and parity survive. Now Σ shares a class with ς instead of σ. The original equivalence depends on which occurrences share a distinction, even when every class size agrees.
 
+### When can a redundant observation become essential?
+
+For finitely many observations, a place belongs to some inclusion-minimal sufficient selection exactly when it belongs to some inclusion-minimal nonempty disagreement set.
+
+Indeed, deleting that place from a minimal selection misses a disagreement. Shrink that disagreement to a minimal one. Its only meeting with the selection must still be the deleted place. Conversely, take a minimal disagreement containing the place. Keep the place and everything outside that disagreement. Any missed disagreement would be a proper nonempty subset of the minimal one. Shrink this sufficient selection. The place must remain, since it alone meets the original disagreement.
+
+Adjoin the [three-bit check on the same inscriptions](../FIELDS/06_DESCRIPTION/GR_18_SIGMA_DOSSIER.md#which-forms-share-a-zero-change). It is computed from the code point, so the full records distinguish exactly the same occurrences. Yet parity now belongs to a minimal selection. The minimal disagreement sets all include inscription and code point. Their remaining entries are
+
+- flags and check (S and s),
+- role and case relation (D and Z),
+- parity, flags and case relation (Σ and ς).
+
+For different roles, case relations also differ in this table. Within a role, ordinary upper and lower forms differ in flags and check. The remaining possibilities involve final sigma and differ in parity, flags and case relation. Each displayed example attains its set exactly. The four earlier minimal selections remain and two more suffice minimally, **case relation with check** and **role with parity and check**. Of 128 selections, 113 suffice. The only new choices beyond the 54 earlier selections with or without the check are four containing case relation and check without flags, inscription or code point, and one containing just role, parity and check.
+
 ## 2. Mathematical Specification (Carrier, Horizons, Signatures & Split Exactness)
 
 | Mathematical Dimension | Exact Specification (`CONCEPT-SCENE`) |
