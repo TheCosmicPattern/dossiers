@@ -35,10 +35,9 @@ using pure standard-library bitwise and integer arithmetic (zero external packag
 
   4. Untime Arrival-Jitter Feedforward (`retime`), Law 4 Codeword-Jitter Rescue,
      Delayed-Feedback (`tau = 4`) Sigma-Fold Contraction & Chiral `FOR^AFT` `<7,10>` Ring:
-     - Proves that when 8-lane arrival jitter `affected` lands on any of the `15` nonzero
-       `[8,4,4]` codewords, syndrome `aft == 0` (`syn4 == 0`), yet `returned = aft ^ un`
-       (`un != 0`) rescues `15/15` (`100%`) codeword-aligned multi-lane timing slips and
-       places `next_expected = e + r + period` in exact source ticks with zero float clock.
+     - Every nonzero codeword has the same syndrome as punctual arrival. The
+       section changes aft and un together. Their XOR identifies affected lanes.
+       Only the measured residuals give the signed tick corrections on those lanes.
      - Proves delayed-feedback (`tau = 4`) divergence flush + `5/6` 6-phase dissipation +
        MIDI phase-slot auto-adjustment contracts unstable delayed error to `0` (`> 10^12x`
        suppression vs uncompensated delayed feedback).
@@ -48,10 +47,10 @@ using pure standard-library bitwise and integer arithmetic (zero external packag
 
 Architectural Guards:
   - Evaluation Order: Compute `returned = aft ^ un` BEFORE advancing `next_expected` (reading
-    `aft` alone drops all 15 nonzero `[8,4,4]` codeword jitter patterns); flush stale delay
+    the syndrome alone misses all 15 nonzero codeword masks). Flush stale delay
     history on sign-flip divergence BEFORE applying `5/6` 6-phase dissipation.
   - Minimal Interface: `3 + 3 + 1 = 7` algebraic bits `(s, t, a)` for non-reconstructing ALU;
-    8 integer arrival ticks + 1 byte `affected` mask for untime `retime`; 6-slot `uint32` ring.
+    retiming compares eight arrivals with expectations and uses eight periods.
   - SCOPE GUARD: `rx_count_delta8 == 0` measures net cardinality balance (`wt(before ^ delta) == wt(before)`),
     not zero bit motion; `retime` aligns recurring windows without predicting unmeasured future drift.
 
@@ -636,8 +635,10 @@ def retime_window8(
       When `affected` is any of the 15 nonzero `[8,4,4]` codewords, `syn4 == 0` forces `aft == 0`
       (when `section == 0`), so syndrome-only gating (`aft`) drops 100% of those timing slips,
       whereas `returned = aft ^ un == affected` (`un != 0`) rescues every lane.
-    Minimal Interface:
-      8 integer arrival ticks + 1 byte `affected` mask; zero float clock conversion.
+    Scope:
+      With expected tick 100 and period 7, arrivals 99 and 101 set the same bit
+      but give next ticks 106 and 108. The mask is derived. Each next tick needs
+      only the arrival and period. Expected ticks also determine the diagnostic.
     """
     assert len(arrivals) == len(expected) == len(periods) == 8
     residual = tuple(int(a - e) for a, e in zip(arrivals, expected))

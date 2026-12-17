@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Standalone Zero-Dependency Verifier for `TheCosmicPattern/ascii-hamming-silicon`.
+"""Standalone Zero-Dependency Verifier for `dossiers/org_constellation/ascii-hamming-silicon`.
 
 Verifies in pure standard-library Python (3.9+):
   1. 7-Bit `0x7F` ASCII Operator, Datum & Numeral Involution Mirrors.
   2. Unique Cyclic-Equivariant Linear Section out of all 16^3 = 4096 linear [7,4,3] sections.
-  3. Nested Code Tower [7,4,3] -> [8,4,4] -> [10,6,4] Across {3, 6, 9} Staircase Cuts &
+  3. Binary [7,4,3], [8,4,4] and quaternary [10,6,4] across decimal exclusions &
      Extended Hamming [8,4,4] Ternary Coset Sums (7696, 3600, 4080) via K = (-8)^4 = 4096.
   4. Multiply-Free GF(2^3) 3-Bit Coset Dot-Product Contraction (0 inner-loop multiplications),
      Chiral Coset Multiplier, ASCII `[ , ]` Closed Fano Line (`5 ^ 1 ^ 4 == 0`), and
@@ -21,6 +21,9 @@ from __future__ import annotations
 import itertools
 import json
 from typing import Dict, List, Sequence, Set, Tuple
+
+if not __debug__:
+    raise SystemExit("This verifier requires assertions. Run without -O or PYTHONOPTIMIZE.")
 
 
 def popcount(x: int) -> int:
@@ -43,7 +46,72 @@ def syn8(b8: int) -> Tuple[int, int]:
     return (popcount(b8) & 1, mom)
 
 
+def verify_decimal_returns() -> Set[Tuple[int, ...]]:
+    for h in range(2, 101):
+        B = 3*h+1
+        gap = set(range(B)) - {B*i//(B-3) for i in range(B-3)}
+        assert gap == {h, 2*h, 3*h}
+        reflected = {B-1-i for i in gap}
+        assert gap & reflected == {h, 2*h}
+        assert gap ^ reflected == {0, 3*h}
+        # For each digit keep all the starts excluding it. The cyclic
+        # displacement between such records determines the digit difference.
+        excluded_at = {d: frozenset((d-g) % B for g in gap) for d in range(B)}
+        assert len(set(excluded_at.values())) == B
+        for d, starts in excluded_at.items():
+            assert (sum(starts) + sum(gap)) % B == (3*d) % B
+        if B == 10:
+            assert excluded_at[3] == {0, 4, 7} and excluded_at[6] == {0, 3, 7}
+            assert len({tuple(d in {(g+s)%B for g in gap} for s in range(B))
+                        for d in range(B)}) == 10
+    for width, gaps, expected in ((9, {0,3,6}, 3), (20, {3,6,9,13,16,19}, 10),
+                                  (20, {3,6,9}, 20)):
+        assert len({frozenset((d-g) % width for g in gaps) for d in range(width)}) == expected
+    slots = [10*i//7 for i in range(8)]
+    assert [9]+slots[:-1]+[3,6] == [9,0,1,2,4,5,7,8,3,6]
+    assert 999999-142857 == 857142
+    jumps = [i for i in range(1,8) if slots[i]-slots[i-1]==2]
+    assert [slots[i-1]+1 for i in jumps] == [3,6,9]
+    z = sum(1<<i for i in jumps)
+    assert syn8(z) == (1,1)
+    assert (z ^ 2 ^ 254) == 84 and syn8(84) == (1,0)
+    binary = {v for v in range(256) if syn8(v) == (0,0)}
+    for v in binary:
+        assert (v^255) in binary
+        assert [syn8(v^(1<<i)) for i in range(1,8)] == [(1,i) for i in range(1,8)]
+    assert 64*10 > 2**9
+    for n in (10,11):
+        words = [v for v in range(1,1<<n) if popcount(v)%2==0 and
+                 all(sum((v>>i)&1 for i in range(n) if i&(1<<j))%2==0 for j in range(4))]
+        assert len(words)+1 == 2**(n-5) and min(map(popcount, words)) == 4
+
+    # Encode u+a*v by the integer u+2*v. Addition is XOR.
+    times_a = (0,2,3,1)
+    code = set()
+    subfield = set()
+    for free in itertools.product(range(4), repeat=6):
+        b,c,d,e,p,q = free
+        w = [0,b^c^e^p,b^d^e^times_a[p]^q,b,c^d^e^times_a[q],c,d,e,p,q]
+        for value in w[1:8]:
+            w[0] ^= value
+        check = [0]*4
+        for i, value in enumerate(w[:8]):
+            for row, coefficient in enumerate((1,i&1,(i>>1)&1,i>>2)):
+                if coefficient:
+                    check[row] ^= value
+        assert check == [0,p,times_a[p]^q,times_a[q]]
+        assert tuple(w[i] for i in (3,5,6,7,8,9)) == free
+        code.add(tuple(w))
+        if max(w)<2:
+            assert p==q==0
+            subfield.add(sum(x<<i for i,x in enumerate(w)))
+    assert len(code)==4096 and subfield==binary and len(binary)==16
+    assert min(sum(x!=0 for x in w) for w in code if any(w)) == 4
+    return code
+
+
 def verify_all() -> Dict[str, object]:
+    decimal_words = verify_decimal_returns()
     # 1. 7-bit 0x7F keyboard mirrors
     assert [chr(0x7F ^ ord(c)) for c in "QRPT"] == [".", "-", "/", "+"]
     assert [chr(0x7F ^ ord(c)) for c in "ABC"] == [">", "=", "<"]
@@ -87,6 +155,34 @@ def verify_all() -> Dict[str, object]:
                     assert all(diff_m7(s_map[u]) == s_map[apply_A(u)] for u in range(8))
                     equivariant_sections.append({u: s_map[u] for u in range(8)})
     assert total_sections == 4096 and len(equivariant_sections) == 1
+    assert [h_cyc(1 << i) for i in range(7)] == [3,6,7,5,1,2,4]
+    assert [apply_A(b) for b in (1,2,4)] == [3,6,7]
+    def poly(w):
+        m2 = diff_m7(diff_m7(w))
+        return w ^ m2 ^ diff_m7(m2)
+    kernel = [0]*16
+    for j in range(16):
+        for i in range(4):
+            if (j>>i)&1:
+                kernel[j] ^= 11<<i
+    assert set(kernel) == k_cyclic
+    assert [poly(11<<i) for i in range(4)] == [69,11,22,44]
+    inverse = {poly(v):v for v in kernel}
+    assert set(inverse)==k_cyclic
+    sec = equivariant_sections[0]
+    for w in range(128):
+        assert w ^ inverse[poly(w)] == sec[h_cyc(w)]
+    sections = set()
+    for word in decimal_words:
+        free = [word[i] for i in (3,5,6,7,8,9)]
+        triple = tuple(sec[1<<i]^kernel[4*free[2*i]+free[2*i+1]] for i in range(3))
+        assert [h_cyc(v) for v in triple] == [1,2,4]
+        recovered = []
+        for i,v in enumerate(triple):
+            recovered.extend(divmod(kernel.index(v^sec[1<<i]),4))
+        assert recovered==free
+        sections.add(triple)
+    assert len(sections) == total_sections
     q_sec_hex = [f"0x{equivariant_sections[0][u]:02X}" for u in range(8)]
 
     # 3. {3, 6, 9} cuts & [8,4,4] ternary coset sums (7696, 3600, 4080) via K = (-8)^4 = 4096
@@ -145,7 +241,7 @@ def verify_all() -> Dict[str, object]:
     # 7. 1.000x (1B/B) self-pinned [8,4,4] stream bijection (0x9655330F) & chiral coset multiplication:
     # Evaluation Order: Form surface = whole ^ pin BEFORE [8,4,4] projection, and advance pin <- whole
     # AFTER emitting journal byte j8 whenever syn4 == 0 (otherwise all 16 codewords collapse to 0x00).
-    # Minimal Interface: 2 bytes (whole, pin) suffice for O(1) random-access stream page decoding.
+    # The next byte needs only the previous surface after resetting at a codeword.
     def cw8_from_info4(i4: int) -> int:
         out = 0
         for row_idx in range(4):
@@ -198,6 +294,23 @@ def verify_all() -> Dict[str, object]:
         if s4_j == 0:
             p_dec = w_dec
     assert len(journal) == len(payload) and recovered == payload
+    def surface(j):
+        return cw8_from_info4(j >> 4) ^ lead_for_syn4[j & 15]
+
+    def byte_at(previous, current):
+        return surface(current) ^ (surface(previous) if previous & 15 else 0)
+
+    assert [byte_at(journal[i-1] if i else 0, j) for i,j in enumerate(journal)] == payload
+    assert {surface(j) for j in range(256)} == set(range(256))
+    # Every initial byte is reachable. Test every following byte, including
+    # all 16 reset cases, against a fresh two-step encoding from zero.
+    for prev in range(256):
+        i, s = syn4_map[prev]
+        pinned = prev if syn8(prev) == (0, 0) else 0
+        for value in range(256):
+            ii, ss = syn4_map[prev ^ value ^ pinned]
+            assert byte_at(16*i+s, 16*ii+ss) == value
+    assert len({byte_at(j,0) for j in range(256)}) == 241
 
     # Chiral 7-bit coset multiplication a * b == c_a*c_b + s_b*(c_a << p_b) + s_a*(b << p_a) on all 16,384 pairs:
     def chiral_decomp(m7: int) -> Tuple[int, int, int]:
@@ -220,8 +333,7 @@ def verify_all() -> Dict[str, object]:
             cb, sb, pb = decomp7[b7]
             assert a7 * b7 == ca * cb + sb * (ca << pb) + sa * (b7 << pa)
 
-    # 8. Non-reconstructing GF(8) trace product (`16,384` pairs), Law-4 arrival-jitter rescue (`15/15`),
-    #    and strictly 8-bit `pext8` orthogonal pair packing (`65,536` pairs):
+    # 8. GF(8) trace product, codeword changes and two-byte packing.
     # Evaluation Order: Evaluate (s, t) in GF(8) trace coordinates BEFORE bitwise AND contraction
     # (0 word rebuilds); inspect predecessor residual un = cur ^ prev BEFORE [8,4,4] syndrome check.
     def gf8_mul(u3: int, v3: int) -> int:
@@ -278,17 +390,19 @@ def verify_all() -> Dict[str, object]:
             assert w7_from_trace[(sp, tp, ap)] == (u7 & v7)
 
     nonzero_cw8 = [cw8_from_info4(i4) for i4 in range(1, 16)]
-    jitter_rescued = 0
-    for slip_cw in nonzero_cw8:
-        prev_w = 0x55
-        cur_w = prev_w ^ slip_cw
-        aft_syn = syn4_map[cur_w][1]
-        un_res = cur_w ^ prev_w
-        assert aft_syn == 0 and un_res != 0  # syndrome-only misses all 15 codeword jitter slips!
-        repaired_w = cur_w ^ un_res
-        assert repaired_w == prev_w
-        jitter_rescued += 1
-    assert jitter_rescued == 15
+    # Same visible predecessor and arrival. Was a change intended?
+    # Keep every allowed intended word and the error it would require.
+    blind_changes = 0
+    for prev_w, cur_w in itertools.product(cw8_set, repeat=2):
+        assert syn8(cur_w) == syn8(prev_w)
+        possible = {(goal, cur_w ^ goal) for goal in cw8_set if cur_w ^ goal in cw8_set}
+        assert len(possible) == 16
+        assert (cur_w, 0) in possible and (prev_w, cur_w ^ prev_w) in possible
+        if prev_w != cur_w:
+            blind_changes += 1
+            assert cur_w ^ prev_w in nonzero_cw8
+            assert {goal for goal, err in possible if err} == set(cw8_set) - {cur_w}
+    assert blind_changes == 240
 
     def pext8(val: int, mask: int) -> int:
         out_b, bit_pos = 0, 0
@@ -306,6 +420,7 @@ def verify_all() -> Dict[str, object]:
                 bit_pos += 1
         return out_b
 
+    packed_only = [0]*256
     for x8 in range(256):
         for y8 in range(256):
             k8 = x8 ^ y8
@@ -313,9 +428,11 @@ def verify_all() -> Dict[str, object]:
             w_sh = popcount(comp_k8)
             packed8 = pext8(x8, comp_k8) | (pext8(x8, k8) << w_sh)
             assert 0 <= packed8 <= 255
+            packed_only[packed8] += 1
             sh_rec = pdep8(packed8 & ((1 << w_sh) - 1), comp_k8)
             sx_rec = pdep8(packed8 >> w_sh, k8)
             assert (sh_rec ^ sx_rec) == x8 and (sh_rec ^ (k8 ^ sx_rec)) == y8
+    assert set(packed_only) == {256}
 
     # 9. Co-Equal Reciprocal [7,4,3] Planes (A: 0b1011, B: 0b1101), Seating Reading Delta `rd`,
     #    and 7-Port Free-vs.-Conserved `77 / 140 / 168` Arbitrage (`792 / 1,232` Port Uniformity):
@@ -436,7 +553,10 @@ def verify_all() -> Dict[str, object]:
         "epoch_844_stream_bytes_verified": len(journal),
         "chiral_coset_products_verified": 16384,
         "non_reconstructing_gf8_trace_products": 16384,
-        "law4_codeword_jitter_slips_rescued": jitter_rescued,
+        "codeword_changes_invisible_to_syndrome": blind_changes,
+        "compatible_intended_words_with_unknown_change": len(possible),
+        "previous_contexts_for_one_journal_byte": len({byte_at(j,0) for j in range(256)}),
+        "byte_pairs_per_packed_byte_without_mask": packed_only[0],
         "pext8_orthogonal_pairs_verified": 65536,
     }
 

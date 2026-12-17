@@ -1720,6 +1720,34 @@ def verify_nov2026_lever_semigroup_and_coset_theorems() -> Dict[str, Any]:
     }
 
 
+def verify_arrival_windows(retime) -> int:
+    """Exercise the timing consumer on each affine support, including the empty one."""
+    expected = tuple(100 + 11*i for i in range(8))
+    periods = tuple(7 + i*i for i in range(8))
+    tested = set()
+    for slope, constant in itertools.product(range(8), range(2)):
+        mask = sum(((bin(i & slope).count("1") + constant) % 2) << i for i in range(8))
+        for section in range(16):
+            for direction in (-1, 1):
+                residual = tuple(direction * (-1)**i * (i+1) if mask & (1 << i) else 0
+                                 for i in range(8))
+                arrivals = tuple(e+r for e, r in zip(expected, residual))
+                record = retime(arrivals, expected, periods, section)
+                actual = tuple(a+p for a, p in zip(arrivals, periods))
+                baseline = tuple(e+p for e, p in zip(expected, periods))
+                if not (record["affected"] == mask and record["syn4"] == 0
+                        and record["law4_codeword_slip"] is bool(mask)
+                        and record["residual"] == residual
+                        and record["aft"] ^ record["un"] == mask
+                        and record["syndrome_only_next"] == baseline
+                        and record["untime_next"] == actual):
+                    raise AssertionError(f"wrong schedule or evidence at {mask=}, {section=}, {direction=}")
+                tested.add(mask)
+    if len(tested) != 16 or 0 not in tested:
+        raise AssertionError("incomplete affine supports")
+    return len(tested - {0})
+
+
 def verify_non_von_neumann_stream_trace_and_untime_theorems() -> Dict[str, Any]:
     """Pillar 9: Non-Von-Neumann Stream Carriers, Word-Free GF(8) Trace ALU, Clockless Retiming & Quorum Bounds.
 
@@ -1998,16 +2026,10 @@ def verify_non_von_neumann_stream_trace_and_untime_theorems() -> Dict[str, Any]:
     assert abs(q_own[0][1] - raw_q01) < 1e-12
     assert abs(att_p[0][1] - q_own[0][1]) > (1.0 / 3.0)  # Specialized vs diffuse asymmetry |P - Q| > 1/n
 
-    # Law 4 codeword arrival-jitter rescue across all 15 nonzero RM(1,3) codewords:
-    law4_rescued = 0
-    for i4 in range(1, 16):
-        cw8 = _rm13_enc(i4)
-        syn4_cw, ldr_cw = _rm13_syn_ldr(cw8)
-        assert syn4_cw == 0 and ldr_cw == 0
-        un_cw = cw8 ^ ldr_cw
-        assert (ldr_cw ^ un_cw) == cw8 and un_cw != 0
-        law4_rescued += 1
-    assert law4_rescued == 15
+    # The XOR identity alone would also hold with a broken clock update.
+    import runpy
+    timing = DOSSIERS_ROOT / "demonstrators" / "non_von_neumann_epoch_and_untime_control.py"
+    law4_rescued = verify_arrival_windows(runpy.run_path(str(timing))["retime_window8"])
 
     return {
         "status": "PASS",

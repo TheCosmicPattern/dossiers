@@ -1,0 +1,66 @@
+# Residual transport between decimal gaps, parity checks and the eight fields
+
+## 0. Which reading has a return?
+
+In [the eight fields](FIELDS/README.md) the adjoint identity $\epsilon_2(Tx,c')=\epsilon_1(x,T^\sharp c')$ transports a test back to the source. For an additive split projection, $x-s(qx)$ records what the projection lost. A nonzero syndrome certifies failure of a specified check. These play different roles in the proposed comparison between $E_F=\mathrm{Sh}(C_F,J_F)$ and “When Positivity Cannot Survive Arithmetic Quotients”. To transfer a failure one must specify the source, the test and the pullback identity. No equivalence of sheaf categories follows from the shared notation.
+
+## 1. What the two orientations of the decimal gap recover
+
+For $r=0,\ldots,6$ read $d_r=\lfloor10r/7\rfloor$. In order these are $V=(0,1,2,4,5,7,8)$. Their occupancy word is `1110110110`. Let $G=\{3,6,9\}$ be the omitted digits, $g$ their indicator and $C(d)=9-d$. Keep the two readings on the **same** digit.
+
+| $g(d)$ | $g(Cd)$ | Compatible originals | Count |
+|---|---|---|---|
+| 0 | 0 | 1, 2, 4, 5, 7, 8 | 6 |
+| 1 | 1 | 3, 6 | 2 |
+| 0 | 1 | 0 | 1 |
+| 1 | 0 | 9 | 1 |
+
+The union $G\cup C(G)$ gives the four multiples of three. The intersection gives exactly the excluded representatives of the predicate “not congruent to 3 or 6 modulo 9”. The signed difference $g-g\circ C=e_9-e_0$ recovers which endpoint was omitted. Reducing modulo nine before taking this difference identifies the two endpoints. Even keeping both readings leaves 3 and 6 tied. Their order supplies the remaining sign. The [Collatz predecessor sieve](CONCEPTS/COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md) has a different test, already excluding 2 modulo 9.
+
+This extends to $B=3h+1$, $m=B-3$, $h\ge2$. Digit $d$ occurs iff $[md/B,m(d+1)/B)$ contains an integer. Its count is $1-\lfloor3(d+1)/B\rfloor+\lfloor3d/B\rfloor$. The omissions are $h,2h,3h$, their reflected intersection $h,2h$ and their signed discrepancy $e_{3h}-e_0$.
+
+For Field 04 (`0x19 ↔ 0x66`), on real digit functions the five transpositions of $C$ each give one sum and one difference. Both eigenspaces have dimension five. The proposed negative sector on multiples of three is exactly the **supported part** spanned by $e_0-e_9,e_3-e_6$. To recover the proposed two-sector picture impose $f(Cd)=-f(d)$ on multiples of three and $f(Cd)=f(d)$ elsewhere. The resulting five-dimensional space has two negative and three positive directions. Without that restriction $e_1-e_8$ is another negative direction. On the reptend, complement sends `142857` to `857142`, a three-place rotation.
+
+### All the starts at once
+
+For a fixed digit d retain the **set of starts excluding it**, $S_d=\{s:d\in s+G\}=d-G$ modulo B. In decimal, $S_3=\{0,4,7\}$ and $S_6=\{0,3,7\}$. Each has three exclusions. Their incidences already differ. The order test above was one available distinction.
+
+For any B and omission set G, equality of two such sets means exactly that the displacement between the digits preserves G. Every orbit of that translation has the same length, which divides B and also divides the size of G. Here B is one more than a multiple of three and G has size three. Hence only the identity translation preserves G. The entire family determines every digit when the starts are labelled. Equivalently, the sum of the three excluding starts is $3d-\sum G$ modulo B, and three is invertible there. If starts share an unknown shift, subtracting the sums still determines every relative displacement. For a contrasting case, take B equal to nine and G equal to {0,3,6}. Translation by three now preserves every exclusion set.
+
+Changing scale requires a further choice. At width kB, pulling G back by reduction gives k copies of each excluded residue. Every displacement by B preserves this enlarged set, so there are k indistinguishable lifts per original digit. Marking a single lift in each excluded residue can destroy that symmetry. For example, retaining exactly {3,6,9} at width twenty leaves no nonidentity translation by the same orbit argument. A finer grid alone supplies no new evidence. Compare the [joint subdivision calculation](https://github.com/TheCosmicPattern/exact-residuals/blob/724c458b761cc23d2ab2ad3fe2929b09d925e6b8/docs/PROOFS_AND_PLAYBOOKS.md#which-alignments-survive-a-change-of-subdivision).
+
+## 2. Seven, eight and ten positions with an explicit inverse
+
+The binary Hamming check uses the seven nonzero triples. Append seat zero and a row of ones for overall parity. This gives the self-dual binary $[8,4,4]$ since the four independent rows are mutually orthogonal, three columns are independent and columns 0 through 3 sum to zero. Puncturing seat zero returns $[7,4,3]$. The proposed $[10,6,4]$ cannot be binary, even without linearity. Puncturing once would give 64 length-nine words at distance at least three. Their disjoint radius-one balls would require $64\cdot10>512$ positions. With binary columns $(1,x)$ for four-bit $x=0,\ldots,9$ one obtains $[10,5,4]$, and adding $x=10$ gives $[11,6,4]$. Rank five follows from zero and the four unit vectors. The same parity and square argument gives distance four.
+
+**Keeping all ten decimal positions and the original checks.** Work over $\mathbf F_4=\mathbf F_2[a]/(a^2+a+1)$. Assign columns $(1,x_0,x_1,x_2)$ of binary labels $x=x_0+2x_1+4x_2$ in order to decimal positions $(9,0,1,2,4,5,7,8)$. At decimal positions 3 and 6 add
+$$P=(0,1,a,0),\qquad Q=(0,0,1,a).$$
+The first eight retain rank four. Three affine columns cannot be dependent because distinct nonzero binary differences cannot be proportional over this field. Neither added column is proportional to a binary difference. Together they are independent, and their first entries vanish, so they cannot span an affine column. The old square remains. This proves $[10,6,4]_4$.
+
+Choose symbols freely at labels 3,5,6,7 and at $P,Q$. Solve rows 1,2,3 for labels 1,2,4, then row 0 for label 0. Reading back the free entries gives the inverse. Writing each as $u+av$ gives a specified twelve-bit address for $4^6=4096$ words. For a binary word the coefficients of $a$ in the last two rows force both added symbols to vanish. Removing those zeros returns exactly the original sixteen extended words. Mere puncture of unrestricted quaternary words would lose this guarantee.
+
+**Return to [Theorem 4096-I](CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md).** In the displayed free-symbol order, pair consecutive symbols and read each pair as a base-four integer $j=4u+v$. Send $j$ to the seven-bit kernel vector with coefficients the four low-to-high bits of $j$ on $(11,22,44,88)$. Add the three resulting vectors to the unique equivariant section at syndrome inputs $1,2,4$, respectively, and extend linearly. Every section occurs once because its difference from that section takes values in the kernel. Invert by subtracting those three fixed representatives, solving in that basis and splitting the indices. This is a choice of binary coordinates. It sends the zero word to the equivariant section, with no assertion that quaternary weights equal section defects.
+
+## 3. What didn't change under a flip?
+
+The seven physical single-seat flips change the Hamming syndrome by the seven distinct column labels. Flipping one of four information bits and encoding again stays in the zero coset. Flipping all four information bits and encoding complements the word, since the all-ones word belongs to the code. This exchanges the weight-three and weight-four partners and also zero with weight seven.
+
+The jumps of $d_r$ with boundary $d_7=10$ mark one-based seats $\{3,5,7\}$. Their XOR is 1. The unique single-seat correction toggles seat 1, returning the quartet $\{1,3,5,7\}$. Its complement $\{2,4,6\}$ is a Fano line. Thus the omitted digits, the jump seats and the line are connected by explicit operations. To reverse them complement, toggle seat 1 and take $d_{i-1}+1$ at each returned jump seat $i$.
+
+## 4. Transfer obligations in the residual-transport draft
+
+The earlier scratchpad reported the following comparisons. Each requires its own hypotheses and witness. Lemma 2.1 (Hankel-PSD ⟺ real/positive atoms), Lemma 2.2 (the exact
+inverse-congruence bridge `H_N(a)=Σ d(k)k⁻² D_k H_N(b) D_k`, confirmed with rational arithmetic),
+Theorem 3.1 (conjugate-pair inertia ±2|w|), Section 6 Gram det `1−|a|²−|b|²−|c|²+2Re(abc)`, Section 6
+Hamming pin `s_a+s_b=(a+b)p`, Prop 4.1 (Schur site-cut inertia, under the paper's negative-counting
+convention `N(a)=#{λ>a}`), Prop 4.2 (positive-source backward-heat countermodel at `τ=−log q`).
+
+For the Hankel statement retain distinct nonzero-weight atoms, the size needed for interpolation and the difference between positivity of weights and positivity of locations. The unit mass at $-1$ has positive semidefinite unshifted Hankel matrices. For the conjugate pair specify whether inertia or eigenvalues are compared. Congruence preserves sign counts and can change magnitudes. The Hamming pin, three-vector Gram test and Collatz cylinder require separate pullbacks. Theorem 2.3(1) is conditional and the stated finite-order failures in 2.3(2) concern explicit tiles. Section 7 leaves the general RH transfer open.
+
+## 5. Scene balance in Proposition 5.2
+
+For $\lambda>0$ and $I(a)=a-1-\log a$ on $a>0$, subtracting gives $I((1+\lambda)a)-I(a)=\lambda a-\log(1+\lambda)$. Thus $a_*=\log(1+\lambda)/\lambda$ is the unique crossing. It lies strictly between $1/(1+\lambda)$ and 1 by integrating $1/t$. On this interval one rate rises and the other falls, so the lesser rate has its unique maximum there at the crossing. On the unrestricted positive axis both rates diverge as $a$ tends to zero. The interval is part of the maximization claim.
+
+## Witnesses
+
+The [executable checks](org_constellation/ascii-hamming-silicon/verify_ascii_hamming_silicon.py) test the finite digit and code constructions in §§1–3, including the inverse on 4,096 words. The transfer questions in §4 require separate proofs.

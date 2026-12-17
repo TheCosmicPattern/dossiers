@@ -248,6 +248,50 @@ def _build_clean_tar_bytes(root: Path) -> Tuple[bytes, int]:
     return buf.getvalue(), file_count
 
 
+def require_rejected_results() -> bool:
+    """Rerun the installed tests with a single false return at a known contact."""
+    from unittest.mock import patch
+    import test_recovery as tests
+
+    inverse = tests.demo.recover_three_byte
+    retime = tests.timing.retime_window8
+    observed = []
+
+    def wrong_scalar(*args):
+        cp = inverse(*args)
+        if cp == 0xFFFF:
+            observed.append(cp)
+            return cp - 1
+        return cp
+
+    def wrong_tick(arrivals, expected, periods, section):
+        record = retime(arrivals, expected, periods, section)
+        if section == 15 and record["affected"] == 255 and arrivals[0] < expected[0]:
+            observed.append(arrivals[0])
+            ticks = record["untime_next"]
+            record["untime_next"] = (ticks[0] + 1,) + ticks[1:]
+        return record
+
+    for case, module, name, fault, contact, reason in (
+        ("test_actual_calls", tests.demo, "recover_three_byte", wrong_scalar, 65535,
+         "incorrect inverse at"),
+        ("test_signed_arrivals", tests.timing, "retime_window8", wrong_tick, 99,
+         "wrong schedule or evidence at mask=255, section=15, direction=-1"),
+    ):
+        observed.clear()
+        result = unittest.TestResult()
+        with patch.object(module, name, fault):
+            unittest.TestSuite([tests.Recovery(case)]).run(result)
+        if (observed != [contact] or result.testsRun != 1 or result.errors
+                or result.skipped or len(result.failures) != 1
+                or reason not in result.failures[0][1].splitlines()[-1]):
+            print(f"Missing predicted failure in {case} at {contact}: {result}, hits={observed}",
+                  file=sys.stderr)
+            return False
+        print(f"{case} rejected {name} corruption at {contact}")
+    return True
+
+
 def verify_unit_evidence() -> bool:
     """Require actual successful executions. A missing or skipped test cannot count."""
     required = {
@@ -255,6 +299,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_false_successes",
         "test_recovery.Recovery.test_boundary",
         "test_recovery.Recovery.test_bit_omissions",
+        "test_recovery.Recovery.test_signed_arrivals",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_public_api_exports_and_doctests",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_core_library_calls",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_github_community_and_joss_files_present",
@@ -278,7 +323,7 @@ def verify_unit_evidence() -> bool:
     missing = required - passed
     if missing:
         print("Required tests without success:", *sorted(missing), sep="\n", file=sys.stderr)
-    return result.wasSuccessful() and not missing
+    return result.wasSuccessful() and not missing and require_rejected_results()
 
 
 def run_standalone_per_file_gate(demos_dir: Path, clean_env: Optional[Dict[str, str]] = None) -> Dict[str, object]:
