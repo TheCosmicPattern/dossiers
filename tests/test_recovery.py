@@ -346,6 +346,39 @@ class Recovery(unittest.TestCase):
         with self.assertRaises(ValueError):
             string.damper_contact([(1,pulse,(0,4,-4))],1)
 
+    def test_deck_incidence(self):
+        import presentation_deck_hamming_instrument as deck
+        from itertools import combinations
+        for expanded, total in ((False,1000),(True,4035)):
+            columns = deck.deck_observations(expanded=expanded)
+            # Independently project each subset, keeping the actual addresses.
+            full = {frozenset(keys) for n in range(len(columns)+1)
+                    for keys in combinations(columns,n)
+                    if len(set(zip(*(columns[k] for k in keys)))) == 72}
+            tied = [(i,j) for i,j in combinations(range(72),2)
+                    if columns["NOT"][i] == columns["NOT"][j]]
+            self.assertEqual(tied,[(54,69)],"misplaced NOT tie")
+            self.assertEqual(len(full),total)
+            blocks = deck.shared_blocks(columns)
+            self.assertEqual(len(blocks), 2**len(columns) - total)
+            self.assertTrue(full.isdisjoint(blocks))
+            self.assertEqual(sum(not any(s < t for t in blocks) for s in blocks),
+                             18 if expanded else 8)
+            self.assertEqual(max(map(len,blocks)),3)
+            self.assertEqual([max(len(g) for s in blocks if len(s)==n for g in blocks[s])
+                              for n in range(4)], [72,20,8,4])
+            self.assertIn({64,67,69,70},blocks[frozenset(("WHO","HOW","WHICH"))])
+            self.assertEqual(blocks[frozenset(("NOT","WAY","WHICH"))],{frozenset((54,69))})
+            self.assertEqual(deck.shared_blocks(dict(reversed(columns.items()))),blocks)
+            keys = {s for s in full if all(s-{k} not in full for k in s)}
+            self.assertEqual(deck.minimal_selections(columns),keys)
+            moved = dict(columns, NOT=tuple(54 if i==68 else i for i in range(72)))
+            extra = {frozenset(("NOT",k)) for k in ("WAY","WHICH")}
+            self.assertEqual(deck.minimal_selections(moved),keys | extra)
+            self.assertFalse(extra & keys)
+        self.assertEqual(deck.minimal_selections({"same": (0,0,0)}),set())
+        self.assertEqual(deck.minimal_selections({"one": (0,)}),{frozenset()})
+
     def test_assignment_counts(self):
         from itertools import product
         import presentation_deck_hamming_instrument as deck

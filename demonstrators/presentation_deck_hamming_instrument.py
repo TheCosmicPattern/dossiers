@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
-r"""Presentation Deck as a [7,4,3] Hamming Instrument: Periodic-Table Tiling, Butt/Overlay Bridge, Fano Trichotomy & the Ten Interrogatives.
+r"""Shared distinctions in the presentation deck.
 
-Verifies that a 72-card / 128-word physical Hamming computational deck (whose
-physical operations of fold/flip, edge-to-edge butt, transparent overlay, and
-three-card closure act directly as coded bitwise operations) and the
-`FOUNDATIONAL-PRESENTATION` dossier suite (`PRESENTATION/`) share one identical
-[7,4,3] perfect Hamming object (glyphs on one side, cards on the other), using
-pure standard-library bitwise and integer arithmetic (zero external packages).
+The 72 addresses have simultaneous observations. The 128 seven-bit words
+have arithmetic operations modeling fold, contact and overlay. These
+calculations check the recorded incidence and the code. Physical agreement
+with a particular instrument requires measurements.
 
   1. One Code, Two Faces (Glyph [7,4,3] == Deck [7,4,3]):
      - Recomputes the syndrome `syn(w) = XOR over lit bits k of (k+1)`,
@@ -44,31 +42,18 @@ pure standard-library bitwise and integer arithmetic (zero external packages).
      dossier's delimiter example:
      syn('[')==5, syn(',')==1, syn(']')==4 with 5 ^ 1 ^ 4 == 0.
 
-  6. The [8,4,4] 16-Seat Parity Cube: the extended code's 16 seats partition as
-     1 + 3 + 4 + 4 + 3 + 1 = 16; each 4-seat coset block XORs to 0x00; antipodal
+  6. The [8,4,4] 16-Seat Parity Cube: the presentation groups have sizes
+     1 + 3 + 4 + 4 + 3 + 1. The codeword weight counts are 1, 14, 1.
+     Each 4-seat coset block XORs to 0x00. Antipodal
      seats satisfy c[15-i] == 0xFF ^ c[i]. These 16 seats are the [8,4,4] lifts
      of the deck's 16 [7,4,3] basins.
 
-  7. The Ten Interrogatives (convergent structural alignment): the seven nonzero
-     syndromes (1..7) are the seven single-lane displacements (bit k <-> syndrome
-     k+1), and FRAME is syndrome 0; the three structural pair-relations {overlap
-     = AND, complement = NOT, unresolved closure = whether-or} correspond to
-     interrogative dimensions 8/9/10.
+  7. The 72 occurrences. Compare all choices of observations on the same
+     positions. Opening one bundled observation changes the minimal choices.
 
-Evaluation Order:
-  - Syndrome agreement and word agreement are simultaneous conditions.
-    Neither specifies a parsing order for the delimiters.
-
-Minimal Interface (Orientation-Bit Sufficiency):
-  - Count the assignments consistent with AND, XOR and all code restrictions.
-    Integer sum alone can lose even the overlap, as 1 + 1 = 0 + 2 shows.
-
-AXIS-ORDERING SCOPE GUARD (Preserved Permutation Freedom):
-  - Which label each single-lane syndrome bit carries (WHERE/WHAT/WHEN/WHO/WHICH/
-    HOW/WHY) depends on the coordinate convention of the reader chart; this module
-    asserts the invariant STRUCTURE (7 single-lane bits <-> 7 nonzero syndromes,
-    FRAME == syndrome 0, and the 10-element interrogative set) without fixing an
-    arbitrary bit-to-name permutation.
+Syndromes specify no parsing order. Integer sum alone can lose the overlap
+(1 + 1 = 0 + 2). The ten deck observations and ten presentation headings
+have different domains. A common count supplies no correspondence.
 
 License: Apache-2.0 (pure Python 3.9+ standard library, zero external dependencies).
 """
@@ -277,7 +262,13 @@ def check_parity_cube() -> None:
     # The 16 extended-Hamming seats, in seat order 0..15, from the atlas table.
     SEATS = [0x00, 0x17, 0x2B, 0x3C, 0x4D, 0x5A, 0x66, 0x71,
              0x8E, 0x99, 0xA5, 0xB2, 0xC3, 0xD4, 0xE8, 0xFF]
-    # weights partition 1 + 3 + 4 + 4 + 3 + 1 = 16 by popcount profile.
+    # Any of eight bit positions can serve as parity across the sixteen seats.
+    labels = (0,1,2,4,3,5,6,7)
+    for missing in labels:
+        projected = {sum(((word >> j) & 1) << ((label ^ missing)-1)
+                         for j,label in enumerate(labels) if label != missing)
+                     for word in SEATS}
+        assert projected == set(codewords())
     from collections import Counter
     prof = Counter(popcount(c) for c in SEATS)
     assert prof[0] == 1 and prof[8] == 1 and prof[4] == 14, f"weight profile {dict(prof)}"
@@ -294,26 +285,104 @@ def check_parity_cube() -> None:
 
 # --- 7. The ten interrogatives ---------------------------------------------
 
-def check_ten_interrogatives() -> None:
-    # Structure only (names are an open operator seam -- see scope guard above).
-    # The seven single-lane words 1<<k have syndromes k+1: the 7 nonzero syndromes
-    # are exactly the 7 lane displacements; FRAME is syndrome 0.
-    lane_syndromes = sorted(syn(1 << k) for k in range(7))
-    assert lane_syndromes == [1, 2, 3, 4, 5, 6, 7], f"lanes {lane_syndromes}"
-    assert syn(0) == 0, "FRAME is not syndrome 0"
-    # The ten-interrogative SET is shared by both corpora (dossier PRES_08..17
-    # keys and cards EXTRACTION_LEDGER C-122 fibres). Recorded as corroborating
-    # data; C-122 fibre counts over the 72 dealt cards:
-    C122_FIBRES = {
-        "WHO": 33, "WHAT": 56, "WHERE": 64, "WHEN": 64, "WHY": 16,
-        "HOW": 9, "WHICH": 4, "WAY": 54, "NOT": 71, "n't": 72,
+def deck_observations(*, expanded=False):
+    """Equality classes on addresses 0..71, derived from the deck calculation.
+
+    Each listed block consists of equal readings. Unlisted addresses stand
+    alone in that column. Block representatives have no numerical meaning.
+    """
+    blocks = {
+        "WHO": [range(i,i+9) for i in (1,17,33,49)] + [range(64,72)],
+        "WHAT": [(0,32),(1,33),(2,34),(3,19),(5,21),(6,38,54),(13,29),
+                 (14,30,62),(24,56),(25,57),(26,58),(37,53),(43,59),(45,61)],
+        "WHERE": [(13,64),(15,66),(28,68),(30,70),(40,67),(42,65),(57,71),(59,69)],
+        "WHEN": [(i,i+64) for i in range(8)],
+        "WHY": [(0,30,38,56,70),(1,31,39,57,71),(2,28,36,58,68),(3,29,37,59,69),
+                (4,26,34,60),(5,27,35,61),(6,24,32,62),(7,25,33,63),
+                (8,22,46,48),(9,23,47,49),(10,20,44,50,64),(11,21,45,51),
+                (12,18,42,52,65),(13,19,43,53),(14,16,40,54,67),(15,17,41,55,66)],
+        "HOW": [(0,1,18,19,36,37,54,55),(2,3,16,17,38,39,52,53),
+                (4,5,22,23,32,33,50,51),(6,7,20,21,34,35,48,49),
+                (8,9,26,27,44,45,62,63),(10,11,24,25,46,47,60,61),
+                (12,13,30,31,40,41,58,59),(14,15,28,29,42,43,56,57),range(64,72)],
+        "WHICH": [(0,1,4,5,18,19,22,23,32,33,36,37,50,51,54,55,64,67,69,70),
+                  (2,3,6,7,16,17,20,21,34,35,38,39,48,49,52,53,65,66,68,71),
+                  (8,9,12,13,26,27,30,31,40,41,44,45,58,59,62,63),
+                  (10,11,14,15,24,25,28,29,42,43,46,47,56,57,60,61)],
+        "WAY": [(4,36,40),(5,68),(11,13,54,69),(12,37),(18,41,44),(20,38),
+                (25,64),(27,61),(28,39),(30,71),(42,52),(43,60),(46,51),(48,65)],
+        "NOT": [(54,69)],
+        "mask": [(0,30,38,56),(1,57),(2,58),(3,29,37,59,65),(4,60),(5,27,35,61),
+                 (6,24,32,62,66,70),(7,25,33,63),(8,48),(9,23,47,49,69),
+                 (10,20,44,50,64),(11,51),(12,18,42,52),(13,19,43,53,68),
+                 (14,54),(15,17,41,55),(16,40),(21,45),(22,46),(26,34),(28,36),(31,39)],
     }
-    DOSSIER_TEN = {"WHO", "WHAT", "WHEN", "WHERE", "WHY", "HOW", "WHICH",
-                   "WAY", "NOT", "n't"}
-    assert set(C122_FIBRES) == DOSSIER_TEN, "the ten interrogatives disagree"
-    assert len(DOSSIER_TEN) == 10
-    # The three pair-relations {AND, complement, unresolved} are dims 8/9/10.
-    assert C122_FIBRES["NOT"] <= 72 and C122_FIBRES["n't"] == 72, "closure fibre"
+    columns = {}
+    for name, groups in blocks.items():
+        values = list(range(72))
+        for group in groups:
+            for z in group:
+                values[z] = group[0]
+        columns[name] = tuple(values)
+    a,b = (tuple(z % m for z in range(72)) for m in (8,9))
+    if expanded:
+        columns.update(mod8=a,mod9=b)
+    else:
+        columns["n't"] = tuple(zip(columns.pop("mask"), a, b))
+    return columns
+
+
+def shared_blocks(columns):
+    """Every nonsingleton class, keyed by the observations available together."""
+    from collections import defaultdict
+    sizes = {len(column) for column in columns.values()}
+    if len(sizes) != 1:
+        raise ValueError("nonempty family on common positions required")
+    n = sizes.pop()
+    ties = {frozenset(): {frozenset(range(n))}} if n > 1 else {}
+    for name, values in columns.items():
+        # Intersections commute. A singleton can never grow on refinement.
+        for selected, blocks in list(ties.items()):
+            shared = set()
+            for block in blocks:
+                by_value = defaultdict(set)
+                for z in block:
+                    by_value[values[z]].add(z)
+                shared.update(frozenset(g) for g in by_value.values() if len(g) > 1)
+            if shared:
+                ties[selected | {name}] = shared
+    return ties
+
+
+def minimal_selections(columns):
+    """Every minimal selection is one column beyond a tie, unless empty."""
+    ties = shared_blocks(columns)
+    if not ties:
+        return {frozenset()}
+    minimal = set()
+    for selected in ties:
+        for name in columns.keys() - selected:
+            chosen = selected | {name}
+            if chosen not in ties and all(chosen - {k} in ties for k in chosen):
+                minimal.add(chosen)
+    return minimal
+
+
+def check_ten_interrogatives() -> None:
+    from collections import Counter
+    assert {syn(1 << k) for k in range(7)} == set(range(1,8)) and syn(0)==0
+    columns = deck_observations()
+    assert {k:len(set(c)) for k,c in columns.items()} == {
+        "WHO":33, "WHAT":56, "WHERE":64, "WHEN":64, "WHY":16, "HOW":9,
+        "WHICH":4, "WAY":54, "NOT":71, "n't":72}
+    assert {k for k,c in columns.items() if c[54]==c[69]} == {"WHICH","WAY","NOT"}
+    keys = minimal_selections(columns)
+    assert Counter(map(len,keys)) == {1:1,2:24,3:2}
+    assert {k for k in keys if len(k)==3} == {
+        frozenset((name,"WHICH","WAY")) for name in ("WHO","WHY")}
+    opened = minimal_selections(deck_observations(expanded=True))
+    assert Counter(map(len,opened)) == {2:34,3:18}
+    assert frozenset(("mod8","mod9")) in opened
 
 
 def main() -> int:
@@ -326,7 +395,7 @@ def main() -> int:
     check_ten_interrogatives()
 
     CW = codewords()
-    print("PRESENTATION DECK AS A [7,4,3] HAMMING INSTRUMENT -- all invariants verified")
+    print("PRESENTATION DECK — seven-bit arithmetic and shared observations")
     print("-" * 78)
     print(f"  1. glyph [7,4,3] == deck [7,4,3]   : 16 codewords {[hex(c) for c in CW]}")
     print(f"  2. 0x7F complement fold            : involution, 8 antipodal mirror-pairs")
@@ -335,8 +404,14 @@ def main() -> int:
     print("     orientation bits at XOR weights 0,3,4,7: unrestricted 0,3,4,7 / code 0,1,1,4")
     print("     three named contributors, one per position: unrestricted 2187 / code 45")
     print("  5. delimiter line: syndromes 5^1^4=0, word XOR 0x2a. Of 16 closures one has word XOR zero.")
-    print(f"  6. [8,4,4] 16-seat parity cube     : 1+3+4+4+3+1, blocks XOR 0, antipode 0xFF^c")
-    print(f"  7. the ten interrogatives          : 7 lanes<->syndromes 1..7 + FRAME (syn=0); 10-axis set verified")
+    print("  6. [8,4,4] code: weights 0,4,8 occur 1,14,1 times. All eight punctures recover the seven-bit code.")
+    print("  7. Minimal selections on 72 occurrences: 27 bundled, 52 with mask and residues separate.")
+    for expanded in (False, True):
+        columns = deck_observations(expanded=expanded)
+        ties = shared_blocks(columns)
+        largest = {s for s in ties if not any(s < t for t in ties)}
+        print(f"     {len(columns)} columns, {len(ties)} nonseparating selections, "
+              f"{len(largest)} maximal by inclusion. At most {max(map(len,ties))} columns agree.")
     print("-" * 78)
     print("  dossier anchors : PRESENTATION/PRESENTATION_DOSSIER.md, PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md")
     return 0

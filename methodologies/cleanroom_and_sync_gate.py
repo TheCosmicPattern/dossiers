@@ -475,6 +475,14 @@ def require_rejected_results() -> bool:
     bounds = laws.thermal_bounds
     import presentation_deck_hamming_instrument as deck
     decode = deck.decode
+    observations = deck.deck_observations
+
+    def move_tie(*, expanded=False):
+        data = observations(expanded=expanded)
+        if not expanded:
+            observed.append("same 71 classes")
+            data["NOT"] = tuple(54 if i==68 else i for i in range(72))
+        return data
 
     def swap(common, delta, label, *, coded=False):
         if coded and common == 0 and delta == 120 and label == 1:
@@ -503,6 +511,8 @@ def require_rejected_results() -> bool:
 
     from fractions import Fraction
     for case, module, name, fault, contact, reason in (
+        ("test_deck_incidence", deck, "deck_observations", move_tie,
+         "same 71 classes", "misplaced NOT tie"),
         ("test_assignment_counts", deck, "decode", swap,
          "four differences", "wrong owners at XOR 120 AND 0"),
         ("test_shared_labels", laws, "shared_labels", collide,
@@ -599,6 +609,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_current_inventory",
         "test_recovery.Recovery.test_shared_labels",
         "test_recovery.Recovery.test_assignment_counts",
+        "test_recovery.Recovery.test_deck_incidence",
         "test_recovery.Recovery.test_thermal_bounds",
         "test_recovery.Recovery.test_offset_incidence",
         "test_recovery.Recovery.test_false_successes",
