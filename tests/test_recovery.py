@@ -7,6 +7,9 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "demonstrators"))
 import unicode_math_homograph_sanitizer as demo
+import non_von_neumann_epoch_and_untime_control as timing
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "methodologies"))
+import general_mathematics_continuum as continuum
 
 
 def byte_witnesses():
@@ -60,6 +63,43 @@ class Recovery(unittest.TestCase):
 
     def test_actual_calls(self):
         self.check_calls(demo.verify_si_case_space_mathml_and_lingcode_readhead)
+
+    def test_signed_arrivals(self):
+        # Select supports directly from their even size and zero XOR of lane indices.
+        from functools import reduce
+        from operator import xor
+        support = [m for m in range(256) if bin(m).count("1") % 2 == 0
+                   and reduce(xor, (i for i in range(8) if m >> i & 1), 0) == 0]
+        self.assertEqual(len(support), 16)
+        seen = Counter()
+
+        def observe(arrivals, expected, periods, section):
+            result = timing.retime_window8(arrivals, expected, periods, section)
+            mask = sum(1 << i for i in range(8) if arrivals[i] != expected[i])
+            self.assertEqual(result["aft"], support[section])
+            self.assertEqual(result["un"], support[section] ^ mask)
+            seen[mask, section, tuple(a-e for a, e in zip(arrivals, expected))] += 1
+            return result
+
+        self.assertEqual(continuum.verify_arrival_windows(observe), 15)
+        required = Counter()
+        for mask in support:
+            for section in range(16):
+                for sign in (-1, 1):
+                    delta = tuple(sign*x if mask >> i & 1 else 0
+                                  for i, x in enumerate((1,-2,3,-4,5,-6,7,-8)))
+                    required[mask, section, delta] += 1
+        self.assertEqual(seen, required)
+
+        def lose_direction(arrivals, expected, periods, section):
+            record = timing.retime_window8(arrivals, expected, periods, section)
+            if section == 15 and record["affected"] == 255 and arrivals[0] < expected[0]:
+                record["untime_next"] = tuple(e+abs(a-e)+p
+                                              for a,e,p in zip(arrivals, expected, periods))
+            return record
+
+        with self.assertRaisesRegex(AssertionError, "mask=255, section=15, direction=-1"):
+            continuum.verify_arrival_windows(lose_direction)
 
     def test_false_successes(self):
         def restricted():

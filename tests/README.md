@@ -14,7 +14,11 @@ The [release check](../methodologies/cleanroom_and_sync_gate.py) runs discovery 
 
 At nine omitted scalar bits the prefix has 120 possible values. For each prefix all 64 low byte-XOR values occur with all eight syndromes. The seventh bit of the masked byte XOR is always one, since only the first byte contributes there. This gives 120 × 64 × 8 = 61,440 records. The remaining 16 bits achieve the least fixed binary width for this domain because 15 bits provide only 32,768 words. Erasing any one of those 16 positions creates a collision. The 16 examples in U+2060–U+206F alone would hide the need for the syndrome. See the [notation argument](../FIELDS/05_NOTATION/00_NOTATION_ATLAS.md).
 
-For exhaustive verification across all `19` demonstrators (including Gate `E6` per-file empty-tempdir isolation), `12` continuum pillars, and `139` role dossiers, run:
+**What if the required test itself stops checking?** After a clean run the release check substitutes a wrong result at U+FFFF and, independently, a one-tick error at arrival 99 in the [timing function](../demonstrators/non_von_neumann_epoch_and_untime_control.py). In each run it requires the actual call at that occurrence and the predicted failure from the named test. An empty test, skip or unrelated error fails this check. These controls cover those contacts. Other claims need their own controls.
+
+For timing, each of the sixteen masks with even weight and zero XOR of lane indices has zero syndrome. One means all arrivals were punctual. Each other mask permits early and late arrivals at the same affected lanes. The test compares two opposite signed schedules for every mask under all sixteen choices of section, including the repeated punctual control. It checks the actual 512 calls against an independently enumerated multiset. A different section changes the decomposition of the mask while each next tick remains the measured arrival plus that lane’s period.
+
+To run the 19 demonstrations, check the reported counts and test the exported files in isolation, use
 
 ```bash
 python3 -B -W error demonstrators/run_all.py
