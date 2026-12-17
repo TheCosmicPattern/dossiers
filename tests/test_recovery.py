@@ -390,6 +390,75 @@ class Recovery(unittest.TestCase):
         self.assertEqual(deck.minimal_selections({"same": (0,0,0)}),set())
         self.assertEqual(deck.minimal_selections({"one": (0,)}),{frozenset()})
 
+    def test_shared_sources(self):
+        import presentation_deck_hamming_instrument as deck
+        cols = deck.deck_observations(expanded=True)
+        fixed = ("WHO", "HOW", "WHICH")
+        def report(i, residue):
+            return tuple(cols[k][i] for k in fixed) + (residue,)
+
+        sources = ("mod8", "mod9")
+        index = deck.possible_sources(cols, fixed, sources)
+        # Project all 144 labelled occurrences independently using division.
+        expected = {(report(i, i % m), f"mod{m}", i)
+                    for i in range(72) for m in (8, 9)}
+        self.assertEqual({(r, k, i) for r, choices in index.items()
+                          for k, group in choices.items() for i in group}, expected)
+        self.assertEqual(len(index), 133)
+        overlap = {r: (c["mod8"], c["mod9"]) for r, c in index.items() if len(c) == 2}
+        self.assertEqual(overlap, {
+            **{report(i, i): ({i}, {i}) for i in range(8)},
+            report(8, 0): ({8}, {9}), report(66, 2): ({66}, {65}),
+            report(70, 6): ({70}, {69})})
+        records = {"a": report(8, 0), "b": report(66, 2), "c": report(70, 6)}
+        joint = {"mod8": {"a": {8}, "b": {66}, "c": {70}},
+                 "mod9": {"a": {9}, "b": {65}, "c": {69}}}
+        self.assertEqual(deck.shared_sources(index, records), joint,
+                         "misplaced address under the common modulus")
+        self.assertEqual(deck.shared_sources(index, dict(reversed(records.items()))), joint)
+        # Every one of the 122 possible new reports outside the intersection
+        # forces its own convention even after all eleven ambiguous reports.
+        eleven = {r: r for r in overlap}
+        self.assertEqual(set(deck.shared_sources(index, eleven)), set(sources))
+        for r in index.keys() - overlap.keys():
+            self.assertEqual(set(deck.shared_sources(index, dict(eleven, extra=r))), set(index[r]))
+
+        # Check each joint choice against link equality directly, without
+        # using connected components to compute the expected assignments.
+        from itertools import product
+        for ab, ac, bc, abc in product((False, True), repeat=4):
+            links = [link for link, use in zip(("ab", "ac", "bc", "abc"), (ab, ac, bc, abc)) if use]
+            parts = deck.linked_sources(index, records, links)
+            self.assertEqual(set.union(*(set(p) for p in parts)), set(records))
+            self.assertEqual(sum(map(len, parts)), len(records))
+            legal = {m for m in product(sources, repeat=3)
+                     if all(len({dict(zip("abc", m))[i] for i in link}) == 1 for link in links)}
+            actual = set()
+            for choices in product(*parts.values()):
+                labels = {i: k for p, k in zip(parts, choices) for i in p}
+                for p, k in zip(parts, choices):
+                    self.assertEqual(parts[p][k], {i: joint[k][i] for i in p})
+                actual.add(tuple(labels[i] for i in "abc"))
+            self.assertEqual(actual, legal, f"wrong joint choices under {links}")
+            sums = {next(iter(joint[x]["a"])) + next(iter(joint[z]["c"])) for x, _, z in actual}
+            self.assertEqual(sums, {78} if ac or abc or (ab and bc) else {77, 78, 79})
+        with self.assertRaises(ValueError):
+            deck.linked_sources(index, records, ["ax"])
+        # Address zero is compatible with either modulus. Address 71 at
+        # residue 8 admits only nine. Address 9 at residue 1 admits only eight.
+        self.assertEqual(set(deck.shared_sources(index, dict(records, d=report(0, 0)))), set(sources))
+        forced = dict(records, d=report(71, 8))
+        self.assertEqual(deck.shared_sources(index, forced), {"mod9": dict(joint["mod9"], d={71})})
+        self.assertEqual(deck.shared_sources(index, dict(forced, e=report(9, 1))), {})
+        self.assertEqual(deck.shared_sources(index, {"missing": report(0, 8)}), {})
+        small = deck.possible_sources({"p": (3, 3, 4), "q": (4, 4, 3)}, (), ("p", "q"))
+        self.assertEqual(deck.shared_sources(small, {"x": (3,), "y": (3,)}),
+                         {"p": {"x": {0, 1}, "y": {0, 1}}, "q": {"x": {2}, "y": {2}}})
+        with self.assertRaises(ValueError):
+            deck.shared_sources(index, {})
+        with self.assertRaises(ValueError):
+            deck.possible_sources({"p": (1,), "q": ()}, (), ("p", "q"))
+
     def test_assignment_counts(self):
         from itertools import product
         import presentation_deck_hamming_instrument as deck

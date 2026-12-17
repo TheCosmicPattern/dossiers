@@ -354,6 +354,61 @@ def shared_blocks(columns):
     return ties
 
 
+def possible_sources(columns, known, alternatives):
+    """Index a report by its named fields and one unlabelled value.
+
+    The alternative columns must use comparable values. A block's arbitrary
+    representative in deck_observations is meaningful only within its column.
+    Keep the source column even when the occurrence itself is unambiguous.
+    """
+    known, alternatives = tuple(known), tuple(alternatives)
+    if not alternatives:
+        raise ValueError("supply at least one possible source")
+    sizes = {len(columns[k]) for k in known + alternatives}
+    if len(sizes) != 1:
+        raise ValueError("observations must refer to the same positions")
+    index = {}
+    for i in range(sizes.pop()):
+        named = tuple(columns[k][i] for k in known)
+        for k in alternatives:
+            report = named + (columns[k][i],)
+            index.setdefault(report, {}).setdefault(k, set()).add(i)
+    return index
+
+
+def shared_sources(index, reports):
+    """All common sources with the full preimage at each named contact.
+
+    Occurrences may repeat. Other restrictions on joint attendance would
+    need to be imposed on these choices before inferring compatibility.
+    """
+    if not reports:
+        raise ValueError("an empty collection supplies no source evidence")
+    choices = {place: index.get(report, {}) for place, report in reports.items()}
+    common = set.intersection(*(set(c) for c in choices.values()))
+    return {k: {place: frozenset(c[k]) for place, c in choices.items()} for k in common}
+
+
+def linked_sources(index, reports, links):
+    """Factor choices by connected component of a given source-sharing rule.
+
+    Each link lists any number of contacts whose source must agree. Separate
+    components may use the same source. No shared rule is assumed by default.
+    """
+    if not reports:
+        raise ValueError("supply the reports being compared")
+    parts = {frozenset((i,)) for i in reports}
+    for link in links:
+        members = frozenset(link)
+        if not members <= reports.keys():
+            raise ValueError("link refers to an unknown contact")
+        joined = {p for p in parts if p & members}
+        if joined:
+            parts.difference_update(joined)
+            parts.add(frozenset.union(*joined))
+    return {p: shared_sources(index, {i: reports[i] for i in p}) for p in parts}
+
+
 def minimal_selections(columns):
     """Every minimal selection is one column beyond a tie, unless empty."""
     ties = shared_blocks(columns)
@@ -412,6 +467,14 @@ def main() -> int:
         largest = {s for s in ties if not any(s < t for t in ties)}
         print(f"     {len(columns)} columns, {len(ties)} nonseparating selections, "
               f"{len(largest)} maximal by inclusion. At most {max(map(len,ties))} columns agree.")
+    marks = ("WHO", "HOW", "WHICH")
+    index = possible_sources(deck_observations(expanded=True), marks, ("mod8", "mod9"))
+    overlap = {r: c for r, c in index.items() if len(c) > 1}
+    slips = {r[-1]: r for r, c in overlap.items() if len(set.union(*c.values())) > 1}
+    print(f"  8. Hidden divisor: {len(index)} reports, {len(overlap)} allow either divisor.")
+    for name, solution in sorted(shared_sources(index, slips).items()):
+        print(f"     {name} at remainders 0, 2, 6: "
+              f"{[sorted(solution[k]) for k in (0, 2, 6)]}")
     print("-" * 78)
     print("  dossier anchors : PRESENTATION/PRESENTATION_DOSSIER.md, PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md")
     return 0
