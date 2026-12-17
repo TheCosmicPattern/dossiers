@@ -32,6 +32,8 @@ Implements two complementary post-release protection layers for `TheCosmicPatter
      - `E6`: Copies EVERY individual demonstrator `.py` file (`19/19`) alone into its own empty
              temporary directory (zero sibling files, zero repo tree, stripped env) and runs
              `python3 -B -W error <script>.py`, requiring success and nonempty output.
+     - `E7`: Withholds the six named pages in a disposable copy and requires
+             their exact reconstruction. Other pages still need comparison.
 
 Usage:
     python3 -B -W error methodologies/cleanroom_and_sync_gate.py --sync-check
@@ -643,6 +645,43 @@ def run_standalone_per_file_gate(demos_dir: Path, clean_env: Optional[Dict[str, 
     }
 
 
+REBUILT_PAGES = (
+    "RESIDUAL/RESIDUAL_DOSSIER.md",
+    "CONCEPTS/PRCT_TOMOGRAPHY_AND_COCYCLE_DOSSIER.md",
+    "PRESENTATION/PRESENTATION_DOSSIER.md",
+    "FIELDS/08_PHYSICS/GR_11_LAMBDA_DOSSIER.md",
+    "ALPHABET_DOSSIER_INDEX.md",
+    "CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md",
+)
+
+
+def check_reconstruction(root, env):
+    """Run the shipped generator without access to the expected output pages."""
+    start = time.perf_counter()
+    failures = []
+    with tempfile.TemporaryDirectory(prefix="dossiers_rebuild_") as location:
+        dest = Path(location)/"edition"
+        shutil.copytree(root,dest)
+        for path in REBUILT_PAGES:
+            (dest/path).unlink(missing_ok=True)
+        build = subprocess.run(
+            [sys.executable,"-B","methodologies/verify_and_build_dossiers.py"],
+            cwd=dest,env=env,capture_output=True,text=True)
+        for path in REBUILT_PAGES:
+            expected,actual = root/path,dest/path
+            if not expected.is_file() or not expected.stat().st_size:
+                failures.append(f"missing shipped page {path}")
+            elif not actual.is_file():
+                failures.append(f"not regenerated {path}")
+            elif expected.read_bytes()!=actual.read_bytes():
+                failures.append(f"changed on regeneration {path}")
+    if build.returncode:
+        failures.append((build.stderr or build.stdout)[-800:])
+    return {"check":"page_reconstruction","returncode":int(bool(failures)),
+            "pages":list(REBUILT_PAGES),"elapsed_ms":round(1000*(time.perf_counter()-start),1),
+            "error_tail":"\n".join(failures)}
+
+
 def run_cleanroom_stranger_export_gate(root: Path = DOSSIERS_ROOT) -> Dict[str, object]:
     """Execute E1..E7 inside an isolated TemporaryDirectory with ambient env stripped."""
     t0 = time.perf_counter()
@@ -753,9 +792,11 @@ def run_cleanroom_stranger_export_gate(root: Path = DOSSIERS_ROOT) -> Dict[str, 
 
         # E6: Per-file standalone execution inside isolated empty temp directories (0 sibling files)
         e6_standalone = run_standalone_per_file_gate(exp_root_res / "demonstrators", clean_env=clean_env)
+        e4_commands.append(check_reconstruction(exp_root_res,clean_env))
 
     all_cmds_ok = {c["check"] for c in e4_commands} == {
-        "unittest_suite", "demonstrators_19", "visual_svg_sync", "notebooks_exec"
+        "unittest_suite", "demonstrators_19", "visual_svg_sync", "notebooks_exec",
+        "page_reconstruction"
     } and all(c["returncode"] == 0 for c in e4_commands)
     ok = (
         n_archived > 200
