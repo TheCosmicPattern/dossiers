@@ -270,6 +270,14 @@ def require_rejected_results() -> bool:
 
     signed = tests.decimal_check.substitution_carries
     recover_signed = tests.decimal_check.recover_signed_incidence
+    moving = tests.collatz.recover_moving_starts
+
+    def exchange_starts(incidence,excess):
+        result = moving(incidence,excess)
+        if result=={1:1,2:1}:
+            observed.append((1,2))
+            return {~x:c for x,c in result.items()}
+        return result
 
     def reverse_signs(observe,bound):
         record = recover_signed(observe,bound)
@@ -326,6 +334,8 @@ def require_rejected_results() -> bool:
         return record
 
     for case, module, name, fault, contact, reason in (
+        ("test_unordered_steps", tests.collatz, "recover_moving_starts",
+         exchange_starts, (1,2), "unordered starts from crossings and carries"),
         ("test_signed_incidence", tests.decimal_check, "recover_signed_incidence",
          reverse_signs, 9, "signed incidences at shared boundaries"),
         ("test_signed_substitution", tests.decimal_check, "substitution_carries",
@@ -366,6 +376,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_vacancy_and_carry",
         "test_recovery.Recovery.test_signed_substitution",
         "test_recovery.Recovery.test_signed_incidence",
+        "test_recovery.Recovery.test_unordered_steps",
         "test_recovery.Recovery.test_false_successes",
         "test_recovery.Recovery.test_boundary",
         "test_recovery.Recovery.test_bit_omissions",

@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "demonstrators"))
 import unicode_math_homograph_sanitizer as demo
+import collatz_seam_carry_and_horizon_bit as collatz
 import non_von_neumann_epoch_and_untime_control as timing
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "methodologies"))
 import general_mathematics_continuum as continuum
@@ -106,6 +107,47 @@ class Recovery(unittest.TestCase):
             def total(i,j):
                 return sum((x%base+y%base)//base for x,y in zip(rows[i],rows[j]))
             self.assertEqual(total(2,2)-total(1,3),{2:-2,3:4}.get(base,0))
+
+    def test_unordered_steps(self):
+        from itertools import combinations_with_replacement
+        def check(inputs):
+            steps = [(u, (3*u+1)//2 if u%2 else u//2) for u in inputs]
+            bound = max([1]+[abs(n) for u,v in steps for n in (u,v,u-v)])
+            width = 2*bound+1
+            def crossings(t):
+                return sum((v-t)//width-(u-t)//width for u,v in steps)
+            cuts = [crossings(t) for t in range(-bound,bound+2)]
+            g = {i-bound:a-b for i,(a,b) in enumerate(zip(cuts,cuts[1:])) if a!=b}
+            def carry(d,m):
+                return sum(((d*v)%m+(d*(u-v))%m)//m for u,v in steps)
+            incidence = decimal_check.recover_signed_incidence(carry,bound)
+            got = collatz.recover_moving_starts(incidence,g)
+            self.assertEqual(got,dict(Counter(u for u,v in steps if u!=v)),
+                             "unordered starts from crossings and carries")
+            return got
+        self.assertEqual(check([2,1]),{1:1,2:1})
+        self.assertEqual(check([-1,0,0,-1]),{})
+        check([2,1,-10,-7,-5]*3+[-1,0])
+        check([7,11,17,26,13,20,10,5,8,4,2,1][::-1])
+        check([10,-11,-6,5,10,-6,1,-2])
+        for size in range(5):
+            for row in combinations_with_replacement(range(-6,7),size):
+                check(row)
+        transfers = [-3,1,-2,-3,4,2,3,-2]
+        starts = [-6,-3,3,5,8,-5,6,3]
+        arrivals = [-3,-4,5,8,4,-7,3,5]
+        self.assertEqual(sum(transfers),0)
+        self.assertEqual([collatz.step_collatz(x) for x in starts],arrivals)
+        self.assertEqual([x-y for x,y in zip(starts,arrivals)],transfers)
+        self.assertEqual([y-collatz.step_collatz(y) for y in arrivals],
+                         transfers[1:]+transfers[:1])
+        self.assertNotEqual(Counter(starts),Counter(arrivals))
+        check(starts)
+        with self.assertRaisesRegex(ValueError,"original integers"):
+            collatz.recover_moving_starts(dict(Counter(transfers)),{})
+        for bad in ({0:1},{1:-1},{5:1,-5:1},{3:1.5}):
+            with self.assertRaises(ValueError):
+                collatz.recover_moving_starts(bad,{})
 
     def test_signed_incidence(self):
         from itertools import combinations_with_replacement
