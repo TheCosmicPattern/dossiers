@@ -133,8 +133,7 @@ The result follows by subtracting the residue of each scaled output. It includes
 
 **Exact inverse.** Measurements for every $d,m$ recover precisely $c_n$ for all $n\ne0$. For a positive integer $q$, observe at $r=1/q$ and immediately to either side. Form
 
-$$x_q=C(r^-)-C(r)=\sum_{j\ge1}c_{jq},\qquad
-y_q=C(r^+)-C(r)=\sum_{j\ge1}c_{-jq}.$$
+$$x_q=C(r^-)-C(r)=\sum_{j\ge1}c_{jq},\qquad y_q=C(r^+)-C(r)=\sum_{j\ge1}c_{-jq}.$$
 
 A positive input floor jumps on arrival at an integer. A negative one jumps on departure, in the opposite direction. Both tests use the very same rational boundary, and $q=1$ includes the full turn. Reversing the signs of all values exchanges the two tests. Descending from the largest magnitude, subtract the contributions already known at strict multiples. This recovers each signed multiplicity. Conversely those multiplicities give every measurement by the first equation. Hence equality of the full measurements is equivalent to equality of the nonzero net multiplicities, even for unrelated addition patterns.
 
@@ -144,7 +143,7 @@ The side values are exact. With a bound $B\ge1$ on magnitudes, the three multipl
 
 $$D=C(1/(2B)),\qquad C(1/q),\ C((2B+1)/(2Bq))\quad(2\le q\le B).$$
 
-Here $D=\sum_{n=1}^B c_{-n}$. Subtract this baseline. A magnitude below $q$ contributes zero to both corrected measurements. At magnitude $q$ the first measurement contributes $-c_q$ and the second $-c_q+c_{-q}$. The larger magnitudes enter with known floor coefficients. This is a triangular system with unit diagonal up to signs. Solve it in any equivalent representation. Now $D$ supplies $c_{-1}$ and balance supplies $c_1$. The argument also handles $B=1$.
+Here $D=\sum_{n=1}^B c_{-n}$. Subtract this baseline. A magnitude below $q$ contributes zero to both corrected measurements. At magnitude $q$ the first measurement contributes $-c_q$ and the second $-c_q+c_{-q}$. The larger magnitudes enter with known floor coefficients. This is a triangular system with unit diagonal up to signs. The last equations are $c_{-1}=D-\sum_{n=2}^B c_{-n}$ and $c_1=-\sum_{n\ne 0,1} n c_n$. They apply even at $B=1$.
 
 For necessity consider the additions $1+(-1)=0$, $1+(j-1)=j$ and $-1-(j-1)=-j$ for $2\le j\le B$. Their $2B-1$ net multiplicity vectors are independent. The largest magnitude in a putative dependence first forces the coefficients of the corresponding signed additions to vanish, leaving only the first vector. Each measurement is an integer linear form. Fewer forms leave a nonzero rational dependence among the measured columns. Clear denominators to give an integer variation.
 
@@ -160,12 +159,35 @@ The freedom to change width matters. For $a+(-a)=0$ the carry vanishes exactly w
 
 In [Figure 1](https://github.com/TheCosmicPattern/collatz/blob/c82c9c4c609ee9aa58ae2110ea95461446efccb0/manuscript/figures/F1_seam_cascade.svg) the return $2\to1\to2$ has zero net crossings at **every** offset at every width. Use exactly the same steps in the additions $x_{j+1}+h_j=x_j$. Each intermediate state cancels in the net multiplicity. On any closed walk only the transfers remain. Therefore
 
-$$C(d/m)=\sum_j\frac{dh_j\bmod m}{m},\qquad
-C(d/m)+C(-d/m)=\#\{j:m\nmid dh_j\}.$$
+$$C(d/m)=\sum_j\frac{dh_j\bmod m}{m},\qquad C(d/m)+C(-d/m)=\#\{j:m\nmid dh_j\}.$$
 
 Each nonzero residue and its negative add to one full width. The negative multiplier is available by periodicity. For $d=1$ and $m$ larger than every transfer magnitude, the first count is the number of negative transfers, since the transfers sum to zero. The second is the number of positive ones. At $m=b^i$, subtracting consecutive combined counts isolates the multiplicity with exact exponent $i$ of divisibility by $b$. These statements need only balance at the intermediate states and hold also for any finite collection with as many arrivals as departures at every integer.
 
-Thus the return to 2 gives one carry in either direction at every width greater than one. Fixed states give zero. At a finer resolution the full inverse gives every nonzero transfer multiplicity. It does not supply their order. That is where the shared integers in the overlapping records of [§1](https://github.com/TheCosmicPattern/collatz/blob/c82c9c4c609ee9aa58ae2110ea95461446efccb0/arxiv_submission/Collatz_Residual.tex) enter again. The zero crossing balance and the positive carry are consequences of the very same cancellation of intermediate occurrences.
+Thus the return to 2 gives one carry in either direction at every width greater than one. Fixed states give zero. At a finer resolution the full inverse gives every nonzero transfer multiplicity. A permutation preserves these measurements. Yet for the rule of [§1](https://github.com/TheCosmicPattern/collatz/blob/c82c9c4c609ee9aa58ae2110ea95461446efccb0/arxiv_submission/Collatz_Residual.tex) even an unordered collection has much more structure. The zero crossing balance and the positive carry are consequences of the very same cancellation of intermediate occurrences.
+
+### Recovering the signed starts with every step out of order
+
+Take any finite multiset of steps $u\to v=T(u)$ on the integers, where $T$ halves an even input and takes $(3u+1)/2$ on an odd input. Allow repetitions, unrelated stretches and incomplete runs. Put $h=H(u)=u-v$. Add the signed crossings at each offset and measure the carries in $v+h=u$ as above. Together these records recover **how many times each moving integer occurs as a start**. No time stamps, run boundaries or identification of neighbouring steps are required.
+
+Write $g(z)$ for arrivals minus departures at $z$. At width $m$ let $B_t$ be the sum of $\lfloor(v-t)/m\rfloor-\lfloor(u-t)/m\rfloor$. Then
+
+$$B_t-B_{t+1}=\sum_{z\equiv t\bmod m}g(z),\qquad N_h=c_h-g(h)\quad(h\ne0).$$
+
+The first identity follows by differencing the floors. One width larger than twice a known magnitude bound separates the signed integers. The second counts transfers by subtracting the state occurrences in the addition. A step with $h=0$ is a loop at $0$ or $-1$ and contributes nothing to either record. In the balanced case $g=0$ the carries alone suffice.
+
+For each nonzero $h$ let $o_h$ of the $N_h$ starts be odd. The even and odd possibilities for the start are $2h$ and $-2h-1$. The corresponding transfers at the arrivals are $a=H(h)$ and $b=H(3h)$. With $e_j$ a unit at $j$, the entire constraint on transfer counts at arrivals is
+
+$$\sum_{h\ne0} o_h(e_{b(h)}-e_{a(h)})=\sum_z g(z)e_{H(z)}+\sum_{h\ne0}N_h(e_h-e_{a(h)}).$$
+
+Indeed each step contributes the transfer at its arrival minus the transfer at its departure to the first sum on the right. The remaining sum removes the contributions already accounted for by taking all starts even.
+
+Why is there at most one split? For $h=2n$ the indices are $a=n,b=3n$. For $h=-2n-1$ they are $a=n,b=3n+1$. Thus every $b$ occurs at most once, and $|b|>|a|$ for every nonzero $h$. In a finite dependence, take a largest $|b|$ among terms with nonzero coefficient. Its coordinate cannot cancel. Equivalently, subtract the term at each such outer coordinate with its measured coefficient. Ties admit every order. The two fixed points are exactly where this argument loses the distinction.
+
+For proposed data require nonnegative integral counts, $0\le o_h\le N_h$, zero residual in the displayed equation and agreement back at **each original integer**. Check the proposed measurements too if their attainability was unknown. The recovered starts with these counts then realize the data as a multiset. The transfer equation alone can succeed on an impossible record.
+
+For example, consider the circular list $-3,1,-2,-3,4,2,3,-2$. Its sum is zero. Every transition, including the return, is possible in isolation. With $g=0$ the unique split above gives starts $-6,-3,3,5,8,-5,6,3$. Their arrivals are $-3,-4,5,8,4,-7,3,5$. Transfer counts balance, but two steps leave 3 and only one arrives there. **No rearrangement** of these transfers can close the deficit. Contrast the actual return $-5\to-7\to-10\to-5$, with transfers $2,3,-5$. Every integer balances. Repeating either valid cycle any number of times retains its own multiplicities. The [implementation](demonstrators/collatz_seam_carry_and_horizon_bit.py) checks the original integers after reconstruction.
+
+The rule fixes the destination of each recovered start. In a finite balanced multiset the moving steps therefore form whole cycles with multiplicities. Following any edge eventually repeats a state, and removing one copy of that cycle preserves balance. Repeat until empty. The observations leave the number and placement of fixed steps, labels of repeated occurrences and any choice of where to begin a cycle open. No assertion about eventual return of an arbitrary start enters the proof.
 
 ### Where a vacancy and a carry give the same information
 

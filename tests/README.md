@@ -30,6 +30,8 @@ The [vacancy identity](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#where
 
 For [signed occurrences](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-all-carry-measurements-recover-without-a-given-total) the inverse receives only a magnitude bound and the observed carry at each requested multiplier and width. The test forms these readings from Euclidean residues and compares the entire returned incidence with the original inputs and results. It checks every query, including the single measurement at bound one. A sign reversal preserves balance and the number of terms. The release check requires that this error be caught.
 
+The [unordered step test](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#recovering-the-signed-starts-with-every-step-out-of-order) starts with integer occurrences. The reconstruction has only the carry measurements, a magnitude bound and crossing counts. The release check complements the recovered starts of the return to 2. Each individual transfer remains correct. The assignment fails. A different challenge uses eight locally valid transitions whose total is zero. Even their arrival transfers balance. The predicted failure must occur at the original integers.
+
 To run the 19 demonstrations, check the reported counts and test the exported files in isolation, use
 
 ```bash

@@ -129,6 +129,57 @@ def step_collatz(x: int) -> int:
     return q + r * (x + 1)
 
 
+def recover_moving_starts(incidence: Dict[int, int],
+                          excess: Dict[int, int]) -> Dict[int, int]:
+    """Invert nonzero carry coefficients and arrivals minus departures.
+
+    Both arguments are finite signed counts by integer. The observations
+    omit the zero coefficient. Loops at 0 and -1 remain unmeasured.
+    """
+    from collections import Counter
+    if any(type(z) is not int or type(c) is not int
+           for record in (incidence, excess) for z, c in record.items()):
+        raise ValueError("integer counts and addresses required")
+    if incidence.get(0, 0):
+        raise ValueError("the zero coefficient is unobserved")
+
+    def transfer(z):
+        return z - step_collatz(z)
+
+    residual = Counter()
+    for z, count in excess.items():
+        residual[transfer(z)] += count
+    terms = []
+    for h in set(incidence).union(excess):
+        count = incidence.get(h, 0) - excess.get(h, 0)
+        if not h or not count:
+            continue
+        a, b = transfer(h), transfer(3*h)
+        residual[h] += count
+        residual[a] -= count
+        terms.append((abs(b), b, a, h, count))
+
+    starts = {}
+    for _, b, a, h, count in sorted(terms, reverse=True):
+        odd = residual.pop(b, 0)
+        if not 0 <= odd <= count:
+            raise ValueError("impossible parity counts")
+        residual[a] += odd
+        if odd:
+            starts[~(2*h)] = odd
+        if count > odd:
+            starts[2*h] = count - odd
+    if any(residual.values()):
+        raise ValueError("incompatible transfer counts")
+    difference = Counter(excess)
+    for u, count in starts.items():
+        difference[u] += count
+        difference[step_collatz(u)] -= count
+    if any(difference.values()):
+        raise ValueError("incompatible arrivals at the original integers")
+    return starts
+
+
 def step_radix_b(x: int, b: int) -> int:
     """Base-b remainder-retaining step: x/b if b | x, else x + floor(x/b) + 1."""
     q, r = divmod(x, b)
