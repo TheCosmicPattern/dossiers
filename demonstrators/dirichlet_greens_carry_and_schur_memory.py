@@ -561,6 +561,39 @@ def _heated_bounds(initial, dose):
     return lo,hi
 
 
+def _mean_wave(waves,zs):
+    waves = tuple(map(_poly,waves))
+    if not zs or min(zs)<=0 or len(waves)!=len(zs):
+        raise ValueError("need every outgoing branch with positive impedance")
+    mean = (0,)
+    total = sum(zs)
+    for z,w in zip(zs,waves):
+        mean = _add(mean,w,z/total)
+    return mean
+
+
+def match_departure(waves, impedances, clock, tick=0):
+    """Leading support velocity on the right of a known thermal match.
+
+    Polynomials in tick, with clock in seconds per tick. Return exponent
+    in elapsed time and exact cube of the signed leading coefficient.
+    None denotes stationary contact throughout this polynomial continuation.
+    The instantaneous damping ratio 1 must be independently established.
+    """
+    mean = _mean_wave(waves,tuple(map(_exact,impedances)))
+    x = _exact(tick)
+    w = _at(_poly(clock),x)
+    if w <= 0:
+        raise ValueError("positive local clock rate required")
+    if _at(mean,x):
+        raise ValueError("nonzero mean echo at a match")
+    for n in range(1,len(mean)):
+        coeff = sum(math.comb(j,n)*mean[j]*x**(j-n) for j in range(n,len(mean)))
+        if coeff:
+            return Fraction(n-1,3), -coeff*(2*n+1)/(3*w**n)
+    return None
+
+
 def heated_junction(rows, impedances, initial_ratio):
     """Infer the heating ratio from all outgoing waves in scaled units.
 
@@ -575,12 +608,7 @@ def heated_junction(rows, impedances, initial_ratio):
         raise ValueError("positive impedances and initial damping required")
     def records():
         for end,waves,clock in rows:
-            waves = tuple(map(_poly,waves))
-            if len(waves)!=len(zs):
-                raise ValueError("need all outgoing branches")
-            mean = (0,)
-            for z,w in zip(zs,waves):
-                mean = _add(mean,w,z/sum(zs))
+            mean = _mean_wave(waves,zs)
             yield end,_product(mean,mean),clock
     _,_,spans = elapsed_record(records())
     return tuple((b,q,_heated_bounds(start,_at(q,b))) for b,_,q in spans)

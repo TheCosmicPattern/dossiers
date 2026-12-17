@@ -281,6 +281,13 @@ def require_rejected_results() -> bool:
     contact_law = tests.string.damper_contact
     echo_inverse = tests.string.incident_from_echo
     heated = tests.string.heated_junction
+    departure = tests.string.match_departure
+
+    def drop_contact_rate(waves,zs,clock,tick=0):
+        if tick == Fraction(1,2):
+            observed.append("contact clock")
+            return departure(waves,zs,(1,),tick)
+        return departure(waves,zs,clock,tick)
 
     def exchange_branches(rows,zs,start):
         if start == Fraction(1,2) and len(rows)==1:
@@ -426,6 +433,8 @@ def require_rejected_results() -> bool:
 
     from fractions import Fraction
     for case, module, name, fault, contact, reason in (
+        ("test_heated_contact", tests.string, "match_departure",
+         drop_contact_rate, "contact clock", "signed departure on the contact clock"),
         ("test_heated_contact", tests.string, "heated_junction",
          exchange_branches, "wrong impedance", "heat from simultaneous waves"),
         ("test_changing_damping", tests.string, "damper_contact",

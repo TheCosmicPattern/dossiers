@@ -381,6 +381,23 @@ class Recovery(unittest.TestCase):
         self.assertEqual(string.heated_junction(balanced,[1,2,3],1),((1,(0,),(1,1)),))
         with self.assertRaises(ValueError):
             string.heated_junction(balanced,[1,2],1)
+        self.assertIsNone(string.match_departure(balanced[0][1],[1,2,3],clock))
+        with self.assertRaises(ValueError):
+            string.match_departure(waves,[1,2,3],clock)
+        with self.assertRaises(ValueError):
+            string.match_departure(moving,[1,2,3],(0,1))
+        # V=2 at the match implies d'=4 and mean echo rate -8.
+        # In the new coordinate dt/dr=1+2r, the same departure at
+        # r=1/2 has slope -16. Each branch can have another slope.
+        # Weighted offsets from the mean must sum to zero at the match.
+        shifted = ((9,-16),(18,-32),(1,-F(16,3)))
+        self.assertEqual(string.match_departure(shifted,[1,2,3],(1,2),F(1,2)),
+                         (0,8),"signed departure on the contact clock")
+        self.assertEqual(string.match_departure([(0,-8)],[1],(1,)),(0,8))
+        self.assertEqual(string.match_departure([(0,8)],[1],(1,)),(0,-8))
+        # V(t)=3t gives log d=3t^3, hence B starts at -9t^4.
+        self.assertEqual(string.match_departure([(0,0,0,0,-144)],[1],(2,1)),(1,27))
+        self.assertEqual(string.match_departure([(0,0,3)],[1],(1,)),(F(1,3),-5))
 
     def test_offset_incidence(self):
         from itertools import combinations_with_replacement

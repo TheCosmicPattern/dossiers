@@ -426,7 +426,17 @@ $$G(d(t))-G(d_0)=\int_0^t \bar B^2\,dt,\qquad G(d)=\log d-2d+d^2/2.$$
 
 Indeed $G'(d)=(1-d)^2/d$, positive except at one point. Hence $G$ is strictly increasing from minus infinity to infinity. On attained continuous histories this gives $d$ uniquely. Where $d\ne1$ use $V=\bar B/(1-d)$. On a matched interval $\dot d=0$ forces $V=0$. At an isolated match use continuity. Now $A_i=2V-B_i$ on every branch. Thus a sustained match can conceal an arbitrary pulse under externally maintained damping, while this heating law excludes that motion. Individual branches may still be active with zero weighted sum.
 
-For example, with impedances $1,2,3$ let the outgoing waves be $1-t,1-t,-1-t$. Their mean is $-t$. Starting at a match, $G(d)-G(1)=t^3/3$. Since $G(1+u)-G(1)=u^3/3+O(u^4)$, the support leaves with velocity $+1$. Negating all waves gives the same heating and opposite motion. The cubic also explains the sensitivity to error near a match.
+**The velocity at the match is already in the rate of the echo.** At a known match $t_*$, continuity of $V$ suffices. The difference quotient of $(1-d)V$ gives
+
+$$V(t_*)^3=-\dot{\bar B}(t_*).$$
+
+With impedances $1,2,3$ the outgoing waves $1-t,1-t,-1-t$ have mean $-t$. At an initial match the support leaves with velocity $+1$. Negating all three waves gives the same heating and opposite motion. With a clock reading $r$, divide the observed slope by the local seconds per tick. A duration averaged over the interval can give the wrong speed.
+
+**What if that slope also vanishes?** For elapsed time $u$ to the right of the match suppose $\bar B\sim b u^n$ with $b\ne0$ and $n\ge1$. Since $G(1+z)-G(1)\sim z^3/3$, integrating the squared wave gives $(d-1)^3\sim 3b^2u^{2n+1}/(2n+1)$. Dividing the signed wave by $1-d$ gives
+
+$$V\sim a u^{(n-1)/3},\qquad a^3=-(2n+1)b/3.$$
+
+Thus a velocity starting linearly at rest leaves its first trace in the **fourth** power of time. For $\bar B\sim-9u^4$ the initial acceleration is $3$. The function `match_departure` returns the exponent and the exact signed cube for polynomial waves at a supplied match. It combines the simultaneous waves before testing the vanishing order. A tick coefficient at order $n$ must be divided by the local seconds per tick raised to $n$. An identically zero mean on the supplied span leaves no departure there.
 
 The distinction between balance and motion matters even at one end. For the positive pulse $H$ above, $\dot k=-2dV^2/(1+d)^2$. The net shift is strictly positive because $H$ is positive wherever the interior motion contributes. An initially matched support therefore develops an echo. No switch time was prescribed.
 
