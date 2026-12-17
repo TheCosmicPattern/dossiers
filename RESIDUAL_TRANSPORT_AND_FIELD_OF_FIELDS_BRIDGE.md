@@ -460,6 +460,28 @@ The supremum on that shrinking side tends to zero, even for a wave flat to every
 
 For the crossing above $C=1/24$. Without knowledge of a match, every $C$ outside the range of $Q$ also works for either wave. Other measurements can restrict this freedom. The function `thermal_match` tests a proposed tick exactly on rational polynomial spans. It returns $C$ and the signed cube of velocity, or `None` for an impossible match. A tick in a quiet interval requires checking even its distant edges. Divide each slope by the seconds per tick on its own side.
 
+### What can move inside a gap in the signed record?
+
+Suppose the heat and every branch power are observed continuously. During one gap only the **integrals** of the signed waves survive. Can the support move in different directions and rejoin at the same position with all those records intact?
+
+Let $p$ be positive inside a unit interval, zero at its ends, with $\int p^2=\log 2$. For instance take $p(s)=\sqrt{630\log 2}\,s^2(1-s)^2$. Stretch this same pulse to durations $4,9,1$ and multiply its velocity by $1/2,-1/3,1$ respectively. Each pulse doubles $d$ because its squared velocity has the same integral. Their contributions to displacement are proportional to $2,-3,1$. Their contributions to $\int dV\,dt$ are proportional to **$2,-6,4$**, since each enters at twice the preceding heat. Both sums vanish.
+
+Consequently every branch can have $A_i=(1+d)V$ and $B_i=(1-d)V$ with zero signed integrals. Reversing the motion keeps the heat and every power identical at every instant. The support histories rejoin at the same position, heat and velocity. Displacement at the first internal cut distinguishes them. The signs can vary independently across repeated gaps with freely supplied incident waves.
+
+**Put the motion back on finite strings.** Let the gap be shorter than the shortest transit. Use the junction as the left end of each string and take $X_i(p)=A_i(p\tau_i)$, extended by silence, with $Y_i=0$. The initial velocity is $X_i/2$. The initial shape has equal end heights because the integral of $A_i$ vanishes. The strings still hold the outgoing waves after the support rejoins. The force at the distant fixed end at $t+\tau_i$ is $Z_iB_i(t)$. Reflection there gives $A_i(t+2\tau_i)=-B_i(t)$ back at the junction. Subsequent arrivals therefore have to respect the actual travel times.
+
+**Any finite order.** Choose $r>1$, normalize $\int p^2=\log r$ and take the coefficients in increasing powers of
+
+$$P(z)=\prod_{j=0}^m(z-r^j)=\sum_i c_i z^i.$$
+
+Give pulse $i$ duration $c_i^2$ and velocity $p(s)/c_i$ in its local fraction $s$. All coefficients are nonzero. Inside this pulse $d=d_0 r^i E(s)$ with $E(s)=\exp(\int_0^s p^2)$. Hence
+
+$$\int d(t)^j V(t)\,dt=d_0^j P(r^j)\int_0^1 E(s)^j p(s)\,ds.$$
+
+The integrals vanish through order $m$. The next is strictly positive. For $m\ge1$ this includes both wave integrals. Within this repeated pulse construction the $m+1$ distinct roots require at least $m+2$ pulses. A common rescaling of the coefficients fits any positive gap length, with larger peak speeds for shorter gaps. A speed limit would need a separate check. `thermal_gap` returns the exact factors for rational $r$.
+
+Even retaining **every** order has a precise meaning here. For continuous motion with positive heat, polynomials are dense in continuous functions on the attained heat interval. If two motions share $d(t)$ and all these integrals, their velocity difference integrates to zero against every continuous function of $d$. That difference itself is such a function. Repeated heat values force both velocities to vanish between and at those times by $\dot d=dV^2$. Thus the continuous difference is constant on each level and factors continuously through the compact interval's heat map. Its squared integral vanishes, so the velocities agree everywhere. This last inference depends on what sustains the quiet interval. With cooling that holds $d$ constant, all orders reduce to multiples of displacement.
+
 ### Which rates belong to the interval?
 
 For tick coordinate $r$ and calibrated seconds per tick $w(r)>0$, elapsed time and force integral are $\int w\,dr$ and $\int Rw\,dr$. On $[0,1]$ the reading $R=r$ has time mean $1/2$ under $w=1$ and $7/12$ under $w=1/2+r$. Both durations equal one. Use actual elapsed time for the arrival correspondence. If the record is displacement by tick, $V=(dy/dr)/w$. The function `elapsed_record` integrates the polynomial products and checks strict positivity throughout each span. Uncalibrated timing leaves the physical interpretation open.

@@ -283,6 +283,14 @@ def require_rejected_results() -> bool:
     heated = tests.string.heated_junction
     departure = tests.string.match_departure
     match = tests.string.thermal_match
+    gap = tests.string.thermal_gap
+
+    def exchange_pulses(r,order):
+        pulses = gap(r,order)
+        if r==2 and order==10:
+            observed.append("heat on arrival")
+            return pulses[1::-1]+pulses[2:]
+        return pulses
 
     def accept_cusp(rows,zs,tick):
         if tick==Fraction(1,2) and len(rows)==2 and rows[-1][1]==[(-tick,1)]:
@@ -440,6 +448,8 @@ def require_rejected_results() -> bool:
 
     from fractions import Fraction
     for case, module, name, fault, contact, reason in (
+        ("test_heated_contact", tests.string, "thermal_gap",
+         exchange_pulses, "heat on arrival", "heat at each pulse r=2 order=10"),
         ("test_heated_contact", tests.string, "thermal_match",
          accept_cusp, "unsigned cusp", "incompatible velocity at equal power"),
         ("test_heated_contact", tests.string, "match_departure",

@@ -427,6 +427,27 @@ class Recovery(unittest.TestCase):
         with self.assertRaises(ValueError):
             string.thermal_match([(half,[(1,),(-1,)],(1,)),(1,[(-1,),(1,)],(1,))],[1,1],half)
 
+        # Equal heat gains, unequal durations. Accumulate each integral
+        # from the heat entering that pulse, without constructing roots.
+        self.assertEqual(string.thermal_gap(2,1),((4,F(1,2)),(9,-F(1,3)),(1,1)))
+        for r in (F(3,2),2,3):
+            for order in (0,1,2,5,10,12):
+                pulses = string.thermal_gap(r,order)
+                self.assertEqual(len(pulses),order+2)
+                heat = F(1)
+                sums = [F(0)]*(order+2)
+                for duration,gain in pulses:
+                    self.assertGreater(duration,0)
+                    self.assertEqual(duration*gain**2,1)
+                    for j in range(len(sums)):
+                        sums[j] += heat**j*duration*gain
+                    heat *= r
+                self.assertEqual(sums[:-1],[0]*(order+1),
+                                 f"heat at each pulse r={r} order={order}")
+                self.assertGreater(sums[-1],0)
+        with self.assertRaises(ValueError):
+            string.thermal_gap(1,2)
+
     def test_offset_incidence(self):
         from itertools import combinations_with_replacement
         def check(q,items):

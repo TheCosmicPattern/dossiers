@@ -46,6 +46,8 @@ With [changing damping](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what
 
 The [thermal match](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-initial-heats-permit-the-recorded-motion) test keeps the entire power history and reverses the wave after its zero. The gate must catch acceptance of the resulting velocity jump. At a quiet interval it checks the slopes where the motion enters and leaves, including changes of clock.
 
+For a [gap in the signed record](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-can-move-inside-a-gap-in-the-signed-record), exchanging pulses keeps every duration with its amplitude, preserves the displacement and leaves the final heat unchanged. The gate requires a failure in the integrals weighted by the heat actually present during each pulse.
+
 The [offset test](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-survives-a-change-of-rule) changes the odd rule through positive and negative offsets. At 13 the deliberate replacement has the correct transfer counts even at the arrivals. The counts at the original integers expose the error. At 1 the elimination and the direct shortcut calculation must agree.
 
 To run the 19 demonstrations, check the reported counts and test the exported files in isolation, use

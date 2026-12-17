@@ -632,6 +632,22 @@ def thermal_match(rows, impedances, tick):
     return (dose,cubes.pop()) if len(cubes)==1 else None
 
 
+def thermal_gap(ratio, order):
+    """Exact (duration, amplitude) factors for a gap with zero signed integrals.
+
+    Stretch a common positive velocity pulse with integral of its square
+    log(ratio) by each duration and multiply by the signed amplitude.
+    Integrals of d**j times velocity vanish for j = 0 through order.
+    """
+    r = _exact(ratio)
+    if r <= 1 or type(order) is not int or order < 0:
+        raise ValueError("need heat gain above one and a nonnegative integer order")
+    coeffs = (Fraction(1),)
+    for j in range(order+1):
+        coeffs = _product(coeffs,(-r**j,1))
+    return tuple((c*c,1/c) for c in coeffs)
+
+
 def heated_junction(rows, impedances, initial_ratio):
     """Infer the heating ratio from all outgoing waves in scaled units.
 
