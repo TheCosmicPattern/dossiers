@@ -446,7 +446,9 @@ The function `heated_junction` integrates the squared **mean wave** with the act
 
 On one branch compare $B=1/2-t$ with $B=|1/2-t|$ for $0\le t\le1$. Their powers agree throughout. Suppose the support is matched at $1/2$. The first wave gives velocity $+1$ there. The second would require a jump from $+1$ to $-1$. Even the entire heat history inferred from the integral agrees. Only the crossing admits a continuous motion **at this initial heat**.
 
-Here is the full test for the undriven heating law with continuous, finitely piecewise $C^1$ outgoing waves on a compact interval. Allow arbitrary incoming waves consistent with the junction. Write $B=\bar B$ for the weighted mean and put
+The obstruction is internal to the incident. At a match the factor $1-d$ vanishes. With continuous velocity, both available slopes of the mean echo equal the same $-V^3$, even if nobody measures velocity. The cusp would require incompatible values at one contact.
+
+More generally, take the undriven heating law with continuous, finitely piecewise $C^1$ outgoing waves on a compact interval. Allow arbitrary incoming waves consistent with the junction. Write $B=\bar B$ for the weighted mean and put
 
 $$Q(t)=\int_0^t B(s)^2\,ds,\qquad C=G(1)-G(d_0).$$
 
@@ -459,6 +461,77 @@ $$|B(t)|^3\le 3\sup|\dot B|\,|Q(t)-C|.$$
 The supremum on that shrinking side tends to zero, even for a wave flat to every order. Since $|1-d|^3\sim3|Q-C|$, the velocity tends to zero. Thus all the limits join continuously. Off the level, differentiation gives $\dot d=dV^2$. Continuity extends this equation to its edges by integration, and it holds on any interior with $V=0$. Taking $A_i=2V-B_i$ realizes the whole junction.
 
 For the crossing above $C=1/24$. Without knowledge of a match, every $C$ outside the range of $Q$ also works for either wave. Other measurements can restrict this freedom. The function `thermal_match` tests a proposed tick exactly on rational polynomial spans. It returns $C$ and the signed cube of velocity, or `None` for an impossible match. A tick in a quiet interval requires checking even its distant edges. Divide each slope by the seconds per tick on its own side.
+
+### What if the recording reference moves?
+
+Three synchronized records read **2, 2, 0**. The first two are incoming, the last outgoing. No branch has a complete record. Even if their common reference drifts arbitrarily, the signed force divided by total impedance is **1** for impedances **1, 2, 3**. Removing the observed zero destroys that conclusion.
+
+Here the recording reference participates through a common additive offset $b(t)$, with no mechanical load. Write $f_i=(A_i-B_i)/2$ for force divided by branch impedance. Continuity, the observations and force balance are simultaneous conditions
+
+$$X_i=A_i+b=M+f_i,\qquad Y_i=B_i+b=M-f_i,\qquad M=V+b,\qquad F=\frac{\sum_i Z_i f_i}{S}=dV.$$
+
+In the example **every** $M$ permits $(f_1,f_2,f_3)=(2-M,2-M,M)$. The unobservable displacement $(-h,-h,h)$ has zero weighted sum. Every individual force varies. Exchanging the last two impedances leaves their total intact but changes $F$ to $(8-2M)/6$.
+
+For any number of branches the full freedom is short to describe.
+
+* Every complete branch requires the same $M=(X_i+Y_i)/2$. Disagreement excludes the record.
+* A single reading $u_i$ requires $f_i=\sigma_i(u_i-M)$, with sign $+1$ for incoming and $-1$ for outgoing. An entirely unobserved branch leaves its force free.
+* With exactly one reading per branch, the reference disappears from $F$ precisely when $\sum_i \sigma_i Z_i=0$. With independent offsets for different sets of readings, each free offset must cancel in its own set. A complete branch fixes the recorded midpoint in its set.
+
+The general principle needs no favored reference. Within the admissible configurations compatible with a record, a linear quantity is common exactly when it vanishes on every **difference** of those configurations. Additional contacts can shrink this set of differences. The [shared reference proof](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md) treats arbitrary contexts. Here each instant can have its own shift.
+
+**What remains of the motion?** Under the heating law, $(d^2)'=2d^2V^2=2F^2$. Thus on each history
+
+$$d(t)^2=d_0^2+2\int_0^t F(s)^2\,ds,\qquad V=F/d,\qquad b=M-V,\qquad A_i=V+f_i,\quad B_i=V-f_i.$$
+
+For freely supplied waves these are all the solutions. Substitution verifies every balance and every available reading, for each $d_0>0$ and each admissible choice of the free functions. Require the stated regularity of the motion across joins. Previously specified returns or a loaded instrument impose their own conditions. The freedom in $M$ can survive even knowledge of the entire support motion.
+
+For $F=1$ throughout time $T>0$, a measured displacement $L$ requires $L=\sqrt{d_0^2+2T}-d_0$, hence $d_0=T/L-L/2$ for $0<L<\sqrt{2T}$. More generally the displacement is strictly decreasing in $d_0$ for a nonnegative force positive on a set of positive duration. Reversals can cancel that sensitivity. At a match the true mean echo vanishes and the signed force still equals the velocity in these units.
+
+In `relative_forces` an absent channel is `None`. The polynomial `(0,)` is an observation. With the same impedances take $X_1=X_2=9+r-3r^2$, $Y_3=7-r-3r^2$ and seconds per tick $1/2+r$ on $[0,1]$. Then $F=1+r$. The common curvature drops out, while the clock variation remains. `relative_heat` integrates the increase in $d^2$ exactly as $r+2r^2+5r^3/3+r^4/2$. It leaves a span with unresolved force for further evidence.
+
+#### Can the returning waves fix a moving reference?
+
+At a fixed far end the return along branch $i$ between contacts $t,u$ requires $A_i(u)=-B_i(t)$, equivalently
+
+$$f_i(t)-f_i(u)=V(t)+V(u).$$
+
+Thus no additional sensor is needed for this relation. When exactly one channel on the branch is present at each contact, denote its reading by $w$ and its sign by $\sigma$ as above. The two recording levels satisfy
+
+$$M_u=\sigma_u\sigma_t M_t+w_u-\sigma_u\sigma_t w_t+\sigma_u(V_t+V_u).$$
+
+Compare **all** these equalities on shared contacts, in either direction. Around any closed route the condition is $M=eM+c$ with $e=\pm1$. For $e=1$ a nonzero $c$ excludes the entire candidate. For $e=-1$ the required level is $c/2$. All such requirements must agree after transport to a common contact. When there is no pin, a connected component with only compatible positive cycles retains one free level. Indeed extension along any path is unique for a chosen level and the closed routes are exactly the path independence conditions. Include any local restrictions from force balance.
+
+Consider four equal impedances. At one contact $(d,V)=(2,1)$ and at the other $(3,1/4)$. Take normalized forces 2 on every branch at the first and $3/4$ at the second. Every return then requires the same difference $5/4$. With one recorded channel per branch, take these simultaneous observations
+
+| Contact | Branch 1 | Branch 2 | Branch 3 | Branch 4 |
+|---|---|---|---|---|
+| First | incoming 7 | incoming 7 | outgoing 3 | outgoing 3 |
+| Return | incoming 35/4 | outgoing 29/4 | incoming 35/4 | outgoing 29/4 |
+
+Each contact alone permits every level. Branch 1 requires $M_u-M_t=3$ and branch 2 requires $M_u+M_t=13$. The other branches agree. Only **5 and 8** coexist. Recording the original directions again instead, at the same physical values, leaves a common shift free. Changing the first incoming readings to 8 and 6 preserves every local weighted mean, yet the return on branch 1 now conflicts with branch 4.
+
+Even the assumed heat can be exposed to the other contacts. For a common round trip the weighted return requires $F_t-F_u=V_t+V_u$. Given the force history, put $E_j=2\int_0^j F^2$ in elapsed time. With $z=d_0^2$ the right side is
+
+$$F_t/\sqrt{z+E_t}+F_u/\sqrt{z+E_u}.$$
+
+For two positive forces this decreases strictly, so at most one positive initial heat fits. In this example $E_t=0,E_u=5$ require $z=4$. Such a first transit exists. Take a force linear in elapsed time from 2 to $3/4$ over duration $120/97$ on every branch. Its integrated square is $5/2$. The first return then agrees on every branch. Subsequent returns constrain later motion separately.
+
+The function `reference_levels` retains the equations for unobserved branches and complete channels alike. For candidate velocities and ratios it describes the entire family at the specified contacts, or reports incompatibility. The heating integral and the physical round trips are separate conditions on the intervening motion.
+
+### When do unequal rates leave the same heat?
+
+Let $A=\bar A$ and $P(d)=\log d+d^2/2+2d$. Then $\dot P=A^2$. With common positive initial heat, equal final heat is equivalent to equal integrated squares of the incoming means. The same holds for outgoing means by $G$. For $a(t)=t^2(1-t)$ and its reversal on $[0,1]$ the incoming integrals of squares at halfway are $29/13440$ and $99/13440$. Both finish at $1/105$, with zero velocity.
+
+**The first support travels farther for every common positive initial heat.** Compare the motions at equal fractions $p$ of total incoming impulse. For the first pulse $p(t)=12\int_0^t a=4t^3-3t^4$. Write $g(p)=a(t(p))$. For the reversed pulse the amplitude there is $g(1-p)$. Up to halfway in impulse, $g(p)<g(1-p)$ in the interior.
+
+Indeed $p(2/3)=16/27>1/2$ at the peak. For equal heights on opposite slopes, write $t=xs<s$ with $0<x<1$. Equality of heights requires $s=(1+x)/(1+x+x^2)$. Then
+
+$$p(t)+p(s)-1=\frac{x^3(4x^2+7x+4)}{(1+x+x^2)^4}>0.$$
+
+So $1-p(t)$ lies strictly between the two equal heights in impulse coordinates. Now the rate of accumulated square per unit $p$ is $g(p)/12$. Its deficit against the reversal grows up to halfway and shrinks to zero only at the end. Since $P$ increases strictly, the first support stays cooler at every interior **equal impulse**. Its displacement rate $1/[12(1+d)]$ per unit impulse is therefore larger throughout. This comparison required neither a fitted clock nor a common instantaneous temperature.
+
+The [numerical bound for the original unit match](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/START_HERE.md#can-a-later-return-reveal-the-direction) puts the difference above three millionths of a length unit. Independent absolute errors at most $1.5$ millionths on each displacement would still separate those motions. An arbitrary offset shared by both displacements cancels. A sensor that changes the forces requires a new balance.
 
 ### What can move inside a gap in the signed record?
 

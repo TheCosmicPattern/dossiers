@@ -886,10 +886,10 @@ ROLE_SPECIFICATIONS_139: Dict[str, Dict[str, str]] = {
     },
     "FOUNDATIONAL-RESIDUAL": {
         "scene": "interaction_constitution:alphabet_encoding_return",
-        "state_tuple": "('r', 114) in alphabet_encoding_return (|K| = 117) & x in K with projection q : K ->> I_p, section s : I_p -> K",
-        "role_coordinate": "O(RESIDUAL; x, s) = r(x; s) = x - s(q(x)) in ker(q; s) reconstructing x = s(q(x)) + r(x; s)",
-        "role_variation": "'r' (0x72) ^ CR (0x0D) == 0x7F; in alphabet_encoding_return, r(x; s) is 0 on U = 0 singletons and carries the 0x20 case bit on U = 1 letters",
-        "concrete_picture": "Whenever a projection `q(x)` compresses `x` (such as case-family grouping on `alphabet_encoding_return`, `|K| = 117`) and section `s(q(x))` picks a canonical representative, the residual `r(x; s) = x - s(q(x))` retains the exact omitted case or kernel coordinate so `s(q(x)) + r(x; s) = x`.",
+        "state_tuple": "('r', 114) in alphabet_encoding_return (|K| = 117), with case family q and a representative s per family",
+        "role_coordinate": "Codepoint displacement x - s(q(x)). With the same section the codepoint is s(q(x)) + displacement",
+        "role_variation": "'r' (0x72) ^ CR (0x0D) == 0x7F. Relative to R, r has displacement 32. Relative to r, R has displacement -32. Singletons have displacement 0 under either choice",
+        "concrete_picture": "At the family of `R` and `r` the codepoints are 82 and 114. Either may represent the family. Displacement zero is possible at either letter, yet their separation of 32 survives every shared choice. A singleton also has displacement zero. The surrounding alternatives distinguish these zeros. The 117 inscriptions need no group operation.",
     },
     "FOUNDATIONAL-OFFSET": {
         "scene": "magnetic:section_independent_calibration",

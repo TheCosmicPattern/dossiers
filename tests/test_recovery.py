@@ -346,7 +346,106 @@ class Recovery(unittest.TestCase):
         with self.assertRaises(ValueError):
             string.damper_contact([(1,pulse,(0,4,-4))],1)
 
+    def test_compatible_references(self):
+        from ten_level_and_construct_data import FOUNDATIONAL_R_AND_RESIDUAL_SPECS
+        from internal_relations_and_registry import hamming7_return
+        spec = next(s for s in FOUNDATIONAL_R_AND_RESIDUAL_SPECS
+                    if s["id"]=="FOUNDATIONAL-RESIDUAL")
+        page = (Path(__file__).resolve().parents[1]/spec["subpath"]).read_text(encoding="utf8")
+        law = spec["countercorollary_law"]
+        self.assertIn(law,page)
+        for marker in ("Three distinct complements","Q^2(x)=Q(x)-s(0)",
+                       "what-if-the-recording-reference-moves","22}{7}", "u(h)-u(r)"):
+            self.assertIn(marker,law)
+        for w in range(128):
+            c,s,e = hamming7_return(w)
+            self.assertEqual(hamming7_return(w^127),(c^127,s,e))
+            self.assertEqual((c^e,hamming7_return(e)[0],hamming7_return(c)[2]),(w,0,0))
+        for n in range(1,16):
+            c,t = string.build_c_matrix(n),string.build_t_matrix(n)
+            for r in range(n):
+                self.assertEqual(sum(t[r]),0)
+                for h in range(n):
+                    self.assertEqual(c[r][h]-c[h][r],h-r)
+                    self.assertEqual(t[r][h]-t[h][r],(h-r)*(n-h-r))
+
+        # One complete round trip with actual squared-force increment 5.
+        a,b = F(2),F(3,4)
+        self.assertEqual(2*F(120,97)*(a*a+a*b+b*b)/3,3**2-2**2)
+        first = ([7,7,None,None],[None,None,3,3],1,2)
+        x,y = F(35,4),F(29,4)
+        last = ([x,None,x,None],[None,y,None,y],F(1,4),3)
+        contacts = {0:first,1:last}
+        edges = [(0,1,i) for i in range(4)]
+        solve = string.reference_levels
+        zs = [1]*4
+        self.assertEqual(len(solve(contacts,[],zs)[1]),2)
+        point,changes = solve(contacts,edges,zs)
+        self.assertEqual(changes,(),"return directions fix both levels")
+        self.assertEqual((point[0,None],point[1,None]),(5,8))
+        for i in range(4):
+            self.assertEqual((point[0,i],point[1,i]),(a,b))
+        self.assertEqual(solve({1:last,0:first},edges[::-1],zs),(point,()))
+        same = ([x,x,None,None],[None,None,y,y],F(1,4),3)
+        free,basis = solve({0:first,1:same},edges,zs)
+        self.assertEqual(len(basis),1)
+        self.assertEqual(free[1,None]-free[0,None],3)
+        for t in (0,1):
+            h = basis[0][t,None]
+            self.assertNotEqual(h,0)
+            self.assertEqual(h,basis[0][0,None])
+            self.assertEqual([basis[0][t,i] for i in range(4)],[-h,-h,h,h])
+        changed = ([8,6,None,None],*first[1:])
+        self.assertIsNone(solve({0:changed,1:last},edges,zs))
+        # No reported amplitude on branch 3 at the second contact.
+        missing = ([x,None,None,None],*last[1:])
+        self.assertEqual(solve({0:first,1:missing},edges,zs),(point,()))
+
     def test_heated_contact(self):
+        from itertools import product
+        # No branch has both channels. At any level m the forces are
+        # (2-m,2-m,m). The weighted mean is one at every m.
+        x,y = ((2,),(2,),None),(None,None,(0,))
+        report = string.relative_forces(x,y,[1,2,3])
+        self.assertIsNone(report["level"])
+        self.assertEqual(report["directions"],{"level":(-1,-1,1)})
+        self.assertEqual(report["weights"],{"level":0})
+        self.assertEqual(report["mean"],(1,),"no observed midpoint")
+        for m in (-7,0,1,2,10):
+            values = tuple(p[0]+m*s for p,s in zip(report["terms"],(-1,-1,1)))
+            self.assertEqual(values,(2-m,2-m,m))
+            self.assertEqual(sum((i+1)*v for i,v in enumerate(values)),6)
+        changed = string.relative_forces(x,y,[1,3,2])
+        self.assertIsNone(changed["mean"])
+        self.assertEqual(changed["intercept"],(F(4,3),))
+        self.assertEqual(changed["weights"],{"level":-F(1,3)})
+        self.assertIsNone(string.relative_forces(x,[None]*3,[1,2,3])["mean"])
+        with self.assertRaisesRegex(ValueError,"midpoints"):
+            string.relative_forces([(1,),(1,0,1)],[(1,),(1,)],[1,1])
+        # Reference drift 7-3r² and varying physical rate. A common
+        # shift vanishes even when the instrument never sees a full branch.
+        u,v = (9,1,-3),(7,-1,-3)
+        rows = [(1,[u,u,None],[None,None,v],(F(1,2),1))]
+        result = string.relative_heat(rows,[1,2,3])
+        self.assertEqual(result,((1,(0,F(1,2),F(1,2)),(0,1,2,F(5,3),F(1,2))),),
+                         "moving reference inside the span")
+        split = [(F(1,3),[u,u,u],[v,v,v],(F(1,2),1))]+rows
+        self.assertEqual(string.relative_heat(split,[1,2,3])[-1],result[0])
+        with self.assertRaisesRegex(ValueError,"unresolved"):
+            string.relative_heat(rows,[1,3,2])
+        # Each of the 4^n patterns. With no complete branch, a common
+        # level is free. Its coefficient is the signed impedance imbalance.
+        for n in range(1,7):
+            zs = tuple(range(1,n+1))
+            for mask in product(range(4),repeat=n):
+                xx = [(5+i,) if b&1 else None for i,b in enumerate(mask)]
+                yy = [(5-i,) if b&2 else None for i,b in enumerate(mask)]
+                rec = string.relative_forces(xx,yy,zs)
+                balanced = sum(z for z,b in zip(zs,mask) if b==1)*2==sum(zs)
+                known = 0 not in mask and (3 in mask or balanced)
+                expected = F(sum(z*i for i,z in enumerate(zs)),sum(zs))
+                self.assertEqual(rec["mean"],(expected,) if known else None,mask)
+
         # Weighted mean 1-r, with a clock that speeds up within the span.
         waves = ((2,-1),(2,-1),(0,-1))
         clock = (F(1,2),1)

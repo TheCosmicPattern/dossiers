@@ -284,6 +284,20 @@ def require_rejected_results() -> bool:
     departure = tests.string.match_departure
     match = tests.string.thermal_match
     gap = tests.string.thermal_gap
+    relative = tests.string.relative_forces
+    levels = tests.string.reference_levels
+
+    def discard_returns(contacts,edges,zs):
+        if edges:
+            observed.append("shared returns")
+        return levels(contacts,[],zs)
+
+    def demand_level(x,y,zs):
+        record = relative(x,y,zs)
+        if record["level"] is None and record["mean"]==(1,):
+            observed.append("absent midpoint")
+            return dict(record,mean=None)
+        return record
 
     def exchange_pulses(r,order):
         pulses = gap(r,order)
@@ -448,6 +462,10 @@ def require_rejected_results() -> bool:
 
     from fractions import Fraction
     for case, module, name, fault, contact, reason in (
+        ("test_compatible_references", tests.string, "reference_levels",
+         discard_returns, "shared returns", "return directions fix both levels"),
+        ("test_heated_contact", tests.string, "relative_forces",
+         demand_level, "absent midpoint", "no observed midpoint"),
         ("test_heated_contact", tests.string, "thermal_gap",
          exchange_pulses, "heat on arrival", "heat at each pulse r=2 order=10"),
         ("test_heated_contact", tests.string, "thermal_match",
@@ -526,6 +544,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_yielding",
         "test_recovery.Recovery.test_changing_damping",
         "test_recovery.Recovery.test_heated_contact",
+        "test_recovery.Recovery.test_compatible_references",
         "test_recovery.Recovery.test_offset_incidence",
         "test_recovery.Recovery.test_false_successes",
         "test_recovery.Recovery.test_boundary",
