@@ -19,7 +19,7 @@
 | **Forward Projection ($q : K \twoheadrightarrow I_p$)** | 4-layer pipeline 7D TOKEN -> 4D RELATION -> GEOMETRIC -> 3D PARITY (fold deltas [+3, -4, +4, -3] = 0) & pure relational RECEIVE/THROUGH/YIELDS |
 | **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Bijective 4-lane step (F, L, S, R) -> (F', L', S', R') inverted via 11 * 163 === 1 (mod 256) + [8,4,4] high-vs-parity residual |
 | **Kernel Residual ($\ker(q; s)$)** | Stateless 1-char lookup blindness (`WHO` vs `HOW`, `Ms` vs `m s`, `COSINE` vs `cosine`, `word!` vs `word?`) & retracted early prototype space-collapse ghosts |
-| **Annihilator ($C \cdot E = 0$) & Closure** | H_std('!' ^ '?') = H_std(0x1E) = 0 (terminal punctuation syndrome blindness resolved by lane R and scene-scope channel) \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (adjoin Obs 2 to set $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
+| **Annihilator ($C \cdot E = 0$) & Closure** | H_std('!' ^ '?') = H_std(0x1E) = 0 (terminal punctuation syndrome blindness resolved by lane R and scene-scope channel) \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: [7,4,3] weight enumerator 1 + 7z^3 + 7z^4 + z^7, 12-overtone cascade 1,5,10,12,15,21,21,15,12,10,5,1, \|GL(3,2)\| = 168 \| **Complementary**: Zero pipeline fold sum (+3 - 4 + 4 - 3 = 0) and zero single-byte syndrome delta across H_std-codeword suffixes (-ING ^ -ED ^ 0x20 = 0x61) \| `python3 methodologies/implicative_math_engine.py --lookup "SPEC-COMMON-LINGCODE-GRAMMAR-AND-READHEAD"` |
 
 </details>

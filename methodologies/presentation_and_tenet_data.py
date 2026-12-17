@@ -45,8 +45,8 @@ Architectural Precedence & Boundary Discipline (evaluation-order and minimal-int
        serialization boundary across whitespace and punctuation wrappers.
     2. Delimiter syndrome triad: 3-bit syndromes `(5, 1, 4)` on `{1, 4, 5}` (`5 ^ 1 ^ 4 == 0`)
        closing `[a, b]` list syntax in `[7,4,3]` ASCII space.
-    3. Support-restricted pair pin: `(u & v, u ^ v)` + exactly $\\mathrm{wt}(u \\oplus v)$
-       orientation bits (zero bits needed on $u \\mathbin{\\&} v$ and $\\neg(u \\lor v)$).
+    3. At fixed AND and XOR, unrestricted words need one bit per difference.
+       Codewords need only the dimension of the code supported there.
     4. Holonomy falsifier pin: `(loop_holonomy_defect, shuffle_20_spread)` separating
        order-blind abelian aggregations from genuine `evaluation order` state machines.
 """
@@ -879,25 +879,44 @@ def _render_pres_19_cascade_section(
 
     body = "\n".join(
         [
-            "Across carrier scales spanning two orders of magnitude ($\\lvert K\\rvert \\in \\{4, 16, 75, 117, 244\\}$—none restricted to a fixed container size such as `7`), intersecting compatible frame observations drives observational aliasing $U(x; J) = \\lvert H(x; J)\\rvert - \\lvert H(x; \\Omega)\\rvert$ monotonically to **`0`** while cleanly separating singleton determination ($\\lvert H(\\Omega)\\rvert = 1$) from genuine physical or algebraic symmetry fibers ($\\lvert H(\\Omega)\\rvert > 1$):",
+            "Each column describes a choice of evidence. A zero value of U means every remaining match agrees on the full record. How many occurrences share it?",
             "",
-            "| Verified Equation Scene & Scale $\\lvert K\\rvert$ | Stage 0: $J = \\varnothing$ (`Unconstrained`) | Stage 1: `Obs 1` ($J = \\{a_1\\}$) | Stage 2: `Obs 1` $\\cap$ `Obs 2` ($J = \\Omega$) | Stage 3: `External Gauge Pin` & Surviving Symmetry Fiber |",
+            "| Equation table | No readings | First column alone | Joint record | Which distinctions survive? |",
             "|---|---|---|---|---|",
             f"| **`admission_joint_parameters`** ($\\lvert K\\rvert = {s_adm['carrier_size']}$, $\\lvert N(R)\\rvert = {s_adm['shared_not_maybes_count']}$) | $\\lvert H(\\varnothing)\\rvert = 4$, $U = 3$, $E = 0$ on $(k, a, b)$ | At $(0,0,0)$ ($a = 0$): $\\lvert H(p)\\rvert = {s_adm['sample_H_primary']}$, $U = {s_adm['sample_U_primary']}$, $E = {s_adm['sample_not_H_primary']}$ | Intersecting $b = 0$: $\\lvert H(\\Omega)\\rvert = 1$, **$U = 0$**, $E = 3$ | **No external pin required**: free product $I_1 \\times I_2 = 2 \\times 2$ closes every state to $\\lvert H(\\Omega)\\rvert = 1$. |",
             f"| **`dependent_constants`** ($\\lvert K\\rvert = {s_dep['carrier_size']}$, $\\lvert N(R)\\rvert = {s_dep['shared_not_maybes_count']}$) | $\\lvert H(\\varnothing)\\rvert = 16$, $U = 15$, $E = 0$ on $(\\alpha, h, e, c)$ | At $(1/137,1,1,1)$ ($1/c^2 = 1$): $\\lvert H(p)\\rvert = {s_dep['sample_H_primary']}$, $U = {s_dep['sample_U_primary']}$, $E = {s_dep['sample_not_H_primary']}$ | Adjoining $(\\alpha, \\mu_0, \\varepsilon_0)$: $\\lvert H(\\Omega)\\rvert = 1$, **$U = 0$**, $E = 15$ | **No external pin required**: uniform $8 \\to 1$ bundle resolves $2\\alpha h / e^2$ cancellation completely ($\\lvert H(\\Omega)\\rvert = 1$). |",
-            f"| **`port_dual_transport`** ($\\lvert K\\rvert = {s_prt['carrier_size']}$, $\\lvert N(R)\\rvert = {s_prt['shared_not_maybes_count']}$) | $\\lvert H(\\varnothing)\\rvert = 75$, $U \\in [72, 74]$, $E = 0$ on $(e, f, s)$ | Power $e \\cdot f = 0$: $\\lvert H(p)\\rvert = {s_prt['sample_H_primary']}$, $U \\in [24, 26]$, $E = {s_prt['sample_not_H_primary']}$ | Adjoining $(e/s, s f)$: **$U = 0$** everywhere; $\\lvert H(\\Omega)\\rvert = 1$ off-origin, **$\\lvert H(\\Omega)\\rvert = 3$** at $(0, 0, s)$ | **Winding-ratio datum pin $s = s_0 \\in \\{{1, 2, 3\\}}$**: breaks the 3-state zero-power transformer gauge fiber $\\{{(0,0,1),(0,0,2),(0,0,3)\\}}$ to $1$. |",
-            f"| **`alphabet_encoding_return`** ($\\lvert K\\rvert = {s_alp['carrier_size']}$, $\\lvert N(R)\\rvert = {s_alp['shared_not_maybes_count']}$) | $\\lvert H(\\varnothing)\\rvert = 117$, $U = 116$, $E = 0$ on `(glyph, cp)` | `case_return`: $\\lvert H(p)\\rvert = 2, U = 1$ on 100 cased letters; $\\lvert H(p)\\rvert = 1, U = 0$ on 17 digits/`VAR-*` | Adjoining discrete codepoint `cp`: $\\lvert H(\\Omega)\\rvert = 1$, **$U = 0$**, $E = 116$ | **No external pin required**: bit-5 case residual (`32`) and Unicode block close all $117$ glyphs to singletons ($\\lvert H(\\Omega)\\rvert = 1$). |",
-            f"| **`thermochemical_sign`** ($\\lvert K\\rvert = {s_thm['carrier_size']}$, $\\lvert N(R)\\rvert = {s_thm['shared_not_maybes_count']}$) | $\\lvert H(\\varnothing)\\rvert = 244$, $U \\in [230, 243]$, $E = 0$ | Dissipation $\\sigma = 0$ at `('thermal',1,2,0)`: $\\lvert H(p)\\rvert = {s_thm['sample_H_primary']}$, $U = {s_thm['sample_U_primary']}$, $E = {s_thm['sample_not_H_primary']}$ | Adjoining flux sign: **$U = 0$** everywhere; $\\lvert H(\\Omega)\\rvert = 1$ off-equilibrium, **$\\lvert H(\\Omega)\\rvert \\in [2, 14]$** on $k=0$ / $\\mathrm{{fwd}}=\\mathrm{{bwd}}$ | **Bath-temperature / rate-scale datum pin $(T_h, T_c)$ or $\\mathrm{{fwd}} = r_0$**: resolves the surviving $6$-state ($k = 0$) and $14$-state ($\\mathrm{{fwd}} = \\mathrm{{bwd}}$) equilibrium fibers to $1$. |",
+            f"| **`port_dual_transport`** ({s_prt['shared_not_maybes_count']} excluded) | 75 occurrences, U from 72 to 74 | Zero power leaves {s_prt['sample_H_primary']} matches, U from 24 to 26 | Eight records occur twice and (0,0) in the scaled variables occurs three times. | Both (1,2,1) and (2,1,2) have power 2 and scaled values (1,2). Knowing s distinguishes them. |",
+            f"| **`alphabet_encoding_return`** ({s_alp['shared_not_maybes_count']} excluded) | 117 occurrences, U = 116 | 100 entries share their case value with one other, 17 stand alone including final sigma. | Each code point occurs once. | A case flag suffices with the case value. The code point alone also suffices. |",
+            f"| **`thermochemical_sign`** ({s_thm['shared_not_maybes_count']} excluded) | 244 occurrences, U from 230 to 243 | At (1,2,0) zero thermal rate leaves {s_thm['sample_H_primary']} matches, U = {s_thm['sample_U_primary']}. | The temperature contrast is negative in six, zero in twelve, positive in six. | At equal temperatures even known levels leave three conductances. At detailed balance 14 common chemical rates share one record. |",
             "",
-            "- **Key Mutual-Blocking Theorem**: Driving unresolved aliasing $U(x; J) \\to 0$ does **not** artificially erase physical symmetry: on `port_dual_transport` ($\\lvert H(\\Omega)\\rvert = 3$ at $e = f = 0$) and `thermochemical_sign` ($\\lvert H(\\Omega)\\rvert \\in [2, 14]$ at zero conductivity or detailed balance), mutual blocking removes all $U > 0$ observational blur while leaving the exact intrinsic gauge fiber $H(x; \\Omega)$ intact until an explicit external datum pin is supplied.",
-            "- **Support-Restricted Pair Orientation Coding (`minimal interface` Bit Pin)**: Every binary vector pair $(u, v) \\in \\{0, 1\\}^n$ decomposes identically via",
+            "**A positive rate can hide a different current.** For temperatures x and y with conductance k, the triples (2,3,1) and (3,4,2) have the same negative contrast and entropy rate 1/6. Their currents are −1 and −2. Even knowing the current can leave the temperatures open. Triples (2,3,1) and (3,6,1/3) have equal current and rate. The latter belongs to the positive continuous law outside the sampled grid.",
+            "",
+            "**All contacts together.** Write $J=k(x-y)$ and $S=J(1/y-1/x)$ with positive temperatures and unknown nonnegative k. For nonzero J the rate must be positive. The reciprocal temperature difference is $S/J$ and $k=J/(x-y)$ is then positive. When J vanishes, S must vanish too. A known conducting contact then requires equal temperatures. Otherwise unequal temperatures require k = 0 and equal temperatures allow any nonnegative k.",
+            "",
+            "Keep all required differences, including the required zeros. Their signed sums must vanish around every circuit. Conversely path sums then define reciprocal temperatures up to a common shift on each connected component, including isolated sites. Every shift preserving positivity works, with conductances as above. Thus a contact carrying nothing can rule out an entire arrangement. In a triangle with successive reciprocal differences 1/6 and 1/6, the remaining side cannot conduct at zero current. It can have zero conductance. The implementation `thermal_family` retains these alternatives. For known conductances see [the bound with unknown temperatures](../CONCEPTS/SCENE_DOSSIER.md#what-can-a-zero-rate-conceal).",
+            "",
+            "**Which shifts remain?** Write reciprocal levels as $a_i+c$, taking the smallest offset in each component to be zero. Then $c>0$. A known positive conductance on a zero current contact requires equality but leaves the common shift free. At nonzero current a known conductance instead requires",
+            "",
+            r"$$(a_i+c)(a_j+c)=k S/J^2.$$",
+            "",
+            "The left side increases strictly for positive c. A shift exists exactly when the right side exceeds the product of the offsets, and every such contact in the component must admit the same shift. Subtracting two of these monic quadratics leaves at most a linear condition. This checks compatibility exactly even for irrational levels. In the triangle above with currents 1 and 1, conductances 1 and 2 coexist at reciprocal levels 1/3, 1/2 and 2/3. Replace 2 by 5/3. Each equation still admits a positive shift on its own, but their shifts disagree.",
+            "",
+            "**Orientation under joint constraints.** For binary vectors u and v,",
             "",
             "$$u + v = 2(u \\mathbin{\\&} v) + (u \\oplus v),$$",
             "",
-            "so reconstructing the ordered pair $(u, v)$ from the symmetric summaries $(u \\mathbin{\\&} v,\\; u \\oplus v)$ (`evaluation order`: extract common-one support $u \\mathbin{\\&} v$ and common-zero complement $\\neg(u \\lor v)$ FIRST BEFORE assigning direction) requires **only $\\mathrm{wt}(u \\oplus v)$ orientation bits**—one bit per disputed coordinate in $\\mathrm{supp}(u \\oplus v)$—rather than $n$ full-width bits.",
+            "The sum is coordinatewise over the integers. At fixed AND and XOR, every zero XOR position already has both entries fixed by AND. Each of the d remaining positions admits either orientation. For unrestricted binary vectors all $2^d$ assignments coexist, so d bits are necessary and sufficient. With shared constraints count the assignments that still coexist. For example, a common orientation across all d positive XOR positions needs one bit when d is positive and both choices remain possible.",
+            "",
+            "**Any number of contributors.** Let each of m named contributors hold a word in the seven-position code. Suppose every position is occupied exactly once. Without the checks there are $m^7$ assignments. With them there are exactly",
+            "",
+            "$$m+7m(m-1).$$",
+            "",
+            "Every nonempty word occupies at least three positions, so at most two contributors can be active here. Either one holds all seven, or one holds three and another the complementary four. Any two of the seven distinct nonzero check columns have a unique third completing their zero sum. Each triple is counted three times, so there are seven triples. All seven columns sum to zero, so every complement works. At m = 3 the counts are 2187 and 45. The full assignment therefore needs six bits with the checks, while identifying the occupied contributors alone takes only three. The seven choices within each split would disappear from a list of names.",
+            "",
+            "For arbitrary prescribed column counts, associate a variable with each position. For each contributor sum the squarefree monomials of all its allowed words, including 1 for the empty word when allowed. In the product, the coefficient at the prescribed exponents counts assignments because every choice contributes once. This product assumes independent choices prior to the count restrictions. For additional joint exclusions retain only the compatible terms before collecting equal powers.",
         ]
     )
-    return [("Multi-Step Constraint-Blocking Cascade Across Carrier Scales", body)]
+    return [("Which occurrences share the full record?", body)]
 
 
 # ============================================================================
@@ -1228,7 +1247,9 @@ TEN_PLUS_ONTOLOGICAL_TENETS: tuple[dict[str, Any], ...] = (
         "bound_void": "Higher-arity multi-way join residuals $J_{\\mathcal{F}}(R) \\setminus R$ where pairwise projections look compatible yet lack a single common 3-way witness, plus closed-loop path cycles $\\ker(\\partial)$.",
         "exaptation_from_whole": (
             "**Two-Column Pair Reconstruction, Physical Slide-Rule Carry & Support-Restricted Pair Orientation Coding (`wt(u ^ v)` Bits)**: "
-            "Along dyadic moduli $M_j = 2^j \\mathbb{Z}$, summing two columns of the incidence matrix $H$ ($H^T = Q K = S D K$, factoring floor-quotient array $Q_{n,k} = \\lfloor n/k \\rfloor$ by divisor-incidence kernel $K_{k,d} = \\mathbf{1}_{d \\mid k}$) yields $H(j, u) + H(j, v) \\in \\{0, 1, 2\\}$: value `0` marks mutual zero, `1` marks XOR difference $u \\oplus v$, and `2` marks carry overlap $u \\mathbin{\\&} v$, recovering $u + v = 2(u \\mathbin{\\&} v) + (u \\oplus v)$. Under **`minimal interface` Support-Restricted Pair Orientation Coding**, reconstructing the ordered pair $(u, v)$ from $(u \\mathbin{\\&} v,\\, u \\oplus v)$ needs **only $\\mathrm{wt}(u \\oplus v)$ orientation bits** restricted to the symmetric-difference support (`0` orientation bits needed on shared carry $u \\mathbin{\\&} v$ or mutual zero). "
+            "Along dyadic moduli $M_j = 2^j \\mathbb{Z}$, summing two columns of the incidence matrix $H$ ($H^T = Q K = S D K$, factoring floor-quotient array $Q_{n,k} = \\lfloor n/k \\rfloor$ by divisor-incidence kernel $K_{k,d} = \\mathbf{1}_{d \\mid k}$) yields $H(j, u) + H(j, v) \\in \\{0, 1, 2\\}$. Zero marks shared vacancy, one a difference and two overlap. AND and XOR retain those counts. Integer sum alone merges 1 + 1 and 0 + 2. For unrestricted words one bit per difference fixes the assignment.\n\n"
+            "**How the other positions constrain each difference.** For any binary linear code with parity check matrix P, let D be the differing positions of an attained record. The possible changes to the first word are exactly the codewords supported on D. Indeed a change outside D alters the overlap, and every allowed change inside D applied to both words preserves AND, XOR and membership. Thus the minimum width is $|D|-\\operatorname{rank}(P_D)$ bits, by counting the kernel of the columns in D. Enumerating its translates from any one solution realizes the bound.\n\n"
+            "Here the check columns are the seven distinct nonzero binary triples. A difference of weight three has rank two since its columns sum to zero. Four distinct columns have rank three since a plane contains only three nonzero vectors. All seven also have rank three. For weights 0, 3, 4 and 7 the respective widths are 0, 1, 1 and 4. At AND zero and XOR 120 there are sixteen unrestricted assignments but only (0,120) and (120,0) in this code. "
             "Verified exhaustively over all `128 x 128` 7-bit pairs in [`demonstrators/presentation_deck_hamming_instrument.py`](dossier://demonstrators/presentation_deck_hamming_instrument.py): linear XOR $u \\oplus v$ remains inside the 16-word `[7,4,3]` code on all `256/256` codeword pairs, whereas nonlinear carry overlap $u \\mathbin{\\&} v$ remains inside `[7,4,3]` on exactly **`88/256`** codeword pairs (leaving the linear code whenever bit-carries cross lanes)."
         ),
         "exaptation_to_siblings": (
@@ -1455,7 +1476,7 @@ def _render_pres_18_plus4_prct_section() -> tuple[str, str]:
             "|---|---|---|",
             "| **1. 5-Way Envelope Factorization (`\"52\"` Family)** | Factor surface token $t \\mapsto (\\mathrm{core}(t), \\mathrm{env}(t))$ across `\"52\"`, `\" 52\"`, `\"\\n52\"`, `\"(52)\"`, `\"52.\"` **FIRST** before arithmetic valuation; discarding $\\mathrm{env}(t)$ creates $U = 4$ formatting collision, while evaluating unparsed envelopes raises syntax/type failure. | Exact 2-tuple `(semantic_core = 52, formatting_envelope)` preserving lossless round-trip serialization. |",
             "| **2. Closed Fano-Line Delimiter Law (`[ , ]`)** | Verify ASCII `[7,4,3]` syndrome closure of `'['` (`0x5B`, $\\mathrm{syn}=5$), `','` (`0x2C`, $\\mathrm{syn}=1$), `']'` (`0x5D`, $\\mathrm{syn}=4$) via $5 \\oplus 1 \\oplus 4 = 0$ **FIRST** before binding interior list arguments; an unclosed bracket or missing separator leaves nonzero Fano-line syndrome residue in $\\{1, 4, 5\\}$. | 3-bit Fano-line syndrome triad $(5, 1, 4)$ with $5 \\oplus 1 \\oplus 4 = 0$ (`cw` triple $(75, 45, 85)$). |",
-            "| **3. Support-Restricted Pair Orientation Coding** | Decompose $u + v = 2(u \\mathbin{\\&} v) + (u \\oplus v)$ by locking common-one support $u \\mathbin{\\&} v$ and common-zero complement $\\neg(u \\lor v)$ **FIRST** before orienting $(u, v)$; orienting raw $n$-bit words wastes $n - \\mathrm{wt}(u \\oplus v)$ redundant bits on agreed coordinates. | Symmetric pair $(u \\mathbin{\\&} v,\\; u \\oplus v)$ plus **exactly $\\mathrm{wt}(u \\oplus v)$ orientation bits** on $\\mathrm{supp}(u \\oplus v)$. |",
+            "| **3. Assignment at fixed AND and XOR** | The differing positions D admit all orientations for unrestricted words. In a linear code, changes on D must also satisfy every parity check. | The width is the size of D minus the rank of the check columns in D. At XOR 120 the seven-bit code needs one bit instead of four. |",
             "| **4. Multi-Chart Loop Holonomy & 20-Shuffle Null Falsifier** | Evaluate closed-loop chart transport holonomy **FIRST** and run the **20-shuffle permutation null falsifier** **NEXT** before attributing sequence sensitivity; commutative abelian sums yield zero spread across all $20$ shuffles, whereas genuine non-commuting transitions produce nonzero holonomy and nonzero shuffle spread. | 2-metric falsifier pin `(loop_holonomy_defect, shuffle_20_spread)` cleanly separating rest invariants from trajectory order. |",
         ]
     )
@@ -2045,7 +2066,7 @@ PRESENTATION_SUITE_SPECS: tuple[dict[str, Any], ...] = (
         "extra_questions": (
             (
                 "**Closed Fano-Line Delimiter Law (`[` `0x5B`, `,` `0x2C`, `]` `0x5D`) & 5-Way `\"52\"` Envelope Factorization**: How do ASCII list delimiters close in `[7,4,3]` syndrome space, and why must `\"52\"`, `\" 52\"`, `\"\\n52\"`, `\"(52)\"`, `\"52.\"` factor into `core x envelope` FIRST?",
-                "In standard 7-bit `[7,4,3]` Hamming return, `'['` (`0x5B`) has syndrome `5`, `','` (`0x2C`) has syndrome `1`, and `']'` (`0x5D`) has syndrome `4`, spanning the exact Fano line `{1, 4, 5}` with closed parity $5 \\oplus 1 \\oplus 4 = 0$; simultaneously, factoring surface tokens into `(semantic_core = 52, formatting_envelope)` FIRST preserves all 5 whitespace/parenthesis/period wrappers losslessly instead of collapsing $U = 4$ formatting variants.",
+                "The three delimiter syndromes 5, 1 and 4 have XOR zero. Their ASCII words have XOR 0x2A, a nonzero codeword. The common value 52 also admits five wrappers. Keeping the exact whitespace, parentheses and period preserves which spelling occurred.",
             ),
             (
                 "**Rank-2 `{15, 54, 57}` vs. Rank-3 `[7,4,3]` Parity Stratification & Torus Rim Unitarity Check**: Why does check triple `{15, 54, 57}` have kernel size `32` and `4` unreachable syndromes, and how does $(R, r) = (13, 3)$ satisfy rational hyperbolic unitarity?",
@@ -2196,46 +2217,43 @@ PRES_19_FIEFDOM_R_BLOCKING_ZERO_SPEC: dict[str, Any] = {
         "A domain's presentation family $\\mathcal{P}(K) = \\{p_a : K \\to Y_a\\}_{a \\in A}$ is simply the family of compatible coordinate projections of carrier frame $K$—never an external meta-container restricted to a fixed size such as `7` (across the 33 checked equation scenes, $|K|$ ranges freely across `25` distinct cardinalities from `3` up to `244`). "
         "2. **At-Rest Surviving Locus vs. Sequential Step Process**: "
         "The standing representation at rest is the surviving intersection $R = \\bigcap_{a \\in A} R_a = K \\setminus \\bigcup_{a \\in A} (K \\setminus R_a)$ remaining once incompatible candidates mutually block one another out. "
-        "3. **Clean Isolation of Physical Symmetry Fibers ($|H(\\Omega)| > 1$)**: "
-        "Driving observational aliasing $U(x; A) = |\\bigcap_{a \\in A} R_a(x)| - |H(x; \\Omega)|$ strictly to **`0`** removes measurement blur while cleanly isolating any genuine physical gauge or equilibrium fiber $|H(x; \\Omega)| > 1$ (such as the `3` transformer ratios at $e = f = 0$ in `port_dual_transport` or the `6..14` zero-conductivity / detailed-balance states in `thermochemical_sign`) for an explicit external datum pin."
+        "3. **Repeated records**. On finite tables U counts matches that disagree on some remaining observation. Adding an observation may leave U unchanged. At full agreement the number of occurrences still matters."
     ),
     "bound_quotient": (
-        "1. **Multi-Step Fiber Intersection ($J_0 \\subset J_1 \\subset \\dots \\subset \\Omega$)**: Contracts $H(x; J_r) = \\bigcap_{a \\in J_r} H_a(x)$ monotonically until $U(x; \\Omega) = 0$. "
-        "2. **Sixfold Zero-Discrepancy Annihilator**: Certifies $U(x; A) = 0$, $|D(A; q)| = 0$, $C y = 0$, $H(E) = 0$, $\\delta_{\\mathrm{artifact}} = 0$, and $I - I^T = 0$."
+        "The quotient identifies occurrences agreeing on every recorded value. Any subset of readings admits at least those matches. Its excess is U. For infinite families use the set difference itself to avoid subtracting infinite cardinalities."
     ),
     "bound_section": (
-        "External gauge/datum pin section $s_{\\mathrm{pin}} : K / E(\\Omega) \\hookrightarrow K$ selecting a unique canonical point inside surviving symmetry fibers $|H(\\Omega)| > 1$ after observational aliasing reaches $U = 0$."
+        "A section selects one occurrence per record. It reproduces the record. Recovering the actual occurrence also requires evidence distinguishing it from every other match."
     ),
     "bound_void": (
-        "1. **De Morgan Excluded Union ($E(A) = \\bigcup_{a \\in A} (K \\setminus R_a)$)**: All `220..243` incompatible candidates blocked across `thermochemical_sign` ($|K| = 244$). "
-        "2. **Surviving Physical Equilibrium / Gauge Fiber ($H(x; \\Omega)$ when $|H(\\Omega)| > 1$)**: Preserved intact at $U = 0$ rather than collapsed by arbitrary convention."
+        "The union of exclusions is the complement of joint agreement. In the 244 rows, 220 to 243 fail the first reading alone and 230 to 243 fail at least one reading."
     ),
     "exaptation_from_whole": (
         "**De Morgan Duality Between Mutual Exclusion and Compatible Intersection**: "
-        "Every new frame constraint $R_a$ rules out its complement $K \\setminus R_a$; taking the union of all ruled-out sets $\\bigcup_{a \\in A}(K \\setminus R_a)$ is the exact De Morgan dual of intersecting all compatible fibers $\\bigcap_{a \\in A} R_a$, guaranteeing $U(x; A) \\to 0$ across arbitrary arity $n \\in \\{1, 2, 3, 4, 5, 6, 8, \\dots\\}$ without fixed-`7` container assumptions."
+        "For each occurrence outside the intersection there is some observation it fails. Different occurrences may fail different observations. A single explanation common to every excluded occurrence need not exist."
     ),
     "exaptation_to_siblings": (
         "Together with `OFFSET_DOSSIER.md`, `ORDER_DOSSIER.md`, `VINCULUM_DOSSIER.md`, and `NOMINAL_DOSSIER.md`, completes the **21-file** `PRESENTATION/` suite across carrier scales $|K| \\in \\{3..244\\}$."
     ),
     "selective_null": (
         "1. **Observational Aliasing Null (`U(x; Omega) = |H(x; Omega)| - |H(x; Omega)| = 0`)**: Vanishes identically across all 33 scenes once all declared frame observations arrive. "
-        "2. **Zero-Dissipation Equilibrium Null (`sigma = 0` on `k = 0` or `fwd = bwd` in `thermochemical_sign`)**: Isolates the exact reversible thermodynamic submanifold ($|H(\\Omega)| \\in [2, 14]$)."
+        "2. **Zero rate**. Thermal production vanishes at equal temperatures or zero conductance. Chemical production vanishes at equal positive forward and reverse rates."
     ),
     "countercorollary_law": (
-        "$$\\bigcap_{a \\in A} R_a \\;=\\; K \\setminus \\bigcup_{a \\in A} (K \\setminus R_a) \\;\\Longrightarrow\\; U(x; A) = 0,\\quad |D(A; q)| = 0,\\quad C y = 0,\\quad I - I^T = 0.$$"
+        "$$H(x; A) = \\bigcap_{a \\in A} R_a(x) = K \\setminus \\bigcup_{a \\in A} (K \\setminus R_a(x)).$$"
     ),
     "bespoke_sections_fn": _render_pres_19_cascade_section,
     "extra_questions": (
         (
-            "**Mutual Blocking vs. Surviving Gauge Symmetry (`U = 0` vs. `|H(Omega)| > 1`)**: Across the 5-scale cascade (`|K| = 4, 16, 75, 117, 244`), why can `U(x; Omega) = 0` hold at the exact same time as `|H(Omega)| > 1`?",
-            "`U(x; J) = |H(x; J)| - |H(x; Omega)|` measures *observational aliasing* relative to the full observation family `Omega`, so at `J = Omega` observational aliasing is `0` everywhere; on scenes with genuine physical symmetry (`port_dual_transport` `|H(Omega)| = 3` at `e = f = 0`, and `thermochemical_sign` `|H(Omega)| in [2, 14]` at `k = 0` or `fwd = bwd`), `|H(Omega)| > 1` isolates the exact physical symmetry fiber requiring an external gauge pin.",
+            "Why do equal temperature readings still leave uncertainty at zero production?",
+            "Each of the four common temperatures admits three conductances. Without the common level all twelve agree on the rate and sign. With both temperatures known three still agree.",
         ),
         (
             "**Support-Restricted Pair Orientation Coding (`minimal interface` Bit Budget)**: Why does reconstructing an ordered binary pair $(u, v) \\in \\{0, 1\\}^n$ from its symmetric sum and overlap require only $\\mathrm{wt}(u \\oplus v)$ orientation bits?",
-            "Because $u + v = 2(u \\mathbin{\\&} v) + (u \\oplus v)$, locking $u \\mathbin{\\&} v$ (both `1`) and $\\neg(u \\lor v)$ (both `0`) FIRST fixes $n - \\mathrm{wt}(u \\oplus v)$ coordinates identically; only the $\\mathrm{wt}(u \\oplus v)$ disputed seats in $\\mathrm{supp}(u \\oplus v)$ require a 1-bit choice between $(1, 0)$ and $(0, 1)$.",
+            "Each coordinate with sum one has two possible orientations. In the unrestricted family every combination occurs. With constraints the fixed binary width is the ceiling of the base-two logarithm of the number still possible.",
         ),
     ),
-    "are_oeis": "Identically zero joint aliasing $U(x; \\Omega) = 0$ and skew-part $I - I^T = 0$, singleton gauge pin $|H| = 1$, mutual-complement set-cover numbers $W(r, n, k)$",
+    "are_oeis": "Joint agreement has $U(x; \\Omega) = 0$ at all 244 occurrences, distributed across 204 records.",
     "not_oeis": "Fixed-width `7k` cardinality bounds, refuted across verified finite domains (`|K| in {4, 16, 75, 117, 244}`)",
 }
 
@@ -2456,9 +2474,9 @@ def render_presentation_master_atlas(
         "$$U(x; \\Omega) = \\bigl|\\bigcap_{a \\in \\Omega} H_a(x)\\bigr| - |H(x; \\Omega)| = 0, \\qquad |D(\\Omega; q)| = 0, \\qquad C y = 0, \\qquad I - I^T = 0.$$",
         "",
         "3. **evaluation-order and minimal-interface Presentation Laws Across Syntax, Coding & Holonomy**:",
-        "   - **Closed Fano-Line Delimiter Law ([`PRES_05`](dossier://PRESENTATION/PRES_05_OPERATOR_MASK_AND_ANGULATED_APERTURE_DOSSIER.md), [`PRES_11`](dossier://PRESENTATION/PRES_11_PRESENTATION_AND_LOCUS_WHERE_DOSSIER.md))**: ASCII `'['` (`0x5B`, $\\mathrm{syn}_7 = 5$), `','` (`0x2C`, $\\mathrm{syn}_7 = 1$), and `']'` (`0x5D`, $\\mathrm{syn}_7 = 4$) span the `[7,4,3]` Fano line $\\{1, 4, 5\\}$ with $5 \\oplus 1 \\oplus 4 = 0$, verifying structural bracket-comma-bracket closure FIRST before interior slot binding.",
+        "   - **Delimiter syndromes ([`PRES_05`](dossier://PRESENTATION/PRES_05_OPERATOR_MASK_AND_ANGULATED_APERTURE_DOSSIER.md), [`PRES_11`](dossier://PRESENTATION/PRES_11_PRESENTATION_AND_LOCUS_WHERE_DOSSIER.md))**. The ASCII words 0x5B, 0x2C and 0x5D have XOR 0x2A while their syndromes 5, 1 and 4 have XOR zero. This incidence alone specifies no parsing order.",
         "   - **5-Way Whitespace/Punctuation Envelope Factorization ([`PRES_06`](dossier://PRESENTATION/PRES_06_FIVE_MASKED_BIASES_DECONVOLUTION_DOSSIER.md), [`PRES_09`](dossier://PRESENTATION/PRES_09_DISTINCTION_WHAT_DOSSIER.md))**: Surface forms `\"52\"`, `\" 52\"`, `\"\\n52\"`, `\"(52)\"`, and `\"52.\"` factor losslessly into invariant semantic core `52` $\\times$ formatting envelope FIRST before valuation.",
-        "   - **Support-Restricted Pair Orientation Coding ([`PRES_15`](dossier://PRESENTATION/PRES_15_RELATION_AND_COINCIDENCE_WITH_AND_DOSSIER.md), [`PRES_19`](dossier://PRESENTATION/PRES_19_FIEFDOM_AS_FRAME_PRESENTATIONS_AND_R_MUTUAL_BLOCKING_TO_ZERO_DOSSIER.md))**: Because $u + v = 2(u \\mathbin{\\&} v) + (u \\oplus v)$, reconstructing ordered $(u, v)$ from $(u \\mathbin{\\&} v, u \\oplus v)$ requires only $\\mathrm{wt}(u \\oplus v)$ orientation bits.",
+        "   - **Assignment ([`PRES_15`](dossier://PRESENTATION/PRES_15_RELATION_AND_COINCIDENCE_WITH_AND_DOSSIER.md), [`PRES_19`](dossier://PRESENTATION/PRES_19_FIEFDOM_AS_FRAME_PRESENTATIONS_AND_R_MUTUAL_BLOCKING_TO_ZERO_DOSSIER.md))**. At fixed AND and XOR, the number of differing positions is the width for unrestricted assignments. In the code subtract the rank of the check columns at those positions.",
         "   - **Multi-Chart Loop Holonomy + 20-Shuffle Permutation Null Falsifier ([`PRES_06`](dossier://PRESENTATION/PRES_06_FIVE_MASKED_BIASES_DECONVOLUTION_DOSSIER.md), [`PRES_10`](dossier://PRESENTATION/PRES_10_PRESENCE_AND_ORDER_WHEN_DOSSIER.md), [`PRES_18`](dossier://PRESENTATION/PRES_18_CONTINUATION_AND_SCOPE_PLUS4_PRCT_INTERWORKING_DOSSIER.md))**: Pairing closed-loop chart holonomy with 20 random sequence shuffles separates order-blind abelian sums (zero shuffle spread) from genuinely non-commuting `evaluation order` trajectories.",
         "",
         "---",
@@ -2471,7 +2489,7 @@ def render_presentation_master_atlas(
         "|---|---|---|",
         "| `[8,4,4]` 16-seat parity cube (Section 2) over `[7,4,3]`; `'P' ^ '/' == 0x7F` complement ([`PRESENTATION_DOSSIER`](dossier://PRESENTATION/PRESENTATION_DOSSIER.md)) | All `128` 7-bit words tiled as **`16` codeword basins $\\times$ `8` syndrome columns**, with the zero-syndrome column ($\\mathrm{syn} = 0$) as the sealed codeword spine | `cell(b, s) = CW[b] ^ leader(s)` enumerates all `128` words once; `0x7F` folds `16` basins into **`8` antipodal mirror-pairs** |",
         "| Carry-XOR split $u + v = 2(u \\mathbin{\\&} v) + (u \\oplus v)$ & $\\mathrm{wt}(u \\oplus v)$ orientation coding (Section 5, [`PRES_15`](dossier://PRESENTATION/PRES_15_RELATION_AND_COINCIDENCE_WITH_AND_DOSSIER.md)) | Edge-to-edge butt = linear XOR ($u \\oplus v$), overlay = nonlinear carry AND ($u \\mathbin{\\&} v$), stacked height = ordinary sum | Verified over all `128 x 128` pairs; linear XOR stays in `[7,4,3]` on `256/256` codeword pairs whereas nonlinear AND stays in `[7,4,3]` on **`88/256`** pairs |",
-        "| Closed Fano-Line Delimiter Law `'[' (5), ',' (1), ']' (4)` with $5 \\oplus 1 \\oplus 4 = 0$ (Section 5, `evaluation order`) | Three-card reading seals to zero syndrome ($\\mathrm{syn} = 0$) iff $a \\oplus b \\oplus c = 0$ (collinear Fano triple); non-collinear triples retain the unsealed residual lane | `syn('[', ',', ']') = (5, 1, 4)` with $5 \\oplus 1 \\oplus 4 = 0$; closing point $c = a \\oplus b$ seals every pair |",
+        "| Delimiter syndromes 5, 1 and 4 | A zero combined syndrome means that the combined word is a codeword. | For each choice of two words, sixteen third words close the syndrome. Exactly one closes the word XOR. |",
         "| Ten interrogatives `PRES_08..17`: `7` single-axis queries + `3` pair/exclusion relations (`With/And`, `Not/Alias`, `Unresolved`) | `7` single-lane syndromes (`1..7`) + `FRAME` ($\\mathrm{syn} = 0$) paired with `3` relational operators (`overlap = AND`, `complement = NOT`, `unresolved closure`) | Complete `7 + 3 = 10` structural partition; **Scope Guard**: only the `7`-axis unordered set is fixed, while the specific bit-to-label permutation across alternate conventions remains an explicit open choice |",
         "",
     ]

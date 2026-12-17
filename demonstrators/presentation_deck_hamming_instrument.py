@@ -33,14 +33,15 @@ pure standard-library bitwise and integer arithmetic (zero external packages).
      pairs, `u + v == (u ^ v) + 2 * (u & v)` (edge butt = XOR, overlay = AND,
      stacked height = ordinary sum), reconstructing the ordered pair (u, v) from
      the unordered content `(u & v, u ^ v)` needs exactly `popcount(u ^ v)`
-     orientation bits, and across the 16 x 16 = 256 ordered codeword pairs,
+     orientation bits for unrestricted words. Under the shared code the
+     widths are 0, 1, 1, 4 for XOR weights 0, 3, 4, 7 respectively. Across
+     the 16 x 16 = 256 ordered codeword pairs,
      linear XOR stays in the code on 256/256 pairs whereas nonlinear carry AND
      stays in the code on exactly 88/256 pairs.
 
-  5. The Fano Trichotomy & Closed-Line Delimiter Law: three words a, b, c are
-     collinear (one Fano line, closing to zero syndrome) iff `a ^ b ^ c == 0`;
-     otherwise they form a triangle whose leftover syndrome names the open
-     interrogative lane. Verified on the dossier's delimiter line:
+  5. Three distinct nonzero syndromes form a line exactly when their XOR
+     vanishes. The underlying words can still have a nonzero XOR. In the
+     dossier's delimiter example:
      syn('[')==5, syn(',')==1, syn(']')==4 with 5 ^ 1 ^ 4 == 0.
 
   6. The [8,4,4] 16-Seat Parity Cube: the extended code's 16 seats partition as
@@ -54,18 +55,13 @@ pure standard-library bitwise and integer arithmetic (zero external packages).
      = AND, complement = NOT, unresolved closure = whether-or} correspond to
      interrogative dimensions 8/9/10.
 
-Evaluation Order (Seam Closure Before Interior Binding):
-  - In a three-card reading the seam XOR (`a ^ b`, `a ^ b ^ c`) is read FIRST --
-    the Fano line either closes (`a ^ b ^ c == 0`) or leaves a triangle -- BEFORE
-    any interior slot is bound to meaning. Swapping the order (binding interiors
-    first) fabricates readings on triples that do not close, matching the Closed
-    Fano-Line Delimiter Law on `'['`, `','`, `']'`.
+Evaluation Order:
+  - Syndrome agreement and word agreement are simultaneous conditions.
+    Neither specifies a parsing order for the delimiters.
 
 Minimal Interface (Orientation-Bit Sufficiency):
-  - The unordered content of two butted cards `(u & v, u ^ v)` plus exactly
-    `popcount(u ^ v)` orientation bits losslessly reconstructs the ordered pair
-    `(u, v)` -- the minimal cross-seam information, since `u + v = 2(u & v) +
-    (u ^ v)` fixes the multiset and only the `u ^ v` lanes can disagree on owner.
+  - Count the assignments consistent with AND, XOR and all code restrictions.
+    Integer sum alone can lose even the overlap, as 1 + 1 = 0 + 2 shows.
 
 AXIS-ORDERING SCOPE GUARD (Preserved Permutation Freedom):
   - Which label each single-lane syndrome bit carries (WHERE/WHAT/WHEN/WHO/WHICH/
@@ -186,6 +182,45 @@ def check_periodic_tiling() -> None:
 
 # --- 4. The butt/overlay bridge: sum = XOR + 2*AND -------------------------
 
+def assignments(meet, difference, *, coded=False):
+    """All seven-bit assignments at this AND and XOR, in numerical order."""
+    if meet & difference or not (0 <= meet < 128 and 0 <= difference < 128):
+        return ()
+    if coded and syn(difference):
+        return ()
+    # The first word occupies the overlap and any subset of the differences.
+    # By linearity a zero syndrome on that word and the difference suffices.
+    return tuple((u, u ^ difference) for u in range(128)
+                 if u & ~difference == meet and (not coded or not syn(u)))
+
+
+def decode(meet, difference, label, *, coded=False):
+    options = assignments(meet, difference, coded=coded)
+    if not 0 <= label < len(options):
+        raise ValueError("no assignment at this label")
+    return options[label]
+
+
+def count_assignments(families, counts):
+    """Coefficient of the prescribed loads for independent named families."""
+    from collections import Counter
+    target = tuple(counts)
+    if len(target) != 7 or any(type(n) is not int or n < 0 for n in target):
+        raise ValueError("seven nonnegative integer loads required")
+    ways = Counter({(0,)*7: 1})
+    for family in families:
+        updated = Counter()
+        for w in family:
+            if type(w) is not int or not 0 <= w < 128:
+                raise ValueError("seven-bit words required")
+            for load, count in ways.items():
+                total = tuple(n + ((w >> i) & 1) for i,n in enumerate(load))
+                if all(a <= b for a,b in zip(total, target)):
+                    updated[total] += count
+        ways = updated
+    return ways[target]
+
+
 def check_sum_xor_and_bridge() -> None:
     for u in range(128):
         for v in range(128):
@@ -193,16 +228,24 @@ def check_sum_xor_and_bridge() -> None:
             # Reconstruct ordered (u, v) from unordered content + orientation bits.
             meet, xr = (u & v), (u ^ v)
             orient_bits = popcount(xr)
-            # the only free choice is which side owns each lit XOR lane
-            u_rebuilt = meet | (xr & u)
-            v_rebuilt = meet | (xr & v)
-            assert (u_rebuilt, v_rebuilt) == (u, v), "reconstruction failed"
-            assert orient_bits == popcount(u ^ v), "orientation-bit count wrong"
+            options = assignments(meet, xr)
+            assert len(options) == 1 << orient_bits
+            label = options.index((u,v))
+            assert decode(meet, xr, label) == (u,v)
     # Linear XOR stays in the 16-word code on all 256/256 pairs; nonlinear carry AND on 88/256 pairs.
     CW = set(codewords())
     xor_in_code = sum(1 for a in CW for b in CW if (a ^ b) in CW)
     and_in_code = sum(1 for a in CW for b in CW if (a & b) in CW)
     assert xor_in_code == 256 and and_in_code == 88
+    for m in range(1,13):
+        assert count_assignments([CW]*m, (1,)*7) == m + 7*m*(m-1)
+    for u in CW:
+        for v in CW:
+            meet, xr = u & v, u ^ v
+            options = assignments(meet, xr, coded=True)
+            width = {0:0, 3:1, 4:1, 7:4}[popcount(xr)]
+            assert len(options) == 1 << width
+            assert decode(meet, xr, options.index((u,v)), coded=True) == (u,v)
 
 
 # --- 5. Fano trichotomy & the closed-line delimiter law --------------------
@@ -213,18 +256,19 @@ def check_fano_trichotomy() -> None:
     assert syn(ord(",") & 0x7F) == 1
     assert syn(ord("]") & 0x7F) == 4
     assert (5 ^ 1 ^ 4) == 0, "delimiter line does not close"
-    # Collinear iff a ^ b ^ c == 0; else a triangle with a nonzero leftover syndrome.
-    collinear_count = 0
+    from itertools import combinations
+    word = ord('[') ^ ord(',') ^ ord(']')
+    assert word == 0x2a and syn(word) == 0
+    triples = list(combinations(range(1,8),3))
+    assert sum(a ^ b ^ c == 0 for a,b,c in triples) == 7
+    # For each of the 128^2 initial choices count every possible completion.
+    by_syndrome = {s: {w for w in range(128) if syn(w)==s} for s in range(8)}
+    code = codewords()
     for a in range(128):
         for b in range(128):
-            c = a ^ b  # the unique third point that closes the line
-            assert (a ^ b ^ c) == 0, "closing third point does not seal"
-            assert syn(a ^ b ^ c) == 0, "sealed reading not at syndrome 0"
-            collinear_count += 1
-            # A triangle: pick any c' != a^b and confirm a leftover syndrome.
-            c2 = (c ^ 0x01)
-            assert syn(a ^ b ^ c2) != 0, "triangle has no leftover lane"
-    assert collinear_count == 128 * 128
+            valid = by_syndrome[syn(a) ^ syn(b)]
+            assert valid == {a ^ b ^ w for w in code} and len(valid)==16
+            assert sum(a ^ b ^ c == 0 for c in valid)==1
 
 
 # --- 6. The [8,4,4] 16-seat parity cube ------------------------------------
@@ -288,7 +332,9 @@ def main() -> int:
     print(f"  2. 0x7F complement fold            : involution, 8 antipodal mirror-pairs")
     print(f"  3. periodic-table tiling           : 16 basins x 8 syndromes = 128 words, each once")
     print(f"  4. butt/overlay bridge             : u+v == (u^v) + 2*(u&v) over 128x128 pairs (AND codeword closure: 88/256)")
-    print(f"  5. Fano trichotomy / delimiter line: a^b^c==0 seals; syn('[',',',']')=(5,1,4), 5^1^4=0")
+    print("     orientation bits at XOR weights 0,3,4,7: unrestricted 0,3,4,7 / code 0,1,1,4")
+    print("     three named contributors, one per position: unrestricted 2187 / code 45")
+    print("  5. delimiter line: syndromes 5^1^4=0, word XOR 0x2a. Of 16 closures one has word XOR zero.")
     print(f"  6. [8,4,4] 16-seat parity cube     : 1+3+4+4+3+1, blocks XOR 0, antipode 0xFF^c")
     print(f"  7. the ten interrogatives          : 7 lanes<->syndromes 1..7 + FRAME (syn=0); 10-axis set verified")
     print("-" * 78)

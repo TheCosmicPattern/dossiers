@@ -24,7 +24,7 @@ Implements and machine-verifies:
   3. Whole-Domain Verification, Anti-Jargon Hygiene & GitHub-Readiness Auditor
      (+ 10-Route Proof Audit across all active dossiers).
 
-Evaluation Order (Verification & Atlas Stage Precedence):
+Build dependencies (verification and atlas generation):
   1. `general_mathematics_continuum.py` (Pillars 1-12) must certify parameter-free laws FIRST;
   2. `implicative_math_engine.py --export-atlas` must populate the 139-role atlas NEXT so
      `compute_4096_dossier_implication_lattice(roles)` evaluates against live role attributes;
@@ -742,13 +742,13 @@ _SCENE_PLAIN_INTUITION: Dict[str, str] = {
         "Knowing only vector norms `|u|^2` and `|v|^2` bounds their Cauchy-Schwarz envelope, while their inner product reveals the relative angle and Gram area between them."
     ),
     "interaction_constitution:ancilla_counterexample": (
-        "Measuring only one qubit of an entangled Bell pair gives the exact same `50/50` reduced state `I/2` as a classically correlated coin flip. Only a two-qubit correlation test (`partial transpose < 0`) detects entanglement."
+        "The Bell state and the classical mixture agree on each subsystem separately. A negative quadratic form of the partial transpose distinguishes them here."
     ),
     "interaction_constitution:regular_lift_counterexample": (
         "On the smooth flat curve `exp(-1/t^2)`, every positive value lifts to two symmetric points `+t` and `-t`, whereas at `t = 0` every derivative vanishes and smooth jets alone cannot select a unique branch."
     ),
     "interaction_constitution:thermochemical_sign": (
-        "Thermal entropy production `k*(T_hot - T_cold)^2 / (T_hot * T_cold)` is symmetric and non-negative regardless of whether heat flows left or right; a signed comparator `(hot > cold) - (hot < cold)` is needed for direction."
+        "Entropy production is unchanged by exchanging the two temperatures. At zero conductance even a signed temperature difference can coexist with zero flow."
     ),
     "interaction_constitution:action_coefficient_return": (
         "Solving `m*x + k*q = u` produces a unique solution `(u - k*q)/m` whenever `m != 0`, whereas at the singular boundary `m = 0` it splits into infinitely many solutions (`all-real` when `u = k*q`) or none (`empty`)."
@@ -781,7 +781,7 @@ _SCENE_PLAIN_INTUITION: Dict[str, str] = {
         "Shifting scalar potentials at nodes while shifting edge vector potentials by the opposite gradient leaves closed-loop voltage invariant (`gauge invariance`), requiring potential-change coordinates plus an anchor to fix a unique state."
     ),
     "magnetic:grounded_harmonic_offset": (
-        "Four samples of a shifted discrete cosine `g + v_n` allow first differences to eliminate the constant offset `g`, recovering frequency parameter `chi` first and `g` afterward whenever `chi != 1`."
+        "For four samples of g + v, consecutive differences obey the same recurrence as v. A nonzero middle difference fixes chi. For chi distinct from one, the recurrence with known chi fixes g."
     ),
     "magnetic:magnetic_absolute_scale_return": (
         "Time-constants `L*C` and `R*C` fix normalized decay rates; whenever `dv != 0`, current `i = C*dv` locks absolute scale `C`, whereas at the singular valley `dv = 0` (`i = 0`) absolute scale freedom remains unresolved."
@@ -819,11 +819,11 @@ def ImplicationRegimeLabel(p_det_f: bool, f_det_p: bool) -> Tuple[str, str]:
     if not p_det_f and f_det_p:
         return (
             "Strict Refinement (Obs 2 -> Obs 1, forward fails)",
-            "Observation 1 leaves unresolved aliases ($U > 0$) that Observation 2 resolves uniquely.",
+            "Agreement on 2 implies agreement on 1 throughout. Agreement on 1 permits different values of 2 somewhere in this table.",
         )
     return (
         "Transverse Complementarity (joint intersection needed)",
-        "Neither observation alone determines the other; only their joint intersection $H(x; \\{0\\}) \\cap H(x; \\{1\\})$ closes ambiguity.",
+        "In each column some value admits several values in the other. The intersection records all occurrences agreeing on both.",
     )
 
 
@@ -832,9 +832,9 @@ def extract_concrete_scene_microtable(
     scene_ref: str,
     sample_anchor: Any,
 ) -> List[Dict[str, str]]:
-    """Extract up to 4 checkable-by-hand witness rows from `law_scene_rows(scene_ref)`:
+    """Extract up to 5 checkable-by-hand witness rows from `law_scene_rows(scene_ref)`:
       1. Reference State x,
-      2. Unresolved Alias (same Obs 1, different Obs 2) or Symmetry Peer (same Obs 1 & 2),
+      2. Unresolved Alias (same Obs 1, different Obs 2) and any repeated record,
       3. Up to 2 Excluded States (different Obs 1).
     """
     raw_rows = ax_mod.law_output_rows(ax_mod.law_scene_rows(scene_ref))
@@ -860,7 +860,7 @@ def extract_concrete_scene_microtable(
     ]
     if peer_rows:
         selected.append(
-            (peer_rows[0], "**Gauge-Symmetry Twin** ($y \\in H(\\Omega; x) \\setminus \\{x\\}$: matches both Obs 1 and Obs 2 — internal gauge nullspace)")
+            (peer_rows[0], "**Repeated record** ($y \\in H(\\Omega; x) \\setminus \\{x\\}$, same readings at a different occurrence)")
         )
     if alias_rows:
         if not excl_rows:
@@ -1009,13 +1009,13 @@ def render_reader_entryway_and_microtable(
         supplier_desc = "Observation 1 alone already determines Observation 2 across all states ($U = 0$ globally)"
     elif u_nt == 0:
         supplier_desc = (
-            f"at this anchor Observation 1 already isolates a singleton fiber ($U = 0$ null primary aliasing), "
-            f"while Observation 2 resolves multi-state fibers ($U \\le {u_max}$) elsewhere on `{primary_scene_ref}`"
+            f"here all matches agree on both columns ($U = 0$), "
+            f"while elsewhere up to {u_max} matches differ on the second"
         )
     else:
         supplier_desc = f"adjoining Observation 2 drops unresolved aliases from $U = {u_nt}$ down to `0`"
     if primary_sc.get("joint_horizon_min_max", (1, 1))[1] > 1:
-        supplier_desc += f" (with an explicit datum anchor pinning surviving internal gauge fibers $|H(\\Omega)| \\in [{primary_sc['joint_horizon_min_max'][0]}, {primary_sc['joint_horizon_min_max'][1]}]$)"
+        supplier_desc += f". Across the table up to {primary_sc['joint_horizon_min_max'][1]} occurrences still share both values"
 
     micro_rows = extract_concrete_scene_microtable(
         ax_mod=ax_mod,
@@ -1027,7 +1027,7 @@ def render_reader_entryway_and_microtable(
     if u_nt == 0 and h_om == 1:
         alias_read_str = "**$U = 0$ unresolved aliases** — active null-alias singleton, so no alias row appears below because Observation 1 already pins this state"
     elif h_om > 1:
-        alias_read_str = f"`{h_om}` gauge-indistinguishable peers (`|H(Omega)| = {h_om}`) + **$U = {u_nt}$ unresolved aliases**"
+        alias_read_str = f"`{h_om}` occurrences agreeing on both columns, including the anchor, plus **$U = {u_nt}$ unresolved aliases**"
     else:
         alias_read_str = f"`{h_om}` reference state + **$U = {u_nt}$ unresolved aliases**"
 
@@ -1076,6 +1076,15 @@ def render_reader_entryway_and_microtable(
             "- **Misunderstanding Addressed**: A missing distinction in one description can be present in the relationships among all the others.",
             "- **Space Bridged**: The five forms of complement below have different domains. Bitwise complementation, excluded occurrences and impossible combinations need separate counts.",
         ]
+    if role_id.startswith("PRES-19-"):
+        lines[5:5] = [
+            "  - **Reason:** The full record here contains the rate and the sign of the temperature difference. The heat current is absent.",
+            "  - **Failing Twin:** At the same rate and sign, changing the conductance can double the current. Section 4 computes both.",
+        ]
+        lines[3:3] = [
+            "- **Misunderstanding Addressed**: Two identical records need not describe the same physical state.",
+            "- **Space Bridged**: Joint exclusions count the compatible states. Their number sets a lower bound on the information needed to distinguish them.",
+        ]
     for mr in micro_rows:
         lines.append(f"| {mr['source']} | {mr['primary']} | {mr['further']} | {mr['status']} |")
     lines.append("")
@@ -1113,6 +1122,43 @@ def render_reader_entryway_and_microtable(
             "- parity, flags and case relation (Σ and ς).",
             "",
             "For different roles, case relations also differ in this table. Within a role, ordinary upper and lower forms differ in flags and check. The remaining possibilities involve final sigma and differ in parity, flags and case relation. Each displayed example attains its set exactly. The four earlier minimal selections remain and two more suffice minimally, **case relation with check** and **role with parity and check**. Of 128 selections, 113 suffice. The only new choices beyond the 54 earlier selections with or without the check are four containing case relation and check without flags, inscription or code point, and one containing just role, parity and check.",
+            "",
+        ])
+    if role_id == "CONCEPT-SCENE":
+        lines.extend([
+            "### One record under changing conditions",
+            "",
+            "Which distinctions need different labels? Keep all allowed occasions for decoding together. Two records must differ in label whenever some occasion leaves them indistinguishable but requires different answers. Conversely, when every such conflict has different labels, each available observation and label admits only one required answer. The least number of labels is therefore the chromatic number of this conflict graph. The rule allows arbitrary families of observations. If the encoder itself sees less, identify records it cannot distinguish. A conflict within one such class makes recovery impossible.",
+            "",
+            "**The two displayed columns.** Suppose the encoder knows the joint record and either column may be available at decoding, with its identity known. The largest number of distinct records sharing a value in either column is the exact minimum number of labels. For a single prescribed column use only that column’s maximum. A fixed binary width must accommodate that many labels.",
+            "",
+            "For the proof, regard each record as an edge from its value in one column to its value in the other, keeping the columns distinct. Incident edges need different colors. With as many colors as the maximum degree, add an edge to a partial coloring. Each end has a free color. If they differ, follow the alternating path of these colors from one end. It cannot reach the other end. Such a path would have odd length and would arrive in the color missing there. Exchanging the colors along the path frees one color at both ends. This proves the bound, including parallel edges, by induction. The construction order does not restrict the records. This is [König’s edge coloring theorem](https://ti.inf.ethz.ch/ew/lehre/GT03/lectures/PDF/lecturecf.pdf), implemented in `shared_labels`.",
+            "",
+            "Use parallel edges only when the encoder can distinguish repeated occurrences and the answer requires their identities. The maximum degree then counts occurrences. Adding separate worst-case widths for records and repetitions can overcharge. With both columns available the largest multiplicity alone is the corresponding label count. A missing observation, a measured zero and a forbidden combination make different demands.",
+            "",
+            "**Three or more descriptions.** In the seven supplied quantum states, every two of the origin and the six signed coordinate vectors agree on at least one coordinate. Each coordinate alone leaves at most five states tied. A code usable with any one of the three coordinates still needs seven labels. The same argument needs all $2n+1$ labels on the signed axes and zero in dimension $n$ at least three. This counts the stated coordinates, with no claim about physically simultaneous measurements.",
+            "",
+            "### What can a zero rate conceal?",
+            "",
+            "At a thermal contact with positive temperatures $x,y$ and conductance $k$ the entropy rate is $k(x-y)^2/(xy)$. Among the 48 thermal rows, 24 have rate zero. Equal temperatures account for 12. Zero conductance accounts for 16. Four belong to both. The signs of $x-y$ at zero rate have counts 6, 12, 6. Neither a closed heat path nor equal temperatures alone describes this whole set.",
+            "",
+            "In the combined thermal and chemical table the two columns are the entropy expression and the branch reading. Chemical expressions keep the signed current and exact logarithm argument. At most three distinct joint records agree on an expression and at most 13 on a branch reading. Thus two bits suffice with the expression known and four bits work with either column. Distinguishing all 244 occurrences instead requires 24 labels, or five bits, when either column is available. The 14 equal forward and reverse chemical rates share one record. Their common value is absent from both columns.",
+            "",
+            "**While the contact changes.** At equal temperatures an increase of conductance alone leaves the rate zero. At unequal temperatures the change per unit conductance is $(x-y)^2/(xy)$. When a clock belongs to the experiment, suppose near contact the conductance and temperature difference have leading powers $a t^m$ and $b t^n$ on one side, with positive limiting temperatures $x_0,y_0$. The rate has leading term $ab^2 t^{m+2n}/(x_0 y_0)$. A vanishing conductance and a vanishing contrast can mask each other’s order. No power expansion is needed for the exact identity.",
+            "",
+            "The surrounding contacts also matter. Zero total rate in a passive network requires equal temperatures along every positive conductance. Even across a contact of zero conductance, another active path can force equality. Without such a path the two components can have independent positive levels. The [network calculation](../methodologies/internal_relations_and_registry.py) retains every contact address in `thermal_exchange_relation`.",
+            "",
+            "**How much must still be present?** Keep any measured temperatures on a finite network. Let every unmeasured temperature vary freely over positive values. For each connected pair of measured sites, let $w$ be the largest conductance threshold at which they remain connected using edges at or above the threshold. For measured levels $x,y$ put",
+            "",
+            r"$$M=\max w\frac{(x-y)^2}{xy},\qquad \frac{r M}{N-1}\leq\min \sum_e \sigma_e\leq L M.$$",
+            "",
+            "Here $N$ is the number of sites (at least two), $L$ counts positive contacts including parallel ones, and $r$ is the smallest measured temperature divided by the largest. With no connected comparison take $M=0$ and with no measurements take $r=1$. The minimum is attained because clipping to the measured range can only reduce absolute log differences. A component without measurements can be constant.",
+            "",
+            r"For the lower bound each edge costs $4k\sinh^2((\log x-\log y)/2)\ge k(\log x-\log y)^2$ at its own levels. Sum along a simple path realizing the threshold. Cauchy–Schwarz bounds the cost below by $w\log^2(x/y)/(N-1)$ for the measured ends. Use $|\log(x/y)|\ge |x-y|/\max(x,y)$.",
+            "",
+            "For the upper bound consider the nested components at every positive threshold. Each unmeasured site may take a measured level in the smallest such component containing it and a measurement. Sites never connected to a measurement may all take level 1. At the threshold of each edge, both assigned levels therefore come from its own component or agree. Its cost is at most $M$. This works simultaneously across ties. The implementation `thermal_bounds` retains one such assignment and the individual costs for connected measured sites.",
+            "",
+            "For example, let two routes between levels 1 and $1+t$ have successive conductances $(1,t^3)$ and $(t,t)$, for $0<t<1$. The least possible total rate is of order $t^3$. Close either contact of the second route and the order becomes $t^5$. The direct contact can remain closed throughout. In general with measured ratios bounded away from zero, the order is the least over measured comparisons of the best path exponent plus twice the order of relative temperature contrast. The best path minimizes the largest conductance exponent along it. This follows from the bounds for finitely many positive power laws. No trajectory of the unmeasured sites is assumed.",
             "",
         ])
     if role_id == "GR-sigma":
@@ -1169,15 +1215,15 @@ def render_60_second_self_check(
     q_lines = [
         "### Quick Verification Questions",
         f"1. **Ambiguity & Null-Place Partition**: At `{format_math_val(primary_sc['sample_anchor'], 40)}` in `{primary_scene_ref}` ($|K| = {k_sz}$, $|H(\\Omega)| = {h_om}$), Observation 1 matches $|H(p)| = {hp}$ states. What are $U(x; a)$, $E(x; a)$, and which null places (if any) are active here?",
-        f"2. **Directional Determination & Joint Constraints**: Does Observation 1 alone determine Observation 2 across `{primary_scene_ref}`, and how many `(Obs 1, Obs 2)` output combinations are forbidden (`|N(R)|`)?",
+        f"2. **Joint constraints**: Which agreements force others across `{primary_scene_ref}`? How many combinations of the separate values never occur together?",
         q3_line,
     ]
     a_lines = [
         f"- **Answer 1**: $U(x; a) = |H(p)| - |H(\\Omega)| = {hp} - {h_om} = {u_nt}$ and $E(x; a) = |K| - |H(p)| = {k_sz} - {hp} = {e_not}$, with ${u_nt} + {e_not} = {m_tot} = M(x)$"
         + (f" (`{u_nt}/{m_tot} + {e_not}/{m_tot} = 1`)." if m_tot > 0 else " (singleton carrier).")
-        + (" Active null primary aliasing ($U = 0$) isolates this anchor on Observation 1 alone." if u_nt == 0 else "")
+        + (" Here every match on 1 agrees on 2." if u_nt == 0 else "")
         + (" Active null boundary exclusion ($E = 0$) means every state satisfies Observation 1." if e_not == 0 else "")
-        + (f" An internal gauge fiber $|H(\\Omega)| = {h_om} > 1$ survives joint observation." if h_om > 1 else ""),
+        + (f" Both readings agree on {h_om} occurrences." if h_om > 1 else ""),
         f"- **Answer 2**: The global regime is **{reg_name}** (`Obs 1 => Obs 2: {p_det_f}`, `Obs 2 => Obs 1: {f_det_p}`). Out of $|U(R)| = {primary_sc.get('used_product_size', 0)}$ marginal grid combinations, $|A(R)| = {primary_sc.get('attained_joint_count', k_sz)}$ occur, leaving **$|N(R)| = {nm_cnt}$**"
         + (" (free Cartesian product — zero forbidden pairs)." if nm_cnt == 0 else " impossible joint output pairs."),
         a3_line,
@@ -1238,7 +1284,7 @@ def render_distinct_boundary_cases_table(
         else f"`E = {e_not}` excluded (distinct from 7-bit complement `0x7F ^ 0x{low7:02X} = 0x{inv7:02X}` = `{inv7_fmt}`)"
     )
     alias_cell = (
-        f"`U = 0` at anchor (**Active Null Alias**: Obs 1 already isolates this state; domain range `U in [{u_min}, {u_max}]`, `U + E = {m_tot} = M(x)`)"
+        f"`U = 0` here. All matches on 1 agree on 2. Domain range `U in [{u_min}, {u_max}]`, `U + E = {m_tot} = M(x)`"
         if u_nt == 0
         else f"`U = {u_nt}` unresolved (`U in [{u_min}, {u_max}]`, `U + E = {m_tot} = M(x)`)"
     )
@@ -1248,9 +1294,9 @@ def render_distinct_boundary_cases_table(
         else f"$\\lvert N(R)\\rvert = {nm_cnt}$ impossible `(Obs 1, Obs 2)` pairs"
     )
     ker_cell = (
-        f"Obs 2 resolves `U -> 0`, leaving **Internal Gauge Nullspace** $\\lvert H(\\Omega)\\rvert \\in [{hj_min}, {hj_max}]$ requiring an external datum pin"
+        f"Joint multiplicities range from {hj_min} to {hj_max}. Selecting a representative can conceal a repeat."
         if hj_max > 1
-        else "Distinguished on the same state by Observation 2 (`|H(Omega)| = 1` across `K`)"
+        else "Every joint record occurs once."
     )
 
     return "\n".join(
@@ -1263,7 +1309,7 @@ def render_distinct_boundary_cases_table(
             f"| **Unresolved Alias** | Elements matching Observation 1 yet separated by Observation 2 ($H(x; a) \\setminus H(x; \\Omega)$) | {alias_cell} |",
             f"| **Impossible Joint Pair** | Cartesian output pairs $(y_1, y_2)$ forbidden by the shared law ($(I_1 \\times I_2) \\setminus A(R)$) | {nr_cell} |",
             "| **Balanced Zero** | Valid zero value / linear annihilator ($C \\cdot y = 0$), distinct from missing data | Certified by law-derived annihilator $C \\cdot E = 0$ |",
-            f"| **Omitted Kernel / Gauge Fiber** | Coordinate forgotten by projection $q$ ($x - s(q(x)) \\in \\ker(q; s)$) | {ker_cell} |",
+            f"| **Joint agreement** | All occurrences with the same recorded values $H(x; \\Omega)$ | {ker_cell} |",
             "| **Joint Exclusion / Out-of-Domain** | States ruled out by all observations ($\\bigcap_j (K \\setminus H(x; j))$) or undefined input `(0, unavailable)` | Never coerced into numeric `0` or boolean `False` |",
             f"| **Finite-Domain Scope Guard** | Hypotheses verified on finite carrier $K$ or `4096` lattice specimen | {scope_val} |",
         ]
@@ -1334,7 +1380,7 @@ def render_ambiguity_boundary_and_scope_section(
 
     if nm_cnt == 0:
         joint_pair_note = (
-            f"All `{att_joint}` marginal combinations occur (`|N(R)| = 0` — independent Cartesian product on `{primary_scene_ref}`)."
+            f"All `{att_joint}` combinations occur (`|N(R)| = 0`)."
         )
     elif witnesses:
         joint_pair_note = (
@@ -1345,29 +1391,6 @@ def render_ambiguity_boundary_and_scope_section(
         joint_pair_note = (
             f"Out of `{used_prod}` marginal output combinations, only `{att_joint}` occur on valid states, "
             f"leaving **`|N(R)| = {nm_cnt}` impossible joint pairs**."
-        )
-
-    if hj_max == 1:
-        closure_note = (
-            f"pairing Observation 1 with Observation 2 eliminates all ambiguity (`U = 0`, single-state horizon `|H(Omega)| = 1` across `{primary_scene_ref}`)."
-        )
-    else:
-        closure_note = (
-            f"pairing Observation 1 with Observation 2 eliminates observation aliasing (`U = 0`), leaving an intrinsic symmetry/scale fiber "
-            f"`|H(Omega)|` in `[{hj_min}, {hj_max}]` that requires a separate reference/gauge pin to select a single point."
-        )
-
-    if u_max == 0:
-        three_step_line = (
-            f"- **Three-Step Determination Status**: Observation 1 is globally injective onto joint horizons across `{primary_scene_ref}` (`U = 0` everywhere); {closure_note}"
-        )
-    elif u_nt == 0:
-        three_step_line = (
-            f"- **Three-Step Determination Status**: At this role's anchor `{primary_sc['sample_anchor']}`, primary aliasing vanishes (`U(x; a) = 0`, `|H(p)| = {hp}`), forming a regular singleton locus; across other strata of `{primary_scene_ref}` where fiber size reaches `|H(p)| <= {hp_max}` (`U <= {u_max}`), {closure_note}"
-        )
-    else:
-        three_step_line = (
-            f"- **Three-Step Determination Status**: Across `{primary_scene_ref}`, Observation 1 fiber size reaches `|H(p)| <= {hp_max}` (with `U(x; a) = {u_nt}` here and `U <= {u_max}` domain-wide), so single-observation closure fails; {closure_note}"
         )
 
     null_nucleation_line = rcnp_mod.describe_role_null_nucleation(
@@ -1399,66 +1422,40 @@ def render_ambiguity_boundary_and_scope_section(
         else []
     )
 
-    # Evaluation Order & Minimal Interface per-role interface synthesis:
-    # Compute exact minimal bit budgets (ceil(log2(hp_max)) alias-resolution bits and
-    # ceil(log2(hj_max)) external gauge-pin bits) and non-commuting common-occurrence join order
-    # directly from each role's live scene metrics and coordinate specification.
-    alias_bits_min = (max(1, hp_max) - 1).bit_length()
-    gauge_bits_min = (max(1, hj_max) - 1).bit_length()
-    if nm_cnt > 0:
-        order_defect_clause = (
-            f"Evaluate Observation 1 and Observation 2 on the shared state of `{primary_scene_ref}` **first** "
-            f"before taking marginal projections; projecting onto separate marginals before joining "
-            f"discards the common-occurrence index and fabricates $\\lvert N(R)\\rvert = {nm_cnt}$ "
-            f"inadmissible `(Obs 1, Obs 2)` pairs (`{used_prod} - {att_joint} = {nm_cnt}`)."
-        )
-    else:
-        order_defect_clause = (
-            f"Evaluate Observation 1 on `{primary_scene_ref}` **first** to partition the carrier into "
-            f"fibers of size $\\lvert H(p)\\rvert \\in [{hp_min}, {hp_max}]$, **next** intersect with "
-            f"Observation 2 across the free product $\\lvert N(R)\\rvert = 0$ (`{att_joint}` joint pairs, "
-            f"`0` cross-channel coupling overhead)."
-        )
-    if u_max == 0 and hj_max == 1:
-        min_port_clause = (
-            f"Minimal cross-boundary interaction requires `0` extra alias-breaking bits beyond Observation 1 "
-            f"($U = 0$, $\\lvert H(\\Omega)\\rvert = 1$ everywhere on $\\lvert K\\rvert = {k_sz}$)."
-        )
-    elif hj_max == 1:
-        min_port_clause = (
-            f"Minimal cross-boundary interaction requires `{alias_bits_min}` bit(s) from Observation 2 "
-            f"($\\lceil \\log_2({hp_max}) \\rceil = {alias_bits_min}$ across $U \\in [{u_min}, {u_max}]$) "
-            f"and `0` external gauge pins ($\\lvert H(\\Omega)\\rvert = 1$)."
-        )
-    else:
-        min_port_clause = (
-            f"Minimal cross-boundary interaction requires `{alias_bits_min}` observation bit(s) "
-            f"($U \\in [{u_min}, {u_max}]$) **first**, followed **next** by `{gauge_bits_min}` external "
-            f"reference-pin bit(s) ($\\lceil \\log_2({hj_max}) \\rceil = {gauge_bits_min}$) to select a unique "
-            f"representative inside the surviving symmetry fiber $\\lvert H(\\Omega)\\rvert \\in [{hj_min}, {hj_max}]$."
-        )
-    precedence_and_minimal_line = (
-        f"- **Stage Precedence (`First -> Next`) & Minimal Interaction**: {order_defect_clause} {min_port_clause}"
+    a, b = primary_sc["record_degrees"]
+    shared = max(a, b)
+    occurrence = max(hp_max, primary_sc["further_horizon_min_max"][1])
+    record_line = (
+        f"- **Shared record**: At most {a} distinct joint records agree on Observation 1 and at most {b} on Observation 2. "
+        f"With either column available at decoding, one code for the records needs exactly {shared} labels "
+        f"({(shared-1).bit_length()} fixed-width {'bit' if shared == 2 else 'bits'}). See SCENE §1."
+    )
+    occurrence_line = (
+        f"- **Occurrences**: Each of the {att_joint} records occurs once in this table."
+        if hj_max == 1 else
+        f"- **Occurrences**: {k_sz} occurrences share {att_joint} records. Up to {hj_max} agree throughout. "
+        f"Only an encoder with access to the occurrences can distinguish repeats. "
+        f"With either column at decoding, the minimum for occurrences is {occurrence} labels."
     )
     if role_id == "CONCEPT-SCENE":
-        precedence_and_minimal_line = (
+        record_line = (
             f"- **Shared occurrence**: The separate columns admit `{used_prod}` combinations. "
             f"Only `{att_joint}` occur together. Forgetting their correspondence admits `{nm_cnt}` impossible combinations. "
             "No evaluation order is required. With case relation available, one further upper-case bit suffices throughout this table. S and s show why zero bits cannot suffice uniformly."
         )
-        three_step_line = (
+        occurrence_line = (
             "- **Change of description**: The detailed column alone distinguishes all 117 entries. "
             "Even its inscription alone suffices. The selections in Section 1 describe all alternatives available in the six native observations."
         )
     elif primary_scene_ref == "interaction_constitution:passive_storage_balance":
-        precedence_and_minimal_line = (
+        record_line = (
             f"- **Shared occurrence**: Of `{used_prod}` combinations of energy and detailed record, "
             f"`{att_joint}` occur and `{nm_cnt}` are excluded. At energy 5/2 all eight sign and position choices for magnitudes 1 and 2 occur. "
             "With energy available, three further bits suffice at fixed width and two cannot suffice. "
             "Use the signs of q and p (zero counts as nonnegative) and whether the magnitude of q exceeds that of p. "
             "At each energy in this grid the unordered magnitudes are unique."
         )
-        three_step_line = (
+        occurrence_line = (
             "- **Change of description**: The velocity vector alone distinguishes all 25 states. "
             "For components (v,w) the state is (−v−w,v). With energy, its rate and p alone, opposite nonzero values of q remain possible."
         )
@@ -1472,9 +1469,9 @@ def render_ambiguity_boundary_and_scope_section(
         "",
         f"- **Null-Place Structure & 4-Cell Contingency**: {null_nucleation_line}",
         f"- **Directional Determination (`{reg_label}`)**: {reg_desc} {joint_pair_note}",
-        precedence_and_minimal_line,
+        record_line,
         f"- **Law-Derived Annihilator ($C \\cdot E = 0$)**: Verified $\\ker(C) = \\mathrm{{im}}(E)$ on `{primary_scene_ref}` (explicit operator annihilator in Section 2).",
-        three_step_line,
+        occurrence_line,
         *extra_note_lines,
         "- **Verified Equation Domains**:",
         *scene_lines,

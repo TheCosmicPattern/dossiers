@@ -1188,7 +1188,7 @@ import role_coordinates_and_null_places as _rcnp_mod
 
 for _rid_139, _spec_139 in _rcnp_mod.ROLE_SPECIFICATIONS_139.items():
     # Evaluation Order: Canonical 139-role specifications (`ROLE_SPECIFICATIONS_139`) supersede
-    # early seed entries so §2 Evaluated Coordinate O(x), §4 Stage Precedence, Q3, and
+    # early seed entries so §2 Evaluated Coordinate O(x), §4 joint records, Q3, and
     # IMPLICATIVE_DOSSIER_ATLAS.json stay 100% unified across all 139 roles.
     ROLE_COORDINATE_PROJECTIONS[_rid_139] = {
         "scene": _spec_139["scene"],
@@ -2190,11 +2190,11 @@ def render_implicative_kernel_card(
     if p_det_f:
         det_desc = "Obs 1 alone suffices globally ($U = 0$)"
     elif u_s == 0:
-        det_desc = "$U = 0$ at anchor (Obs 1 isolates this state; Obs 2 guards singular/coarser folds)"
+        det_desc = "$U = 0$ here because all matches on 1 also agree on 2"
     else:
-        det_desc = "adjoin Obs 2 to set $U = 0$"
+        det_desc = "joint agreement has $U = 0$"
     if h_j[1] > 1:
-        det_desc += f" + gauge anchor ($\\lvert H(\\Omega) \\rvert \\in [{h_j[0]}, {h_j[1]}]$)"
+        det_desc += f", with {h_j[0]} to {h_j[1]} occurrences per joint record"
     excl_badge = f"excluded $E={e_s}$ (null boundary exclusion)" if e_s == 0 else f"excluded $E={e_s}$"
     nr_badge = (
         f"forbidden joint pairs $\\lvert N(R) \\rvert = {n_r}$ (free direct product)"
