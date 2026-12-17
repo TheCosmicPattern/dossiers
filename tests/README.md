@@ -54,6 +54,10 @@ For a [gap in the signed record](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDG
 
 The [offset test](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-survives-a-change-of-rule) changes the odd rule through positive and negative offsets. At 13 the deliberate replacement has the correct transfer counts even at the arrivals. The counts at the original integers expose the error. At 1 the elimination and the direct shortcut calculation must agree.
 
+The inventory check reverses a link at fixed counts and compares native records with the joint observations in all 33 tables. At zero current a flux reading can hide the difference between energy and coenergy. The check also uses nonzero currents and simultaneous variations of the current, material coefficient and energy reference.
+
+The clean-room check withholds the residual, projector, presentation and magnetic sensor pages, the master index and the cross-domain ledger from a disposable copy. The shipped generator must reproduce each file byte for byte. A successful command that leaves the old pages untouched cannot pass. This checks reproducibility on those six pages. Review mathematical changes and every other regeneration difference separately.
+
 To run the 19 demonstrations, check the reported counts and test the exported files in isolation, use
 
 ```bash
