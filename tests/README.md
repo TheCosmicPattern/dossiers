@@ -34,6 +34,8 @@ The [unordered step test](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#re
 
 The [string test](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#the-same-carry-in-a-held-string) compares the slope of each discrete Green function with the actual carry matrix and recovers the contact polynomial from signed modes. Replacing the signs by absolute values leaves every squared amplitude intact. The gate requires a failure for opposite equal forces at thirds. The rational tests concern the specified ideal model.
 
+The [joint trace test](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-can-a-stationary-instrument-miss-throughout-the-motion) compares traveling waves from alternating loads on up to 48 spans. The waves are linear between successive arrivals. Equality at the marks therefore checks the intervening displacements too. The first mode missing at the midpoint is 2 and at a third it is 3. Taking the larger of those answers loses the joint condition. The release test requires rejection of that substitution at these positions.
+
 The [offset test](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-survives-a-change-of-rule) changes the odd rule through positive and negative offsets. At 13 the deliberate replacement has the correct transfer counts even at the arrivals. The counts at the original integers expose the error. At 1 the elimination and the direct shortcut calculation must agree.
 
 To run the 19 demonstrations, check the reported counts and test the exported files in isolation, use

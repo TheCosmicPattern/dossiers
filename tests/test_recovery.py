@@ -122,6 +122,44 @@ class Recovery(unittest.TestCase):
                 self.assertEqual([a-b for a,b in zip(slopes,slopes[1:])],
                                  [s*int(j==r) for j in range(1,s)])
 
+        # In units of one span, the odd extension is linear between marks.
+        # These values therefore check every instant through a full transit.
+        def trace(s, sites, p):
+            rows = string.build_k_matrix(s)
+            shape = [sum(rows[r][j] for r in sites) for j in range(s)]
+            wave = shape + [0] + [-v for v in shape[:0:-1]]
+            return tuple(wave[(p+t)%(2*s)] + wave[(p-t)%(2*s)]
+                         for t in range(s+1))
+
+        probes = (F(1,2), F(1,3))
+        self.assertEqual(string.common_node_order(probes),6,
+                         "joint null at sixth mode")
+        for d in range(1,25):
+            s = 2*d
+            left, right = range(1,s,4), range(3,s,4)
+            for p in range(s+1):
+                silent = trace(s,left,p) == trace(s,right,p)
+                order = string.common_node_order((F(p,s),))
+                self.assertEqual(silent,d%order==0,(d,p))
+        # Both traces agree at every even mark for d=6. One mark away
+        # from the midpoint the motions separate.
+        for p in range(13):
+            self.assertEqual(trace(12,(1,5,9),p)==trace(12,(3,7,11),p),p%2==0)
+        # Refine every span fourfold. In the integer normalization the
+        # traveling-wave sum is twice the displacement times 48.
+        for p in range(49):
+            delta = [x-y for x,y in zip(trace(48,(4,20,36),p),
+                                        trace(48,(12,28,44),p))]
+            self.assertEqual(max(map(abs,delta)),48*min(p%8,8-p%8))
+            if p%8 == 4:
+                self.assertEqual(delta[4],0)
+                self.assertEqual(abs(delta[3]-delta[5]),96)
+        for bad in ((),(F(-1,3),),(2,)):
+            with self.assertRaises(ValueError):
+                string.common_node_order(bad)
+        with self.assertRaises(TypeError):
+            string.common_node_order((0.5,))
+
         def check(sites,k):
             # Generate modes from the sine recurrence, independently of
             # the moment conversion in the inverse.

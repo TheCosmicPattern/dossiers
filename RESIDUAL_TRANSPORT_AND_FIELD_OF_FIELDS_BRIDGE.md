@@ -309,7 +309,31 @@ For reconstruction the largest nonsingular leading Hankel matrix $(m_{i+j})_{0\l
 
 For sharpness take $2k$ equally spaced points $z_j=(2j-2k+1)/(2k)$, $0\le j<2k$. Give the even indices to one arrangement and the odd indices to another, with weights $\binom{2k-1}{j}$ in each. Their difference on any polynomial of degree below $2k-1$ is zero by repeated finite differencing. At degree $2k-1$ the leading term survives. The corresponding forces are weights divided by $\sqrt{1-z_j^2}$. Reflection interchanges the arrangements, so both total forces agree. In fact their **entire sequences of modal energies** agree, since reflection changes only the signs of even modes. Exact signed measurement and energy measurement have different consequences.
 
-Coincident forces with the same sum remain indistinguishable. End reactions have zero sine coupling at every mode. These conclusions concern the specified model. Finite precision, moving supports, damping, different release times and observations at a single position require further evidence.
+Coincident forces with the same sum remain indistinguishable. End reactions have zero sine coupling at every mode.
+
+### What can a stationary instrument miss throughout the motion?
+
+Keep the release from rest. At any nonempty finite set of positions suppose the signed displacement is known continuously for $0\le t\le L/c$. Assume the instruments exert no force. Write their positions as fractions of the length. Let $d$ be the least common multiple of their reduced denominators, or infinity if any fraction is irrational.
+
+**Every loading on at most $k$ interior points is distinguishable exactly when $d>2k$.** The count concerns distinct places with nonzero net force. The positive result allows signed forces. Even positive forces suffice for the ambiguity.
+
+To see where the bound comes from, let $f$ be the difference of the initial shapes in units of horizontal length $L$, extended oddly about zero and periodically with period 2. At a fractional position $p$ put $a=ct/L$. The displacement difference is
+
+$$\frac{f(p+a)+f(p-a)}2.$$
+
+These traveling waves have the prescribed initial shape and zero initial velocity in the wave equation and satisfy both fixed supports. During the observation interval their arguments cover a full period together. A null trace is exactly odd symmetry about $p$. Since $f$ is already odd about zero, this is equivalent to invariance under translation by $2p$. An irrational position gives a dense set of periods, forcing the continuous odd shape to vanish. For rational positions the integer combinations of 2 and all the shifts $2p$ give precisely the multiples of $2/d$ by the greatest common divisor identity.
+
+Any nonzero such piecewise linear shape must have a slope jump. Odd symmetry forbids a jump at every multiple of $1/d$. Translation through $2/d$ and reflection about zero repeat any other jump at $2d$ distinct sites per full period, exactly $d$ of them interior to the string. A difference of the proposed loadings has at most $2k$ interior jumps. This proves sufficiency. Conversely put unit forces at $(2j+1)/(2d)$ for $0\le j<d$, assigning the even indices to one loading and the odd indices to the other. Their difference has alternating loads. Its odd extension repeats the signed jumps every $2/d$. The translated shape minus the original is therefore affine, periodic and of mean zero, hence zero. Each loading uses at most $k$ sites when $d\le 2k$.
+
+At the midpoint all changes of the redistribution $D$ at thirds disappear throughout the motion. At one third the second mode is visible. Together these positions have $d=6$. Either position alone can miss a difference between loadings of at most two forces. Together they distinguish every such loading. At three forces per loading even the combined record can agree. Place equal forces at marks 1, 5, 9 of twelve equal spans in one case and 3, 7, 11 in the other. Both have the same total. Both traces agree at both instruments for all time, including their rates wherever defined.
+
+**How quickly does the distinction return near a node?** In the twelve-span example let each load be $F>0$ and one span have length $\ell=L/12$. The initial difference is zero at every even mark and alternates between $\pm F\ell/(2T)$ at the odd marks. These slopes give exactly the required jumps and fixed ends. Its greatest absolute slope is $F/(2T)$, a bound preserved by averaging the traveling waves. At distance $b\le\ell$ from the nearest even mark, the largest absolute displacement difference over time is therefore exactly $Fb/(2T)$, already attained at release. In particular the separation can be arbitrarily small at an instrument that does distinguish the loads. At an odd mark the difference crosses zero at $t=\ell/c$ with speed $cF/(2T)$. At an even mark the difference stays zero. These are differences between motions, so either string can be moving there.
+
+The mode calculation gives the same criterion for visibility. Mode $n$ vanishes at every instrument precisely when each $np$ is integral. For finite $d$ these are the multiples of $d$. With displacement $u$ at any fractional position $p$ where $\sin(n\pi p)\ne0$, cosine orthogonality gives
+
+$$A_n=\frac{2c}{L\sin(n\pi p)}\int_0^{L/c}u(pL,t)\cos(n\pi ct/L)\,dt.$$
+
+The position can differ for every mode. Small sine factors magnify error. Finite precision, sensor loading, moving supports, damping and nonsimultaneous release still require separate evidence.
 
 ## 5. Scene balance in Proposition 5.2
 
