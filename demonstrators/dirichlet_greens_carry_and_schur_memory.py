@@ -262,6 +262,20 @@ def build_k_matrix(s: int) -> IntMat:
     return [[min(r, h) * (s - max(r, h)) for h in range(s)] for r in range(s)]
 
 
+def common_node_order(positions: Sequence[Fraction]) -> int:
+    """First mode invisible at all rational positions on the unit string."""
+    if not positions:
+        raise ValueError("no observation positions")
+    order = 1
+    for p in positions:
+        if type(p) not in (int, Fraction):
+            raise TypeError("use exact rational positions")
+        if not 0 <= p <= 1:
+            raise ValueError("position outside the string")
+        order = math.lcm(order, p.denominator)
+    return order
+
+
 def contact_polynomial(modes: Sequence[Fraction]) -> Tuple[Fraction, ...]:
     """Monic polynomial in ascending powers for attainable scaled modes M_1..M_2k.
 

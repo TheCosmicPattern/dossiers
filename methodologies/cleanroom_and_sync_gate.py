@@ -272,6 +272,7 @@ def require_rejected_results() -> bool:
     recover_signed = tests.decimal_check.recover_signed_incidence
     moving = tests.collatz.recover_moving_starts
     polynomial = tests.string.contact_polynomial
+    node_order = tests.string.common_node_order
     offset_inverse = tests.collatz.recover_odd_offset_starts
 
     def substitute_offset_starts(incidence,excess,q):
@@ -280,6 +281,12 @@ def require_rejected_results() -> bool:
             observed.append(q)
             return {-5:1,-11:1,-7:1}
         return result
+
+    def drop_joint_period(positions):
+        if positions == (Fraction(1,2),Fraction(1,3)):
+            observed.append(positions)
+            return max(node_order((p,)) for p in positions)
+        return node_order(positions)
 
     def lose_sign(modes):
         if tuple(modes)==(0,2,0,-2):
@@ -348,7 +355,10 @@ def require_rejected_results() -> bool:
             record["untime_next"] = (ticks[0] + 1,) + ticks[1:]
         return record
 
+    from fractions import Fraction
     for case, module, name, fault, contact, reason in (
+        ("test_string_contacts", tests.string, "common_node_order",
+         drop_joint_period, (Fraction(1,2),Fraction(1,3)), "joint null at sixth mode"),
         ("test_offset_incidence", tests.collatz, "recover_odd_offset_starts",
          substitute_offset_starts, 13, "offset incidence at the original integers"),
         ("test_string_contacts", tests.string, "contact_polynomial",
