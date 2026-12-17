@@ -95,6 +95,37 @@ def column_carries(inputs, base):
     return tuple(result)
 
 
+def recover_signed_incidence(observe, bound, *, signed=False):
+    """Inverse on attainable profiles with every input and result in [-bound,bound].
+
+    A missing measurement is never a zero. The instrument receives only
+    the positive multiplier and width. Return nonzero net multiplicities.
+    """
+    if type(bound) is not int or bound<1:
+        raise ValueError("positive integer magnitude bound required")
+    def measurement(d,m):
+        v = observe(d,m)
+        if type(v) is not int or (v<0 and not signed):
+            raise ValueError("integer measurements required, nonnegative for ordinary carries")
+        return v
+    negative = measurement(1,2*bound)
+    answer = {}
+    for q in range(bound,1,-1):
+        def residual(d):
+            m = 2*bound*q
+            return measurement(d,m)-negative+sum(
+                c*((n*d)//m + int(n<0)) for n,c in answer.items())
+        at = residual(2*bound)
+        right = residual(2*bound+1)
+        if at:
+            answer[q] = -at
+        if right != at:
+            answer[-q] = right-at
+    answer[-1] = negative-sum(c for n,c in answer.items() if n<0)
+    answer[1] = -sum(n*c for n,c in answer.items())
+    return {n:c for n,c in answer.items() if c}
+
+
 def substitution_carries(scale, base):
     """B + D minus C + C at each power of the base through the input digits."""
     if type(scale) is not int or scale<1 or type(base) is not int or base<2:
