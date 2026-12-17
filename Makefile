@@ -5,7 +5,7 @@ PYFLAGS := -B -W error
 
 help:
 	@echo "Targets for the-cosmic-pattern (pure Python 3.9+ stdlib):"
-	@echo "  make test          Run unit tests and cosmic_pattern API doctests"
+	@echo "  make test          Run doctests, required unit tests and deliberate failure controls"
 	@echo "  make demonstrators Run all 19 standalone problem demonstrators"
 	@echo "  make standalone    Run each of the 19 demonstrators alone in an empty temp dir (E6)"
 	@echo "  make bench         Run the 10-domain head-to-head benchmark suite"
@@ -14,11 +14,11 @@ help:
 	@echo "  make notebooks     Regenerate and execute zero-setup Jupyter notebooks"
 	@echo "  make audit         Run immune, link, GFM, and sync hygiene checks"
 	@echo "  make cleanroom     Run isolated clean-room tar export & E6 standalone verification"
-	@echo "  make verify        Run the full CI verification pipeline"
+	@echo "  make verify        Run the local checks including isolated export verification"
 
 test:
 	$(PYTHON) $(PYFLAGS) -m doctest cosmic_pattern/__init__.py
-	$(PYTHON) $(PYFLAGS) -m unittest discover -s tests -v
+	$(PYTHON) $(PYFLAGS) methodologies/cleanroom_and_sync_gate.py --unit
 
 demonstrators:
 	$(PYTHON) $(PYFLAGS) demonstrators/run_all.py
@@ -41,11 +41,18 @@ notebooks:
 audit:
 	$(PYTHON) $(PYFLAGS) methodologies/generate_visual_assets.py --check
 	$(PYTHON) $(PYFLAGS) methodologies/generate_notebooks.py --check
-	$(PYTHON) $(PYFLAGS) methodologies/word_implication_scene_immune.py --self-test --audit-all > /dev/null
-	$(PYTHON) $(PYFLAGS) methodologies/completion_of_understanding.py --self-test --audit-all > /dev/null
+	@report=$$(mktemp) || exit 1; trap 'rm -f "$$report"' EXIT; \
+	failed=0; \
+	for check in word_implication_scene_immune completion_of_understanding; do \
+		if $(PYTHON) $(PYFLAGS) methodologies/$$check.py --self-test --audit-all > "$$report" && test -s "$$report"; then \
+			echo "PASS $$check"; \
+		else \
+			echo "FAIL $$check"; cat "$$report"; failed=1; \
+		fi; \
+	done; exit $$failed
 	$(PYTHON) $(PYFLAGS) methodologies/cleanroom_and_sync_gate.py --sync-check
 
 cleanroom:
 	$(PYTHON) $(PYFLAGS) methodologies/cleanroom_and_sync_gate.py --sync-check --cleanroom
 
-verify: test demonstrators bench continuum audit
+verify: test demonstrators bench continuum audit cleanroom
