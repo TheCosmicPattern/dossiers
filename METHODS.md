@@ -15,7 +15,7 @@ Symbolic specifications lose information whenever:
 1. A claim is stated without an explicit carrier $K$, executable witness, or failure boundary; or
 2. A projection $q : K \twoheadrightarrow I$ omits its kernel residual $\ker(q; s)$, the unresolved aliases $U(x; J)$ sharing a reading, or the forbidden joint tuples $N(J)$.
 
-[TheCosmicPattern](https://github.com/TheCosmicPattern) pairs unbounded parameter-free theorems (`general_mathematics_continuum.py`), `19` standalone demonstrators (`demonstrators/`), `10` reference benchmarks (`benchmarks/`), and `139` indexed mathematical roles across `157` standalone dossiers, atlases, and guides, verified by deterministic Python (`3.9+`) test suites and clean-room export checks.
+[TheCosmicPattern](https://github.com/TheCosmicPattern) pairs unbounded parameter-free theorems (`general_mathematics_continuum.py`), `19` standalone demonstrators (`demonstrators/`), `10` reference benchmarks (`benchmarks/`), and `139` indexed mathematical roles across `165` standalone dossiers, atlases, and guides, verified by deterministic Python (`3.9+`) test suites and clean-room export checks.
 
 ### Core Structural Properties
 - **Symmetric co-incidence & typed residuals**: Equations are formulated directly on shared state spaces $K$:

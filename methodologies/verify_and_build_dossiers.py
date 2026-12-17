@@ -697,7 +697,7 @@ GREEK_TO_LATIN_AND_OEIS: dict[str, dict[str, Any]] = {
         "not_oeis": "Moduli $m$ with non-cyclic multiplicative unit groups $(\\mathbb{Z}/m\\mathbb{Z})^\\times$ where $\\lambda(m) < \\varphi(m)$ ($m = 8, 12, 15, 16, \\dots$)",
         "exaptation_whole_byproduct": "`GR-lambda` is verified in both number theory (`lambda` in `GREEK_OPERATOR_NAMES`, $|K|=15$ moduli $m \\in \\{2..16\\}$) and 3 physical or magnetic scenes. In `nonlinear_energy_coenergy` ($|K|=9$ currents $i \\in \\{-4..4\\}$ with flux linkage $\\lambda(i) = i + i^3$), the Legendre product $i \\lambda(i) = i^2 + i^4$ (Observation 1) splits into stored energy $W(i) = \\frac{1}{2}i^2 + \\frac{3}{4}i^4$ and coenergy $W^*(i) = \\frac{1}{2}i^2 + \\frac{1}{4}i^4$ (Observation 2), where the non-quadratic excess $W(i) - W^*(i) = \\frac{1}{2}i^4$ is the exact nonlinear constitutive residual.",
         "exaptation_sibling_handoff": "In `greek_operation_rows('lambda')`, the gap between $\\varphi(m)$ (`GR-phi`, size of the unit group) and $\\lambda(m) = \\mathrm{lcm}_{a \\in (\\mathbb{Z}/m\\mathbb{Z})^\\times} \\mathrm{ord}_m(a)$ (Observation 1) exposes non-cyclic torsion at $m \\in \\{8, 12, 15, 16\\}$, while in `sensor_law_not_storage_law` ($|K|=20$), the flux sensor reading $\\lambda = a i + i^3$ is blind to the energy reference constant $c_0 \\in \\{0, 5\\}$ (Observation 2).",
-        "selective_null_matrix": "In `sensor_law_not_storage_law` ($|K|=20$), the constitutive sensor reading $\\lambda(i, a, c_0) = a i + i^3$ applies the derivative annihilator $\\partial / \\partial i$ to the storage potential $\\frac{1}{2}a i^2 + \\frac{3}{4}i^4 + c_0$, nulling out the reference constant $c_0 \\in \\{0, 5\\}$ ($|H(p)| \\in \\{2, 4\\}, U \\in \\{1, 2\\}$, with $|H(p)| = 4$ at $i = 0$); adjoining Observation 2 restores $c_0$ ($|H(\\Omega)| = 1$ for $i \\ne 0$ and $|H(\\Omega)| = 2$ at $i = 0$).",
+        "selective_null_matrix": "In `sensor_law_not_storage_law` ($|K|=20$), flux $\\lambda=ai+i^3$ is the current derivative of coenergy $W^*=ai^2/2+i^4/4-c_0$. Stored energy $W=i\\lambda-W^*$ has derivative $ai+3i^3$ at fixed parameters. Flux alone leaves $c_0\\in\\{0,5\\}$ free. At zero current all four choices of $a,c_0$ have the same flux. With $W$ known the two values of $a$ still coexist. Away from zero the joint records in this table are singletons.",
     },
     "GR-mu": {
         "number": 12,
@@ -2395,7 +2395,124 @@ def _sanitize_all_gfm_tables(dossiers_root: Path) -> int:
     return updated_count
 
 
+def inventory_files():
+    # Symmetric Co-Incidence Verification across all active markdown files in dossiers/
+    md_files_v12 = sorted(
+        p for p in DOSSIERS_ROOT.rglob("*.md")
+        if "PREIMAGE" not in p.name
+        and p.name not in {"AGENTS.md", "CONTRIBUTING.md", "CHANGELOG.md", "SECURITY.md", "CODE_OF_CONDUCT.md"}
+        and "_extract" not in p.parts
+        and "Claude outputs" not in p.parts
+        and ".director" not in p.parts
+        and ".github" not in p.parts
+        and "paper" not in p.parts
+        and "org_constellation" not in p.parts
+    )
+    # Whole-Repository Active Count & Structural Hygiene Assertions
+    # Match the ten named root guides in 00_PROGRAM_PLAN.md. Release
+    # registers and supporting papers remain in the hygiene pass below.
+    root_guides = {
+        "WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md", "README.md",
+        "BIT_BY_BIT_GUIDE.md", "METHODS.md", "ARCHITECTURE_AND_BIDIRECTIONAL_SYNC.md",
+        "ECOSYSTEM_OUTREACH_AND_PR_PLAYBOOK.md", "00_PROGRAM_PLAN.md",
+        "CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md",
+        "MANUAL_JARGON_AND_COINAGE_DICTIONARY.md", "ALPHABET_DOSSIER_INDEX.md",
+    }
+    dossiers_active_md = [
+        p for p in md_files_v12
+        if (p.parent != DOSSIERS_ROOT or p.name in root_guides)
+        and "shipping_pack" not in p.relative_to(DOSSIERS_ROOT).parts
+        and "notes_v15" not in p.parts
+        and "norms_methods" not in p.parts
+        and p.name != "dossier_template.md"
+        and not (p.parent != DOSSIERS_ROOT and p.name == "README.md")
+        and not (p.parent.name == "Q" and p.name != "Q_DOSSIER.md")
+    ]
+    assert {p.name for p in dossiers_active_md if p.parent == DOSSIERS_ROOT} == root_guides
+    assert sum(p.parent.name == "CONCEPTS" for p in dossiers_active_md) == 31
+    assert len(dossiers_active_md) == 165, f"Expected 165 active dossiers/guides/dictionaries/atlases, found {len(dossiers_active_md)}"
+    return md_files_v12, dossiers_active_md
+
+
+def link_readings(dossiers_active_md):
+    md_set_v12 = {str(p.resolve()) for p in dossiers_active_md}
+    co_incidence_pairs_v12: set[tuple[str, str]] = set()
+    link_re_v12 = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+    for p_md in dossiers_active_md:
+        src_p = str(p_md.resolve())
+        txt_md = p_md.read_text(encoding="utf-8")
+        for m_lnk in link_re_v12.finditer(txt_md):
+            raw_tgt = m_lnk.group(1).strip()
+            if raw_tgt.startswith(("http://", "https://", "mailto:", "#", "file://")):
+                continue
+            tgt_part = raw_tgt.split("#", 1)[0]
+            if not tgt_part:
+                continue
+            tgt_p = str((p_md.parent / tgt_part).resolve())
+            if tgt_p in md_set_v12 and tgt_p != src_p:
+                co_incidence_pairs_v12.add((src_p, tgt_p))
+    # Preserve the actual direction before forming the symmetric relation.
+    directed = co_incidence_pairs_v12.copy()
+    unreturned = sorted([str(Path(x).relative_to(DOSSIERS_ROOT.resolve())),
+                         str(Path(y).relative_to(DOSSIERS_ROOT.resolve()))]
+                        for x,y in directed if (y,x) not in directed)
+    co_incidence_pairs_v12.update((y,x) for x,y in directed)
+    radial_asymmetry_defects = sum(1 for (u_p, v_p) in co_incidence_pairs_v12 if (v_p, u_p) not in co_incidence_pairs_v12)
+    assert radial_asymmetry_defects == 0
+    total_symmetric_co_incidence_pairs = len(co_incidence_pairs_v12) // 2
+    total_possible_unordered_pairs = (len(dossiers_active_md) * (len(dossiers_active_md) - 1)) // 2
+    shared_non_coincident_file_pairs = total_possible_unordered_pairs - total_symmetric_co_incidence_pairs
+
+    mutual = sum(1 for a,b in directed if a < b and (b,a) in directed)
+    assert 2*mutual + len(unreturned) == len(directed)
+    assert mutual + len(unreturned) == total_symmetric_co_incidence_pairs
+    return {
+        "active_markdown_files_scanned": len(dossiers_active_md),
+        "indexed_markdown_paths": sorted(p.relative_to(DOSSIERS_ROOT).as_posix() for p in dossiers_active_md),
+        "inline_link_directions": len(directed),
+        "mutual_inline_link_pairs": mutual,
+        "one_way_inline_links": unreturned,
+        "at_rest_symmetric_co_incidence_pairs": total_symmetric_co_incidence_pairs,
+        "non_coincident_file_pairs": shared_non_coincident_file_pairs,
+        "radial_asymmetry_defects_I_minus_IT": radial_asymmetry_defects,
+    }
+
+
+def dictionary_size():
+    text = (DOSSIERS_ROOT/"MANUAL_JARGON_AND_COINAGE_DICTIONARY.md").read_text(encoding="utf-8")
+    labels = re.findall(r"^\| \*\*\x60J-(\d+)\x60\*\* \|",text,re.MULTILINE)
+    if sorted(map(int,labels)) != list(range(1,82)):
+        raise ValueError("Expected the distinct dictionary entries J-01 through J-81")
+    return len(labels)
+
+
+def current_inventory(refresh=False):
+    """Compare or update just the census on the pages actually present."""
+    path = METHODOLOGIES_DIR/"norms_methods"/"PRCT_DOSSIER_AND_ISO_TOMOGRAPHY.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    _,pages = inventory_files()
+    record = dict(link_readings(pages),manual_jargon_dictionary_families=dictionary_size())
+    counts = dict(total_dossiers_dictionaries_and_atlases=len(pages),
+                  empirical_count_note=f"{len(pages)} standalone files covering 139 indexed mathematical roles across 8 Functionality Fields, 33 scenes, and 21 Greek operations")
+    report = data["novel_structural_relation_theory"]
+    if refresh:
+        data.update(counts)
+        report.update(record)
+        path.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
+    stale = [k for stored,expected in ((data,counts),(report,record))
+             for k,v in expected.items() if stored.get(k)!=v]
+    if stale:
+        raise ValueError(f"Inventory disagrees with current pages at {stale}")
+    return len(pages),record["inline_link_directions"],len(record["one_way_inline_links"])
+
+
 def main() -> int:
+    if sys.argv[1:] in (["--refresh-inventory"],["--check-inventory"]):
+        print("Indexed pages, directed links, one-way links:",
+              *current_inventory(refresh=sys.argv[1]=="--refresh-inventory"))
+        return 0
+    if sys.argv[1:]:
+        raise SystemExit("Expected no arguments, --check-inventory or --refresh-inventory")
     print("[verify_and_build_dossiers] Loading primary workspace sources...")
     import navigation_and_linking
 
@@ -2723,7 +2840,7 @@ def main() -> int:
         "# Master Index of All Symbol, Operator, Numeral, Foundational, Functionality-Field & Concept Dossiers",
         "",
         "> **Location**: Root index (`ALPHABET_DOSSIER_INDEX.md`)  ",
-        "> **Repository Scope**: **157** builder-verified dossiers covering **139** indexed mathematical roles (`10` Foundational Dossiers + `20` `PRESENTATION/` + `13` `NUMERALS/` + `21` `OPERATORS/` + `60` [`FIELDS/01..08/`](dossier://FIELDS/README.md) (`51` co-hosted Latin, Greek & `VAR-*` role dossiers + `8` macro-field atlases + `1` Common `LingCode` specification) + `23` generated `CONCEPTS/` dossiers + `10` Root Guides, Proofs, Spec, Index, Ledger & Cross-Reference) plus `8` standalone concept hubs/dossiers in [`CONCEPTS/README.md`](dossier://CONCEPTS/README.md) (`30` dossiers indexed there) and **19** standalone reference demonstrators in [`demonstrators/`](dossier://demonstrators/README.md)  ",
+        "> **Repository Scope**: **165** standalone files covering **139** indexed mathematical roles (`10` Foundational Dossiers + `20` `PRESENTATION/` + `13` `NUMERALS/` + `21` `OPERATORS/` + `60` [`FIELDS/01..08/`](dossier://FIELDS/README.md) (`51` co-hosted Latin, Greek & `VAR-*` role dossiers + `8` macro-field atlases + `1` Common `LingCode` specification) + `31` `CONCEPTS/` (30 entries and one atlas) + `10` Root Guides, Proofs, Spec, Index, Ledger & Cross-Reference) + **19** standalone reference demonstrators in [`demonstrators/`](dossier://demonstrators/README.md)",
         "> **Executables**: [`demonstrators/run_all.py`](dossier://demonstrators/run_all.py) (19 standalone problem demonstrators), [`benchmarks/run_benchmarks.py`](dossier://benchmarks/run_benchmarks.py) (10-domain benchmark suite), [`methodologies/explore.py`](dossier://methodologies/explore.py) (interactive bit-by-bit tracer), [`methodologies/functionality_fields_topos_data.py`](dossier://methodologies/functionality_fields_topos_data.py) (8 Hamming-right-scoped Functionality Fields & Common `LingCode`), [`methodologies/general_mathematics_continuum.py`](dossier://methodologies/general_mathematics_continuum.py) (12 parameter-free continuum pillars), [`methodologies/completion_of_understanding.py`](dossier://methodologies/completion_of_understanding.py), [`methodologies/verify_and_build_dossiers.py`](dossier://methodologies/verify_and_build_dossiers.py), [`methodologies/implicative_math_engine.py`](dossier://methodologies/implicative_math_engine.py)",
         "",
         *imp_engine_mod.render_implicative_kernel_card(
@@ -2737,8 +2854,8 @@ def main() -> int:
             inv7_ch="-",
             seat844_idx=13,
             seat844_p_word="present",
-            bound_carrier="All 157 standalone files (covering 139 indexed mathematical roles across 8 Functionality Fields, 33 checked equation scenes, and 21 Greek operations)",
-            bound_quotient="$O(J; -) : K \\twoheadrightarrow A(J)$ for all $J \\subseteq \\Omega$ and symmetric co-incidence $I(f, g) = I(g, f)$",
+            bound_carrier="All 165 standalone files (covering 139 indexed mathematical roles across 8 Functionality Fields, 33 checked equation scenes, and 21 Greek operations)",
+            bound_quotient="$O(J; -) : K \\twoheadrightarrow A(J)$ for all $J \\subseteq \\Omega$ and $I(f, g) = I(g, f)$ by union with the transpose. JSON retains one-way links",
             bound_section="Role-indexed canonical section $s(\\mathrm{role}) : I_p \\hookrightarrow K$ with $q \\circ s = \\mathrm{id}$",
             bound_void="Target-separating defect $D(J; q)$, unresolved aliases $U(x; J)$, and forbidden joint pairs $N(R)$",
             selective_null_desc="$C \\cdot E = 0$ ($\\ker(C) = \\mathrm{im}(E)$), $U(x; A) = 0$, $I - I^T = 0$, $\\sum_{h=1}^m \\Gamma(m; u, v, h) = 0$",
@@ -2771,7 +2888,7 @@ def main() -> int:
         "- [`NOMINAL/NOMINAL_DOSSIER.md`](dossier://NOMINAL/NOMINAL_DOSSIER.md) — **Nominal Common-Form Dossier**: Translation-invariant common form across any step $d$ and all steps $\\{d\\}$ yielding zero centered discrepancy ($\\sum_x (m\\Delta - bd) = 0$, $\\Delta(x, d) + \\Delta(x+d, -d) = 0$) and four-direction grid balance across rows, columns, main diagonals, and antidiagonals.",
         "- [`CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md`](dossier://CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md) — **Self-Referential Notation, 16 `[8,4,4]` Operator Limits & 5 Spatial Displacements**: Self-referential specification of mathematical notation, 16 `[8,4,4]` negative-space operator limits (`0000..1111`), 5 spatial displacements, curvature and radius unification $\\kappa = 1/R$, and `142857 -> 9999999` cyclic scaling.",
         "- [`CONCEPTS/SUBSTRATE_LOCAL_OUTSIDE_BLINDSPOT_AND_JARGON_CODEX_DOSSIER.md`](dossier://CONCEPTS/SUBSTRATE_LOCAL_OUTSIDE_BLINDSPOT_AND_JARGON_CODEX_DOSSIER.md) — **Boundary Blindspots & File-Substrate Co-Incidence**: Inside-outside boundary law (`local-vs-outside` observation gap) and bias-deconvolved symmetric file-substrate co-incidence $I(f,g) = I(g,f)$ ($I - I^T = 0$).",
-        "- [`CONCEPTS/PRCT_TOMOGRAPHY_AND_COCYCLE_DOSSIER.md`](dossier://CONCEPTS/PRCT_TOMOGRAPHY_AND_COCYCLE_DOSSIER.md) & [`methodologies/norms_methods/PRCT_DOSSIER_AND_ISO_TOMOGRAPHY.json`](dossier://methodologies/norms_methods/PRCT_DOSSIER_AND_ISO_TOMOGRAPHY.json) — **Projected Residual & Cocycle Tomography**: Machine-verified JSON tomography across all 139 indexed roles (`157` active files) and all 4 ISO standards.",
+        "- [`CONCEPTS/PRCT_TOMOGRAPHY_AND_COCYCLE_DOSSIER.md`](dossier://CONCEPTS/PRCT_TOMOGRAPHY_AND_COCYCLE_DOSSIER.md) & [`methodologies/norms_methods/PRCT_DOSSIER_AND_ISO_TOMOGRAPHY.json`](dossier://methodologies/norms_methods/PRCT_DOSSIER_AND_ISO_TOMOGRAPHY.json) — **Projected Residual & Cocycle Tomography**: Machine-verified JSON tomography across all 139 indexed roles (`165` active files) and all 4 ISO standards.",
         "- [`CONCEPTS/DTT_TOPOS_AUGMENTATION_AND_OPERATOR_DISSOLUTION_DOSSIER.md`](dossier://CONCEPTS/DTT_TOPOS_AUGMENTATION_AND_OPERATOR_DISSOLUTION_DOSSIER.md) — **Group, Module & Topos Derivations**: Dissolving fixed numerals, exponents, and operators into general module and topos structural laws.",
         "- [`CONCEPTS/AT_REST_NON_CURVATURE_AND_SIGNIFICAND_WARDING_DOSSIER.md`](dossier://CONCEPTS/AT_REST_NON_CURVATURE_AND_SIGNIFICAND_WARDING_DOSSIER.md) — **Delta-Cancellation & Invariant Representation**: Delta-cancellation $\\Gamma(m; u, v, h)$, non-curvature invariance, guarded representation discipline, 29 invariant terms, and derivation warrants.",
         "- [`CONCEPTS/SLICE_LIFECYCLE_OPENER_DEVOLVER_AND_MUTUAL_NOT_COVERS_DOSSIER.md`](dossier://CONCEPTS/SLICE_LIFECYCLE_OPENER_DEVOLVER_AND_MUTUAL_NOT_COVERS_DOSSIER.md) — **Intra-Slice Lifecycle & Complementary Incidence Covers**: Width-to-amplitude regime trajectory, 5 coupled opener-devolver pairs, reversal co-annihilation ($n\\,2^{n-1}$), and complementary incidence covers $W(r,n,k)$.",
@@ -2963,52 +3080,7 @@ def main() -> int:
     assert len(pres_tenet_mod.ALL_PRESENTATION_SUBDOSSIER_SPECS) == 19
     assert len(pres_tenet_mod.TEN_PLUS_ONTOLOGICAL_TENETS) == 11
 
-    # Symmetric Co-Incidence Verification across all active markdown files in dossiers/
-    md_files_v12 = sorted(
-        p for p in DOSSIERS_ROOT.rglob("*.md")
-        if "PREIMAGE" not in p.name
-        and p.name not in {"AGENTS.md", "CONTRIBUTING.md", "CHANGELOG.md", "SECURITY.md", "CODE_OF_CONDUCT.md"}
-        and "_extract" not in p.parts
-        and "Claude outputs" not in p.parts
-        and ".director" not in p.parts
-        and ".github" not in p.parts
-        and "paper" not in p.parts
-        and "org_constellation" not in p.parts
-    )
-    md_set_v12 = {str(p.resolve()) for p in md_files_v12}
-    co_incidence_pairs_v12: set[tuple[str, str]] = set()
-    link_re_v12 = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
-    for p_md in md_files_v12:
-        src_p = str(p_md.resolve())
-        txt_md = p_md.read_text(encoding="utf-8", errors="ignore")
-        for m_lnk in link_re_v12.finditer(txt_md):
-            raw_tgt = m_lnk.group(1).strip()
-            if raw_tgt.startswith(("http://", "https://", "mailto:", "#", "file://")):
-                continue
-            tgt_part = raw_tgt.split("#", 1)[0]
-            if not tgt_part:
-                continue
-            tgt_p = str((p_md.parent / tgt_part).resolve())
-            if tgt_p in md_set_v12 and tgt_p != src_p:
-                co_incidence_pairs_v12.add((src_p, tgt_p))
-                co_incidence_pairs_v12.add((tgt_p, src_p))
-    radial_asymmetry_defects = sum(1 for (u_p, v_p) in co_incidence_pairs_v12 if (v_p, u_p) not in co_incidence_pairs_v12)
-    assert radial_asymmetry_defects == 0
-    total_symmetric_co_incidence_pairs = len(co_incidence_pairs_v12) // 2
-    total_possible_unordered_pairs = (len(md_files_v12) * (len(md_files_v12) - 1)) // 2
-    shared_non_coincident_file_pairs = total_possible_unordered_pairs - total_symmetric_co_incidence_pairs
-
-    # Whole-Repository Active Count & Structural Hygiene Assertions
-    dossiers_active_md = [
-        p for p in md_files_v12
-        if "notes_v15" not in p.parts
-        and "norms_methods" not in p.parts
-        and p.name != "dossier_template.md"
-        and not (p.parent != DOSSIERS_ROOT and p.name == "README.md")
-        and not (p.parent.name == "Q" and p.name != "Q_DOSSIER.md")
-    ]
-    assert len(dossiers_active_md) == 157, f"Expected 157 active dossiers/guides/dictionaries/atlases, found {len(dossiers_active_md)}"
-    assert len(dossiers_active_md) % 7 != 0
+    md_files_v12, dossiers_active_md = inventory_files()
     e9_tab_hits = []
     e8_trunc_hits = []
     e12_unclosed_math_hits = []
@@ -3033,7 +3105,7 @@ def main() -> int:
     assert not e12_unclosed_math_hits, f"Unclosed math mode $. found in: {e12_unclosed_math_hits}"
     assert not e27_stale_8541_hits, f"Stale 8541 count found in: {e27_stale_8541_hits}"
     assert not e_dangling_list_hits, f"Dangling ordinal list marker in table cell: {e_dangling_list_hits}"
-    print("  [PASS] Verified all build assertions across 157 standalone files (139 indexed roles; 0 TAB scars, 0 comma-splits, 0 unclosed math modes, 0 stale 8541 counts).")
+    print("  [PASS] Verified all build assertions across 165 standalone files (139 indexed roles; 0 TAB scars, 0 comma-splits, 0 unclosed math modes, 0 stale 8541 counts).")
 
     iso_prct_profiles = {}
     for iso_spec in ten_level_mod.EMERGENT_CONSTRUCT_SPECS[-12:]:
@@ -3045,12 +3117,22 @@ def main() -> int:
             primary_sc=iso_sc,
         )
 
+    # 10. Generate missing folder READMEs, apply whole-repository GitHub polish, and re-sanitize GFM table rows
+    navigation_and_linking.generate_missing_folder_readmes(DOSSIERS_ROOT)
+    navigation_and_linking.apply_github_polish_to_all_markdown(DOSSIERS_ROOT)
+    gfm_sanitized_count = _sanitize_all_gfm_tables(DOSSIERS_ROOT)
+    print(
+        "  [PASS] Generated folder READMEs, applied whole-repository GitHub polish, "
+        f"and verified GFM table-row pipe hygiene ({gfm_sanitized_count} file(s) updated in final GFM pass)."
+    )
+    links = link_readings(dossiers_active_md)
+    total_symmetric_co_incidence_pairs = links["at_rest_symmetric_co_incidence_pairs"]
     prct_tomography_json = {
         "standard": "PARAMETER_FREE_CONTINUATION_AND_COMPLETION_OF_UNDERSTANDING_STANDARD",
         "status": "PASS",
-        "total_dossiers_dictionaries_and_atlases": 157,
+        "total_dossiers_dictionaries_and_atlases": 165,
         "indexed_mathematical_roles": 139,
-        "empirical_count_note": "157 standalone files covering 139 indexed mathematical roles across 8 Functionality Fields, 33 scenes, and 21 Greek operations",
+        "empirical_count_note": "165 standalone files covering 139 indexed mathematical roles across 8 Functionality Fields, 33 scenes, and 21 Greek operations",
         "functionality_fields_topos_architecture": fftd_summary,
         "delta_cancellation_cases_verified": delta_cancel_checked,
         "mixed_defect_xi_cases_verified": xi_checked,
@@ -3070,11 +3152,8 @@ def main() -> int:
             "implication_4096_and_completion_dossier": "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md + METHODS.md + README.md (finite specimen 4096 + whole-domain verification gates)",
             "seats_16_p_prose_cascade": seats_16_p_prose_summary,
             "arbitrary_r_mutual_blocking_to_zero": arbitrary_r_blocking_summary,
-            "manual_jargon_dictionary_families": 81,
-            "active_markdown_files_scanned": len(dossiers_active_md),
-            "at_rest_symmetric_co_incidence_pairs": total_symmetric_co_incidence_pairs,
-            "non_coincident_file_pairs": shared_non_coincident_file_pairs,
-            "radial_asymmetry_defects_I_minus_IT": radial_asymmetry_defects,
+            "manual_jargon_dictionary_families": dictionary_size(),
+            **links,
         },
         "iso_and_prct_construct_profiles": iso_prct_profiles,
     }
@@ -3086,17 +3165,9 @@ def main() -> int:
         f"  [PASS] Verified PRCT tomography + Delta-Cancellation ({delta_cancel_checked} cases) + "
         f"Mixed-Defect Xi ({xi_checked} cases) + H-Incidence Pair Reconstruction ({h_rec_checked} cases) + "
         f"16-Seat Cascade & Arbitrary-Arity Mutual Blocking ({len(dossiers_active_md)} files, "
-        f"{total_symmetric_co_incidence_pairs} symmetric co-incidence pairs, I - I^T = 0) & wrote PRCT_DOSSIER_AND_ISO_TOMOGRAPHY.json."
+        f"{total_symmetric_co_incidence_pairs} pairs after symmetrization, {len(links['one_way_inline_links'])} one-way inline links) & wrote PRCT_DOSSIER_AND_ISO_TOMOGRAPHY.json."
     )
 
-    # 10. Generate missing folder READMEs, apply whole-repository GitHub polish, and re-sanitize GFM table rows
-    navigation_and_linking.generate_missing_folder_readmes(DOSSIERS_ROOT)
-    navigation_and_linking.apply_github_polish_to_all_markdown(DOSSIERS_ROOT)
-    gfm_sanitized_count = _sanitize_all_gfm_tables(DOSSIERS_ROOT)
-    print(
-        "  [PASS] Generated folder READMEs, applied whole-repository GitHub polish, "
-        f"and verified GFM table-row pipe hygiene ({gfm_sanitized_count} file(s) updated in final GFM pass)."
-    )
     return 0
 
 
