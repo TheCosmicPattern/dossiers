@@ -477,6 +477,22 @@ def require_rejected_results() -> bool:
     decode = deck.decode
     observations = deck.deck_observations
     shared = deck.shared_blocks
+    sources = deck.shared_sources
+    linked = deck.linked_sources
+
+    def drop_indirect_link(index, reports, links):
+        if links == ["ab", "bc"]:
+            observed.append("indirect connection")
+            links = ["ab"]
+        return linked(index, reports, links)
+
+    def cross_sources(index, reports):
+        result = sources(index, reports)
+        if reports.keys() == {"a", "b", "c"} and result.get("mod8", {}).get("c") == {70}:
+            observed.append("modulus at c")
+            # Preserve each local possibility and the number of assignments.
+            result["mod8"]["c"], result["mod9"]["c"] = result["mod9"]["c"], result["mod8"]["c"]
+        return result
 
     def exchange_addresses(columns):
         blocks = shared(columns)
@@ -521,6 +537,10 @@ def require_rejected_results() -> bool:
 
     from fractions import Fraction
     for case, module, name, fault, contact, reason in (
+        ("test_shared_sources", deck, "shared_sources", cross_sources,
+         "modulus at c", "misplaced address under the common modulus"),
+        ("test_shared_sources", deck, "linked_sources", drop_indirect_link,
+         "indirect connection", "wrong joint choices under ['ab', 'bc']"),
         ("test_deck_incidence", deck, "shared_blocks", exchange_addresses,
          "WHERE membership", "wrong addresses under ('WHERE',)"),
         ("test_deck_incidence", deck, "deck_observations", move_tie,
@@ -622,6 +642,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_shared_labels",
         "test_recovery.Recovery.test_assignment_counts",
         "test_recovery.Recovery.test_deck_incidence",
+        "test_recovery.Recovery.test_shared_sources",
         "test_recovery.Recovery.test_thermal_bounds",
         "test_recovery.Recovery.test_offset_incidence",
         "test_recovery.Recovery.test_false_successes",

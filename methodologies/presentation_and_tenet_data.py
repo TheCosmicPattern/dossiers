@@ -2359,6 +2359,8 @@ def render_presentation_master_atlas(
     lines = [
         "# Master Presentation, 16-Seat Parity Cube & 10x10 Interrogative Self-Return Atlas",
         "",
+        "**[TheCosmicPattern atlas](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#which-addresses-can-change-together)** · A remainder of zero can belong to address 8 or 9. A different report can settle the choice without mentioning either address. [Try the three reports](#what-changes-when-the-modulus-is-unnamed) or [inspect the 72 addresses](#which-distinctions-persist-while-the-description-changes).",
+        "",
         "> **Scope**: Mathematical notation as a 2D presentation of a carrier scene $(K, \\Omega)$ ($K = H(x; J) \\sqcup (K \\setminus H(x; J))$), indexed by the 16 codewords of the `[8,4,4]` parity cube (`0000..1111`). Across all 21 files in `PRESENTATION/`, this atlas unites the **5 Spatial Displacements** (`3x`, `Top/Bottom`, `x^k`, `x_i`, `M[x]`), **Bias Deconvolution & Symmetric Co-Incidence** ($I - I^T = 0$), the **Monotone Subset-Restriction Lattice** ($J \\subseteq \\Omega$), the **`10 x 10` Interrogative Self-Return Matrix** coupled to **`+4 PRCT`** axes, and **Multi-Frame Constraint Intersection** ($U \\to 0$) across carrier scales $|K| \\in \\{4..244\\}$.",
         "> ",
         "> **Location**: `PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md`  ",
@@ -2514,6 +2516,24 @@ def render_presentation_master_atlas(
         "For any finite table with at least two occurrences, the fewest columns of $S$ whose loss permits a tie is $\\min_T |S \\setminus T|$ over the maximal tied selections $T$. Losing those columns leaves a subset of $T$. Conversely, whenever a tie survives, all remaining columns lie in some such $T$. Here six arbitrary columns can go missing among ten, or eight among twelve, with every address still distinct. Loss of the whole bundle counts as three missing columns in the second accounting.",
         "",
         "Move just the NOT tie from (54,69) to (54,68). Every column retains its class sizes. Now NOT together with either WHICH or WAY suffices. The original placement of an exclusion therefore matters even after every individual count has been kept.",
+        "",
+        """### What changes when the modulus is unnamed?
+
+Keep WHO, HOW and WHICH, plus the remainder modulo either eight or nine. This is a change in what survives of the description. The columns in the deck still have names. For each named modulus the four observations distinguish all 72 addresses.
+
+With the modulus hidden, 144 labelled records occupy 133 different reports. Eleven reports admit either modulus. Eight of them describe the same address under both choices, namely 0 through 7. Here are all the others. The first column lists the addresses compatible with the three named observations alone.
+
+| WHO, HOW and WHICH together | Remainder | Modulo 8 | Modulo 9 |
+|---|---:|---:|---:|
+| 8, 9 | 0 | 8 | 9 |
+| 65, 66, 68, 71 | 2 | 66 | 65 |
+| 64, 67, 69, 70 | 6 | 70 | 69 |
+
+For a check by hand, the three named columns leave sixteen consecutive doubles starting at 2, 4, 6, 8 plus 0, 16, 32 or 48, and the two larger classes above. Compare each remainder modulo eight with every remainder modulo nine inside its own class. A single address agrees with itself under both moduli only below eight. The table lists every further agreement.
+
+When all three reports share one unknown modulus, read a whole column. Both assignments have first and last addresses summing to 78. Independent moduli allow eight assignments and sums of 77, 78 or 79. A further report from the middle class with remainder 8 excludes modulus eight for the entire shared collection. A report from the first class with remainder 1 excludes nine. Together those additions rule out any common modulus while each local report remains possible.
+
+This is an observation rule for the calculation. The deck itself imposes no common modulus. See the [joint reconstruction](../demonstrators/presentation_deck_hamming_instrument.py), [deliberate failure](../tests/README.md) and [account atlas](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#what-can-persist-through-a-change-of-participants).""",
         "",
     ]
     return "\n".join(lines)
