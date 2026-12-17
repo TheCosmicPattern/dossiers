@@ -594,6 +594,44 @@ def match_departure(waves, impedances, clock, tick=0):
     return None
 
 
+def thermal_match(rows, impedances, tick):
+    """Test a proposed match anywhere in a continuous record, initial heat unknown.
+
+    Return (G(1)-G(initial_ratio), velocity cubed) or None if impossible.
+    Use the entire level set of the integrated squared mean, including
+    entry and exit from any interval of cancellation. Rows as in heated_junction.
+    """
+    x = _exact(tick)
+    if not 0 <= x <= 1:
+        raise ValueError("match outside the record")
+    zs = tuple(map(_exact,impedances))
+    spans = []
+    prior = None
+    a = Fraction(0)
+    for b,waves,clock in rows:
+        waves = tuple(map(_poly,waves))
+        mean = _mean_wave(waves,zs)
+        if prior is not None and any(_at(u,a)!=_at(v,a) for u,v in zip(prior,waves)):
+            raise ValueError("discontinuous branch record")
+        b = _exact(b)
+        spans.append((a,b,mean,_poly(clock)))
+        prior,a = waves,b
+    _,_,areas = elapsed_record((b,_product(m,m),w) for a,b,m,w in spans)
+    levels = [(a,b,m,w,q) for (a,b,m,w),(_,_,q) in zip(spans,areas)]
+    dose = next(_at(q,x) for a,b,m,w,q in levels if a <= x <= b)
+    cubes = set()
+    for a,b,m,w,q in levels:
+        # A nonconstant polynomial integral is strictly increasing here.
+        # A constant one contributes zero slope over its entire span.
+        for r in (a,b,x):
+            if a <= r <= b and _at(q,r)==dose:
+                if _at(m,r):
+                    return None
+                slope = sum(j*m[j]*r**(j-1) for j in range(1,len(m)))
+                cubes.add(-slope/_at(w,r))
+    return (dose,cubes.pop()) if len(cubes)==1 else None
+
+
 def heated_junction(rows, impedances, initial_ratio):
     """Infer the heating ratio from all outgoing waves in scaled units.
 

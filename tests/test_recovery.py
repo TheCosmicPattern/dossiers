@@ -399,6 +399,34 @@ class Recovery(unittest.TestCase):
         self.assertEqual(string.match_departure([(0,0,0,0,-144)],[1],(2,1)),(1,27))
         self.assertEqual(string.match_departure([(0,0,3)],[1],(1,)),(F(1,3),-5))
 
+        # Same squared wave at every tick. Only the crossing admits a
+        # continuous velocity at this heat. A cusp would reverse it instantly.
+        half = F(1,2)
+        down = (half,-1)
+        up = (-half,1)
+        cross = [(1,[down],(1,))]
+        cusp = [(half,[down],(1,)),(1,[up],(1,))]
+        self.assertEqual(string.thermal_match(cross,[1],half),(F(1,24),1))
+        self.assertIsNone(string.thermal_match(cusp,[1],half),
+                          "incompatible velocity at equal power")
+        self.assertIsNone(string.thermal_match(cross,[1],F(1,3)))
+        self.assertEqual(string.thermal_match([(1,moving,(1,))],[1,2,3],0),(0,1))
+        self.assertEqual(string.thermal_match(balanced,[1,2,3],half),(0,0))
+        # With dt/dr doubled on the right, the tick slope must double.
+        retimed = [cusp[0],(1,[(1,-2)],(2,))]
+        self.assertEqual(string.thermal_match(retimed,[1],half),(F(1,24),1))
+        self.assertIsNone(string.thermal_match([cusp[0],(1,[down],(2,))],[1],half))
+        # At a match inside a plateau the distant edges both matter.
+        flat = (F(3,4),[(0,)],(1,))
+        enter = (half,[(F(1,4),-1,1)],(1,))
+        leave = (1,[(F(9,16),-F(3,2),1)],(1,))
+        mid = F(5,8)
+        self.assertEqual(string.thermal_match([enter,flat,leave],[1],mid),(F(1,160),0))
+        self.assertIsNone(string.thermal_match([cusp[0],flat,leave],[1],mid))
+        self.assertIsNone(string.thermal_match([enter,flat,(1,[(-F(3,4),1)],(1,))],[1],mid))
+        with self.assertRaises(ValueError):
+            string.thermal_match([(half,[(1,),(-1,)],(1,)),(1,[(-1,),(1,)],(1,))],[1,1],half)
+
     def test_offset_incidence(self):
         from itertools import combinations_with_replacement
         def check(q,items):

@@ -406,7 +406,7 @@ $$\Delta y=\int_0^1 (1+k)H'\,ds=-\int_0^1 H k'\,ds.$$
 
 Thus a constant damper leaves no final shift for this pulse. For a piecewise smooth law add $-H(s_j)\Delta k_j$ at every interior jump. The same formula works in any increasing calibrated coordinate by changing variables in the integral. The effect depends on where the damping changes relative to the pulse.
 
-Take $k=1/2-s$. The damping increases from $Z/3$ to $3Z$. Replacing $D$ by $Z^2/D$ reverses $k$. The returning and dissipated powers agree at **every instant** across these experiments, yet the shifts are $+\int H=1/60$ and $-1/60$. Indeed $A=6s^2-16s^3+10s^4$, and integrating $k^2A^2$ gives $1/495$ against $8/315$ for $A^2$. Each returns $7/88$ of the energy. The signed force changes sign at the match at $1/2$ and at the incoming zero at $3/5$ for different reasons.
+Take $k=1/2-s$. The damping increases from $Z/3$ to $3Z$. Replacing $D$ by $Z^2/D$ reverses $k$. The returning and dissipated powers agree at **every instant** across these experiments, yet the shifts are $+\int H=1/60$ and $-1/60$. Indeed $A=6s^2-16s^3+10s^4$, and integrating $k^2A^2$ gives $1/495$ against $8/315$ for $A^2$. Each returns $7/88$ of the energy. At the match at $1/2$ the echo $B$ changes sign while the force $Z(A-B)/2$ on the moving end stays positive. At the incoming zero at $3/5$ both change sign. The fixed end registers $ZB$ one transit later.
 
 **When does the echo suffice?** For known continuous $k$ and continuous incident waves, equality of echoes forces equality wherever $k\ne0$, hence on its closure. This is the entire crossing exactly when the zero set contains no interval. Otherwise choose any span $[a,b]$ inside a match. Add the derivative of $(s-a)^2(b-s)^2$ there and zero elsewhere to the incoming wave. This continuous change preserves the echo, the first left trace, both initial heights and the net support shift. It changes the initial velocity and the support motion inside the span. Disjoint interior spans give arbitrarily many independent changes.
 
@@ -441,6 +441,24 @@ Thus a velocity starting linearly at rest leaves its first trace in the **fourth
 The distinction between balance and motion matters even at one end. For the positive pulse $H$ above, $\dot k=-2dV^2/(1+d)^2$. The net shift is strictly positive because $H$ is positive wherever the interior motion contributes. An initially matched support therefore develops an echo. No switch time was prescribed.
 
 The function `heated_junction` integrates the squared **mean wave** with the actual clock, retaining the polynomial throughout each span. It encloses $d$ at the supplied cuts by rational bounds on the logarithm. After reducing the ratio to $1\le x\le2$, use $u=(x-1)/(x+1)$ and sum $2u^j/j$ for odd $j$ through 63. The remaining tail is between zero and $2u^{65}/(65(1-u^2))$. Keep the current bracket if a comparison is unresolved. A bracket alone cannot establish physical compatibility. In particular, a nonzero mean echo at an inferred match contradicts bounded continuous motion. Cooling, other constitutive laws, missing branches and uncertain initial heat require their own observations.
+
+### Which initial heats permit the recorded motion?
+
+On one branch compare $B=1/2-t$ with $B=|1/2-t|$ for $0\le t\le1$. Their powers agree throughout. Suppose the support is matched at $1/2$. The first wave gives velocity $+1$ there. The second would require a jump from $+1$ to $-1$. Even the entire heat history inferred from the integral agrees. Only the crossing admits a continuous motion **at this initial heat**.
+
+Here is the full test for the undriven heating law with continuous, finitely piecewise $C^1$ outgoing waves on a compact interval. Allow arbitrary incoming waves consistent with the junction. Write $B=\bar B$ for the weighted mean and put
+
+$$Q(t)=\int_0^t B(s)^2\,ds,\qquad C=G(1)-G(d_0).$$
+
+Every real $C$ specifies exactly one positive initial ratio. The possible match times form the level set $J=\{t:Q(t)=C\}$. A continuous support velocity exists exactly when **$B$ vanishes on $J$ and the available one-sided physical slopes agree at each point of $J$**. An empty level imposes no restriction. On an interval of matching the slopes at both edges must therefore join zero. Simultaneous cancellation can sustain that interval while each branch is active.
+
+Necessity follows from $B=(1-d)V$ and the cube law. For sufficiency take $G(d)=G(1)+Q-C$ and $V=B/(1-d)$ off $J$. Each nonzero one-sided slope $m$ at a match gives $V^3\to-m$ by the cubic expansion of $G$. For a zero slope, integrate the derivative of $B^3$ from the contact to get
+
+$$|B(t)|^3\le 3\sup|\dot B|\,|Q(t)-C|.$$
+
+The supremum on that shrinking side tends to zero, even for a wave flat to every order. Since $|1-d|^3\sim3|Q-C|$, the velocity tends to zero. Thus all the limits join continuously. Off the level, differentiation gives $\dot d=dV^2$. Continuity extends this equation to its edges by integration, and it holds on any interior with $V=0$. Taking $A_i=2V-B_i$ realizes the whole junction.
+
+For the crossing above $C=1/24$. Without knowledge of a match, every $C$ outside the range of $Q$ also works for either wave. Other measurements can restrict this freedom. The function `thermal_match` tests a proposed tick exactly on rational polynomial spans. It returns $C$ and the signed cube of velocity, or `None` for an impossible match. A tick in a quiet interval requires checking even its distant edges. Divide each slope by the seconds per tick on its own side.
 
 ### Which rates belong to the interval?
 
