@@ -69,6 +69,20 @@ def verify_decimal_returns() -> Set[Tuple[int, ...]]:
             assert same == [(1,3,4), (1,8,9), (3,6,9)]
             assert [v for v in same if all((i+1)%10 not in v for i in v)] == [(3,6,9)]
             assert len({margins(set(range(10))-set(v)) for v in same}) == 1
+            for start, direction in itertools.product(range(10), (1,-1)):
+                records = set()
+                for v in same:
+                    shifts = [direction*(x-start) for x in v]
+                    joint = set()
+                    for z in shifts:
+                        q,u = divmod(z,5)
+                        assert (q+u)%2 == z%2
+                        assert divmod(-z,5) == ((-q,0) if u==0 else (-q-1,5-u))
+                        joint.add((q%2,u))
+                    assert {(start+direction*(5*b+u))%10 for b,u in joint} == set(v)
+                    assert sum(shifts)//5 == sum(z//5 for z in shifts)+sum(z%5 for z in shifts)//5
+                    records.add(frozenset(joint))
+                assert len(records)==3
             assert excluded_at[3] == {0, 4, 7} and excluded_at[6] == {0, 3, 7}
             assert len({tuple(d in {(g+s)%B for g in gap} for s in range(B))
                         for d in range(B)}) == 10
