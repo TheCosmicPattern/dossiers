@@ -32,6 +32,8 @@ For [signed occurrences](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#wha
 
 The [unordered step test](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#recovering-the-signed-starts-with-every-step-out-of-order) starts with integer occurrences. The reconstruction has only the carry measurements, a magnitude bound and crossing counts. The release check complements the recovered starts of the return to 2. Each individual transfer remains correct. The assignment fails. A different challenge uses eight locally valid transitions whose total is zero. Even their arrival transfers balance. The predicted failure must occur at the original integers.
 
+The [string test](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#the-same-carry-in-a-held-string) compares the slope of each discrete Green function with the actual carry matrix and recovers the contact polynomial from signed modes. Replacing the signs by absolute values leaves every squared amplitude intact. The gate requires a failure for opposite equal forces at thirds. The rational tests concern the specified ideal model.
+
 To run the 19 demonstrations, check the reported counts and test the exported files in isolation, use
 
 ```bash

@@ -235,6 +235,42 @@ convention `N(a)=#{λ>a}`), Prop 4.2 (positive-source backward-heat countermodel
 
 For the Hankel statement retain distinct nonzero-weight atoms, the size needed for interpolation and the difference between positivity of weights and positivity of locations. The unit mass at $-1$ has positive semidefinite unshifted Hankel matrices. For the conjugate pair specify whether inertia or eigenvalues are compared. Congruence preserves sign counts and can change magnitudes. The Hamming pin, three-vector Gram test and Collatz cylinder require separate pullbacks. Theorem 2.3(1) is conditional and the stated finite-order failures in 2.3(2) concern explicit tiles. Section 7 leaves the general RH transfer open.
 
+### The same carry in a held string
+
+The [discrete Green function](demonstrators/dirichlet_greens_carry_and_schur_memory.py) already contains an example where a fixed zero matters at every interior position. Put marks $j=0,\ldots,s$ at spacing $\ell=L/s$ on an ideal string of tension $T$ with fixed ends. Small transverse displacements are positive upwards. A point force $F_r$ at mark $0<r<s$ holds the piecewise linear static shape. The equations for any number of such forces are
+
+$$u_0=u_s=0,\qquad T(2u_j-u_{j-1}-u_{j+1})/\ell=F_j.$$
+
+Write $K(r,j)=\min(r,j)(s-\max(r,j))$ and $C(r,h)=s\lfloor(r+h)/s\rfloor-r$. The following equality uses the same carry as the integer division above, with the segment index reversed.
+
+$$K(r,j+1)-K(r,j)=C(r,s-1-j)=s[j<r]-r.$$
+
+The slopes are constant on each side of mark $r$, with a drop of $s$ in this normalization. Each row sums to zero over the segments because both supports have the same displacement. Consequently
+
+$$u_j=\frac{\ell}{Ts}\sum_r F_r K(r,j),\qquad \frac{u_{j+1}-u_j}{\ell}=\frac{1}{Ts}\sum_r F_r C(r,s-1-j).$$
+
+The slope jumps give the prescribed forces. Two solutions differ by a straight line vanishing at both ends. This proves uniqueness. The term $-r$ in every segment is precisely the correction required for the right support to return to zero. Remove that constraint and the slope jumps alone permit an arbitrary common tilt. At a fixed support velocity and transmitted power vanish even when transverse reaction is nonzero.
+
+For $s=3$ and equal upward forces $F$ at the interior marks, the slopes are $(F,0,-F)/T$. Replace the forces by $F+D,F-D$. The slopes become $(F+D/3,-2D/3,-F+D/3)/T$. The middle segment, formerly level, registers the redistribution at unchanged total force. Both supports stay fixed.
+
+### Which forces remain distinguishable after release?
+
+Release all interior contacts simultaneously from rest. Keep the end supports. In the ideal wave equation $u_{tt}=c^2u_{xx}$ the displacement coefficient at mode $n\ge1$ is $A_n\cos(n\pi ct/L)$. Integration by parts on the initial straight spans, using slope drops $F_i/T$ at positions $a_i$, gives
+
+$$M_n=\frac{T\pi^2 n^2}{2L}A_n=\sum_i F_i\sin(n\pi a_i/L).$$
+
+At thirds $M_1=\sqrt3 F$, $M_2=\sqrt3 D$ and $M_3=0$. At mode 3 each coupling vanishes. At mode 2 cancellation requires equal forces. During motion a third kind of zero occurs when the cosine vanishes with nonzero amplitude. The rate then has magnitude $n\pi c|A_n|/L$. A stationary finger at a third permits the undisturbed third mode, yet plucking from rest there with a single point force excites none of it.
+
+**Exact bound for a finite set of contacts.** Assume at most $k\ge1$ distinct interior positions with nonzero net force, with known tension and length. The first $2k$ signed initial amplitudes suffice to identify the positions and net forces. In general the first $2k-1$ do not, even for positive forces of known total.
+
+Put $\theta_i=\pi a_i/L$, $z_i=\cos\theta_i$ and $w_i=F_i\sin\theta_i$. Then $M_{j+1}=\sum_i w_i U_j(z_i)$, since $\sin((j+1)\theta)=\sin\theta\,U_j(\cos\theta)$ by the sine addition formula. Here $U_0=1,U_1=2z,U_{j+1}=2zU_j-U_{j-1}$. These polynomials have degree $j$ and leading coefficient $2^j$. Thus the data are equivalent to the ordinary moments $m_j=\sum_i w_i z_i^j$ for $0\le j<2k$. A difference between two candidate arrangements has at most $2k$ locations. Interpolating a polynomial equal to one at any one location and zero at all the others shows that its weight difference vanishes. Cosine is injective and sine positive in the interior.
+
+For reconstruction the largest nonsingular leading Hankel matrix $(m_{i+j})_{0\le i,j<p}$ has size equal to the number of locations. At that size it factors as a square Vandermonde matrix, the diagonal of the nonzero signed weights and the transposed Vandermonde matrix. Larger sizes are singular. With no such matrix the arrangement is empty. Solve for the monic polynomial $P$ of degree $p$ with $\sum_{j=0}^p P_j m_{i+j}=0$ for $0\le i<p$. Its roots are the locations in cosine coordinates, since their monic product solves these same equations. The first $p$ moments then give the weights by interpolation.
+
+For sharpness take $2k$ equally spaced points $z_j=(2j-2k+1)/(2k)$, $0\le j<2k$. Give the even indices to one arrangement and the odd indices to another, with weights $\binom{2k-1}{j}$ in each. Their difference on any polynomial of degree below $2k-1$ is zero by repeated finite differencing. At degree $2k-1$ the leading term survives. The corresponding forces are weights divided by $\sqrt{1-z_j^2}$. Reflection interchanges the arrangements, so both total forces agree. In fact their **entire sequences of modal energies** agree, since reflection changes only the signs of even modes. Exact signed measurement and energy measurement have different consequences.
+
+Coincident forces with the same sum remain indistinguishable. End reactions have zero sine coupling at every mode. These conclusions concern the specified model. Finite precision, moving supports, damping, different release times and observations at a single position require further evidence.
+
 ## 5. Scene balance in Proposition 5.2
 
 For $\lambda>0$ and $I(a)=a-1-\log a$ on $a>0$, subtracting gives $I((1+\lambda)a)-I(a)=\lambda a-\log(1+\lambda)$. Thus $a_*=\log(1+\lambda)/\lambda$ is the unique crossing. It lies strictly between $1/(1+\lambda)$ and 1 by integrating $1/t$. On this interval one rate rises and the other falls, so the lesser rate has its unique maximum there at the crossing. On the unrestricted positive axis both rates diverge as $a$ tends to zero. The interval is part of the maximization claim.

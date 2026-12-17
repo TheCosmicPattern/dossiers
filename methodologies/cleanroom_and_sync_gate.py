@@ -271,6 +271,13 @@ def require_rejected_results() -> bool:
     signed = tests.decimal_check.substitution_carries
     recover_signed = tests.decimal_check.recover_signed_incidence
     moving = tests.collatz.recover_moving_starts
+    polynomial = tests.string.contact_polynomial
+
+    def lose_sign(modes):
+        if tuple(modes)==(0,2,0,-2):
+            observed.append(tuple(modes))
+            return polynomial(list(map(abs,modes)))
+        return polynomial(modes)
 
     def exchange_starts(incidence,excess):
         result = moving(incidence,excess)
@@ -334,6 +341,8 @@ def require_rejected_results() -> bool:
         return record
 
     for case, module, name, fault, contact, reason in (
+        ("test_string_contacts", tests.string, "contact_polynomial",
+         lose_sign, (0,2,0,-2), "locations from signed amplitudes"),
         ("test_unordered_steps", tests.collatz, "recover_moving_starts",
          exchange_starts, (1,2), "unordered starts from crossings and carries"),
         ("test_signed_incidence", tests.decimal_check, "recover_signed_incidence",
@@ -377,6 +386,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_signed_substitution",
         "test_recovery.Recovery.test_signed_incidence",
         "test_recovery.Recovery.test_unordered_steps",
+        "test_recovery.Recovery.test_string_contacts",
         "test_recovery.Recovery.test_false_successes",
         "test_recovery.Recovery.test_boundary",
         "test_recovery.Recovery.test_bit_omissions",

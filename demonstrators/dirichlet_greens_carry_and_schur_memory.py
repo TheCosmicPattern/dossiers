@@ -262,6 +262,37 @@ def build_k_matrix(s: int) -> IntMat:
     return [[min(r, h) * (s - max(r, h)) for h in range(s)] for r in range(s)]
 
 
+def contact_polynomial(modes: Sequence[Fraction]) -> Tuple[Fraction, ...]:
+    """Monic polynomial in ascending powers for attainable scaled modes M_1..M_2k.
+
+    Exact arithmetic in cosine coordinates. The number of distinct interior
+    sites with nonzero net force must be at most k. This does not certify that
+    bound, the reality of the roots, or the validity of a physical model.
+    """
+    if not modes or len(modes) % 2:
+        raise ValueError("need a positive even number of signed modes")
+    if any(type(v) not in (int, Fraction) for v in modes):
+        raise TypeError("scaled modes must be exact rationals")
+    # z U_j = (U_{j+1} + U_{j-1}) / 2, with U_{-1}=0.
+    row = list(map(Fraction, modes))
+    moments = []
+    while row:
+        moments.append(row[0])
+        row = [((row[i-1] if i else 0)+row[i+1])/2 for i in range(len(row)-1)]
+    for p in range(len(modes)//2, 0, -1):
+        hankel = [moments[i:i+p] for i in range(p)]
+        if det_q(hankel):
+            coeff = [-sum(a*b for a,b in zip(line, moments[p:2*p]))
+                     for line in inv_q(hankel)] + [Fraction(1)]
+            break
+    else:
+        coeff = [Fraction(1)]
+    if any(sum(a*b for a,b in zip(coeff, moments[i:]))
+           for i in range(len(moments)-len(coeff)+1)):
+        raise ValueError("inconsistent moment recurrence")
+    return tuple(coeff)
+
+
 def build_t_matrix(s: int) -> IntMat:
     """Centered discrete Green's kernel T(s, r, h) = (h - |r - h|) * (s - h - |r - h|)."""
     return [[(h - abs(r - h)) * (s - h - abs(r - h)) for h in range(s)] for r in range(s)]

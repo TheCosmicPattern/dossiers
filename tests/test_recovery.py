@@ -9,6 +9,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "demonstrators"))
 import unicode_math_homograph_sanitizer as demo
 import collatz_seam_carry_and_horizon_bit as collatz
+import dirichlet_greens_carry_and_schur_memory as string
 import non_von_neumann_epoch_and_untime_control as timing
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "methodologies"))
 import general_mathematics_continuum as continuum
@@ -107,6 +108,48 @@ class Recovery(unittest.TestCase):
             def total(i,j):
                 return sum((x%base+y%base)//base for x,y in zip(rows[i],rows[j]))
             self.assertEqual(total(2,2)-total(1,3),{2:-2,3:4}.get(base,0))
+
+    def test_string_contacts(self):
+        from math import comb
+        for s in range(2,30):
+            kernel = string.build_k_matrix(s)
+            carry = string.build_c_matrix(s)
+            for r in range(1,s):
+                row = list(kernel[r])+[0]
+                slopes = [b-a for a,b in zip(row,row[1:])]
+                self.assertEqual(slopes,carry[r][::-1])
+                self.assertEqual(sum(slopes),0)
+                self.assertEqual([a-b for a,b in zip(slopes,slopes[1:])],
+                                 [s*int(j==r) for j in range(1,s)])
+
+        def check(sites,k):
+            # Generate modes from the sine recurrence, independently of
+            # the moment conversion in the inverse.
+            modes = [F(0)]*(2*k)
+            poly = [F(1)]
+            for z,weight in sites:
+                prev,cur = 0,weight
+                for n in range(len(modes)):
+                    modes[n] += cur
+                    prev,cur = cur,2*z*cur-prev
+                poly = [a-z*b for a,b in zip([0]+poly,poly+[0])]
+            self.assertEqual(string.contact_polynomial(modes),tuple(poly),
+                             "locations from signed amplitudes")
+            return modes
+        check([(F(1,2),1),(F(-1,2),-1)],2)
+        check([(F(0),1)],4)
+        check([],2)
+        for k in range(1,13):
+            grid = [(F(2*j-2*k+1,2*k),comb(2*k-1,j)) for j in range(2*k)]
+            left,right = (check(grid[i::2],k) for i in (0,1))
+            self.assertEqual(left[:-1],right[:-1])
+            self.assertNotEqual(left[-1],right[-1])
+            self.assertEqual([a*a for a in left],[b*b for b in right])
+        for missing in ((),(1,),(1,0,0),(0,1)):
+            with self.assertRaises(ValueError):
+                string.contact_polynomial(missing)
+        with self.assertRaises(TypeError):
+            string.contact_polynomial([1,0.0])
 
     def test_unordered_steps(self):
         from itertools import combinations_with_replacement
