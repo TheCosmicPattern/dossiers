@@ -1185,6 +1185,125 @@ def thermal_exchange_relation(temperatures, contacts):
         equilibrium_domain='all T_i>0 and B_active*T=0 at the supplied conductances')
 
 
+def thermal_family(labels, readings, *, conducting=(), known=None):
+    """All positive temperatures and nonnegative conductances for J and S.
+
+    Each reading is (address, left, right, signed current, entropy rate).
+    Conducting addresses require strictly positive conductance. Other
+    conductances are free unless specified by address in known. Invalid input
+    raises, incompatible data return None. Reciprocal levels in each component
+    are offset + c, c > 0. Its shift_equations entry is None for free c or
+    (b,d) for the unique positive root of c**2 + b*c + d = 0. The offsets
+    use minimum zero for display only. No floating root selection is needed.
+    """
+    labels, readings = tuple(labels), tuple(readings)
+    edges = {i: [] for i in labels}
+    addresses = {row[0] for row in readings}
+    conducting = set(conducting)
+    known = {a:Fraction(k) for a,k in (known or {}).items()}
+    if not known.keys() <= addresses or any(k < 0 for k in known.values()):
+        raise ValueError("known conductances must be nonnegative and addressed")
+    if (len(edges) != len(labels) or len(addresses) != len(readings)
+            or not conducting <= addresses
+            or any(i not in edges or j not in edges for _,i,j,_,_ in readings)):
+        raise ValueError("distinct labels, contact addresses and known sites required")
+    if any(known.get(a) == 0 for a in conducting):
+        return None
+    conducting.update(a for a,k in known.items() if k)
+    products = []
+    for address, i, j, current, rate in readings:
+        current, rate = Fraction(current), Fraction(rate)
+        if rate < 0 or bool(current) != bool(rate):
+            return None
+        if not current and address not in conducting:
+            continue
+        if current and address in known:
+            products.append((i, j, known[address]*rate/current**2))
+        delta = rate / current if current else Fraction(0)
+        edges[i].append((j, delta))
+        edges[j].append((i, -delta))
+    parts, seen = [], set()
+    for i in labels:
+        if i in seen:
+            continue
+        level, todo = {i: Fraction(0)}, [i]
+        while todo:
+            a = todo.pop()
+            for b, change in edges[a]:
+                proposed = level[a] + change
+                if b in level:
+                    if level[b] != proposed:
+                        return None
+                else:
+                    level[b] = proposed
+                    todo.append(b)
+        minimum = min(level.values())
+        parts.append({a:v-minimum for a,v in level.items()})
+        seen.update(level)
+    # Retain every contact. With current zero, conductance must vanish
+    # at unequal levels and is free (strictly positive if marked) at equality.
+    equations = []
+    for part in parts:
+        equation = None
+        for i,j,value in products:
+            if i not in part:
+                continue
+            b, d = part[i]+part[j], part[i]*part[j]-value
+            if d >= 0:
+                return None
+            if equation is None:
+                equation = (b,d)
+            elif equation != (b,d):
+                # Common roots must satisfy the difference, a linear equation.
+                B,D = equation
+                if B == b:
+                    return None
+                c = (D-d)/(b-B)
+                if c <= 0 or c*c + b*c + d:
+                    return None
+        equations.append(equation)
+    return dict(offsets=tuple(parts), readings=readings, conducting=frozenset(conducting),
+                known=known, shift_equations=tuple(equations))
+
+
+def thermal_bounds(labels, contacts, measured):
+    """Certified interval for the least entropy rate with partial temperatures.
+
+    Unmeasured temperatures range over all positive values. The extension is
+    a witness for the upper bound, not a prediction of thermal equilibrium.
+    See SCENE_DOSSIER, 'What can a zero rate conceal?'.
+    """
+    labels, contacts = tuple(labels), tuple(contacts)
+    if len(set(labels)) != len(labels) or not measured.keys() <= set(labels):
+        raise ValueError("distinct materials and known measurement locations required")
+    fixed = {i: Fraction(t) for i, t in measured.items()}
+    # Reuse the native contact checks, including parallel addresses.
+    trial = thermal_exchange_relation({i: fixed.get(i, 1) for i in labels}, contacts)
+    active = [r for r in trial['contacts'] if r['conductance']]
+    parts = {i: {i} for i in labels}
+    extension = fixed.copy()
+    costs = {}
+    for edge in sorted(active, key=lambda r: r['conductance'], reverse=True):
+        left, right = parts[edge['left']], parts[edge['right']]
+        if left is right:
+            continue
+        for i in left & fixed.keys():
+            for j in right & fixed.keys():
+                x, y = fixed[i], fixed[j]
+                costs[frozenset((i, j))] = edge['conductance'] * (x-y)**2 / (x*y)
+        union = left | right
+        level = next((fixed[i] for i in labels if i in union and i in fixed), None)
+        for i in union:
+            parts[i] = union
+            if level is not None:
+                extension.setdefault(i, level)
+    witness = thermal_exchange_relation({i: extension.get(i, 1) for i in labels}, contacts)
+    largest = max(costs.values(), default=Fraction(0))
+    ratio = min(fixed.values()) / max(fixed.values()) if fixed else Fraction(1)
+    return dict(costs=costs, lower=largest * ratio / max(1, len(labels)-1),
+                upper=witness['entropy_rate'], witness=witness)
+
+
 def chemical_exchange_relation(materials, reactions):
     """Positive reversible rates and one shared isothermal potential law.
 
@@ -3780,6 +3899,47 @@ def law_output_rows(rows):
         return values[node] if isinstance(node, str) else tuple(group(child, values) for child in node)
     return tuple((source,)+group(rows.output_layout, dict(zip(names, values)))
                  for source, values in rows)
+
+
+def shared_labels(records):
+    """A shortest fixed-width label with either field available at decoding.
+
+    Each item is a joint record of two hashable values. Repeated items here
+    are distinct occurrences. Supply distinct records instead when no extra
+    evidence distinguishes occurrences. Labels follow the supplied order,
+    which has no bearing on the minimum. See the proof in SCENE_DOSSIER.
+    """
+    from collections import Counter, defaultdict
+    records = tuple(records)
+    if not records:
+        raise ValueError('a nonempty family is required')
+    edges = [((0, a), (1, b)) for a, b in records]
+    degrees = Counter(v for edge in edges for v in edge)
+    count = max(degrees.values())
+    labels = [None] * len(edges)
+    incident = defaultdict(dict)
+    for i, (x, y) in enumerate(edges):
+        left = next(c for c in range(count) if c not in incident[x])
+        right = next(c for c in range(count) if c not in incident[y])
+        # Free the same label at x and y. The alternating component from
+        # x cannot reach y. Their sides require an odd path, which would
+        # end with the very color missing at y.
+        v, c, other = x, right, left
+        path = []
+        while c in incident[v]:
+            j = incident[v][c]
+            path.append((j, other))
+            a, b = edges[j]
+            v = b if v == a else a
+            c, other = other, c
+        for j, _ in path:
+            for endpoint in edges[j]:
+                del incident[endpoint][labels[j]]
+        for j, label in path + [(i, right)]:
+            labels[j] = label
+            for endpoint in edges[j]:
+                incident[endpoint][label] = j
+    return tuple(labels)
 
 
 def exact_evaluation(matrix, columns=None, target=None, *, reading=None,

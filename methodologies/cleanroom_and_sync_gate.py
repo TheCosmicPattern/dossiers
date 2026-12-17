@@ -471,6 +471,28 @@ def require_rejected_results() -> bool:
 
     import internal_relations_and_registry as laws
     glyphs = laws.glyph_multiplex_rows
+    assign = laws.shared_labels
+    bounds = laws.thermal_bounds
+    import presentation_deck_hamming_instrument as deck
+    decode = deck.decode
+
+    def swap(common, delta, label, *, coded=False):
+        if coded and common == 0 and delta == 120 and label == 1:
+            observed.append("four differences")
+            label = 0
+        return decode(common, delta, label, coded=coded)
+
+    def collide(rows):
+        if rows == (("a", 1), ("b", 2), ("a", 2), ("b", 1)):
+            observed.append("two colors")
+            return (0, 1, 0, 1)
+        return assign(rows)
+
+    def omit_route(labels, contacts, measured):
+        if labels == 'abcd' and contacts[0][0] == 'ab' and contacts[3][-1] == Fraction(1,7):
+            observed.append("indirect contact")
+            contacts = tuple(row for row in contacts if row[0] != 'dc')
+        return bounds(labels, contacts, measured)
 
     def lose_repeated_glyph(extra_occurrences=()):
         rows = glyphs(extra_occurrences)
@@ -481,6 +503,12 @@ def require_rejected_results() -> bool:
 
     from fractions import Fraction
     for case, module, name, fault, contact, reason in (
+        ("test_assignment_counts", deck, "decode", swap,
+         "four differences", "wrong owners at XOR 120 AND 0"),
+        ("test_shared_labels", laws, "shared_labels", collide,
+         "two colors", "ambiguous decoding in column 1"),
+        ("test_thermal_bounds", laws, "thermal_bounds", omit_route,
+         "indirect contact", "alternate path at t=1/7, bridge=1/7"),
         ("test_current_inventory", laws, "glyph_multiplex_rows", lose_repeated_glyph,
          ("S", 83, "occurrence", 1), "lost the repeated S"),
         ("test_compatible_references", tests.string, "initial_heat_square",
@@ -569,6 +597,9 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_heated_contact",
         "test_recovery.Recovery.test_compatible_references",
         "test_recovery.Recovery.test_current_inventory",
+        "test_recovery.Recovery.test_shared_labels",
+        "test_recovery.Recovery.test_assignment_counts",
+        "test_recovery.Recovery.test_thermal_bounds",
         "test_recovery.Recovery.test_offset_incidence",
         "test_recovery.Recovery.test_false_successes",
         "test_recovery.Recovery.test_boundary",
@@ -658,6 +689,7 @@ def run_standalone_per_file_gate(demos_dir: Path, clean_env: Optional[Dict[str, 
 
 
 REBUILT_PAGES = (
+    "PRESENTATION/PRES_19_FIEFDOM_AS_FRAME_PRESENTATIONS_AND_R_MUTUAL_BLOCKING_TO_ZERO_DOSSIER.md",
     "FIELDS/06_DESCRIPTION/GR_18_SIGMA_DOSSIER.md",
     "FIELDS/02_LOGIC_AND_COMPOSITION/GR_07_ETA_DOSSIER.md",
     "FIELDS/03_ARITHMETIC/LAT_Q_DOSSIER.md",
@@ -669,6 +701,21 @@ REBUILT_PAGES = (
     "ALPHABET_DOSSIER_INDEX.md",
     "CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md",
 )
+
+
+def record_passages(root):
+    """Keep each comparison at its own page, including missing lines."""
+    blocks = {}
+    groups = (("- **Null-Place Structure & 4-Cell",),
+              ("- **Directional Determination (",),
+              ("- **Shared record**", "- **Shared occurrence**"),
+              ("- **Occurrences**", "- **Change of description**"))
+    for path in root.rglob("*.md"):
+        lines = path.read_text(encoding="utf-8").splitlines()
+        values = tuple(tuple(s for s in lines if s.startswith(prefix)) for prefix in groups)
+        if any(values):
+            blocks[path.relative_to(root)] = values
+    return blocks
 
 
 def check_reconstruction(root, env):
@@ -691,10 +738,18 @@ def check_reconstruction(root, env):
                 failures.append(f"not regenerated {path}")
             elif expected.read_bytes()!=actual.read_bytes():
                 failures.append(f"changed on regeneration {path}")
+        supplied, rebuilt = record_passages(root), record_passages(dest)
+        if len(supplied) != 132:
+            failures.append(f"expected 132 comparison passages, found {len(supplied)}")
+        for path in supplied.keys() | rebuilt.keys():
+            if (supplied.get(path) != rebuilt.get(path)
+                    or any(len(lines) != 1 for lines in supplied[path])):
+                failures.append(f"missing, repeated or changed comparison in {path}")
     if build.returncode:
         failures.append((build.stderr or build.stdout)[-800:])
     return {"check":"page_reconstruction","returncode":int(bool(failures)),
-            "pages":list(REBUILT_PAGES),"elapsed_ms":round(1000*(time.perf_counter()-start),1),
+            "pages":list(REBUILT_PAGES),"comparisons":len(supplied),
+            "elapsed_ms":round(1000*(time.perf_counter()-start),1),
             "error_tail":"\n".join(failures)}
 
 

@@ -950,6 +950,11 @@ def compute_scene_metrics(ax_mod, scene_ref: str) -> dict[str, Any]:
     distinct_primaries = list(dict.fromkeys(p for _, p, _ in rows))
     distinct_furthers = list(dict.fromkeys(f for _, _, f in rows))
     attained_pairs = set((p, f) for _, p, f in rows)
+    # Local alternatives count distinct joint records. A repeated record
+    # remains a different occurrence even when no field distinguishes it.
+    from collections import Counter
+    record_degrees = tuple(max(Counter(pair[i] for pair in attained_pairs).values())
+                           for i in range(2))
     used_product_size = len(distinct_primaries) * len(distinct_furthers)
     attained_joint_count = len(attained_pairs)
     shared_not_maybes_count = used_product_size - attained_joint_count
@@ -996,6 +1001,7 @@ def compute_scene_metrics(ax_mod, scene_ref: str) -> dict[str, Any]:
 
     return {
         "scene_ref": scene_ref,
+        "record_degrees": record_degrees,
         "carrier_size": total,
         "pr_native_count": len(rel["states"]),
         "pr_unique_occ": all(rel["unique_occurrence_by_state"]),

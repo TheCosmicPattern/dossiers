@@ -597,8 +597,8 @@ ROLE_BREAKTHROUGHS_2026: Dict[str, Dict[str, str]] = {
         "world_2026": "Requires explicit hypothesis re-verification when lifting theorems verified on finite carriers (`|K| <= 4096`) to larger or unbounded domains.",
     },
     "PRES-19-FRAME-PRESENTATIONS-R-BLOCKING-ZERO": {
-        "aha": "Proves an observation family is a coordinate frame's compatible representations without any fixed-cardinality cap, closing arbitrary-cardinality constraint intersection, complementation, and composition (`H(x; A) = cap_{R in A} H(x; {R}) = K \\ cup_{R in A} (K \\ R)`) down to zero observational aliasing (`U = 0`, `|D| = 0`, `I - I^T = 0`) while preserving intrinsic symmetry fibers `|H(Omega)| > 1` (`thermochemical_sign`).",
-        "world_2026": "Certifies exact arbitrary-cardinality constraint intersection (`U = 0, |D| = 0, I - I^T = 0`) without restricting schemas to fixed container widths.",
+        "aha": "An occurrence survives every observation exactly when none excludes it. Even at a positive entropy rate of 1/6 the same sign and rate can conceal changes in both temperatures and conductance.",
+        "world_2026": "Counts the matches that survive every observation, including repeated records.",
     },
 }
 

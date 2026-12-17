@@ -346,6 +346,163 @@ class Recovery(unittest.TestCase):
         with self.assertRaises(ValueError):
             string.damper_contact([(1,pulse,(0,4,-4))],1)
 
+    def test_assignment_counts(self):
+        from itertools import product
+        import presentation_deck_hamming_instrument as deck
+        # Independent enumeration using the three binary parity check rows.
+        words = [w for w in range(128) if all(bin(w & mask).count("1")%2==0
+                                             for mask in (85,102,120))]
+        self.assertEqual(len(words),16)
+        assignments = {}
+        for u,v in product(words,repeat=2):
+            assignments.setdefault((u&v,u^v),set()).add((u,v))
+        for (common,delta), expected in assignments.items():
+            actual = {deck.decode(common,delta,i,coded=True) for i in range(len(expected))}
+            self.assertEqual(actual,expected,f"wrong owners at XOR {delta} AND {common}")
+            with self.assertRaises(ValueError):
+                deck.decode(common,delta,len(expected),coded=True)
+        def loads(row):
+            return tuple(sum(w >> i & 1 for w in row) for i in range(7))
+        counts = Counter(map(loads,product(words,repeat=3)))
+        self.assertEqual(counts[(1,)*7],45)
+        self.assertEqual(deck.count_assignments([words]*3,(1,)*7),45,
+                         "lost a named assignment at seven unit loads")
+        self.assertEqual(deck.count_assignments([range(128)]*3,(1,)*7),2187)
+        self.assertEqual(deck.count_assignments([words]*3,(0,0,0,1,1,1,1)),3)
+        self.assertEqual(deck.count_assignments([words]*3,(1,0,0,0,0,0,0)),0)
+        self.assertEqual(deck.count_assignments([[0],words,words],(1,)*7),16)
+        self.assertEqual(deck.count_assignments([[],words,words],(1,)*7),0)
+
+    def test_shared_labels(self):
+        import internal_relations_and_registry as laws
+        import verify_and_build_dossiers as builder
+        from itertools import product
+
+        def recover(rows):
+            degrees = tuple(max(Counter(col).values()) for col in zip(*rows))
+            labels = laws.shared_labels(rows)
+            self.assertEqual(len(labels), len(rows))
+            self.assertEqual(set(labels), set(range(max(degrees))))
+            for i in range(2):
+                seen = set()
+                for row, label in zip(rows, labels):
+                    key = (row[i], label)
+                    self.assertNotIn(key, seen, f"ambiguous decoding in column {i+1}")
+                    seen.add(key)
+            return degrees
+
+        recover((("a", 1), ("b", 2), ("a", 2), ("b", 1)))
+        with self.assertRaises(ValueError):
+            laws.shared_labels(())
+        for counts in product(range(3), repeat=4):
+            rows = tuple(edge for edge, n in zip(product(range(2), repeat=2), counts)
+                         for _ in range(n))
+            if rows:
+                recover(rows)
+        total = distinct = 0
+        for name in laws.ALPHABET_SCENE_REFS:
+            raw = laws.law_scene_rows(name)
+            table = laws.law_output_rows(raw)
+            rows = tuple((a, b) for _, a, b in table)
+            records = tuple(dict.fromkeys(rows))
+            total += len(rows)
+            distinct += len(records)
+            for family in (records, rows):
+                self.assertEqual(recover(family), recover(family[::-1]))
+            metrics = builder.compute_scene_metrics(laws, name)
+            self.assertEqual(metrics["record_degrees"], recover(records), name)
+            if name.endswith(":port_dual_transport"):
+                self.assertEqual(Counter(Counter(rows).values()), {1:56,2:8,3:1})
+                self.assertEqual({x for x,pair,scaled in table if (pair,scaled)==(2,(1,2))},
+                                 {(1,2,1),(2,1,2)})
+            if name.endswith(":quantum_context_return"):
+                coords = [src[1:] for src, _, _ in table]
+                self.assertEqual(len(set(coords)), 7)
+                self.assertEqual([max(Counter(col).values()) for col in zip(*coords)], [5]*3)
+                self.assertTrue(all(any(a == b for a,b in zip(x,y)) for x in coords for y in coords))
+            if name.endswith(":thermochemical_sign"):
+                self.assertEqual((len(records), recover(records), recover(rows)),
+                                 (204, (3,13), (24,18)))
+                self.assertEqual(max(Counter(rows).values()), 14)
+                zero = Counter()
+                for source, rate, sign in table:
+                    if source[0] == 'thermal':
+                        _, x, y, k = source
+                        self.assertEqual(rate, F(k*(x-y)**2, x*y))
+                        self.assertEqual(sign, (x>y)-(x<y))
+                        if not rate:
+                            zero[x == y, k == 0, sign] += 1
+                self.assertEqual(zero, {(True, True, 0):4, (True, False, 0):8,
+                                        (False, True, -1):6, (False, True, 1):6})
+        self.assertEqual((len(laws.ALPHABET_SCENE_REFS),total,distinct), (33,1501,1293))
+
+    def test_thermal_bounds(self):
+        from itertools import product
+        import internal_relations_and_registry as laws
+        triangle = (('ab','a','b',1,F(1,6)), ('bc','b','c',1,F(1,6)),
+                    ('ca','c','a',0,0))
+        for order in (triangle, triangle[::-1]):
+            self.assertIsNone(laws.thermal_family('abc',order,conducting={'ca'}))
+            family = laws.thermal_family('cba',order)
+            self.assertEqual(family['shift_equations'], (None,))
+            for values in ({'ab':1}, {'bc':F(5,3)}, {'bc':2,'ab':1,'ca':0}):
+                b,d = laws.thermal_family('abc',order,known=values)['shift_equations'][0]
+                self.assertLess(d,0)
+                if 'ab' in values:
+                    self.assertEqual(F(1,9)+b/3+d,0)
+            for conflict in ({'ab':1,'bc':F(5,3)}, {'ca':1}, {'ab':0}, {'bc':F(1,3)}):
+                self.assertIsNone(laws.thermal_family('abc',order,known=conflict))
+            # Without a current reading the third edge may conduct.
+            self.assertIsNotNone(laws.thermal_family('abc',triangle[:2],known={'ab':1,'bc':2}))
+            replay = laws.thermal_exchange_relation({'a':3,'b':2,'c':F(3,2)},
+                                                  (('ca','c','a',1),))
+            self.assertEqual(replay['contacts'][0]['flux'],F(-3,2))
+            self.assertEqual(family['offsets'],({'a':0, 'b':F(1,6), 'c':F(1,3)},))
+            for shift in (F(1,6), F(1,2), F(7)):
+                temps = {i:1/(offset+shift) for i,offset in family['offsets'][0].items()}
+                contacts = [(e,i,j,J/(temps[i]-temps[j]) if J else 0) for e,i,j,J,S in order]
+                replay = laws.thermal_exchange_relation(temps,contacts)
+                self.assertEqual([(row['address'],row['flux'],row['entropy_rate'])
+                                  for row in replay['contacts']],[(e,J,S) for e,i,j,J,S in order])
+        self.assertIsNone(laws.thermal_family('ab',(('e','a','b',0,1),)))
+        self.assertIsNone(laws.thermal_family('ab',(('e','a','b',1,0),)))
+        self.assertEqual(len(laws.thermal_family('abc',triangle[2:])['offsets']),3)
+        self.assertEqual(len(laws.thermal_family('abc',triangle[2:],conducting={'ca'})['offsets']),2)
+        for x,y,k,j in ((2,3,1,-1),(3,4,2,-2),(3,6,F(1,3),-1)):
+            result = laws.thermal_exchange_relation({'x':x,'y':y},(('e','x','y',k),))
+            self.assertEqual(result['entropy_rate'],F(1,6))
+            self.assertEqual(result['contacts'][0]['flux'],j)
+            self.assertEqual(F(1,y)-F(1,x),F(1,6)/j)
+        for t in (F(1,2), F(1,7), F(1,53)):
+            for bridge in (t, 0):
+                edges = (('ab','a','b',1), ('bc','b','c',t**3),
+                         ('ad','a','d',t), ('dc','d','c',bridge), ('ac','a','c',0))
+                for order in (edges, edges[::-1]):
+                    out = laws.thermal_bounds('abcd', order, {'a':1, 'c':1+t})
+                    cost = t**(3 if bridge else 5)/(1+t)
+                    self.assertEqual(out['costs'], {frozenset('ac'):cost},
+                                     f"alternate path at t={t}, bridge={bridge}")
+                    self.assertEqual(out['lower'], cost/(3*(1+t)))
+                    self.assertLessEqual(out['upper'], 4*cost)
+                    self.assertEqual(len(out['witness']['contacts']),5)
+        # Every combination of four independently present contacts, including
+        # a parallel edge. Compare with all paths through the middle site.
+        for p,q,r,s in product(range(3), repeat=4):
+            edges = ((0,0,1,p),(1,1,2,q),(2,0,2,r),(3,1,0,s))
+            for fixed in ({}, {0:1}, {0:1,2:4}, {0:1,1:2,2:4}):
+                out = laws.thermal_bounds(range(3),edges,fixed)
+                x,y,z = out['witness']['temperatures']
+                self.assertTrue(all((x,y,z)[i]==v for i,v in fixed.items()))
+                rate = (p+s)*(x-y)**2/(x*y)+q*(y-z)**2/(y*z)+r*(x-z)**2/(x*z)
+                self.assertEqual(out['upper'],rate)
+                self.assertLessEqual(out['lower'],rate)
+                self.assertLessEqual(rate,4*max(out['costs'].values(),default=0))
+                if len(fixed)==2:
+                    w = max(r, min(max(p,s), q))
+                    self.assertEqual(out['costs'].get(frozenset((0,2)),0), F(9*w,4))
+                    # At y=2 this is a competing admissible extension.
+                    self.assertLessEqual(out['lower'],F(p+s+q,2)+F(9*r,4))
+
     def test_current_inventory(self):
         import tempfile
         import verify_and_build_dossiers as builder

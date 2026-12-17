@@ -20,7 +20,7 @@
 | **Forward Projection ($q : K \twoheadrightarrow I_p$)** | $O(J; -) : K \twoheadrightarrow A(J)$ for all $J \subseteq \Omega$ and $I(f, g) = I(g, f)$ by union with the transpose. JSON retains one-way links |
 | **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Role-indexed canonical section $s(\mathrm{role}) : I_p \hookrightarrow K$ with $q \circ s = \mathrm{id}$ |
 | **Kernel Residual ($\ker(q; s)$)** | Target-separating defect $D(J; q)$, unresolved aliases $U(x; J)$, and forbidden joint pairs $N(R)$ |
-| **Annihilator ($C \cdot E = 0$) & Closure** | $C \cdot E = 0$ ($\ker(C) = \mathrm{im}(E)$), $U(x; A) = 0$, $I - I^T = 0$, $\sum_{h=1}^m \Gamma(m; u, v, h) = 0$ \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (adjoin Obs 2 to set $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
+| **Annihilator ($C \cdot E = 0$) & Closure** | $C \cdot E = 0$ ($\ker(C) = \mathrm{im}(E)$), $U(x; A) = 0$, $I - I^T = 0$, $\sum_{h=1}^m \Gamma(m; u, v, h) = 0$ \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Floor quotient $\lfloor n/k \rfloor$, modular remainder $n \bmod k$, divisibility zeta $[d \mid n]$, hypercube edge-reversal $n\,2^{n-1}$, `[7,4,3]` weight enumerator \| **Complementary**: Zero skew-symmetry $I - I^T = 0$, zero target defect $D(J; q) = 0$, and zero centered step-reversal discrepancy \| `python3 methodologies/implicative_math_engine.py --lookup "ATLAS-MASTER-DOSSIER-INDEX"` |
 
 </details>

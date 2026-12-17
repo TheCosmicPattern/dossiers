@@ -1,5 +1,7 @@
 # Standard-Library Unit Test Suite (`tests/`)
 
+The [shared record proof](../CONCEPTS/SCENE_DOSSIER.md#one-record-under-changing-conditions) distinguishes 1,293 records across 33 tables with 1,501 occurrences. Each label assignment must decode with either named column available. A deliberate collision preserves the minimum number of labels. The thermal test removes one indirect route at a contrast of 1/7 while retaining a closed direct contact. The release check requires each fault to fail at its own example. It also compares the record passages on 132 pages with a fresh build.
+
 <!-- COSMIC-NAV-TOP -->
 > **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Bit-by-Bit Guide](../BIT_BY_BIT_GUIDE.md)** · **[Methods](../METHODS.md)**
 <!-- COSMIC-NAV-TOP -->

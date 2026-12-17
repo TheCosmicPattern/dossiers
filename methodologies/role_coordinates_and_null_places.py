@@ -142,39 +142,39 @@ def classify_greek_op_null_regime(gm: Dict[str, Any]) -> Dict[str, str]:
 
 
 SCENE_BESPOKE_NULL_MECHANISM: Dict[str, str] = {
-    "interaction_constitution:action_coefficient_return": "For `m != 0`, linear solve `(u - k*q)/m` isolates a unique branch, whereas at the singular locus `m = 0` (`|H(Omega)| in [1, 3]`) division drops rank into either `'empty'` (`u != k*q`) or an unpinned 1D gauge line `'all-real'` (`u == k*q`).",
-    "interaction_constitution:admission_joint_parameters": "Zero joint output pairs are forbidden (`|N(R)| = 0`, `A(R) = I_1 x I_2 = 2 x 2 = 4`), so all four contingency cells carry unit weight `(1, 1, 1, 1)` and independent marginal channels `(a, b)` intersect uniquely without cross-channel coupling defects.",
-    "interaction_constitution:alphabet_encoding_return": "Caseless numerals (`0..9`), punctuation, and technical variants (`VAR-*`) already sit at null primary aliasing (`U = 0`, singleton fiber), whereas ordinary Latin and Greek letters form 2-state uppercase/lowercase fibers (`U = 1`, bit-5 `0x20` shift) until Observation 2 restores exact codepoints.",
-    "interaction_constitution:ancilla_counterexample": "Product states already have null primary aliasing (`U = 0`), whereas Bell/ancilla-entangled states share identical single-party reduced density matrices (`U = 1`) until joint two-subsystem correlation is read.",
-    "interaction_constitution:atomic_dependencies": "Dimensionless atomic ratios collapse multi-constant scaling fibers (`U in [5, 10]`), and even after adjoining Observation 2 a 2-state sign/orientation symmetry (`|H(Omega)| in [1, 2]`) survives until a unit-convention datum is fixed.",
-    "interaction_constitution:cosmological_units": "Non-degenerate Hubble/Planck unit combinations isolate singletons, while scale-cancelling combinations jump to `U <= 4` aliases resolved cleanly (`|H(Omega)| = 1`) once individual dimensional exponents are adjoined.",
+    "interaction_constitution:action_coefficient_return": "At zero mass every acceleration works when u = kq. Otherwise none works. At k = 2 and q = 1 all three sampled forces share the empty result.",
+    "interaction_constitution:admission_joint_parameters": "Each binary combination occurs at exactly one shared key. Each value in either column occurs twice.",
+    "interaction_constitution:alphabet_encoding_return": "Case groups have 50 doubletons and 17 singletons including final sigma. Inscriptions distinguish all 117 entries. Case changes need not flip the same bits.",
+    "interaction_constitution:ancilla_counterexample": "The Bell state and classical mixture have the same reduced matrices. On (0,1,−1,0) their partial transposes have quadratic forms −1 and 0.",
+    "interaction_constitution:atomic_dependencies": "Only the product cR enters these readings. Exchanging 1 and 2 between c and R preserves every entry at fixed masses.",
+    "interaction_constitution:cosmological_units": "The recorded H, reduced Planck constant, c and density parameter fix the positive numerator. The quotient then fixes G.",
     "interaction_constitution:dependent_constants": "Wave-speed product `mu0 * eps0 = 1/c^2` cancels the coupling factor `2*alpha*h/e^2` uniformly across every state (`U = 7` everywhere, regular 8-element fiber bundle), closing to singletons (`|H(Omega)| = 1`) when `(alpha, mu0, eps0)` are read.",
     "interaction_constitution:empty_source_not_zero": "Boolean solvability (`True` vs `False`) pools inhabited `x^2 = 0` with `x^2 = 1` (`U = 1`) and pools empty `()`, `undefined`, and `outside-domain` (`U = 2`), which Observation 2 separates into 5 distinct typed outcomes (`|H(Omega)| = 1`).",
-    "interaction_constitution:energy_coercive_bound": "Positive-definite modes pin unique states, while zero-stiffness / neutral modes jump to `U <= 7` aliases and retain a surviving `|H(Omega)| in [1, 3]` nullspace along zero-energy directions.",
-    "interaction_constitution:finite_return": "Injective return steps already sit at `U = 0`, whereas modular wrap-around collisions (`U = 1` across `|N(R)| = 4` forbidden pairs) require the retained quotient step in Observation 2 to separate.",
+    "interaction_constitution:energy_coercive_bound": "All stiffnesses are positive. Each reading preserves the square of q under sign reversal. At q = 0 with no extra energy or work all three stiffnesses agree in both columns.",
+    "interaction_constitution:finite_return": "The admitted records are (0,0), (0,1), (1,1), (1,2) and (2,0). A 2 in either position fixes the other entry.",
     "interaction_constitution:holonomy_not_emission": "Closed-loop boundary circulation vanishes identically across all 4 states (`E = 0`, `|H(p)| = |K| = 4`, `|N(R)| = 0`), emptying both excluded shells while interior Poynting flux `E x B` and energy density separate the states in Observation 2.",
     "interaction_constitution:join_projection_order": "Non-colliding join keys sit at `U = 0`, whereas shared projection keys (`U = 1` inside a `3 x 3` grid with `|N(R)| = 4` forbidden pairs) separate `project(R join S)` (`5` valid rows) from `(project R) join (project S)` (`9` pairs).",
     "interaction_constitution:linear_elimination": "Boundary sums (`z1 + z2 = +-4`) already isolate corners (`U = 0`), whereas balanced interior sums like `z1 + z2 = 0` pool up to 5 counter-flowing pairs (`U = 4`, `(-z, +z)`) until a second independent coordinate closes `|H(Omega)| = 1`.",
-    "interaction_constitution:maxwell_flux_bound": "Scalar energy density and Joule heating `(E.J, E^2 + B^2)` leave transverse Poynting direction `E x B` unresolved (`U <= 20`), and even joint electromagnetic invariants preserve a continuous/discrete polarization rotation gauge (`|H(Omega)| in [1, 16]`).",
+    "interaction_constitution:maxwell_flux_bound": "At squared field norm 2, perpendicular unit fields admit both flux signs. Concentrating the norm in one field admits zero. Reversing both fields preserves norm and signed flux.",
     "interaction_constitution:passive_storage_balance": "On this grid the energies 0, 1/2, 1, 2, 5/2 and 4 have multiplicities 1, 4, 4, 4, 8 and 4. Only the minimum occurs once. At zero energy rate, p vanishes but acceleration −q can have either sign.",
-    "interaction_constitution:port_dual_transport": "Bilinear port power `e * f` hides reciprocal transformer scaling `(e/s)*(s*f)` (`U in [5, 26]`), and at the zero-effort/zero-flow origin `(0, 0, s)` a 3-state turns-ratio gauge (`|H(Omega)| = 3`) survives joint observation.",
-    "interaction_constitution:power_preserving_interconnection": "Skew-symmetric gyrator/interconnection couplings conserve net port sum `e.f = 0` across `U <= 15` internal circulation states, retaining a 2-state orientation symmetry (`|H(Omega)| in [1, 2]`) on degenerate zero-transfer loci.",
-    "interaction_constitution:quantum_channel_admission": "Full-rank Kraus damping channels separate cleanly, whereas singular damping boundary `s = 0` collapses Bloch inputs (`U <= 8`) and retains a 3-state phase/ancilla gauge fiber (`|H(Omega)| in [1, 3]`).",
-    "interaction_constitution:quantum_context_return": "Across the 7-point Bloch cross, Pauli-Z and Pauli-X axes cover the origin so `E_12(x) = 0` at the center (`xor_gap = 1`), while off-axis states jump up to `U = 4` until complementary Pauli readings intersect at `|H(Omega)| = 1`.",
-    "interaction_constitution:quantum_gram_bound": "Gram inner-product magnitudes erase global unitary/phase orientation (`U <= 7`), leaving a surviving unitary gauge fiber (`|H(Omega)| in [1, 4]`) even after all pairwise overlaps are measured.",
-    "interaction_constitution:regular_lift_counterexample": "Away from the origin (`t != 0`) the trajectory is injective (`U = 0`), whereas at the flat seam `t = 0` (`exp(-1/t^2)` vs `0`) value and all Taylor derivatives agree (`U = 1`) until global branch identity is adjoined.",
-    "interaction_constitution:rlc_mechanical_return": "Impedance/resonance ratios merge scaled `(R, L, C)` / `(b, m, k)` quadruples (`U in [4, 15]`), and uniform electromechanical scaling leaves an intrinsic `|H(Omega)| in [1, 4]` similarity fiber until an absolute unit pin is supplied.",
-    "interaction_constitution:thermochemical_sign": "Equilibrium loci `fwd = bwd` collapse net reaction rate to zero across `14` temperature/concentration scales (`|H(Omega)| in [1, 14]`), whereas off-equilibrium states satisfy strict dissipation `(fwd - bwd)*ln(fwd/bwd) > 0`.",
-    "magnetic:common_reference_return": "Single-terminal voltage differences leave floating reference offsets ambiguous (`U <= 18` across `|K| = 125`), closing to `|H(Omega)| = 1` once a common ground datum is adjoined.",
-    "magnetic:cycle_flux_return": "Tree-branch potentials telescope around closed mesh cycles (`U <= 6`), requiring explicit cycle-flux holonomy readings in Observation 2 to pin `|H(Omega)| = 1` across `|K| = 27` states.",
-    "magnetic:electromagnetic_gauge_transport": "Gradient gauge shifts `A -> A + d(chi)` cancel identically around every closed loop (`U = 2` uniform gauge fiber at every state), resolving to `|H(Omega)| = 1` once edge-gauge Fixing Observation 2 is read.",
-    "magnetic:grounded_harmonic_offset": "AC harmonic amplitude readings erase DC offset and phase sign (`U <= 5` across `|K| = 108`), closing uniquely (`|H(Omega)| = 1`) when grounded DC reference and quadrature phase are retained.",
-    "magnetic:magnetic_absolute_scale_return": "Normalized flux ratios sit at `U = 0` on asymmetric branches and jump to `U = 2` at scale-symmetric valleys (`dv = 0`), resolving to singletons (`|H(Omega)| = 1`) under absolute scale calibration.",
-    "magnetic:mutual_energy_cross_terms": "Diagonal self-energies `L1*i1^2 + L2*i2^2` omit the mutual coupling sign `2*M*i1*i2` (`U <= 3` when `i1*i2 != 0`, `U = 0` on single-coil axes), which Observation 2 resolves to `|H(Omega)| = 1`.",
-    "magnetic:nonlinear_energy_coenergy": "Linear magnetic regimes satisfy `W = W*` (`U = 0`), whereas saturating nonlinear curves split stored energy `W(lambda)` from coenergy `W*(i)` (`U = 1` until the Legendre dual pair `lambda*i = W + W*` is read).",
-    "magnetic:nonlinear_feedforward_composes": "Zero-step transitions sit at `U = 0`, whereas equal-endpoint `'direct'` `(start, 2*step)` and `'split'` `((start, step), (start+step, step))` routes collide (`U = 1`) until intermediate waypoint history is retained.",
-    "magnetic:section_independent_calibration": "Two-point calibration differences cancel uniform section shifts identically across every state (`U = 1` regular 2-sheet bundle across all `|K| = 32` profiles), closing to `|H(Omega)| = 1` once the basepoint section is recorded.",
-    "magnetic:sensor_law_not_storage_law": "Terminal voltage/current snapshots conflate dissipative sensor response with conservative storage (`U in [1, 2]`), leaving a 2-state internal parameter gauge (`|H(Omega)| in [1, 2]`) on zero-excitation trajectories.",
+    "interaction_constitution:port_dual_transport": "The product of e/s and sf is already the power ef. All three scales remain possible at zero effort and zero flow.",
+    "interaction_constitution:power_preserving_interconnection": "The vector (−ky₂, ky₁) is perpendicular to y. Its length relative to that of y distinguishes k = 1 from k = 2 everywhere except at y = 0.",
+    "interaction_constitution:quantum_channel_admission": "The north pole stays fixed for all three survival amplitudes. At zero amplitude the other six inputs also reach it.",
+    "interaction_constitution:quantum_context_return": "Every state shares the central populations or the central coherence. Retaining both components of coherence separates the four equatorial states from one another.",
+    "interaction_constitution:quantum_gram_bound": "With one vector zero and the other of unit length, either basis vector fits even the full complex inner product and both norms.",
+    "interaction_constitution:regular_lift_counterexample": "Opposite nonzero times share the exponential value and have opposite lift signs. Zero alone admits every real lift.",
+    "interaction_constitution:rlc_mechanical_return": "When i = 0 and the applied voltage u equals the capacitor voltage v, resistance and inductance can vary together while energy, current, voltage and all reported rates stay fixed.",
+    "interaction_constitution:thermochemical_sign": "Zero thermal entropy rate allows six negative, twelve zero and six positive temperature differences. In the chemical rows all 14 equal forward and reverse rates share zero current and ratio one.",
+    "magnetic:common_reference_return": "The path contribution equals signal minus reference minus the reported difference. Equal shifts of signal and reference cancel in that difference.",
+    "magnetic:cycle_flux_return": "Seven triples sum to zero. Six permute −1, 0 and 1. One vanishes on every edge.",
+    "magnetic:electromagnetic_gauge_transport": "The gradient added along the paths cancels the change in potential differences on each edge. The changed potentials distinguish the three shifts here.",
+    "magnetic:grounded_harmonic_offset": "With both initial deviations zero the four samples equal the offset for all four recurrence coefficients. The extra column identifies the coefficient even then.",
+    "magnetic:magnetic_absolute_scale_return": "A nonzero voltage rate exposes C through the current. At zero rate the products CL and CR still constrain C, L and R together.",
+    "magnetic:mutual_energy_cross_terms": "The energy already includes the mutual term. Reversing both currents preserves it and reverses both fluxes. The flux matrix has determinant eight.",
+    "magnetic:nonlinear_energy_coenergy": "Opposite currents share the current–flux product. Flux equals current plus its cube and retains the sign. Energy and coenergy sum to the product.",
+    "magnetic:nonlinear_feedforward_composes": "At displacement ±2 the two unit increments sum to the direct change in flux and energy. The intermediate increments distinguish the routes. Every sampled displacement is nonzero.",
+    "magnetic:section_independent_calibration": "Changing the middle capacitance leaves the total difference fixed. The consecutive differences retain the intermediate current’s contribution with opposite signs.",
+    "magnetic:sensor_law_not_storage_law": "At zero current the flux vanishes and the energy equals its reference. Either linear coefficient fits the same joint record.",
 }
 
 
@@ -191,38 +191,40 @@ def describe_role_null_nucleation(
     c_obs1_only = primary_sc.get("prct_sig_further_only", primary_sc["sample_U_primary"])
     c_obs2_only = primary_sc.get("prct_sig_primary_only", max(0, primary_sc.get("sample_H_further", 1) - c_both_agree))
     c_neither = primary_sc.get("prct_sig_both", max(0, primary_sc["carrier_size"] - c_both_agree - c_obs1_only - c_obs2_only))
-    xor_gap = primary_sc.get("prct_sig_xor_nonclosed_count", 0)
+    active = {mask for mask, size in enumerate(
+        (c_both_agree, c_obs1_only, c_obs2_only, c_neither)) if size}
+    xor_gap = sum((a ^ b) not in active for a in active for b in active if a < b)
     u_min, u_max = primary_sc["unresolved_U_primary_min_max"]
     hj_min, hj_max = primary_sc["joint_horizon_min_max"]
     nm = primary_sc.get("shared_not_maybes_count", 0)
 
     null_badges: List[str] = []
     if c_obs1_only == 0:
-        null_badges.append("`U_1(x) = 0` (null primary aliasing at anchor — Obs 1 already isolates this fiber)")
+        null_badges.append("`U_1(x) = 0` (agreement on 1 implies agreement on 2 here)")
     if c_obs2_only == 0:
-        null_badges.append("`U_2(x) = 0` (null reverse aliasing — Obs 2 refines Obs 1 at anchor)")
+        null_badges.append("`U_2(x) = 0` (agreement on 2 implies agreement on 1 here)")
     if primary_sc["sample_not_H_primary"] == 0:
-        null_badges.append("`E(x) = 0` (total boundary annihilation — zero states excluded by Obs 1)")
+        null_badges.append("`E(x) = 0` (all agree on 1)")
     elif c_neither == 0:
         null_badges.append("`E_12(x) = 0` (total union cover `H(p) union H(f) = K` — every state matches at least one observation)")
     if nm == 0:
-        null_badges.append("`|N(R)| = 0` (null forbidden joint pairs — free direct-product independence `A(R) = I_1 x I_2`)")
+        null_badges.append("`|N(R)| = 0` (every combination occurs)")
     if u_min == 0 and u_max > 0 and c_obs1_only > 0:
-        null_badges.append(f"`U_min = 0 < U_max = {u_max}` (mixed regular/singular rank-drop seam across `K`)")
+        null_badges.append(f"`U_min = 0 < U_max = {u_max}` (the implication from 1 to 2 holds elsewhere)")
     if hj_max > 1:
-        null_badges.append(f"`|H(Omega)| in [{hj_min}, {hj_max}]` (surviving internal gauge/symmetry nullspace)")
+        null_badges.append(f"`|H(Omega)| in [{hj_min}, {hj_max}]` (some records repeat)")
 
-    null_summary = "; ".join(null_badges) if null_badges else "all four agreement/disagreement cells inhabited (`xor_gap = 0`)"
+    null_summary = ", ".join(null_badges) if null_badges else "all four cells occupied"
     scene_law = SCENE_BESPOKE_NULL_MECHANISM.get(primary_scene_ref, arch["nucleation_law"])
     xor_note = (
-        f"Because a contingency cell vanishes, `xor_gap = {xor_gap}` pair(s) of inhabited disagreement signatures fail Boolean XOR closure."
+        f"One XOR of present disagreement patterns is missing (`xor_gap = {xor_gap}`)."
         if xor_gap > 0
         else "Inhabited disagreement signatures close under symmetric difference (`xor_gap = 0`)."
     )
     return (
-        f"**{arch['code']} — {arch['title']}**: At anchor `{primary_sc['sample_anchor']}`, the 4-cell agreement/disagreement "
-        f"partition `(|F_empty|, |F_{{1}}|, |F_{{0}}|, |F_{{0,1}}|)` = `({c_both_agree}, {c_obs1_only}, {c_obs2_only}, {c_neither})` "
-        f"(summing to `|K| = {primary_sc['carrier_size']}`) exhibits {null_summary}. {scene_law} {xor_note}"
+        f"**{arch['code']}**. At `{primary_sc['sample_anchor']}` the counts agreeing on both, 1 alone, 2 alone and neither "
+        f"are `({c_both_agree}, {c_obs1_only}, {c_obs2_only}, {c_neither})` out of `|K| = {primary_sc['carrier_size']}`, "
+        f"with {null_summary}. {scene_law} {xor_note}"
     )
 
 
@@ -1069,10 +1071,10 @@ ROLE_SPECIFICATIONS_139: Dict[str, Dict[str, str]] = {
     },
     "PRES-19-FRAME-PRESENTATIONS-R-BLOCKING-ZERO": {
         "scene": "interaction_constitution:thermochemical_sign",
-        "state_tuple": "Constraint chain J_0 subset J_1 subset ... subset Omega on thermochemical_sign (|K| = 244)",
-        "role_coordinate": "O(PRES-19; x, J_r) = U(x; J_r) = |intersect_{i<=r} H_i(x)| - |H(Omega; x)| -> 0",
-        "role_variation": "Each independent frame presentation blocks a complementary alias subspace until U = 0 (leaving gauge H(Omega))",
-        "concrete_picture": "On a 244-state thermochemical space, a single scalar dissipation reading leaves up to `U = 22` aliases; intersecting orthogonal frame constraints step by step drives observational aliasing monotonically to `U = 0`, isolating the exact physical symmetry fiber.",
+        "state_tuple": "Occurrence x and any subset J of the observations on thermochemical_sign (|K| = 244)",
+        "role_coordinate": "O(PRES-19; x, J) = U(x; J) = |H(x; J)| - |H(x; Omega)|",
+        "role_variation": "An added observation removes exactly the matches disagreeing on it. Repeats remain.",
+        "concrete_picture": "Among 24 zero thermal rates, six have a negative temperature difference. For any one of these six, `U = 24 - 6 = 18` with the rate alone. The sign leaves all six together.",
     },
 
     # --- 8. TWENTY-TWO CONCEPT & CONSTRUCT DOSSIERS (CONCEPT-*) ---
@@ -1288,7 +1290,7 @@ _SCENE_TYPICAL_BLINDSPOT: Dict[str, str] = {
     "interaction_constitution:quantum_gram_bound": "records individual vector norms without retaining inner-product phase angles or Gram area",
     "interaction_constitution:ancilla_counterexample": "evaluates a subsystem from its reduced marginal density alone, omitting bipartite entanglement",
     "interaction_constitution:regular_lift_counterexample": "extrapolates from local smooth derivatives across a flat singular locus where rank drops",
-    "interaction_constitution:thermochemical_sign": "records unsigned dissipation magnitude without retaining the sign of heat flow or reaction affinity",
+    "interaction_constitution:thermochemical_sign": "treats equal dissipation as evidence of equal temperature contrast or equal reaction rates",
     "interaction_constitution:action_coefficient_return": "divides by coefficient `m` without separating the singular rank-drop locus `m = 0`",
     "interaction_constitution:atomic_dependencies": "applies an infinite-nuclear-mass spectral ratio without retaining finite reduced-mass recoil",
     "interaction_constitution:cosmological_units": "fixes one composite density ratio while treating individual unit scales `(H, hbar, c, G)` as uniquely determined",
@@ -1369,7 +1371,7 @@ _SCENE_SPLIT_EXACT_RESOLUTION: Dict[str, str] = {
     "interaction_constitution:quantum_gram_bound": "Pairs vector norms `(|u|^2, |v|^2)` with complex overlap `<u, v>` (`U -> 0`)",
     "interaction_constitution:regular_lift_counterexample": "Adjoins `sgn(t)` off-origin and flags the `t=0` `'all-real'` seam (`U -> 0`)",
     "interaction_constitution:rlc_mechanical_return": "Supplements RLC storage `(C*v^2+L*i^2)/2` with signed rates `(i/C, di/dt, i)` (`U -> 0`)",
-    "interaction_constitution:thermochemical_sign": "Adjoins directional `sgn(T_h - T_c)` and `fwd - bwd` to scalar entropy rate",
+    "interaction_constitution:thermochemical_sign": "Distinguishes thermal contrast at zero flow and keeps chemical current with its logarithm argument",
     "magnetic:common_reference_return": "Pins `(signal, reference)` datum alongside `signal - reference - path`",
     "magnetic:cycle_flux_return": "Retains oriented edges `(e_1, e_2, e_3)` alongside loop sum `e_1+e_2+e_3`",
     "magnetic:electromagnetic_gauge_transport": "Fixes node-potential section `p - d` alongside gauge-invariant edge voltages (`U -> 0`)",

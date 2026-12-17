@@ -19,7 +19,7 @@
 | **Forward Projection ($q : K \twoheadrightarrow I_p$)** | 7-bit bitwise complement involution $c \mapsto \mathtt{0x7F} \oplus c$ and arithmetic-bitwise bridge $x + y = (x \oplus y) + 2(x \mathbin{\&} y)$ |
 | **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Canonical operator section $q \circ s = \mathrm{id}$ and `[7,4,3]` syndrome-zero core section |
 | **Kernel Residual ($\ker(q; s)$)** | Carry/overlap fiber $x \mathbin{\&} y$, Euclidean remainder $x \bmod m$, and off-diagonal equivalence kernel $\mathrm{Eq}(q) \setminus \Delta$ |
-| **Annihilator ($C \cdot E = 0$) & Closure** | $(x + y) - (x \oplus y) - 2(x \mathbin{\&} y) = 0$ and $[a < b] + [a = b] + [a > b] - 1 = 0$ \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (adjoin Obs 2 to set $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
+| **Annihilator ($C \cdot E = 0$) & Closure** | $(x + y) - (x \oplus y) - 2(x \mathbin{\&} y) = 0$ and $[a < b] + [a = b] + [a > b] - 1 = 0$ \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Bitwise XOR $n \oplus k$ (`^`), bitwise AND $n \mathbin{\&} k$ (`&`), bitwise OR $n \mid k$ (`\|`), Euclidean floor quotient $\lfloor n/k \rfloor$ (`//`), and remainder $n \bmod k$ (`%`) \| **Complementary**: Zero 7-bit complement residual `(c ^ (0x7F ^ c)) ^ 0x7F = 0` \| `python3 methodologies/implicative_math_engine.py --lookup "ATLAS-OPERATORS-20"` |
 
 </details>
