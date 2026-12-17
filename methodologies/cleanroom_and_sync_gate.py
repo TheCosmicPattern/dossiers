@@ -286,6 +286,13 @@ def require_rejected_results() -> bool:
     gap = tests.string.thermal_gap
     relative = tests.string.relative_forces
     levels = tests.string.reference_levels
+    heat_square = tests.string.initial_heat_square
+
+    def forget_orientation(f,g,p,q,*args):
+        if f==1 and g==Fraction(-1,2):
+            observed.append("reversal")
+            g = abs(g)
+        return heat_square(f,g,p,q,*args)
 
     def discard_returns(contacts,edges,zs):
         if edges:
@@ -462,6 +469,8 @@ def require_rejected_results() -> bool:
 
     from fractions import Fraction
     for case, module, name, fault, contact, reason in (
+        ("test_compatible_references", tests.string, "initial_heat_square",
+         forget_orientation, "reversal", "reversal across heating"),
         ("test_compatible_references", tests.string, "reference_levels",
          discard_returns, "shared returns", "return directions fix both levels"),
         ("test_heated_contact", tests.string, "relative_forces",

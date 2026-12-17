@@ -515,7 +515,21 @@ Even the assumed heat can be exposed to the other contacts. For a common round t
 
 $$F_t/\sqrt{z+E_t}+F_u/\sqrt{z+E_u}.$$
 
-For two positive forces this decreases strictly, so at most one positive initial heat fits. In this example $E_t=0,E_u=5$ require $z=4$. Such a first transit exists. Take a force linear in elapsed time from 2 to $3/4$ over duration $120/97$ on every branch. Its integrated square is $5/2$. The first return then agrees on every branch. Subsequent returns constrain later motion separately.
+For positive forces the expression decreases strictly. In the example $E_t=0,E_u=5$ require $z=4$. Such a first transit exists. Take a force linear in elapsed time from 2 to $3/4$ over duration $120/97$ on every branch. Its integrated square is $5/2$. The first return agrees on every branch. Subsequent returns constrain later motion separately.
+
+**A reversal still permits at most one initial heat.** Put $x=d_t$, $y=d_u$. The intervening motion fixes $y^2-x^2=E_u-E_t\ge0$. For $F_t\ne0$ the common return is equivalent to
+
+$$r=\frac{F_u}{F_t}=\frac{(x-1)y}{x(y+1)},\qquad \frac1{1-r}=\frac{x(y+1)}{x+y}.$$
+
+Along that whole family $dy/dx=x/y$. The derivative of the last expression is
+
+$$\frac{y^3+x^3+(y^2-x^2)}{y(x+y)^2}>0.$$
+
+Thus the signed ratio increases strictly through a zero at matching. Its range for $z>0$ is the open interval from its limit at $z=0$ to 1. For $E_t>0$ substitute $x=\sqrt{E_t},y=\sqrt{E_u}$ at the lower limit. For $E_t=0<E_u$ the limit is $-\infty$. For $E_t=E_u=0$ it is $-1$. These are conditions on the return equation. With continuous nonzero force at a contact, zero integrated square across a positive duration is itself excluded.
+
+If $F_t=0$ the equation requires $F_u=0$ and leaves every initial heat possible **at this comparison**. In contrast, if only $F_u=0$, the return fixes $x=1$ and $z=1-E_t$ whenever positive. The two zeros have different implications because the same heat and wave histories must coexist.
+
+For example $F_t=1$, $F_u=-1/2$, $E_t=0$, $E_u=3/4$ require $x=1/2,y=1$. A linear force over $3/2$ time units has exactly this integral. The [calculation](demonstrators/dirichlet_greens_carry_and_schur_memory.py) `initial_heat_square` encloses $z$ with rational bounds. It checks the sign before squaring. The complete branch equations remain necessary even at the unique candidate.
 
 The function `reference_levels` retains the equations for unobserved branches and complete channels alike. For candidate velocities and ratios it describes the entire family at the specified contacts, or reports incompatibility. The heating integral and the physical round trips are separate conditions on the intervening motion.
 

@@ -426,6 +426,30 @@ class Recovery(unittest.TestCase):
         # One complete round trip with actual squared-force increment 5.
         a,b = F(2),F(3,4)
         self.assertEqual(2*F(120,97)*(a*a+a*b+b*b)/3,3**2-2**2)
+        heat = string.initial_heat_square
+        self.assertEqual(heat(a,b,0,5),(4,4))
+        self.assertEqual(2*F(3,2)*(1-F(1,2)+F(1,4))/3,F(3,4))
+        self.assertEqual(heat(1,-F(1,2),0,F(3,4)),(F(1,4),)*2,
+                         "reversal across heating")
+        self.assertEqual(heat(0,0,0,1),(0,None))
+        self.assertIsNone(heat(0,1,0,1))
+        self.assertEqual(heat(1,0,F(2,3),1),(F(1,3),)*2)
+        self.assertIsNone(heat(1,0,1,2))
+        self.assertIsNone(heat(1,1,0,1))
+        self.assertIsNone(heat(1,-1,0,0))
+        self.assertIsNone(heat(2,F(3,4),4,9))  # excluded boundary z=0
+        for j in range(1,12):
+            for k in range(j,15):
+                x0,y0 = F(j,3),F(k,3)
+                p = x0*x0/5
+                q = p+y0*y0-x0*x0
+                for v in (-2,1,3):
+                    # F_t=x0 V_t and the fixed-end return sets A_u=-B_t.
+                    start = x0*v
+                    finish = y0*(x0-1)*v/(1+y0)
+                    lo,hi = heat(start,finish,p,q,20)
+                    self.assertTrue(lo<=x0*x0-p<=hi)
+                    self.assertLessEqual(hi-lo,F(1,2**20))
         first = ([7,7,None,None],[None,None,3,3],1,2)
         x,y = F(35,4),F(29,4)
         last = ([x,None,x,None],[None,y,None,y],F(1,4),3)
