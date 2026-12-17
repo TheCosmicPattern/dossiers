@@ -86,6 +86,67 @@ class Recovery(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(decimal_check.compatible_populations(False))
 
+    def test_carry_context(self):
+        from itertools import combinations_with_replacement
+        rows = ((0,1,1,1,1,1,0,1,1,1), (2,3,3,0,1,1,0,0,0,0),
+                (1,2,2,0,2,2,1,0,0,0), (0,1,1,0,3,3,2,0,0,0))
+        for k in range(1,10):
+            for indices in combinations_with_replacement(range(4),k):
+                columns = tuple(zip(*(rows[i] for i in indices)))
+                loads = tuple(map(sum,columns))
+                carry = sum(sum(n%2 for n in col)//2 for col in columns)
+                answer = decimal_check.recover_contributors(loads,carry)
+                self.assertEqual(answer,tuple(indices.count(i) for i in range(4)),
+                                 f"carry inversion k={k} inputs={indices}")
+                with self.assertRaises(ValueError):
+                    decimal_check.recover_contributors(loads,carry+1)
+        with self.assertRaises(ValueError):
+            decimal_check.recover_contributors((0,)*10,0)
+        for base in range(2,13):
+            def total(i,j):
+                return sum((x%base+y%base)//base for x,y in zip(rows[i],rows[j]))
+            self.assertEqual(total(2,2)-total(1,3),{2:-2,3:4}.get(base,0))
+
+    def test_vacancy_and_carry(self):
+        from itertools import product
+        carries = decimal_check.column_carries
+        self.assertEqual(carries((1,)*8,2),(4,2,1,0),"propagated carry at eight")
+        self.assertEqual(carries((0,3),2),carries((1,2),2))
+        for base in range(2,13):
+            def weight(n):
+                return 0 if n==0 else n%base+weight(n//base)
+            for row in product(range(6),repeat=4):
+                counts = carries(row,base)
+                total = sum(row)
+                extra = sum(weight(n)-1 for n in row if n)
+                self.assertEqual(row.count(0)+(base-1)*sum(counts),4-weight(total)+extra)
+                for i,count in enumerate(counts,1):
+                    # Count whole powers reached by the low parts directly.
+                    m = base**i
+                    self.assertEqual(count,sum(n%m for n in row)//m)
+        for k in range(1,7):
+            margins = [Counter(),Counter()]
+            possible = {}
+            for names in product("ABCD",repeat=k):
+                a = 2*names.count("B")+names.count("C")
+                b = 2*names.count("D")+names.count("C")
+                vacant = sum(n in "AD" for n in names)
+                for i in range(k):
+                    margins[vacant%2][i,names[:i]+names[i+1:]] += 1
+                key = a,b,vacant
+                counts = tuple(names.count(n) for n in "ABCD")
+                self.assertEqual(possible.setdefault(key,counts),counts)
+                c0 = carries([dict(A=0,B=2,C=1,D=0)[n] for n in names],2)
+                self.assertEqual(vacant+next(iter(c0),0),k-(a+1)//2)
+            self.assertEqual(margins[0],margins[1])
+            self.assertEqual(len(margins[0]),k*4**(k-1))
+            if k==2:
+                self.assertEqual(possible[2,2,1],(0,1,0,1))
+                self.assertEqual(possible[2,2,0],(0,0,2,0))
+            if k==4:
+                self.assertEqual(possible[4,4,2],(0,2,0,2))
+                self.assertEqual(possible[4,4,0],(0,0,4,0))
+
     def test_relative_dilation(self):
         # Keep actual events fixed across changes to one recurrence period.
         # Each returned schedule becomes the next reference, even across a reversal.

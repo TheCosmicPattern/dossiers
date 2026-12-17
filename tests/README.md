@@ -22,6 +22,10 @@ The [signed quotient calculation](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRID
 
 At the [simultaneous vacancies](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-vacancies-are-forced-together), the release check gives the correct total at every place and the correct number of decompositions. The false record contains C + C twice and omits B + D. Both sums are valid. The test must reject the missing incidence at multiplicity two. It enumerates unordered contributions directly for multiplicities one through nine, independently of the formula for the feasible region.
 
+The [carry test](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#the-carry-already-present-in-the-contributors) adds the individual low bits at every place. The inverse receives just the final loads and the total of the resulting carries. Adding one to that total must fail on this family. At the same ten loads, replacing the answer for carry four by the valid answer for carry two must also fail. The release check injects that substitution.
+
+The [vacancy identity](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#where-a-vacancy-and-a-carry-give-the-same-information) counts propagated carries too. The test compares each column with division of the combined low parts and checks the digit sums independently. The release gate stops the propagation of eight binary ones after the first column. It requires a failure at that exact input. The named assignment check compares every deletion of one name through six contributors and keeps the assignment counts at each deletion.
+
 To run the 19 demonstrations, check the reported counts and test the exported files in isolation, use
 
 ```bash
