@@ -417,6 +417,50 @@ def yielding_support(motion, transit, mass, damping, stiffness, rest_offset=0):
     return tuple(rows)
 
 
+def damper_contact(rows, impedance):
+    """Rows (end, incoming A, reflection k) for a varying passive damper.
+
+    Return (end, velocity, force, echo) in the same fractional time.
+    Require |k| < 1 throughout each span (finite positive damping).
+    """
+    z = _exact(impedance)
+    if z <= 0:
+        raise ValueError("positive impedance required")
+    out = []
+    for lo,hi,(a,k) in _intervals(rows):
+        if not _positive_on(_add((1,),_product(k,k),-1),lo,hi):
+            raise ValueError("reflection must stay strictly between -1 and 1")
+        b = _product(k,a)
+        out.append((hi,_scale(_add(a,b),Fraction(1,2)),
+                    _scale(_add(a,b,-1),z/2),b))
+    return tuple(out)
+
+
+def incident_from_echo(rows):
+    """Rows (end, echo B, reflection k). Return (end, A) or (end, None).
+
+    Exact polynomial division on each supplied span. A zero multiplier
+    on the span leaves its incoming polynomial unresolved here. The
+    result concerns echoes alone, prior to any joint height conditions.
+    """
+    out = []
+    for _,hi,(b,k) in _intervals(rows):
+        if k == (0,):
+            if b != (0,):
+                raise ValueError("nonzero echo at a match")
+            out.append((hi,None))
+            continue
+        q = (0,)
+        while b != (0,) and len(b) >= len(k):
+            term = (0,)*(len(b)-len(k))+(b[-1]/k[-1],)
+            q = _add(q,term)
+            b = _add(b,_product(k,term),-1)
+        if b != (0,):
+            raise ValueError("no polynomial incident wave on this interval")
+        out.append((hi,q))
+    return tuple(out)
+
+
 def launch_fields(left, right, *, transit, impedance, heights):
     """Return (end, displacement, velocity) in powers of x/L on each span.
 
@@ -480,6 +524,66 @@ def junction(incoming, impedances, damping=0):
         total = _add(total,w,z)
     speed = _scale(total,1/(sum(zs)+d))
     return speed, tuple(_add(_scale(speed,2),w,-1) for w in waves)
+
+
+def _heated_bounds(initial, dose):
+    """Enclose d >= initial from G(d)-G(initial) = dose, G'=(1-d)^2/d."""
+    if not dose:
+        return initial,initial
+    # For d >= 2 the derivative is at least 1/2. Bound log(x)
+    # by the positive atanh series, reducing x to [1,2] first.
+    lo,hi = initial,max(initial,2)+2*dose
+    def log_bounds(x):
+        u = (x-1)/(x+1)
+        p = u
+        lower = 0
+        for j in range(1,64,2):
+            lower += 2*p/j
+            p *= u*u
+        return lower,lower+2*p/(65*(1-u*u))
+    low2,high2 = log_bounds(Fraction(2))
+    for _ in range(48):
+        mid = (lo+hi)/2
+        ratio = mid/initial
+        shifts = max(0,ratio.numerator.bit_length()-ratio.denominator.bit_length()-1)
+        ratio /= 1 << shifts
+        if ratio > 2:
+            shifts += 1
+            ratio /= 2
+        low,high = log_bounds(ratio)
+        rest = (mid-initial)*((mid+initial)/2-2)-dose
+        if rest+low+shifts*low2 > 0:
+            hi = mid
+        elif rest+high+shifts*high2 < 0:
+            lo = mid
+        else:
+            break  # Retain the wider certified interval near a tie.
+    return lo,hi
+
+
+def heated_junction(rows, impedances, initial_ratio):
+    """Infer the heating ratio from all outgoing waves in scaled units.
+
+    Rows (end, branch polynomials, seconds per tick). Return the cumulative
+    integral polynomial of the squared weighted mean and a rational enclosure
+    of D/sum(Z) at each cut. Conditional on the undriven law D'=D V².
+    This does not certify that an arbitrary echo record is physically attained.
+    """
+    zs = tuple(map(_exact,impedances))
+    start = _exact(initial_ratio)
+    if not zs or min(zs)<=0 or start<=0:
+        raise ValueError("positive impedances and initial damping required")
+    def records():
+        for end,waves,clock in rows:
+            waves = tuple(map(_poly,waves))
+            if len(waves)!=len(zs):
+                raise ValueError("need all outgoing branches")
+            mean = (0,)
+            for z,w in zip(zs,waves):
+                mean = _add(mean,w,z/sum(zs))
+            yield end,_product(mean,mean),clock
+    _,_,spans = elapsed_record(records())
+    return tuple((b,q,_heated_bounds(start,_at(q,b))) for b,_,q in spans)
 
 
 def common_node_order(positions: Sequence[Fraction]) -> int:
