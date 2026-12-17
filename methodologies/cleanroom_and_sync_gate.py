@@ -254,8 +254,18 @@ def require_rejected_results() -> bool:
     import test_recovery as tests
 
     inverse = tests.demo.recover_three_byte
+    original = tests.decimal_check.compatible_populations
     retime = tests.timing.retime_window8
     observed = []
+
+    def lose_incidence(k):
+        for loads, ways in original(k):
+            if k == 2 and loads[0] == loads[6] == 2:
+                observed.append((k, loads[0], loads[6]))
+                # Keep every load and the number of explanations.
+                # Duplicate C+C in place of B+D. Both still add up.
+                ways = ((0,0,2,0), (0,0,2,0))
+            yield loads, ways
 
     def delayed_error(arrivals, expected, periods, section):
         from fractions import Fraction
@@ -282,6 +292,8 @@ def require_rejected_results() -> bool:
         return record
 
     for case, module, name, fault, contact, reason in (
+        ("test_joint_vacancies", tests.decimal_check, "compatible_populations",
+         lose_incidence, (2,2,2), "wrong contributors k=2 at 2,2"),
         ("test_relative_dilation", tests.timing, "retime_window8", delayed_error, 9/4,
          "continuation scale=1/2 period=2 event=2"),
         ("test_actual_calls", tests.demo, "recover_three_byte", wrong_scalar, 65535,
@@ -307,6 +319,7 @@ def verify_unit_evidence() -> bool:
     """Require actual successful executions. A missing or skipped test cannot count."""
     required = {
         "test_recovery.Recovery.test_actual_calls",
+        "test_recovery.Recovery.test_joint_vacancies",
         "test_recovery.Recovery.test_false_successes",
         "test_recovery.Recovery.test_boundary",
         "test_recovery.Recovery.test_bit_omissions",

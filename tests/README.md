@@ -20,6 +20,8 @@ For timing, each of the sixteen masks with even weight and zero XOR of lane indi
 
 The [signed quotient calculation](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-exclusions-move-together) continues the timing check through four arrivals. The release gate also changes a later return by one entire period at a contracted clock rate. That fault preserves the phase. Acceptance requires observing its consequence on the actual schedule. Integer ticks and exact rational ticks are supported. A floating approximation requires an explicit conversion outside this calculation.
 
+At the [simultaneous vacancies](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-vacancies-are-forced-together), the release check gives the correct total at every place and the correct number of decompositions. The false record contains C + C twice and omits B + D. Both sums are valid. The test must reject the missing incidence at multiplicity two. It enumerates unordered contributions directly for multiplicities one through nine, independently of the formula for the feasible region.
+
 To run the 19 demonstrations, check the reported counts and test the exported files in isolation, use
 
 ```bash

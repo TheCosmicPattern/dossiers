@@ -46,7 +46,38 @@ def syn8(b8: int) -> Tuple[int, int]:
     return (popcount(b8) & 1, mom)
 
 
+def compatible_populations(k):
+    """All loads behind k times the eight signed reports, with unordered decompositions.
+
+    Counts in a decomposition refer to A, B, C, D in the residual transport proof.
+    No contact order, clock or independence of contributors is assumed.
+    """
+    if type(k) is not int or k < 1:
+        raise ValueError("positive integer multiplicity required")
+    for j in range(k+1):
+        for a in range(2*j+1):
+            b = 2*j-a
+            h = k-j
+            loads = (a,k+a,k+a,h,k+b,k+b,b,h,h,h)
+            ways = tuple((h,(a-c)//2,c,(b-c)//2)
+                         for c in range(a%2, min(a,b)+1, 2))
+            yield loads, ways
+
+
 def verify_decimal_returns() -> Set[Tuple[int, ...]]:
+    for k in range(1,10):
+        solutions = dict(compatible_populations(k))
+        assert len(solutions) == (k+1)**2
+        refs = (9,2,7,4,3,5,1,8)
+        for loads, decompositions in solutions.items():
+            reports = tuple(sum(x if (i+t)%10 in (3,6,9) else -x
+                                for i,x in enumerate(loads)) for t in refs)
+            assert reports == tuple(k*r for r in (-4,-2,-4,-2,-6,-2,-2,-2))
+            assert len(decompositions) == 1+min(loads[0],loads[6])//2
+            for mask in range(1024):
+                parity = sum(x for i,x in enumerate(loads) if mask >> i & 1) % 2
+                flipped = sum(1-x%2 for i,x in enumerate(loads) if mask >> i & 1) % 2
+                assert parity ^ flipped == popcount(mask)%2
     for h in range(2, 101):
         B = 3*h+1
         gap = set(range(B)) - {B*i//(B-3) for i in range(B-3)}

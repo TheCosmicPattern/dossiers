@@ -11,6 +11,9 @@ import unicode_math_homograph_sanitizer as demo
 import non_von_neumann_epoch_and_untime_control as timing
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "methodologies"))
 import general_mathematics_continuum as continuum
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] /
+                       "org_constellation" / "ascii-hamming-silicon"))
+import verify_ascii_hamming_silicon as decimal_check
 
 
 def byte_witnesses():
@@ -64,6 +67,24 @@ class Recovery(unittest.TestCase):
 
     def test_actual_calls(self):
         self.check_calls(demo.verify_si_case_space_mathml_and_lingcode_readhead)
+
+    def test_joint_vacancies(self):
+        from itertools import combinations_with_replacement
+        from collections import defaultdict
+        rows = ((0,1,1,1,1,1,0,1,1,1), (2,3,3,0,1,1,0,0,0,0),
+                (1,2,2,0,2,2,1,0,0,0), (0,1,1,0,3,3,2,0,0,0))
+        for k in range(1,10):
+            expected = defaultdict(Counter)
+            for indices in combinations_with_replacement(range(4),k):
+                loads = tuple(map(sum,zip(*(rows[i] for i in indices))))
+                expected[loads][tuple(indices.count(i) for i in range(4))] += 1
+            for loads, ways in decimal_check.compatible_populations(k):
+                self.assertIn(loads, expected)
+                self.assertEqual(Counter(ways),expected.pop(loads),
+                                 f"wrong contributors k={k} at {loads[0]},{loads[6]}")
+            self.assertFalse(expected)
+        with self.assertRaises(ValueError):
+            list(decimal_check.compatible_populations(False))
 
     def test_relative_dilation(self):
         # Keep actual events fixed across changes to one recurrence period.
