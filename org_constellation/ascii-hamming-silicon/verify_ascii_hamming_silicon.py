@@ -64,6 +64,37 @@ def compatible_populations(k):
             yield loads, ways
 
 
+def recover_contributors(loads, carry):
+    """Invert the full first binary carry total on exactly the reported family."""
+    if (len(loads)!=10 or type(carry) is not int or carry<0 or
+            any(type(n) is not int or n<0 for n in loads)):
+        raise ValueError("nonnegative integer loads and carry required")
+    a,b,h = loads[0],loads[6],loads[3]
+    k = loads[1]-a
+    if (k<1 or a+b+2*h!=2*k or
+            tuple(loads)!=(a,k+a,k+a,h,k+b,k+b,b,h,h,h)):
+        raise ValueError("outside the eight-report family")
+    c = 2*(k+h)-carry-sum(n%2 for n in loads)//2
+    if not 0<=c<=min(a,b) or (a-c)%2:
+        raise ValueError("carry incompatible with the loads")
+    return h,(a-c)//2,c,(b-c)//2
+
+
+def column_carries(inputs, base):
+    """Outgoing magnitudes, including every propagated column, low digit first."""
+    values = tuple(inputs)
+    if (type(base) is not int or base<2 or
+            any(type(n) is not int or n<0 for n in values)):
+        raise ValueError("integer base >= 2 and nonnegative integer loads required")
+    carry = 0
+    result = []
+    while carry or any(values):
+        carry = (carry+sum(n%base for n in values))//base
+        result.append(carry)
+        values = tuple(n//base for n in values)
+    return tuple(result)
+
+
 def verify_decimal_returns() -> Set[Tuple[int, ...]]:
     for k in range(1,10):
         solutions = dict(compatible_populations(k))

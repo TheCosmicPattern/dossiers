@@ -255,8 +255,24 @@ def require_rejected_results() -> bool:
 
     inverse = tests.demo.recover_three_byte
     original = tests.decimal_check.compatible_populations
+    recover = tests.decimal_check.recover_contributors
+    columns = tests.decimal_check.column_carries
     retime = tests.timing.retime_window8
     observed = []
+
+    def stop_early(inputs,base):
+        result = columns(inputs,base)
+        if inputs == (1,)*8 and base == 2:
+            observed.append(result)
+            return (4,0,0,0)
+        return result
+
+    def ignore_carry(loads,carry):
+        answer = recover(loads,carry)
+        if loads == (2,4,4,0,4,4,2,0,0,0) and carry == 4:
+            observed.append(carry)
+            return (0,0,2,0)
+        return answer
 
     def lose_incidence(k):
         for loads, ways in original(k):
@@ -292,6 +308,10 @@ def require_rejected_results() -> bool:
         return record
 
     for case, module, name, fault, contact, reason in (
+        ("test_vacancy_and_carry", tests.decimal_check, "column_carries",
+         stop_early, (4,2,1,0), "propagated carry at eight"),
+        ("test_carry_context", tests.decimal_check, "recover_contributors",
+         ignore_carry, 4, "carry inversion k=2 inputs=(1, 3)"),
         ("test_joint_vacancies", tests.decimal_check, "compatible_populations",
          lose_incidence, (2,2,2), "wrong contributors k=2 at 2,2"),
         ("test_relative_dilation", tests.timing, "retime_window8", delayed_error, 9/4,
@@ -320,6 +340,8 @@ def verify_unit_evidence() -> bool:
     required = {
         "test_recovery.Recovery.test_actual_calls",
         "test_recovery.Recovery.test_joint_vacancies",
+        "test_recovery.Recovery.test_carry_context",
+        "test_recovery.Recovery.test_vacancy_and_carry",
         "test_recovery.Recovery.test_false_successes",
         "test_recovery.Recovery.test_boundary",
         "test_recovery.Recovery.test_bit_omissions",
