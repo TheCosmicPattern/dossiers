@@ -221,6 +221,93 @@ class Recovery(unittest.TestCase):
         with self.assertRaises(TypeError):
             string.contact_polynomial([1,0.0])
 
+    def test_release(self):
+        # A right-going pulse h(x-t) reflects as -h(2-x-t). Its slope
+        # doubles on arrival at the left support with argument 1-s.
+        first = [(1,(7,))]
+        second = [(1,(7,0,-6,16,-10))]
+        unit = dict(transit=1,impedance=1)
+        bias, spans = string.fixed_return(first,second,**unit)
+        self.assertEqual(bias,7)
+        expected = ((1,(0,0,1,-3,3,-1),(0,-2,9,-12,5)),)
+        self.assertEqual(spans,expected,"velocity inside silent transit")
+        self.assertEqual(string.fixed_return(first,first,**unit),
+                         (7,((1,(0,),(0,)),)))
+        # A nonzero first mean need not be a calibration offset.
+        self.assertEqual(string.fixed_return([(1,(5,))],[(1,(1,))],**unit),
+                         (3,((1,(0,),(2,)),)))
+        # Arbitrary cuts on opposite legs. Compare the actual fields to
+        # the independently differentiated traveling pulse between cuts.
+        for tau,z in ((1,1),(F(7,3),F(5,2))):
+            pulse = tuple(F(z)*i/tau for i in (0,0,-6,16,-10))
+            b, pieces = string.fixed_return([(F(1,4),(0,)),(1,(0,))],
+                [(F(1,3),pulse),(1,pulse)],transit=tau,impedance=z)
+            self.assertEqual(b,0)
+            self.assertEqual([p[0] for p in pieces],[F(1,4),F(2,3),1])
+            for j in range(1,37):
+                x = F(j,37)
+                _,f,g = next(piece for piece in pieces if piece[0]>=x)
+                self.assertEqual(sum(v*x**i for i,v in enumerate(f)),x**2*(1-x)**3)
+                self.assertEqual(sum(v*x**i for i,v in enumerate(g)),
+                                 x*(1-x)**2*(5*x-2)/tau)
+        # A discontinuous force must also move its knots on reversal.
+        _, pieces = string.fixed_return([(1,(0,))],[(F(1,3),(2,)),(1,(-1,))],**unit)
+        self.assertEqual(pieces,((F(2,3),(0,F(-1,2)),(F(1,2),)),(1,(-1,1),(-1,))))
+        for bad in ([],[(F(1,3),(1,))],[(1,())],[(1,(3,)),(1,(3,))]):
+            with self.assertRaises(ValueError):
+                string.fixed_return(first,bad,**unit)
+        with self.assertRaises(TypeError):
+            string.fixed_return(first,[(1,(0.5,))],**unit)
+
+    def test_yielding(self):
+        # Same overall duration and same signal at every tick. Running
+        # faster in the first half changes the actual time integral.
+        self.assertEqual(string.elapsed_record([(1,(0,1),(1,))])[:2],(1,F(1,2)))
+        warped = string.elapsed_record([(1,(0,1),(F(1,2),1))])
+        self.assertEqual(warped,(1,F(7,12),((1,(0,F(1,2),F(1,2)),
+                                             (0,0,F(1,4),F(1,3))),)),
+                         "elapsed time inside a span")
+        cut = [(stop,(0,1),(F(1,2),1)) for stop in (F(1,4),F(2,3),1)]
+        self.assertEqual(string.elapsed_record(cut)[2][-1],warped[2][-1])
+        # Positive at the ends with positive integral, yet reversed or
+        # stationary internally. A negative coefficient alone proves neither.
+        for rate in ((-1,),(2,-12,12),(1,-4,4),(5,-24,24),(1,-4,6,-4,1)):
+            with self.assertRaises(ValueError):
+                string.elapsed_record([(1,(0,1),rate)])
+        self.assertEqual(string.elapsed_record([(1,(3,),(2,-4,4))])[1],3)
+        # tau=2, V=1-2p, y=2p-2p^2, acceleration -1.
+        left = string.yielding_support([(1,(1,-2))],2,1,1,1)
+        self.assertEqual(left,((1,(1,-2),(0,0,-2)),),"force within support motion")
+        split = string.yielding_support([(F(1,3),(1,-2)),(1,(1,-2))],2,1,1,1)
+        self.assertEqual([r[2] for r in split], [left[0][2]]*2)
+        right = [(1,(0,),(0,))]
+        state = string.launch_fields(left,right,transit=2,impedance=2,heights=(0,F(-1,3)))
+        self.assertEqual(state,((1,(0,1,-1,F(-1,3)),(F(1,2),-1,F(-1,2))),))
+        with self.assertRaises(ValueError):
+            string.launch_fields(left,right,transit=2,impedance=2,heights=(0,0))
+        with self.assertRaises(ValueError):
+            string.yielding_support([(F(1,2),(1,)),(1,(0,))],1,1,0,0)
+        # The same end motion and force integral can conceal different
+        # velocities. A matched damper absorbs both waves completely.
+        pulse = (0,0,-6,16,-10)
+        speed, outgoing = string.junction([pulse],[3],3)
+        self.assertEqual(outgoing,((0,),))
+        self.assertEqual(speed,(0,0,-3,8,-5),"absorbed pulse at the contact")
+        self.assertEqual(string.junction([(0,)],[3],3),((0,),outgoing))
+        for n in range(1,13):
+            zs = tuple(range(1,n+1))
+            inc = [(j,-1,j*j) for j in zs]
+            for d in (0,3):
+                v,out = string.junction(inc,zs,d)
+                for x in (F(0),F(1,3),F(1)):
+                    def at(poly):
+                        return sum(a*x**i for i,a in enumerate(poly))
+                    self.assertEqual(sum(z*(at(w)-at(v)) for z,w in zip(zs,inc)),d*at(v))
+                    self.assertEqual(sum(z*(at(a)**2-at(b)**2) for z,a,b in zip(zs,inc,out)),
+                                     4*d*at(v)**2)
+                    for a,b in zip(inc,out):
+                        self.assertEqual(at(a)+at(b),2*at(v))
+
     def test_offset_incidence(self):
         from itertools import combinations_with_replacement
         def check(q,items):

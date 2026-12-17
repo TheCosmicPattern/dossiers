@@ -29,6 +29,8 @@ python3 -B -W error benchmarks/run_benchmarks.py
 
 ## Demonstrator Index (`19` Standalone Modules)
 
+**Can a motionless end reveal a moving string?** Run [the Green function demonstration](dirichlet_greens_carry_and_schur_memory.py). The first force trace is constant. The return gives a nonzero initial shape and velocity. [Change the support](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-string-is-already-moving) to see when that return disappears and where the energy goes.
+
 ### I. Discrete Number Theory, Prime Ideals, Green's Kernels & Relational Closure
 
 | Domain | Script | Core Mechanism & Verified Result |

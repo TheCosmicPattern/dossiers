@@ -353,7 +353,56 @@ When the force varies within an interval, the integral uses the whole variation.
 
 On $s$ equal spans the value during the passage of span $j$ is exactly $\sum_r F_r C(r,s-1-j)/s$ from the static calculation. For the twelve-span loads above the first levels are $7F/4$ and $5F/4$. The observed jumps occur at 1, 5, 9 or at 3, 7, 11 in units of one span transit. Exchanging the arrangements preserves both interior records, the total applied force and the mean reaction. It changes the support record.
 
-This conclusion also has a relative form. If two experiments have identical prescribed transverse support motions, constant tension, the same length and wave speed and equal initial velocities, their difference has fixed zero boundary values and zero initial velocity. The formula applies to the difference of reactions and initial shapes. The individual support powers need no longer vanish. Load-dependent support motion and a sensor that changes the boundary condition require their own equations.
+### What if the string is already moving?
+
+Take the same ideal string with initial displacement $f$, initial transverse velocity $g$, transit time $\tau=L/c$ and impedance $Z=T/c$. At each end let $V$ be the support velocity and $R$ the force of the string on it, both positive upwards. Thus $R=T u_x$ at the left and $R=-T u_x$ at the right. The incoming wave at **either** end is $A=V+R/Z$. At a fixed support only the force term remains. At a free end only the velocity term remains.
+
+For each fractional position $p$ use the arrivals from that very position,
+
+$$X(p)=A_{\rm left}(p\tau),\qquad Y(p)=A_{\rm right}((1-p)\tau).$$
+
+Since $(\partial_t\mp c\partial_x)(u_t\pm c u_x)=0$, the values are $g(pL)\pm c f'(pL)$ respectively. Hence
+
+$$g(pL)=\frac{X(p)+Y(p)}2,\qquad f(pL)=f(0)+\frac{\tau}{2}\int_0^p\big(X(q)-Y(q)\big)\,dq.$$
+
+The integral must reach the actual right height. Without a height reference a common translation remains free. For two unknown constant offsets in $X,Y$, the height condition fixes their difference. A common offset can still imitate uniform initial velocity. Identical prescribed support motions cancel across experiments with the same wave law. Load-dependent movements need their own records.
+
+**One instrument with both ends fixed.** At the far end the outgoing wave is $-A$. It reaches the left one transit later. Thus the second left force at time $(2-p)\tau$ equals $-ZY(p)$, while the first at $p\tau$ equals $ZX(p)$. At equal fixed heights the mean force over the full return is zero. A constant additive bias is that full measured mean. The first transit alone can have genuine nonzero mean.
+
+For example take $L=c=Z=1$ and $h(p)=p^2(1-p)^3$. Adding $(h,-h')$ to $(f,g)$ preserves the entire first left trace. At time $1+s$ the force difference is $2h'(1-s)=-6s^2+16s^3-10s^4$. Its integral and both endpoint values vanish. Inside the interval it changes sign at $3/5$. Reversing just the order of recorded intervals would miss the reversal **within** this one.
+
+Run the [existing demonstration](demonstrators/dirichlet_greens_carry_and_schur_memory.py) or use its exact inverse. Rows give the end fraction and polynomial coefficients in ascending powers of the fraction elapsed since the start of that transit.
+
+```python
+from demonstrators.dirichlet_greens_carry_and_schur_memory import fixed_return
+
+bias, spans = fixed_return([(1, (7,))], [(1, (7, 0, -6, 16, -10))],
+                           transit=1, impedance=1)
+assert bias == 7
+assert spans == ((1, (0, 0, 1, -3, 3, -1), (0, -2, 9, -12, 5)),)
+```
+
+### Where does the return go when a support yields?
+
+The outgoing wave is $B=V-R/Z$. Power into the support is $RV=Z(A^2-B^2)/4$. For an undriven mass, spring and damper with extension $y$ and $V=\dot y$,
+
+$$M\dot V+(D+Z)V+Ky=ZA,\qquad RV=\frac{d}{dt}\frac{MV^2+Ky^2}{2}+DV^2.$$
+
+The support can store energy and return it later. The initial extension and velocity matter. Given the motion, the first equation recovers the incoming wave. Given the returning wave alone, the motion instead obeys $M\dot V+(D-Z)V+Ky=-ZB$. If $M>0$ and the initial state is known, this linear equation has a unique solution on a finite transit, even when the inverse amplifies error. With only a damper, $B=(Z-D)A/(Z+D)$. At $D=Z$ **every** incident wave gives zero return. The support moves at $A/2$ and dissipates the full incident power. The earlier pulse and an empty string can now agree at the fixed left end forever. Measuring the far motion distinguishes them during the first transit.
+
+For measured motion, `yielding_support` evaluates $R=M\dot V+DV+Ky$ over every span, retaining the extension across subdivisions. Pass the records from both ends to `launch_fields`. It reverses the right trace, aligns all cuts, integrates between them and checks the final height. The model assumes ideal calibrated observations and transverse motion at fixed longitudinal positions.
+
+At a massless junction of any number of strings with common velocity $V$, impedances $Z_i$ and a damper $D$, force balance gives
+
+$$V=\frac{\sum_i Z_i A_i}{D+\sum_i Z_i},\qquad B_i=2V-A_i,\qquad \sum_i Z_i(A_i^2-B_i^2)=4DV^2.$$
+
+An incoming wave on just one branch has no return there when its impedance equals the damping plus the sum of the other impedances. All the other branches can then be active. Conversely $\sum_i Z_i A_i=0$ gives a stationary junction with every wave returned in opposite sign. A silent return, a stationary contact and zero dissipated power describe different conditions on the same motion.
+
+### Which rates belong to the interval?
+
+For tick coordinate $r$ and calibrated seconds per tick $w(r)>0$, elapsed time and force integral are $\int w\,dr$ and $\int Rw\,dr$. On $[0,1]$ the reading $R=r$ has time mean $1/2$ under $w=1$ and $7/12$ under $w=1/2+r$. Both durations equal one. Use actual elapsed time for the arrival correspondence. If the record is displacement by tick, $V=(dy/dr)/w$. The function `elapsed_record` integrates the polynomial products and checks strict positivity throughout each span. Uncalibrated timing leaves the physical interpretation open.
+
+Even spatially varying propagation admits an exact extension. In $\rho(x)u_{tt}=(T(x)u_x)_x$ suppose $T,\rho$ are positive and static and $Z=\sqrt{T\rho}$ is constant. In travel time $s(x)=\int_0^x\sqrt{\rho/T}\,dx$, the force is $Z u_s$ and $u_{tt}=u_{ss}$. Use $p=s(x)/s(L)$ above. A location in travel time still needs the speed profile for its spatial address. If $Z$ varies smoothly an additional $(\partial_s\log Z)u_s$ enters the equation. At jumps the interface laws matter. None of these clock changes alone describes a dispersive string or a measured instrument.
 
 ## 5. Scene balance in Proposition 5.2
 
@@ -361,7 +410,7 @@ For $\lambda>0$ and $I(a)=a-1-\log a$ on $a>0$, subtracting gives $I((1+\lambda)
 
 ## Witnesses
 
-The [executable checks](org_constellation/ascii-hamming-silicon/verify_ascii_hamming_silicon.py) test the finite digit and code constructions in §§1–3, including the inverse on 4,096 words. The transfer questions in §4 require separate proofs.
+The [digit checks](org_constellation/ascii-hamming-silicon/verify_ascii_hamming_silicon.py) include the inverse on 4,096 words. For §4 the [recovery tests](tests/test_recovery.py) exercise the exact polynomial model. The cross-field identifications require separate proofs.
 
 ### Verification Questions
 

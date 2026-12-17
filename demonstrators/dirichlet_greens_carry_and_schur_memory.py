@@ -299,6 +299,189 @@ def support_record(levels: Sequence[Fraction], durations: Sequence[Fraction]):
     return bias, tuple(marks)
 
 
+def _exact(x):
+    if type(x) not in (int, Fraction):
+        raise TypeError("use integers or exact fractions")
+    return Fraction(x)
+
+
+def _poly(coeffs):
+    """Ascending powers of the fraction of one transit, never samples."""
+    p = list(map(_exact, coeffs))
+    if not p:
+        raise ValueError("an unobserved interval is not a zero polynomial")
+    while len(p) > 1 and not p[-1]:
+        p.pop()
+    return tuple(p)
+
+
+def _add(p, q, factor=1):
+    out = list(p) + [0]*max(0,len(q)-len(p))
+    for j, x in enumerate(q):
+        out[j] += factor*x
+    return _poly(out)
+
+
+def _scale(p, factor):
+    return _poly(factor*x for x in p)
+
+
+def _at(p, x):
+    return sum(v*x**j for j,v in enumerate(p))
+
+
+def _product(p,q):
+    coeffs = [0]*(len(p)+len(q)-1)
+    for i,a in enumerate(p):
+        for j,b in enumerate(q):
+            coeffs[i+j] += a*b
+    return _poly(coeffs)
+
+
+def _positive_on(p,a,b):
+    """Strict positivity on the closed interval by Sturm's rule."""
+    if min(_at(p,a),_at(p,b)) <= 0:
+        return False
+    chain = [p]
+    q = tuple(i*p[i] for i in range(1,len(p)))
+    while q and q != (0,):
+        chain.append(q)
+        while len(p) >= len(q) and p != (0,):
+            p = _add(p,(0,)*(len(p)-len(q))+q,-p[-1]/q[-1])
+        p,q = q,_scale(p,-1)
+    def changes(x):
+        signs = [v>0 for v in (_at(h,x) for h in chain) if v]
+        return sum(s!=t for s,t in zip(signs,signs[1:]))
+    return changes(a)==changes(b)
+
+
+def elapsed_record(rows):
+    """Rows (end, reading, seconds per tick) in a unit tick interval.
+
+    Each rate polynomial is a calibrated positive clock density. Return
+    elapsed seconds, the time mean and the within-span integral polynomials.
+    Positivity is checked inside each span. Calibration remains an input.
+    """
+    time = area = Fraction(0)
+    spans = []
+    for a,b,(y,rate) in _intervals(rows):
+        clock = _primitive(rate,a,time)
+        integral = _primitive(_product(y,rate),a,area)
+        if not _positive_on(rate,a,b):
+            raise ValueError("need a strictly positive clock rate throughout")
+        time,area = _at(clock,b),_at(integral,b)
+        spans.append((b,clock,integral))
+    return time, area/time, tuple(spans)
+
+
+def _reverse(p):
+    # p(1-x) on the full transit, even when the trace has many intervals.
+    return _poly((-1)**i * sum(math.comb(j,i)*p[j] for j in range(i,len(p)))
+                 for i in range(len(p)))
+
+
+def _primitive(p, start, value):
+    q = (0,) + tuple(v/j for j,v in enumerate(p,1))
+    return _poly((value-_at(q,start),) + q[1:])
+
+
+def _intervals(rows):
+    start = Fraction(0)
+    for stop, *parts in rows:
+        stop = _exact(stop)
+        if not start < stop <= 1:
+            raise ValueError("intervals must advance through one transit")
+        yield start, stop, tuple(_poly(p) for p in parts)
+        start = stop
+    if start != 1:
+        raise ValueError("incomplete transit")
+
+
+def yielding_support(motion, transit, mass, damping, stiffness, rest_offset=0):
+    """Rows (end, velocity) -> (end, velocity, string force) for an undriven
+    mass, dashpot and spring. Velocity is physical, in powers of t/transit.
+    rest_offset is initial displacement relative to spring equilibrium.
+    """
+    tau,m,d,k,y = map(_exact,(transit,mass,damping,stiffness,rest_offset))
+    if tau <= 0 or min(m,d,k) < 0:
+        raise ValueError("require positive transit and passive parameters")
+    rows = []
+    for a,b,(v,) in _intervals(motion):
+        if m and rows and _at(rows[-1][1],a) != _at(v,a):
+            raise ValueError("a velocity jump at a mass needs an impulse")
+        displacement = _primitive(_scale(v,tau),a,y)
+        acceleration = tuple(j*v[j]/tau for j in range(1,len(v)))
+        force = _add(_add(_scale(v,d),displacement,k),acceleration,m)
+        rows.append((b,v,force))
+        y = _at(displacement,b)
+    return tuple(rows)
+
+
+def launch_fields(left, right, *, transit, impedance, heights):
+    """Return (end, displacement, velocity) in powers of x/L on each span.
+
+    Observations at either end are (end, support velocity, force on support).
+    All end fractions increase from zero to one in that end's own transit.
+    Use (0,) for a measured zero. Supply calibrated traces and both initial
+    heights. Interior derivatives and velocity use one-sided limits at jumps.
+    """
+    tau,z = map(_exact,(transit,impedance))
+    height, target = map(_exact,heights)
+    if min(tau,z) <= 0:
+        raise ValueError("positive transit and impedance required")
+    def incoming(rows):
+        return [(a,b,_add(v,r,1/z)) for a,b,(v,r) in _intervals(rows)]
+    l = incoming(left)
+    r = [(1-b,1-a,_reverse(p)) for a,b,p in reversed(incoming(right))]
+    spans = []
+    i = j = 0
+    while i < len(l):
+        a,b,x = l[i]
+        u,v,y = r[j]
+        start,stop = max(a,u),min(b,v)
+        f = _primitive(_scale(_add(x,y,-1),tau/2),start,height)
+        g = _scale(_add(x,y),Fraction(1,2))
+        spans.append((stop,f,g))
+        height = _at(f,stop)
+        i += b == stop
+        j += v == stop
+    if height != target:
+        raise ValueError("support histories disagree with initial heights")
+    return tuple(spans)
+
+
+def fixed_return(first, second, *, transit, impedance):
+    """At fixed zero ends, observe left force in two successive transits.
+
+    Rows (end, force) use a fresh fractional time for each leg. Return the
+    shared constant force bias and the reconstructed initial fields.
+    """
+    def collect(rows):
+        return [(a,b,p) for a,b,(p,) in _intervals(rows)]
+    one,two = collect(first),collect(second)
+    bias = sum(_at(_primitive(p,a,0),b) for a,b,p in one+two)/2
+    left = [(b,(0,),_add(p,(bias,),-1)) for a,b,p in one]
+    right = [(b,(0,),_add((bias,),p,-1)) for a,b,p in two]
+    return bias, launch_fields(left,right,transit=transit,
+                               impedance=impedance,heights=(0,0))
+
+
+def junction(incoming, impedances, damping=0):
+    """Polynomial waves reaching one massless junction in common time.
+    Return junction speed and each outgoing wave in the same branch order.
+    """
+    waves = tuple(map(_poly,incoming))
+    zs = tuple(map(_exact,impedances))
+    d = _exact(damping)
+    if not waves or len(waves)!=len(zs) or min(zs)<=0 or d<0:
+        raise ValueError("one positive impedance per branch and passive damping")
+    total = (0,)
+    for w,z in zip(waves,zs):
+        total = _add(total,w,z)
+    speed = _scale(total,1/(sum(zs)+d))
+    return speed, tuple(_add(_scale(speed,2),w,-1) for w in waves)
+
+
 def common_node_order(positions: Sequence[Fraction]) -> int:
     """First mode invisible at all rational positions on the unit string."""
     if not positions:
@@ -1119,13 +1302,20 @@ def verify_section4_schur_memory_and_petersen_split() -> Dict[str, Any]:
 
 
 def run_all_verifications() -> Dict[str, Any]:
-    """Execute all four verification suites and return structured summary dictionary."""
+    """Check the kernel and its dynamic consequences."""
+    # h=p^2(1-p)^3, g=-h'. At return fraction s the slope is at p=1-s.
+    bias, fields = fixed_return([(1,(7,))],[(1,(7,0,-6,16,-10))],
+                                transit=1,impedance=1)
+    if bias != 7 or fields != ((1,(0,0,1,-3,3,-1),(0,-2,9,-12,5)),):
+        raise ArithmeticError("wrong release from the returning force")
     sec1 = verify_section1_carry_shift_factorization()
     sec2 = verify_section2_active_inverse_and_charpoly()
     sec3 = verify_section3_stream_pillai_beatty_moebius_dedekind()
     sec4 = verify_section4_schur_memory_and_petersen_split()
     return {
         "demonstrator": "dirichlet_greens_carry_and_schur_memory",
+        "release": {"bias": int(bias), "shape": list(map(int,fields[0][1])),
+                    "velocity": list(map(int,fields[0][2]))},
         "section1_carry_shift_factorization": sec1,
         "section2_active_inverse_and_charpoly": sec2,
         "section3_stream_pillai_beatty_moebius_dedekind": sec3,
@@ -1151,6 +1341,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     s4 = results["section4_schur_memory_and_petersen_split"]
 
     print("CENTERED DISCRETE GREEN'S KERNEL, CARRY-SHIFT SQUARES, SCHUR MEMORY & PETERSEN")
+    print("Silent first transit, signed return (ascending powers):", results["release"])
     print("=" * 84)
     print(
         f"1. C*C^T = s*K, C^2 = (s/2)*T, hierarchy & 3:1 Frobenius (s=1..14): "
