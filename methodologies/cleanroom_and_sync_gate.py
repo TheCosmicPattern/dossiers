@@ -32,7 +32,7 @@ Implements two complementary post-release protection layers for `TheCosmicPatter
      - `E6`: Copies EVERY individual demonstrator `.py` file (`19/19`) alone into its own empty
              temporary directory (zero sibling files, zero repo tree, stripped env) and runs
              `python3 -B -W error <script>.py`, requiring success and nonempty output.
-     - `E7`: Withholds the six named pages in a disposable copy and requires
+     - `E7`: Withholds the named pages in a disposable copy and requires
              their exact reconstruction. Other pages still need comparison.
 
 Usage:
@@ -469,8 +469,20 @@ def require_rejected_results() -> bool:
             record["untime_next"] = (ticks[0] + 1,) + ticks[1:]
         return record
 
+    import internal_relations_and_registry as laws
+    glyphs = laws.glyph_multiplex_rows
+
+    def lose_repeated_glyph(extra_occurrences=()):
+        rows = glyphs(extra_occurrences)
+        if extra_occurrences == (("S", 83, "LAT-S", "Latin", "upper", "S"),):
+            observed.append(rows[-1][0])
+            return rows[:-1]
+        return rows
+
     from fractions import Fraction
     for case, module, name, fault, contact, reason in (
+        ("test_current_inventory", laws, "glyph_multiplex_rows", lose_repeated_glyph,
+         ("S", 83, "occurrence", 1), "lost the repeated S"),
         ("test_compatible_references", tests.string, "initial_heat_square",
          forget_orientation, "reversal", "reversal across heating"),
         ("test_compatible_references", tests.string, "reference_levels",
@@ -646,6 +658,7 @@ def run_standalone_per_file_gate(demos_dir: Path, clean_env: Optional[Dict[str, 
 
 
 REBUILT_PAGES = (
+    "CONCEPTS/SCENE_DOSSIER.md",
     "RESIDUAL/RESIDUAL_DOSSIER.md",
     "CONCEPTS/PRCT_TOMOGRAPHY_AND_COCYCLE_DOSSIER.md",
     "PRESENTATION/PRESENTATION_DOSSIER.md",

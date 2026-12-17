@@ -1081,7 +1081,7 @@ ROLE_SPECIFICATIONS_139: Dict[str, Dict[str, str]] = {
         "state_tuple": "(K, Omega, {q_a}_{a in Omega}, H(x; J)) anchored on alphabet_encoding_return (|K| = 117) across all 33 scenes",
         "role_coordinate": "O(SCENE; x, J) = (|H(Omega)|, U_1, U_2, E_12) partitioning K into 4 agreement/disagreement cells with U/M + E/M = 1",
         "role_variation": "5 Null-Place Scene Archetypes (E=0, |N(R)|=0, uniform bundle, rank-drop seam U in [0, 1] on |K|=117, gauge nullspace |H(Omega)|>1)",
-        "concrete_picture": "A mathematical scene is a self-contained finite carrier `(K, Omega)` such as `alphabet_encoding_return` (`|K| = 117`, where caseless tokens sit at `U = 0` and letter pairs sit at `U = 1`): around each state `x`, paired observations split `K` into four contingency cells conserving `U/M + E/M = 1`.",
+        "concrete_picture": "Of the 117 occurrences, S and s share a case family. Relative to S, one occurrence agrees throughout, one differs only in the detailed description, none differs only in family and 115 differ in both. The empty class follows from the shared inscription. It is separate from an unrecorded observation and from the comma in the register calculation.",
     },
     "CONCEPT-INDEX": {
         "scene": "interaction_constitution:admission_joint_parameters",

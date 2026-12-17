@@ -29,7 +29,7 @@ Evaluation Order (Verification & Atlas Stage Precedence):
   2. `implicative_math_engine.py --export-atlas` must populate the 139-role atlas NEXT so
      `compute_4096_dossier_implication_lattice(roles)` evaluates against live role attributes;
   3. `verify_and_build_dossiers.py` + `navigation_and_linking.py` must render relative POSIX links
-     BEFORE `audit_all_dossiers()` inspects the 157 active Markdown documents. Swapping stages (2)
+     BEFORE `audit_all_dossiers()` inspects the active Markdown documents, including support pages beyond the indexed inventory. Swapping stages (2)
      and (3) evaluates Duquenne-Guigues implications on stale role masks.
 
 Minimal Interface (Section & Closure Port Budgets):
@@ -1071,9 +1071,36 @@ def render_reader_entryway_and_microtable(
         "| Sample State ($y \\in K$) | Observation 1 (Primary) | Observation 2 (Complementary) | Classification |",
         "|---|---|---|---|",
     ]
+    if role_id == "CONCEPT-SCENE":
+        lines[3:3] = [
+            "- **Misunderstanding Addressed**: A missing distinction in one description can be present in the relationships among all the others.",
+            "- **Space Bridged**: The five forms of complement below have different domains. Bitwise complementation, excluded occurrences and impossible combinations need separate counts.",
+        ]
     for mr in micro_rows:
         lines.append(f"| {mr['source']} | {mr['primary']} | {mr['further']} | {mr['status']} |")
     lines.append("")
+    if role_id == "CONCEPT-SCENE":
+        lines.extend([
+            "### Which distinctions depend on the description?",
+            "",
+            "The two observation columns above are one arrangement of the six observations in `glyph_multiplex_rows`. Observation 1 is case relation. Observation 2 includes role, inscription (script, form and family) and code point. The source also records parity of the code point and a single tuple of five flags for Latin, Greek, numeral, upper and lower.",
+            "",
+            "**Reason:** For any family of observations, mark the places of disagreement between occurrences. A selection preserves every distinction in the full records exactly when it meets every nonempty mark set. A missed set witnesses a lost distinction. Conversely, agreement on the selection then precludes any disagreement. This argument needs no order or bound on the number of observations.",
+            "",
+            "Among these 117 occurrences, the inclusion-minimal nonempty disagreement sets are",
+            "",
+            "- inscription, code point and flags (S and s),",
+            "- inscription, code point, role and case relation (A and C).",
+            "",
+            "Indeed inscription and code point each distinguish every occurrence here. Within a role the forms have distinct flags. Within a case relation they do too. Thus every disagreement includes flags or includes both role and case relation. The displayed occurrences attain each minimum.",
+            "",
+            "The inclusion-minimal sufficient selections are therefore **inscription**, **code point**, **flags with role**, and **flags with case relation**. Of all 64 selections, 48 include inscription or code point. Six more contain flags and at least one of role and case relation. All 54 retain the full distinctions. A repeated occurrence with identical readings would remain a separate occurrence in the same class.",
+            "",
+            "**Failing Twin:** Within the sigma role, capital Σ (931) and ordinary σ (963) are odd. Final ς (962) is even. Role with parity therefore separates final sigma. In fact this combination and case relation have identical classes throughout this table. The only role with three forms is sigma. In each of the 50 case families the ordinary upper and lower forms share parity. The other 16 roles occur singly. Yet parity occurs in no minimal sufficient selection. Its local contribution and its global dispensability coexist.",
+            "",
+            "Exchange the parity labels of σ and ς in the record. The parity totals and the sizes of all 67 classes by role and parity survive. Now Σ shares a class with ς instead of σ. The original equivalence depends on which occurrences share a distinction, even when every class size agrees.",
+            "",
+        ])
     return lines
 
 
@@ -1382,6 +1409,16 @@ def render_ambiguity_boundary_and_scope_section(
     precedence_and_minimal_line = (
         f"- **Stage Precedence (`First -> Next`) & Minimal Interaction**: {order_defect_clause} {min_port_clause}"
     )
+    if role_id == "CONCEPT-SCENE":
+        precedence_and_minimal_line = (
+            f"- **Shared occurrence**: The separate columns admit `{used_prod}` combinations. "
+            f"Only `{att_joint}` occur together. Forgetting their correspondence admits `{nm_cnt}` impossible combinations. "
+            "No evaluation order is required. With case relation available, one further upper-case bit suffices throughout this table. S and s show why zero bits cannot suffice uniformly."
+        )
+        three_step_line = (
+            "- **Change of description**: The detailed column alone distinguishes all 117 entries. "
+            "Even its inscription alone suffices. The selections in Section 1 describe all alternatives available in the six native observations."
+        )
 
     return [
         sec4_title,
@@ -1596,7 +1633,7 @@ _BANNED_JARGON_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
         re.compile(r"Evaluates `OP-[A-Z-]+` as a one-way map|Treats `(?:DIGIT|NUM)-[0-9]+` as an unindexed"),
     ),
     ("oeis_anum_leak", re.compile(r"\bA\d{6}\b")),
-    ("non_math_file_mod7", re.compile(r"\b(?:155|157|139)\s*(?:%|mod)\s*7\b")),
+    ("non_math_file_mod7", re.compile(r"\b(?:155|157|165|139)\s*(?:%|mod)\s*7\b")),
     ("non_math_wordplay", re.compile(r"'i'\s*\^\s*'n'\s*\^\s*'g'|'NO'\s*\^\s*0x7F")),
     ("non_math_hw_pun", re.compile(r"Hardware analogue:|Display-Pointer Status")),
     ("non_math_marketing", re.compile(r"Attention\s*&\s*Utility|Maintainer\s+Etiquette|earn[s]?\s+immediate\s+attention|\bBar\s+0\b", re.IGNORECASE)),

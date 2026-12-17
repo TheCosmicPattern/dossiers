@@ -351,6 +351,50 @@ class Recovery(unittest.TestCase):
         import verify_and_build_dossiers as builder
         import internal_relations_and_registry as laws
         builder.current_inventory()
+        # Native order: role, inscription, code point, parity, flags, case.
+        # Compare actual partitions, without choosing representatives.
+        def classes(rows, columns):
+            cells = {}
+            for occurrence, readings in rows:
+                key = tuple(readings[i] for i in columns)
+                cells.setdefault(key, set()).add(occurrence)
+            return {frozenset(cell) for cell in cells.values()}
+
+        alphabet = tuple(laws.glyph_multiplex_rows())
+        self.assertEqual(len(alphabet), 117)
+        for occurrence, readings in alphabet:
+            self.assertEqual(readings[3], occurrence[1] % 2)
+        signatures = {
+            frozenset(i for i in range(6) if a[i] != b[i])
+            for _, a in alphabet for _, b in alphabet if a != b
+        }
+        minima = {s for s in signatures if not any(t < s for t in signatures)}
+        self.assertEqual(minima, {frozenset((1, 2, 4)), frozenset((0, 1, 2, 5))})
+        repeated = tuple(laws.glyph_multiplex_rows(
+            (("S", 83, "LAT-S", "Latin", "upper", "S"),)))
+        self.assertEqual(len(repeated), 118, "lost the repeated S")
+        self.assertEqual(repeated[-1], (("S", 83, "occurrence", 1), dict(alphabet)["S", 83]))
+        for rows in (alphabet, repeated):
+            full = classes(rows, range(6))
+            self.assertEqual(len(full), 117)
+            self.assertEqual(sum(map(len, full)), len(rows))
+            self.assertEqual(classes(rows, (0, 3)), classes(rows, (5,)))
+            self.assertEqual(classes(rows, (5, 4)), full)
+            self.assertEqual(len({(v[5], v[4][3]) for _, v in rows}), 117)
+            for mask in range(64):
+                chosen = {i for i in range(6) if mask & (1 << i)}
+                self.assertEqual(classes(rows, chosen) == full,
+                                 all(chosen & s for s in minima), mask)
+        switched = [(x, v[:3] + (1-v[3],) + v[4:]) if x[1] in (962, 963)
+                    else (x, v) for x, v in alphabet]
+        self.assertEqual(Counter(v[3] for _, v in switched),
+                         Counter(v[3] for _, v in alphabet))
+        self.assertEqual(len(classes(switched, (0, 3))), 67)
+        self.assertEqual(Counter(map(len, classes(switched, (0, 3)))),
+                         Counter(map(len, classes(alphabet, (0, 3)))))
+        self.assertNotEqual(classes(switched, (0, 3)), classes(switched, (5,)))
+        scene = builder.DOSSIERS_ROOT/"CONCEPTS/SCENE_DOSSIER.md"
+        self.assertIn("All 54 retain", scene.read_text(encoding="utf-8"))
         # Compare the whole native record at every occurrence. The builder
         # instead reads the declared local columns and counts record classes.
         totals = Counter()
