@@ -132,6 +132,38 @@ class Recovery(unittest.TestCase):
                          for t in range(s+1))
 
         probes = (F(1,2), F(1,3))
+        # Form reactions independently from the held loads and carry matrix.
+        for s in range(2,30):
+            matrix = string.build_c_matrix(s)
+            for loads in (tuple(int(r in (1,5,9)) for r in range(1,s)),
+                          tuple(int(r in (3,7,11)) for r in range(1,s)),
+                          tuple((-1)**r * F(r,3) for r in range(1,s))):
+                levels = tuple(sum(loads[r-1]*F(matrix[r][j],s) for r in range(1,s))
+                               for j in reversed(range(s)))
+                self.assertEqual(sum(levels),0)
+                for bias in (0,F(-7,5)):
+                    measured = tuple(v+bias for v in levels)
+                    self.assertEqual(string.support_loads(measured),loads,
+                                     "force at each original mark")
+        self.assertEqual(string.support_loads((0,)),())
+        with self.assertRaises(ValueError):
+            string.support_loads(())
+        with self.assertRaises(TypeError):
+            string.support_loads((1,None,2))
+        for scale in (1,F(7,3),F(2,11)):
+            levels = (9,6)
+            durations = (scale,2*scale)
+            bias, marks = string.support_record(levels,durations)
+            self.assertEqual(bias,7,"duration weighted calibration")
+            self.assertEqual(marks,((F(1,3),3),))
+            self.assertEqual(string.support_record((9,6,6),(scale,)*3),
+                             (7,((F(1,3),3),(F(2,3),0))))
+        for durations in ((1,), (1,0), (-1,2)):
+            with self.assertRaises(ValueError):
+                string.support_record((9,6),durations)
+        with self.assertRaises(TypeError):
+            string.support_record((9,6),(1.0,2))
+
         self.assertEqual(string.common_node_order(probes),6,
                          "joint null at sixth mode")
         for d in range(1,25):

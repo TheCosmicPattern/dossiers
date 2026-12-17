@@ -273,6 +273,8 @@ def require_rejected_results() -> bool:
     moving = tests.collatz.recover_moving_starts
     polynomial = tests.string.contact_polynomial
     node_order = tests.string.common_node_order
+    support = tests.string.support_loads
+    record_support = tests.string.support_record
     offset_inverse = tests.collatz.recover_odd_offset_starts
 
     def substitute_offset_starts(incidence,excess,q):
@@ -281,6 +283,20 @@ def require_rejected_results() -> bool:
             observed.append(q)
             return {-5:1,-11:1,-7:1}
         return result
+
+    def discard_durations(levels,durations):
+        bias,marks = record_support(levels,durations)
+        if levels==(9,6) and durations==(1,2):
+            observed.append(durations)
+            return Fraction(sum(levels),len(levels)),marks
+        return bias,marks
+
+    def shift_loads(levels):
+        answer = support(levels)
+        if len(levels)==12 and levels[0]==Fraction(7,4) and answer==(1,0,0,0,1,0,0,0,1,0,0):
+            observed.append((1,5,9))
+            return answer[-2:] + answer[:-2]
+        return answer
 
     def drop_joint_period(positions):
         if positions == (Fraction(1,2),Fraction(1,3)):
@@ -357,6 +373,10 @@ def require_rejected_results() -> bool:
 
     from fractions import Fraction
     for case, module, name, fault, contact, reason in (
+        ("test_string_contacts", tests.string, "support_record",
+         discard_durations, (1,2), "duration weighted calibration"),
+        ("test_string_contacts", tests.string, "support_loads",
+         shift_loads, (1,5,9), "force at each original mark"),
         ("test_string_contacts", tests.string, "common_node_order",
          drop_joint_period, (Fraction(1,2),Fraction(1,3)), "joint null at sixth mode"),
         ("test_offset_incidence", tests.collatz, "recover_odd_offset_starts",
