@@ -61,6 +61,14 @@ def verify_decimal_returns() -> Set[Tuple[int, ...]]:
         for d, starts in excluded_at.items():
             assert (sum(starts) + sum(gap)) % B == (3*d) % B
         if B == 10:
+            # Contract each entire translated arrangement, complements included.
+            def margins(omissions):
+                return tuple(sum((i-s) % 10 in omissions for i in range(r,10,d))
+                             for d in (1,2,5) for s in range(10) for r in range(d))
+            same = [v for v in itertools.combinations(range(10),3) if margins(v)==margins(gap)]
+            assert same == [(1,3,4), (1,8,9), (3,6,9)]
+            assert [v for v in same if all((i+1)%10 not in v for i in v)] == [(3,6,9)]
+            assert len({margins(set(range(10))-set(v)) for v in same}) == 1
             assert excluded_at[3] == {0, 4, 7} and excluded_at[6] == {0, 3, 7}
             assert len({tuple(d in {(g+s)%B for g in gap} for s in range(B))
                         for d in range(B)}) == 10
