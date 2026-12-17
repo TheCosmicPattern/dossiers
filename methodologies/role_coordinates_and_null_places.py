@@ -493,10 +493,16 @@ ROLE_SPECIFICATIONS_139: Dict[str, Dict[str, str]] = {
     },
     "GR-lambda": {
         "scene": "interaction_constitution:cosmological_units",
-        "state_tuple": "m in {2..24} in op lambda; cubic flux lambda(i) = l*i + b*i^3 (3/4 energy vs 1/4 coenergy); cosmological_units",
+        "state_tuple": "m in {2..16} in op lambda, cubic flux lambda(i) = l*i + b*i^3 at zero energy reference, cosmological_units",
         "role_coordinate": "O(lambda; m) = lcm_{gcd(a,m)=1} ord_m(a); W(i) = l*i^2/2 + 3*b*i^4/4 vs W*(i) = l*i^2/2 + b*i^4/4",
-        "role_variation": "Non-cyclic torsion lambda(m) < phi(m) at m in {8,12,15,16,20,21,24}; W + W* = i*lambda with W - W* = b*i^4/2",
-        "concrete_picture": "For `m = 8`, all 4 coprime residues square to `1 mod 8` (`lambda(8) = 2 < phi(8) = 4`), while in a saturating inductor `lambda(i) = l*i + b*i^3`, integrating `i d(lambda)` vs `lambda di` splits the quartic term `3/4` into stored energy `W = l*i^2/2 + 3*b*i^4/4` and `1/4` into coenergy `W* = l*i^2/2 + b*i^4/4` (`W + W* = i*lambda`).",
+        "role_variation": "lambda(m) < phi(m) at m in {8,12,15,16} in the table. At reference zero W + W* = i*lambda and W - W* = b*i^4/2",
+        "concrete_picture": (
+            "Modulo 8 every unit (1, 3, 5, 7) squares to 1. Thus the exponent is 2 and the order is 4. Further examples at 20, 21 and 24 are outside this table.\n"
+            "- **Misunderstanding Addressed:** A flux measurement and a stored energy are different even when their reference choices agree. The same symbol $\\lambda$ also denotes the exponent of the unit group in the arithmetic example.\n"
+            "- **Space Bridged:** For $\\lambda=ai+i^3$, coenergy $W^*$ integrates $\\lambda\\,di$ and stored energy $W$ integrates $i\\,d\\lambda$ at fixed $a,c_0$. Their sum is $i\\lambda$.\n"
+            "- **Reason:** At $i=0$ the record $(\\lambda,W)=(0,c_0)$ contains the reference and leaves the coefficient $a$ free. The differential at that same point is $(a\\,di,dc_0)$ even if $a$ is varying. With $di=0$ the coefficient remains unexpressed. With a known nonzero current variation the flux variation distinguishes it.\n"
+            "- **Failing Twin:** At $i=a=1,c_0=0$ flux is 2, coenergy is $3/4$, energy is $5/4$ and the current derivative of stored energy is 4. Differentiating the wrong quantity happens to agree at zero."
+        ),
     },
     "GR-mu": {
         "scene": "interaction_constitution:thermochemical_sign",

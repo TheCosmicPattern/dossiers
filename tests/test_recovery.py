@@ -346,6 +346,60 @@ class Recovery(unittest.TestCase):
         with self.assertRaises(ValueError):
             string.damper_contact([(1,pulse,(0,4,-4))],1)
 
+    def test_current_inventory(self):
+        import tempfile
+        import verify_and_build_dossiers as builder
+        import internal_relations_and_registry as laws
+        builder.current_inventory()
+        # Compare the whole native record at every occurrence. The builder
+        # instead reads the declared local columns and counts record classes.
+        totals = Counter()
+        mixed = 0
+        for name in laws.ALPHABET_SCENE_REFS:
+            raw = tuple(laws.law_scene_rows(name))
+            sizes = [sum(other[1:]==row[1:] for other in raw) for row in raw]
+            totals.update(sizes)
+            self.assertEqual(min(sizes),1,name)
+            mixed += min(sizes)==1<max(sizes)
+            if name=="magnetic:sensor_law_not_storage_law":
+                records = dict(raw)
+                for offset in (0,5):
+                    for a in (1,2):
+                        self.assertEqual(records["sensor",0,a,offset],(0,offset))
+                        self.assertEqual(records["sensor",1,a,offset],
+                                         (a+1,offset+F(a,2)+F(3,4)))
+                        law = (((2,),F(a,2)),((4,),F(1,4)))
+                        for i in range(-2,3):
+                            for di in (0,-2,3):
+                                rec = laws.polynomial_storage_relation(
+                                    (i,),law,offset,((di,),(((2,),F(5,2)),),-7))
+                                self.assertEqual(rec["flux_variation"],
+                                                 ((a+3*i*i)*di+5*i,))
+                                self.assertEqual(rec["energy_variation"],
+                                                 (a*i+3*i**3)*di+F(5*i*i,2)-7)
+                                self.assertEqual(rec["coenergy_variation"],
+                                                 (a*i+i**3)*di+F(5*i*i,2)+7)
+        self.assertEqual((len(laws.ALPHABET_SCENE_REFS),mixed),(33,11))
+        self.assertEqual(totals,{1:1205,2:114,3:24,4:56,6:12,8:16,12:12,14:14,16:48})
+        ledger = builder.DOSSIERS_ROOT/"CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md"
+        self.assertIn("1,501 occurrences occupy 1,293",ledger.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            a,b,c = (root/name for name in ("a.md","b.md","c.md"))
+            a.write_text("[B](b.md) [B again](b.md#x)",encoding="utf-8")
+            b.write_text("[A](a.md) [C](c.md)",encoding="utf-8")
+            c.write_text("",encoding="utf-8")
+            with patch.object(builder,"DOSSIERS_ROOT",root):
+                first = builder.link_readings([a,b,c])
+                b.write_text("[A](a.md)",encoding="utf-8")
+                c.write_text("[B](b.md)",encoding="utf-8")
+                last = builder.link_readings([c,b,a])
+            self.assertEqual(first.pop("one_way_inline_links"),[["b.md","c.md"]])
+            self.assertEqual(last.pop("one_way_inline_links"),[["c.md","b.md"]])
+            self.assertEqual(first,last)
+            self.assertEqual(first["mutual_inline_link_pairs"],1)
+            self.assertEqual(first["inline_link_directions"],3)
+
     def test_compatible_references(self):
         from ten_level_and_construct_data import FOUNDATIONAL_R_AND_RESIDUAL_SPECS
         from internal_relations_and_registry import hamming7_return

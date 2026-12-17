@@ -545,6 +545,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_changing_damping",
         "test_recovery.Recovery.test_heated_contact",
         "test_recovery.Recovery.test_compatible_references",
+        "test_recovery.Recovery.test_current_inventory",
         "test_recovery.Recovery.test_offset_incidence",
         "test_recovery.Recovery.test_false_successes",
         "test_recovery.Recovery.test_boundary",
