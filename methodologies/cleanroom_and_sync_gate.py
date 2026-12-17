@@ -269,6 +269,14 @@ def require_rejected_results() -> bool:
         return profile
 
     signed = tests.decimal_check.substitution_carries
+    recover_signed = tests.decimal_check.recover_signed_incidence
+
+    def reverse_signs(observe,bound):
+        record = recover_signed(observe,bound)
+        if bound==9 and 5 in record:
+            observed.append(bound)
+            return {-n:c for n,c in record.items()}
+        return record
 
     def stop_early(inputs,base):
         result = columns(inputs,base)
@@ -318,6 +326,8 @@ def require_rejected_results() -> bool:
         return record
 
     for case, module, name, fault, contact, reason in (
+        ("test_signed_incidence", tests.decimal_check, "recover_signed_incidence",
+         reverse_signs, 9, "signed incidences at shared boundaries"),
         ("test_signed_substitution", tests.decimal_check, "substitution_carries",
          move_crossing, (53,2), "misplaced change at scale 53 base 2"),
         ("test_vacancy_and_carry", tests.decimal_check, "column_carries",
@@ -355,6 +365,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_carry_context",
         "test_recovery.Recovery.test_vacancy_and_carry",
         "test_recovery.Recovery.test_signed_substitution",
+        "test_recovery.Recovery.test_signed_incidence",
         "test_recovery.Recovery.test_false_successes",
         "test_recovery.Recovery.test_boundary",
         "test_recovery.Recovery.test_bit_omissions",

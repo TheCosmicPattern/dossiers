@@ -107,6 +107,83 @@ class Recovery(unittest.TestCase):
                 return sum((x%base+y%base)//base for x,y in zip(rows[i],rows[j]))
             self.assertEqual(total(2,2)-total(1,3),{2:-2,3:4}.get(base,0))
 
+    def test_signed_incidence(self):
+        from itertools import combinations_with_replacement
+        inverse = decimal_check.recover_signed_incidence
+        def run(sums,bound):
+            actual = Counter()
+            seen = Counter()
+            for inputs in sums:
+                actual.update(inputs)
+                actual[sum(inputs)] -= 1
+            def observe(d,m):
+                seen[d,m] += 1
+                return sum(sum(d*n%m for n in inputs)//m for inputs in sums)
+            result = inverse(observe,bound)
+            self.assertEqual(result,{n:c for n,c in actual.items() if n and c},
+                             "signed incidences at shared boundaries")
+            expected = Counter((2*bound+i,2*bound*q)
+                for q in range(2,bound+1) for i in (0,1))
+            expected[1,2*bound] += 1
+            self.assertEqual(seen,expected)
+            self.assertEqual(sum(seen.values()),2*bound-1)
+            return result
+        self.assertEqual(run([(3,-3,5)],8),run([(3,-3,8)],8))
+        self.assertEqual(run([(1,3),(4,5)],9),run([(3,5),(1,8)],9))
+        run([(1,3),(4,5),(4,-7),(0,0,0)],9)
+        for walk in ((2,1,2),(0,0),(-1,-1),(-5,-7,-10,-5),
+                     (7,11,17,26,13,20,10,5,8,4,2,1,2,7)):
+            # The last walk closes by an added step, not a Collatz claim.
+            steps = [(v,u-v) for u,v in zip(walk,walk[1:])]
+            transfers = [h for _,h in steps]
+            expected = Counter(h for h in transfers if h)
+            self.assertEqual(run(steps,26),dict(expected))
+            for width in range(2,31):
+                def measured(d):
+                    return sum(((d*v)%width+(d*h)%width)//width for v,h in steps)
+                for d in (1,2,3,5,11):
+                    self.assertEqual(measured(d)+measured(-d),
+                                     sum(d*h%width!=0 for h in transfers))
+                if width>max(map(abs,transfers)):
+                    self.assertEqual(measured(1),sum(h<0 for h in transfers))
+                    self.assertEqual(measured(-1),sum(h>0 for h in transfers))
+        for k in range(5):
+            for row in combinations_with_replacement(range(-3,4),k):
+                run([row],12)
+        with self.assertRaises(ValueError):
+            inverse(lambda d,m: None if d==4 else 0,2)
+        with self.assertRaises(ValueError):
+            inverse(lambda d,m: -1,1)
+        for bound in range(1,18):
+            basis = [(1,-1)]+[(s,s*(j-1)) for j in range(2,bound+1) for s in (1,-1)]
+            for row in basis:
+                run([row],bound)
+            run(basis*3,bound)
+            # Any signed equality, with one balancing coefficient at 1.
+            coeff = {n:(-1)**abs(n)*(n+2) for n in range(-bound,bound+1) if n and n!=1}
+            coeff[1] = -sum(n*c for n,c in coeff.items())
+            def measurement(d,m):
+                v = sum(c*(d*n%m) for n,c in coeff.items())
+                self.assertEqual(v%m,0)
+                return v//m
+            expected = {n:c for n,c in coeff.items() if c}
+            self.assertEqual(inverse(measurement,bound,signed=True),expected)
+            opposite = inverse(lambda d,m:-measurement(d,m),bound,signed=True)
+            self.assertEqual(opposite,{n:-c for n,c in expected.items()})
+
+        # Every single omitted query permits a different balanced relation.
+        bound = 8
+        queries = [(1,2*bound)]+[(2*bound+i,2*bound*q)
+                                 for q in range(2,bound+1) for i in (0,1)]
+        for missing in queries:
+            coeff = inverse(lambda d,m:int((d,m)==missing),bound,signed=True)
+            self.assertTrue(coeff)
+            for d,m in queries:
+                self.assertEqual(sum(c*(d*n%m) for n,c in coeff.items()),
+                                 m*int((d,m)==missing))
+
+
+
     def test_signed_substitution(self):
         from itertools import zip_longest
         profile = decimal_check.substitution_carries
@@ -120,6 +197,11 @@ class Recovery(unittest.TestCase):
             examples = {2:(3,53,1),3:(1,5,14),4:(3,1,2)}.get(base,((base+2)//3,1,(base+1)//2))
             for scale in sorted(set(range(1,80)) | {n*base**4 for n in examples}):
                 reported = profile(scale,base)
+                digits,n = [],scale
+                while n:
+                    n,digit=divmod(n,base)
+                    digits.append(digit)
+                self.assertEqual(all(not any(row) for row in reported.values()),3*max(digits)<base)
                 actual = {}
                 for i in range(10):
                     # Different surroundings at every address, with propagated carries.

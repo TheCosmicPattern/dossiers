@@ -28,6 +28,8 @@ The [vacancy identity](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#where
 
 [Changing the unit](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#when-changing-the-unit-reverses-a-carry) can preserve the total across all columns while changing individual carries. At scale 53 the gate swaps the binary columns of widths 2 and 4. The sum stays zero. The named test must reject the swap by comparison with the actual additions at all ten places. It uses unequal surrounding loads and propagates the incoming carries.
 
+For [signed occurrences](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-all-carry-measurements-recover-without-a-given-total) the inverse receives only a magnitude bound and the observed carry at each requested multiplier and width. The test forms these readings from Euclidean residues and compares the entire returned incidence with the original inputs and results. It checks every query, including the single measurement at bound one. A sign reversal preserves balance and the number of terms. The release check requires that this error be caught.
+
 To run the 19 demonstrations, check the reported counts and test the exported files in isolation, use
 
 ```bash

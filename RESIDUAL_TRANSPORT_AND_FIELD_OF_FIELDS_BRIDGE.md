@@ -119,6 +119,54 @@ Their sum vanishes while five columns differ. At $d=1$ in base ten even the comp
 
 All three signs of the total occur at arbitrarily large scales in **every base**. For bases 2, 3 and 4 respectively, scales giving negative, zero and positive totals are $(3,53,1)$, $(1,5,14)$ and $(3,1,2)$ by the formula. For $b\ge5$ take $\lceil b/3\rceil,1,\lceil b/2\rceil$. Only the first cut can contribute and the fractions lie in the indicated intervals. Multiplying by any power of the base inserts zero columns. For bases 2 and 3 the lowest nonzero digit always gives $r\ge1/3$, so total cancellation still leaves a visible column. These statements vary the base, total and surrounding population without treating a carry as an independent input.
 
+For this substitution every column agrees exactly when multiplying $d$ by three produces no digit carry in the chosen base. Indeed $3(d\bmod m)<m$ must hold at every cut. Equivalently every digit of $d$ is at most $\lfloor(b-1)/3\rfloor$. Among $0\le d<b^j$ this leaves $(1+\lfloor(b-1)/3\rfloor)^j$ choices including zero. The reason is local in the digits only after requiring agreement at **all** cuts.
+
+### What all carry measurements recover without a given total
+
+Take any finite collection of integer additions, of any arities, with repetitions and shared intermediate values. Count each occurrence of an integer $n$ as an input with sign $+1$ and as a result with sign $-1$. Call the net multiplicity $c_n$. Then $\sum_n n c_n=0$. Each internal value used once cancels. Reuse, branching and several outputs need their actual multiplicities.
+
+Scale every entry by the same positive integer $d$. At width $m\ge2$ add the least nonnegative residues of the scaled inputs of each addition and take the quotient by $m$. Add these quotients across the collection. With $r=d/m$ this count is
+
+$$C(r)=-\sum_{n\ne0}c_n\lfloor nr\rfloor.$$
+
+The result follows by subtracting the residue of each scaled output. It includes incoming carries through all lower positions, even for negative integers. No chronology, total or single base has been supplied. The balance makes $C$ periodic with period one.
+
+**Exact inverse.** Measurements for every $d,m$ recover precisely $c_n$ for all $n\ne0$. For a positive integer $q$, observe at $r=1/q$ and immediately to either side. Form
+
+$$x_q=C(r^-)-C(r)=\sum_{j\ge1}c_{jq},\qquad
+y_q=C(r^+)-C(r)=\sum_{j\ge1}c_{-jq}.$$
+
+A positive input floor jumps on arrival at an integer. A negative one jumps on departure, in the opposite direction. Both tests use the very same rational boundary, and $q=1$ includes the full turn. Reversing the signs of all values exchanges the two tests. Descending from the largest magnitude, subtract the contributions already known at strict multiples. This recovers each signed multiplicity. Conversely those multiplicities give every measurement by the first equation. Hence equality of the full measurements is equivalent to equality of the nonzero net multiplicities, even for unrelated addition patterns.
+
+The side values are exact. With a bound $B\ge1$ on magnitudes, the three multipliers $2B-1,2B,2B+1$ at width $2Bq$ give those values for each $1\le q\le B$. A different jump $a/n$ is at distance at least $1/(qB)$ from $1/q$. No other jump intervenes. Without the bound the full-family assertion follows by comparing any two finite collections with their common bound. A finite experiment cannot certify an unknown bound.
+
+**Exactly $2B-1$ carry measurements suffice and are necessary in the worst case**, even when later measurements can depend on earlier answers. The domain is all finite collections within the magnitude bound, with no limit on the number of occurrences. Each query returns one summed carry at a chosen multiplier and width. Use
+
+$$D=C(1/(2B)),\qquad C(1/q),\ C((2B+1)/(2Bq))\quad(2\le q\le B).$$
+
+Here $D=\sum_{n=1}^B c_{-n}$. Subtract this baseline. A magnitude below $q$ contributes zero to both corrected measurements. At magnitude $q$ the first measurement contributes $-c_q$ and the second $-c_q+c_{-q}$. The larger magnitudes enter with known floor coefficients. This is a triangular system with unit diagonal up to signs. Solve it in any equivalent representation. Now $D$ supplies $c_{-1}$ and balance supplies $c_1$. The argument also handles $B=1$.
+
+For necessity consider the additions $1+(-1)=0$, $1+(j-1)=j$ and $-1-(j-1)=-j$ for $2\le j\le B$. Their $2B-1$ net multiplicity vectors are independent. The largest magnitude in a putative dependence first forces the coefficients of the corresponding signed additions to vanish, leaving only the first vector. Each measurement is an integer linear form. Fewer forms leave a nonzero rational dependence among the measured columns. Clear denominators to give an integer variation.
+
+The adaptive case needs one collection that works regardless of the questions chosen. On these elementary additions every measurement has a row of zeros and ones, since two residues sum to less than twice the width. Thus even with arbitrarily large multipliers and widths there are only finitely many different rows. For each list shorter than $2B-1$ choose one nonzero integer variation as above. Take a common multiplicity larger than every absolute entry of all the chosen variations. Run the proposed procedure on that many copies of each addition. If it stops early, add the variation for its actual list. Every multiplicity stays nonnegative. Every answer stays fixed, so the procedure asks exactly the same questions and stops at the same place. Independence makes the two net multiplicities different. This proves the lower bound. Restricted participation, side information and a budget on multiplicities change the problem.
+
+One can dispense with any choice of additions in the inverse itself. Take any finite integer relation $\sum n c_n=0$, for instance an equality of two weighted sums with repetitions. Its signed discrepancy at a cut is $\sum c_n(dn\bmod m)/m$. Balance makes this exactly the same floor expression. It can now be negative. The inverse still applies and the necessary bound persists because the earlier collections remain possible. Unlike the general signed discrepancy, the sum of actual outgoing carries must be nonnegative. The executable inverse defaults to that stronger measurement condition.
+
+For a single sum, a negative coefficient identifies the result and adding one back there recovers every nonzero input multiplicity. With nonnegative inputs and at least two positive ones this always happens. The first positive carry appears at the reciprocal of the total. For signed inputs the result can itself be an input. Removing that occurrence leaves a zero-sum collection. Adjoining **any** integer as both input and total leaves all measurements unchanged. Thus $3+(-3)+5=5$ and $3+(-3)+8=8$ have identical profiles even though their totals, parities and subsequent uses differ. Zero occurrences, names, assignments to particular additions and internal changes that cancel in $c$ require the original incidences or other evidence.
+
+The freedom to change width matters. For $a+(-a)=0$ the carry vanishes exactly when $m$ divides $ad$ and otherwise equals one. All odd positive $a$ give identical records at every power of two for every multiplier. Width three distinguishes 1 from 3. This is why the inverse uses the boundary itself as well as the observations on both sides. The [implementation](org_constellation/ascii-hamming-silicon/verify_ascii_hamming_silicon.py) accepts observations through a function of the multiplier and width alone. [Tests](tests/test_recovery.py) retain the source occurrences independently.
+
+### What the return to 2 still carries
+
+In [Figure 1](https://github.com/TheCosmicPattern/collatz/blob/c82c9c4c609ee9aa58ae2110ea95461446efccb0/manuscript/figures/F1_seam_cascade.svg) the return $2\to1\to2$ has zero net crossings at **every** offset at every width. Use exactly the same steps in the additions $x_{j+1}+h_j=x_j$. Each intermediate state cancels in the net multiplicity. On any closed walk only the transfers remain. Therefore
+
+$$C(d/m)=\sum_j\frac{dh_j\bmod m}{m},\qquad
+C(d/m)+C(-d/m)=\#\{j:m\nmid dh_j\}.$$
+
+Each nonzero residue and its negative add to one full width. The negative multiplier is available by periodicity. For $d=1$ and $m$ larger than every transfer magnitude, the first count is the number of negative transfers, since the transfers sum to zero. The second is the number of positive ones. At $m=b^i$, subtracting consecutive combined counts isolates the multiplicity with exact exponent $i$ of divisibility by $b$. These statements need only balance at the intermediate states and hold also for any finite collection with as many arrivals as departures at every integer.
+
+Thus the return to 2 gives one carry in either direction at every width greater than one. Fixed states give zero. At a finer resolution the full inverse gives every nonzero transfer multiplicity. It does not supply their order. That is where the shared integers in the overlapping records of [§1](https://github.com/TheCosmicPattern/collatz/blob/c82c9c4c609ee9aa58ae2110ea95461446efccb0/arxiv_submission/Collatz_Residual.tex) enter again. The zero crossing balance and the positive carry are consequences of the very same cancellation of intermediate occurrences.
+
 ### Where a vacancy and a carry give the same information
 
 At place 0 the contributions to B + D are 2 and 0. Those to C + C are 1 and 1. One vacancy disappears and one binary carry appears. Place 6 has the same exchange with the contributors reversed. Yet the total first-column carry **falls** by two. At 1, 2, 4 and 5 a 3 and a 1 become two 2s. Each such place loses one first-column carry. At 3, 7, 8 and 9 both contributors must be vacant. The changes at the other places explain the reversal.
