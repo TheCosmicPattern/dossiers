@@ -631,6 +631,61 @@ def relative_heat(rows, impedances):
     return elapsed_record(records())[2]
 
 
+def initial_heat_square(force, returned, dose, later_dose, bits=48):
+    """Admissible d0² from the weighted common round trip alone.
+
+    Dose is cumulative twice the integrated square of normalized force.
+    Return None for incompatibility, (0,None) for all positive values, or
+    a rational bracket of width at most 2**(-bits) on the unique candidate.
+    Durations, branch constraints and attainment of the doses are separate.
+    """
+    f,g,p,q = map(_exact,(force,returned,dose,later_dose))
+    if p<0 or q<p or type(bits) is not int or bits<0:
+        raise ValueError("ordered nonnegative doses and nonnegative integer precision required")
+    if not f:
+        return None if g else (0,None)
+    r = g/f
+    if r>=1:
+        return None
+    if not r:
+        return (1-p,1-p) if p<1 else None
+
+    def sign(t):
+        return (t>0)-(t<0)
+
+    def radical(a,b,y2):
+        # Sign of a+b/sqrt(y2). Compare magnitudes only for opposite signs.
+        if a*b>=0:
+            return sign(a+b)
+        return sign(a)*sign(a*a*y2-b*b)
+
+    def compare(z):
+        # R(z)-r has the sign of 1-r-r/y-1/x for x,y positive.
+        x2,y2 = z+p,z+q
+        a = 1-r
+        if radical(a,-r,y2)<=0:
+            return -1
+        return radical(a*a+r*r/y2-1/x2,-2*a*r,y2)
+
+    if (p and compare(0)>=0) or (not q and r<=-1):
+        return None
+    low,high = Fraction(0),Fraction(1)
+    while compare(high)<0:
+        low,high = high,2*high
+    if compare(high)==0:
+        return high,high
+    while (high-low)*(1<<bits)>1:
+        mid = (low+high)/2
+        direction = compare(mid)
+        if not direction:
+            return mid,mid
+        if direction<0:
+            low = mid
+        else:
+            high = mid
+    return low,high
+
+
 def reference_levels(contacts, returns, impedances):
     """Affine family of all recording levels and normalized forces at contacts.
 
