@@ -262,6 +262,43 @@ def build_k_matrix(s: int) -> IntMat:
     return [[min(r, h) * (s - max(r, h)) for h in range(s)] for r in range(s)]
 
 
+def support_loads(levels: Sequence[Fraction]) -> Tuple[Fraction, ...]:
+    """Signed loads at the interior marks from a complete left support trace.
+
+    One level per span transit in spatial order, including repeats.
+    An unknown constant bias cancels. Gaps, reversed orientation or wrong
+    transit timing cannot be diagnosed from the levels alone.
+    """
+    if not levels:
+        raise ValueError("need a full transit")
+    if any(type(x) not in (int, Fraction) for x in levels):
+        raise TypeError("reaction levels must be exact rationals")
+    return tuple(a-b for a,b in zip(levels, levels[1:]))
+
+
+def support_record(levels: Sequence[Fraction], durations: Sequence[Fraction]):
+    """Constant bias and (fractional position, signed load) at every mark.
+
+    A complete transit at constant speed and a common time unit are required.
+    A reading is constant over its whole stated duration.
+    """
+    loads = support_loads(levels)
+    if len(durations) != len(levels):
+        raise ValueError("each span needs its duration")
+    if any(type(t) not in (int, Fraction) for t in durations):
+        raise TypeError("durations must be exact rationals")
+    if any(t <= 0 for t in durations):
+        raise ValueError("durations must be positive")
+    transit = Fraction(sum(durations))
+    bias = sum(t*y for t,y in zip(durations,levels))/transit
+    marks = []
+    elapsed = Fraction(0)
+    for t, load in zip(durations,loads):
+        elapsed += t
+        marks.append((elapsed/transit,load))
+    return bias, tuple(marks)
+
+
 def common_node_order(positions: Sequence[Fraction]) -> int:
     """First mode invisible at all rational positions on the unit string."""
     if not positions:

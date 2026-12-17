@@ -36,6 +36,10 @@ The [string test](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#the-same-c
 
 The [joint trace test](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-can-a-stationary-instrument-miss-throughout-the-motion) compares traveling waves from alternating loads on up to 48 spans. The waves are linear between successive arrivals. Equality at the marks therefore checks the intervening displacements too. The first mode missing at the midpoint is 2 and at a third it is 3. Taking the larger of those answers loses the joint condition. The release test requires rejection of that substitution at these positions.
 
+At the [fixed support](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-is-measurable-at-the-support-that-never-moves) the test compares the actual signed loading to the reconstruction from carry levels over one transit. The release check substitutes loads on 3, 7, 11 for those on 1, 5, 9. That preserves the entire displacement traces at a half and a third. The support check must fail at the original marks. Repeated levels and a common calibration shift are included.
+
+With levels 9 and 6 over durations 1 and 2 the calibration offset is 7. The gate substitutes the unweighted mean while keeping the recovered load at one third correct. Subdividing the longer interval, or changing the common time unit, must preserve both the load and offset.
+
 The [offset test](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-survives-a-change-of-rule) changes the odd rule through positive and negative offsets. At 13 the deliberate replacement has the correct transfer counts even at the arrivals. The counts at the original integers expose the error. At 1 the elimination and the direct shortcut calculation must agree.
 
 To run the 19 demonstrations, check the reported counts and test the exported files in isolation, use

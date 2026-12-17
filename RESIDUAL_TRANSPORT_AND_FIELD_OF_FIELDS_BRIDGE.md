@@ -335,6 +335,26 @@ $$A_n=\frac{2c}{L\sin(n\pi p)}\int_0^{L/c}u(pL,t)\cos(n\pi ct/L)\,dt.$$
 
 The position can differ for every mode. Small sine factors magnify error. Finite precision, sensor loading, moving supports, damping and nonsimultaneous release still require separate evidence.
 
+### What is measurable at the support that never moves?
+
+Use the very same release and let $f(x)$ now denote the initial displacement in physical coordinates, extended oddly at the supports. Take the transverse force **of the string on** the left support as positive upwards. Its displacement, velocity and transmitted power vanish throughout. Its force during the first transit is
+
+$$R(t)=T u_x(0,t)=\frac{T}{2}\big(f'(-ct)+f'(ct)\big)=T f'(ct),\qquad 0<t<L/c.$$
+
+The derivative of the odd extension is even. Use one-sided limits at a change of slope. Every interior force $F_i$ present in the static loading gives a jump of $-F_i$ at $t_i=a_i/c$. Thus the signed jump gives the net load, and the fraction $t_i/(L/c)$ gives its fractional position. This needs a known transit duration and release instant. A quiet initial or final span makes the first and last observed changes unreliable substitutes for them. No upper bound on the number of distinct point loads enters the argument.
+
+In fact for any absolutely continuous initial shape with fixed zero ends and release from rest, integration recovers the shape from the force almost everywhere,
+
+$$f(x)=\frac{c}{T}\int_0^{x/c}R(t)\,dt,\qquad \int_0^{L/c} R(t)\,dt=0.$$
+
+The integral vanishes because $f(L)=f(0)$. For readings $Y_j=R_j+b$ constant over unequal durations $\tau_j$ covering a full transit, put $w_j=\tau_j/\sum_i\tau_i$. The constant calibration offset is $b=\sum_j w_jY_j$. The fractional position of the boundary after span $j$ is $\sum_{i\le j}w_i$. A common change of time unit cancels throughout. Splitting any span preserves the weighted mean and adds a mark with net force zero. A single force $F$ at a third gives levels $2F/3,-F/3$ for fractions $1/3,2/3$. Averaging the entries equally would invent a bias of $F/6$.
+
+When the force varies within an interval, the integral uses the whole variation. A varying error of zero mean can imitate a different shape. An omitted open interval also matters. A triangular change supported inside its corresponding span leaves the measured force elsewhere unchanged. Its slope jumps are signed loads with zero total.
+
+On $s$ equal spans the value during the passage of span $j$ is exactly $\sum_r F_r C(r,s-1-j)/s$ from the static calculation. For the twelve-span loads above the first levels are $7F/4$ and $5F/4$. The observed jumps occur at 1, 5, 9 or at 3, 7, 11 in units of one span transit. Exchanging the arrangements preserves both interior records, the total applied force and the mean reaction. It changes the support record.
+
+This conclusion also has a relative form. If two experiments have identical prescribed transverse support motions, constant tension, the same length and wave speed and equal initial velocities, their difference has fixed zero boundary values and zero initial velocity. The formula applies to the difference of reactions and initial shapes. The individual support powers need no longer vanish. Load-dependent support motion and a sensor that changes the boundary condition require their own equations.
+
 ## 5. Scene balance in Proposition 5.2
 
 For $\lambda>0$ and $I(a)=a-1-\log a$ on $a>0$, subtracting gives $I((1+\lambda)a)-I(a)=\lambda a-\log(1+\lambda)$. Thus $a_*=\log(1+\lambda)/\lambda$ is the unique crossing. It lies strictly between $1/(1+\lambda)$ and 1 by integrating $1/t$. On this interval one rate rises and the other falls, so the lesser rate has its unique maximum there at the crossing. On the unrestricted positive axis both rates diverge as $a$ tends to zero. The interval is part of the maximization claim.
