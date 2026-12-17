@@ -26,6 +26,8 @@ The [carry test](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#the-carry-a
 
 The [vacancy identity](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#where-a-vacancy-and-a-carry-give-the-same-information) counts propagated carries too. The test compares each column with division of the combined low parts and checks the digit sums independently. The release gate stops the propagation of eight binary ones after the first column. It requires a failure at that exact input. The named assignment check compares every deletion of one name through six contributors and keeps the assignment counts at each deletion.
 
+[Changing the unit](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#when-changing-the-unit-reverses-a-carry) can preserve the total across all columns while changing individual carries. At scale 53 the gate swaps the binary columns of widths 2 and 4. The sum stays zero. The named test must reject the swap by comparison with the actual additions at all ten places. It uses unequal surrounding loads and propagates the incoming carries.
+
 To run the 19 demonstrations, check the reported counts and test the exported files in isolation, use
 
 ```bash
