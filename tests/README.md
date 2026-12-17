@@ -42,6 +42,8 @@ Levels 9 and 6 lasting 1 and 2 time units give offset 7. The gate substitutes th
 
 [Release in motion](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-string-is-already-moving) requires the recovered velocity even when the first transit is silent. For a yielding support another fault preserves the force at the ends and midpoint and preserves its integral. The polynomial between them must disagree. At a matched damper a false stationary contact preserves the zero outgoing wave. The test checks motion there and energy balance at junctions through twelve branches.
 
+With [changing damping](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-changes-while-the-returned-power-stays-the-same) the gate reverses the signed shift while preserving all powers. It also substitutes the uncertainty of a matched interval for an isolated match. At a heating junction it exchanges impedances among the same waves. The change must appear in the integrated response inside the span. Independent decimal logarithms check the rational enclosure.
+
 The [offset test](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-survives-a-change-of-rule) changes the odd rule through positive and negative offsets. At 13 the deliberate replacement has the correct transfer counts even at the arrivals. The counts at the original integers expose the error. At 1 the elimination and the direct shortcut calculation must agree.
 
 To run the 19 demonstrations, check the reported counts and test the exported files in isolation, use

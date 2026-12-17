@@ -278,6 +278,27 @@ def require_rejected_results() -> bool:
     yielding = tests.string.yielding_support
     junction = tests.string.junction
     elapsed = tests.string.elapsed_record
+    contact_law = tests.string.damper_contact
+    echo_inverse = tests.string.incident_from_echo
+    heated = tests.string.heated_junction
+
+    def exchange_branches(rows,zs,start):
+        if start == Fraction(1,2) and len(rows)==1:
+            observed.append("wrong impedance")
+            return heated(rows,list(reversed(zs)),start)
+        return heated(rows,zs,start)
+
+    def reverse_shift(rows,z):
+        if rows == [(1,(0,0,6,-16,10),(Fraction(1,2),-1))]:
+            observed.append("same power")
+            return contact_law([(1,rows[0][1],(Fraction(-1,2),1))],z)
+        return contact_law(rows,z)
+
+    def discard_match(rows):
+        if rows[0][-1] == (Fraction(1,2),-1):
+            observed.append("one instant")
+            return ((1,None),)
+        return echo_inverse(rows)
 
     def flatten_clock(rows):
         if rows == [(1,(0,1),(Fraction(1,2),1))]:
@@ -405,6 +426,12 @@ def require_rejected_results() -> bool:
 
     from fractions import Fraction
     for case, module, name, fault, contact, reason in (
+        ("test_heated_contact", tests.string, "heated_junction",
+         exchange_branches, "wrong impedance", "heat from simultaneous waves"),
+        ("test_changing_damping", tests.string, "damper_contact",
+         reverse_shift, "same power", "signed shift despite equal power"),
+        ("test_changing_damping", tests.string, "incident_from_echo",
+         discard_match, "one instant", "isolated match still recovers pulse"),
         ("test_yielding", tests.string, "elapsed_record",
          flatten_clock, "clock", "elapsed time inside a span"),
         ("test_release", tests.string, "fixed_return",
@@ -469,6 +496,8 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_string_contacts",
         "test_recovery.Recovery.test_release",
         "test_recovery.Recovery.test_yielding",
+        "test_recovery.Recovery.test_changing_damping",
+        "test_recovery.Recovery.test_heated_contact",
         "test_recovery.Recovery.test_offset_incidence",
         "test_recovery.Recovery.test_false_successes",
         "test_recovery.Recovery.test_boundary",

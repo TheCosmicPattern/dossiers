@@ -398,6 +398,40 @@ $$V=\frac{\sum_i Z_i A_i}{D+\sum_i Z_i},\qquad B_i=2V-A_i,\qquad \sum_i Z_i(A_i^
 
 An incoming wave on just one branch has no return there when its impedance equals the damping plus the sum of the other impedances. All the other branches can then be active. Conversely $\sum_i Z_i A_i=0$ gives a stationary junction with every wave returned in opposite sign. A silent return, a stationary contact and zero dissipated power describe different conditions on the same motion.
 
+### What changes while the returned power stays the same?
+
+[Change the support on the same pulse](https://thecosmicpattern.github.io/TheCosmicPattern/#string). Write $H(s)=h(1-s)$ on the unit crossing. Then $A=2H'$ and $B=kA$, where $k=(Z-D)/(Z+D)$ may vary throughout the contact. Since $H$ vanishes at both ends, integration by parts gives the net support displacement
+
+$$\Delta y=\int_0^1 (1+k)H'\,ds=-\int_0^1 H k'\,ds.$$
+
+Thus a constant damper leaves no final shift for this pulse. For a piecewise smooth law add $-H(s_j)\Delta k_j$ at every interior jump. The same formula works in any increasing calibrated coordinate by changing variables in the integral. The effect depends on where the damping changes relative to the pulse.
+
+Take $k=1/2-s$. The damping increases from $Z/3$ to $3Z$. Replacing $D$ by $Z^2/D$ reverses $k$. The returning and dissipated powers agree at **every instant** across these experiments, yet the shifts are $+\int H=1/60$ and $-1/60$. Indeed $A=6s^2-16s^3+10s^4$, and integrating $k^2A^2$ gives $1/495$ against $8/315$ for $A^2$. Each returns $7/88$ of the energy. The signed force changes sign at the match at $1/2$ and at the incoming zero at $3/5$ for different reasons.
+
+**When does the echo suffice?** For known continuous $k$ and continuous incident waves, equality of echoes forces equality wherever $k\ne0$, hence on its closure. This is the entire crossing exactly when the zero set contains no interval. Otherwise choose any span $[a,b]$ inside a match. Add the derivative of $(s-a)^2(b-s)^2$ there and zero elsewhere to the incoming wave. This continuous change preserves the echo, the first left trace, both initial heights and the net support shift. It changes the initial velocity and the support motion inside the span. Disjoint interior spans give arbitrarily many independent changes.
+
+Even an isolated match can make recovery unstable. Rescale such derivatives to unit peak on shrinking neighbourhoods of the match. Their echoes tend uniformly to zero. For square-integrable signals identified up to sets of measure zero the corresponding uniqueness condition is that the zero set have measure zero. On a positive-measure zero set use opposite, integral-balanced changes on disjoint portions. A shared height condition alone cannot remove them.
+
+In the [exact implementation](demonstrators/dirichlet_greens_carry_and_schur_memory.py), `damper_contact` takes rows of end fraction, incoming polynomial and reflection polynomial. For rows of end fraction, echo and reflection, `incident_from_echo` divides the polynomials on each span. An isolated zero needs no missing sample filled in. A whole matched span returns `None` for that incoming polynomial. Additional observations and compatibility across spans still apply.
+
+### What if the motion itself changes the damping?
+
+Return to the junction of any number of strings. In scaled units suppose the dissipated power heats the material, damping equals its stored heat $D>0$, and there is no cooling. Then $\dot D=DV^2$. Write $S=\sum Z_i$, $d=D/S$ and use bars for means weighted by $Z_i/S$. Force balance and continuity give
+
+$$\bar A=(1+d)V,\qquad \bar B=(1-d)V,\qquad \dot d=dV^2.$$
+
+The support can now leave a match through its own motion. The complete signed echoes give an inverse even through that change. With known initial ratio $d_0$,
+
+$$G(d(t))-G(d_0)=\int_0^t \bar B^2\,dt,\qquad G(d)=\log d-2d+d^2/2.$$
+
+Indeed $G'(d)=(1-d)^2/d$, positive except at one point. Hence $G$ is strictly increasing from minus infinity to infinity. On attained continuous histories this gives $d$ uniquely. Where $d\ne1$ use $V=\bar B/(1-d)$. On a matched interval $\dot d=0$ forces $V=0$. At an isolated match use continuity. Now $A_i=2V-B_i$ on every branch. Thus a sustained match can conceal an arbitrary pulse under externally maintained damping, while this heating law excludes that motion. Individual branches may still be active with zero weighted sum.
+
+For example, with impedances $1,2,3$ let the outgoing waves be $1-t,1-t,-1-t$. Their mean is $-t$. Starting at a match, $G(d)-G(1)=t^3/3$. Since $G(1+u)-G(1)=u^3/3+O(u^4)$, the support leaves with velocity $+1$. Negating all waves gives the same heating and opposite motion. The cubic also explains the sensitivity to error near a match.
+
+The distinction between balance and motion matters even at one end. For the positive pulse $H$ above, $\dot k=-2dV^2/(1+d)^2$. The net shift is strictly positive because $H$ is positive wherever the interior motion contributes. An initially matched support therefore develops an echo. No switch time was prescribed.
+
+The function `heated_junction` integrates the squared **mean wave** with the actual clock, retaining the polynomial throughout each span. It encloses $d$ at the supplied cuts by rational bounds on the logarithm. After reducing the ratio to $1\le x\le2$, use $u=(x-1)/(x+1)$ and sum $2u^j/j$ for odd $j$ through 63. The remaining tail is between zero and $2u^{65}/(65(1-u^2))$. Keep the current bracket if a comparison is unresolved. A bracket alone cannot establish physical compatibility. In particular, a nonzero mean echo at an inferred match contradicts bounded continuous motion. Cooling, other constitutive laws, missing branches and uncertain initial heat require their own observations.
+
 ### Which rates belong to the interval?
 
 For tick coordinate $r$ and calibrated seconds per tick $w(r)>0$, elapsed time and force integral are $\int w\,dr$ and $\int Rw\,dr$. On $[0,1]$ the reading $R=r$ has time mean $1/2$ under $w=1$ and $7/12$ under $w=1/2+r$. Both durations equal one. Use actual elapsed time for the arrival correspondence. If the record is displacement by tick, $V=(dy/dr)/w$. The function `elapsed_record` integrates the polynomial products and checks strict positivity throughout each span. Uncalibrated timing leaves the physical interpretation open.

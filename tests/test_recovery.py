@@ -308,6 +308,80 @@ class Recovery(unittest.TestCase):
                     for a,b in zip(inc,out):
                         self.assertEqual(at(a)+at(b),2*at(v))
 
+    def test_changing_damping(self):
+        pulse = (0,0,6,-16,10)
+        up,down = (F(1,2),-1),(F(-1,2),1)
+        def integral(p):
+            return sum(F(a,i+1) for i,a in enumerate(p))
+        def square(p):
+            return sum(F(a*b,i+j+1) for i,a in enumerate(p) for j,b in enumerate(p))
+        for k,sign in ((up,1),(down,-1)):
+            ((end,v,r,b),) = string.damper_contact([(1,pulse,k)],1)
+            self.assertEqual(integral(v),F(sign,60),"signed shift despite equal power")
+            self.assertEqual(integral(r),-F(sign,60))
+            self.assertEqual(square(b)/square(pulse),F(7,88))
+            self.assertEqual(b,tuple(sign*j for j in (0,0,3,-14,21,-10)))
+            # Check the same release from a first trace and a moving end.
+            state = string.launch_fields([(1,(0,),(0,))],[(end,v,r)],
+                transit=1,impedance=1,heights=(0,0))
+            self.assertEqual(state,((1,(0,0,1,-3,3,-1),(0,-2,9,-12,5)),))
+            self.assertEqual(string.incident_from_echo([(end,b,k)]),((1,pulse),),
+                             "isolated match still recovers pulse")
+        half = F(1,2)
+        # On 0..1/2 the derivative of s²(1/2−s)² is invisible even
+        # with known heights, a continuous wave and a quiet second half.
+        hidden = (0,half,-3,4)
+        first,second = string.damper_contact([(half,hidden,(0,)),(1,(0,),up)],2)
+        self.assertEqual(first[-1],(0,))
+        self.assertEqual(string.incident_from_echo([(half,first[-1],(0,)),
+                                                   (1,second[-1],up)]),
+                         ((half,None),(1,(0,))))
+        other = string.launch_fields([(1,(0,),(0,))],[first[:3],second[:3]],
+            transit=1,impedance=2,heights=(0,0))
+        self.assertEqual(other[0],(half,(0,),(0,)))
+        self.assertNotEqual(other[1][2],(0,))
+        for k in ((0,),(1,1)):
+            with self.assertRaises(ValueError):
+                string.incident_from_echo([(1,(1,),k)])
+        with self.assertRaises(ValueError):
+            string.damper_contact([(1,pulse,(0,4,-4))],1)
+
+    def test_heated_contact(self):
+        # Weighted mean 1-r, with a clock that speeds up within the span.
+        waves = ((2,-1),(2,-1),(0,-1))
+        clock = (F(1,2),1)
+        start = F(1,2)
+        record = [(1,waves,clock)]
+        ((_,q,(lo,hi)),) = string.heated_junction(record,[1,2,3],start)
+        self.assertEqual(q,(0,F(1,2),0,F(-1,2),F(1,4)),"heat from simultaneous waves")
+        # Check the inferred endpoint via logarithms independent of the
+        # rational series. The integral crosses a match with nonzero
+        # mean echo, excluding continuous bounded motion for this record.
+        from decimal import Decimal, localcontext
+        with localcontext() as ctx:
+            ctx.prec = 60
+            def residual(d):
+                x = Decimal(d.numerator)/d.denominator
+                return (2*x).ln()+(x-Decimal('0.5'))*((x+Decimal('0.5'))/2-2)-Decimal('0.25')
+            self.assertLess(residual(lo),0)
+            self.assertGreater(residual(hi),0)
+        self.assertGreater(lo,1)
+        self.assertLess(hi-lo,F(1,10**12))
+        split = [(F(1,3),waves,clock)]+record
+        self.assertEqual(string.heated_junction(split,[1,2,3],start)[-1],(1,q,(lo,hi)))
+        # A realizable departure from a match: mean echo -r, constant
+        # clock, G(d)-G(1)=r^3/3, hence d-1 ~ r and V -> 1.
+        moving = ((1,-1),(1,-1),(-1,-1))
+        ((_,q,(lo,hi)),) = string.heated_junction([(1,moving,(1,))],[1,2,3],1)
+        self.assertEqual(q,(0,0,0,F(1,3)))
+        self.assertTrue(2 < lo < hi < 3)
+        self.assertLess(hi-lo,F(1,10**12))
+        # Distinct waves cancel. Averaging branch powers invents heating.
+        balanced = [(1,((1,),(1,),(-1,)),clock)]
+        self.assertEqual(string.heated_junction(balanced,[1,2,3],1),((1,(0,),(1,1)),))
+        with self.assertRaises(ValueError):
+            string.heated_junction(balanced,[1,2],1)
+
     def test_offset_incidence(self):
         from itertools import combinations_with_replacement
         def check(q,items):
