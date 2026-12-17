@@ -1,16 +1,20 @@
 # Standard-Library Unit Test Suite (`tests/`)
 
-The [shared record proof](../CONCEPTS/SCENE_DOSSIER.md#one-record-under-changing-conditions) distinguishes 1,293 records across 33 tables with 1,501 occurrences. Each label assignment must decode with either named column available. A deliberate collision preserves the minimum number of labels. The thermal test removes one indirect route at a contrast of 1/7 while retaining a closed direct contact. The release check requires each fault to fail at its own example. It also compares the record passages on 132 pages with a fresh build.
-
 <!-- COSMIC-NAV-TOP -->
 > **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Bit-by-Bit Guide](../BIT_BY_BIT_GUIDE.md)** · **[Methods](../METHODS.md)**
 <!-- COSMIC-NAV-TOP -->
 
-Zero-dependency `unittest` discovery suite covering the public `cosmic_pattern` API & doctests, de-centered dual-plane character sign law, `7`-port `77 / 140 / 168` conservation arbitrage, rectangular Casorati BBP spike decomposition & dual-plane `FD` sieve, prime constants / Dedekind–Kummer splitting / Euler-mass peeling, Collatz structural determination (Laws 9–11, 47-odd-run floor & Denjoy–Koksma `10,444,046`), physical `[7,4,3]` presentation-deck instrument (`88/256` AND vs `256/256` XOR closure), the 10-domain quick benchmark suite, and deterministic SVG visual asset synchronization:
+Run discovery and the deliberate failures with the standard library.
 
 ```bash
 python3 -B -W error methodologies/cleanroom_and_sync_gate.py --unit
 ```
+
+For the [72 addresses](../PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md#which-distinctions-persist-while-the-description-changes), the largest tie at each selection size shared by both descriptions stays the same. The test checks the actual members across all 5,120 selections. Exchanging 64 and 65 in the report for WHERE alone preserves all class sizes and the entire list of successful selections. It changes who shares the record of 13. Moving the NOT tie from 69 to 68 in the source columns changes which selections suffice. Both faults must be detected.
+
+The [shared record proof](../CONCEPTS/SCENE_DOSSIER.md#one-record-under-changing-conditions) concerns 1,293 records across 33 tables with 1,501 occurrences. Each label assignment must decode with either named column available. A deliberate collision preserves the minimum number of labels. The thermal test removes one indirect route at a contrast of 1/7 while retaining a closed direct contact. The release check requires each fault to fail at its own example.
+
+Other checks cover the public API and doctests, character signs, seven-port conservation, rectangular Casorati spikes, frame displacement, prime splitting and Euler mass, Collatz Laws 9–11 and conditional cycle bounds, codeword closure (88 AND and 256 XOR results in the code), ten benchmarks and SVG synchronization.
 
 The [release check](../methodologies/cleanroom_and_sync_gate.py) runs discovery and requires a recorded success for each named test. A skipped or missing test leaves its claim open. The [recovery tests](test_recovery.py) reconstruct the allowed observations from strict UTF-8 decoding and inspect the inverse calls made by the [demonstration](../demonstrators/unicode_math_homograph_sanitizer.py). They also attempt a false report with zero calls, a restricted alphabet, a repeated call, extra prefix bits and wrong answers at specific scalars.
 
@@ -62,7 +66,7 @@ The [alphabet comparison](../CONCEPTS/SCENE_DOSSIER.md#which-distinctions-depend
 
 Adding the three-bit syndrome of the seven-bit word leaves the full distinctions unchanged. The test checks all 128 selections of the enlarged family and every linear bit of the syndrome. In the separate oscillator calculation it verifies the signs and relative magnitudes at each energy, including all five accelerations compatible with zero instantaneous energy rate.
 
-The clean-room check withholds the scene, residual, projector, presentation, sigma, eta, Q and magnetic sensor pages, the master index and the cross-domain ledger from a disposable copy. The shipped generator must reproduce each file byte for byte. A successful command that leaves the old pages untouched cannot pass. This checks reproducibility on those ten pages. Review mathematical changes and every other regeneration difference separately.
+In a disposable copy the check withholds every page in [`REBUILT_PAGES`](../methodologies/cleanroom_and_sync_gate.py), including the presentation atlas and the assignment and shared-contact arguments. The generator must reproduce each missing page byte for byte. It also compares the record passages on 132 pages with a fresh build. Other differences still need individual review.
 
 To run the 19 demonstrations, check the reported counts and test the exported files in isolation, use
 
