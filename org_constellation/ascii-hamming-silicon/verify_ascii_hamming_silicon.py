@@ -95,6 +95,20 @@ def column_carries(inputs, base):
     return tuple(result)
 
 
+def substitution_carries(scale, base):
+    """B + D minus C + C at each power of the base through the input digits."""
+    if type(scale) is not int or scale<1 or type(base) is not int or base<2:
+        raise ValueError("positive integer scale and integer base at least two required")
+    width = base
+    profile = {}
+    while width <= 3*scale:
+        r = scale%width
+        x,y = 2*r//width,3*r//width
+        profile[width] = (-x,2*x-y,2*x-y,0,2*x-y,2*x-y,-x,0,0,0)
+        width *= base
+    return profile
+
+
 def verify_decimal_returns() -> Set[Tuple[int, ...]]:
     for k in range(1,10):
         solutions = dict(compatible_populations(k))

@@ -107,6 +107,38 @@ class Recovery(unittest.TestCase):
                 return sum((x%base+y%base)//base for x,y in zip(rows[i],rows[j]))
             self.assertEqual(total(2,2)-total(1,3),{2:-2,3:4}.get(base,0))
 
+    def test_signed_substitution(self):
+        from itertools import zip_longest
+        profile = decimal_check.substitution_carries
+        b = (2,3,3,0,1,1,0,0,0,0)
+        c = (1,2,2,0,2,2,1,0,0,0)
+        d = (0,1,1,0,3,3,2,0,0,0)
+        for scale,base in ((0,2),(1,1),(True,2),(3,2.5)):
+            with self.assertRaises(ValueError):
+                profile(scale,base)
+        for base in range(2,25):
+            examples = {2:(3,53,1),3:(1,5,14),4:(3,1,2)}.get(base,((base+2)//3,1,(base+1)//2))
+            for scale in sorted(set(range(1,80)) | {n*base**4 for n in examples}):
+                reported = profile(scale,base)
+                actual = {}
+                for i in range(10):
+                    # Different surroundings at every address, with propagated carries.
+                    common = [i*scale, base**3-1, 2*i+1]
+                    def add(u,v):
+                        return decimal_check.column_carries(common+[u[i]*scale,v[i]*scale],base)
+                    for j,(left,right) in enumerate(zip_longest(add(b,d),add(c,c),fillvalue=0),1):
+                        width = base**j
+                        if width<=3*scale:
+                            actual.setdefault(width,[]).append(left-right)
+                        else:
+                            self.assertEqual(left,right)
+                self.assertEqual(reported,{w:tuple(row) for w,row in actual.items()},
+                                 f"misplaced change at scale {scale} base {base}")
+            for expected,n in zip((-1,0,1),examples):
+                net=sum(sum(row) for row in profile(n*base**4,base).values())
+                self.assertEqual((net>0)-(net<0),expected)
+        self.assertEqual(list(map(sum,profile(53,2).values())),[2,0,2,0,2,-2,-4])
+
     def test_vacancy_and_carry(self):
         from itertools import product
         carries = decimal_check.column_carries

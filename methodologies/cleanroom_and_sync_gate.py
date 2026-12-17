@@ -260,6 +260,16 @@ def require_rejected_results() -> bool:
     retime = tests.timing.retime_window8
     observed = []
 
+    def move_crossing(scale, base):
+        profile = signed(scale,base)
+        if (scale,base)==(53,2):
+            observed.append((scale,base))
+            profile = dict(profile)
+            profile[2],profile[4] = profile[4],profile[2]
+        return profile
+
+    signed = tests.decimal_check.substitution_carries
+
     def stop_early(inputs,base):
         result = columns(inputs,base)
         if inputs == (1,)*8 and base == 2:
@@ -308,6 +318,8 @@ def require_rejected_results() -> bool:
         return record
 
     for case, module, name, fault, contact, reason in (
+        ("test_signed_substitution", tests.decimal_check, "substitution_carries",
+         move_crossing, (53,2), "misplaced change at scale 53 base 2"),
         ("test_vacancy_and_carry", tests.decimal_check, "column_carries",
          stop_early, (4,2,1,0), "propagated carry at eight"),
         ("test_carry_context", tests.decimal_check, "recover_contributors",
@@ -342,6 +354,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_joint_vacancies",
         "test_recovery.Recovery.test_carry_context",
         "test_recovery.Recovery.test_vacancy_and_carry",
+        "test_recovery.Recovery.test_signed_substitution",
         "test_recovery.Recovery.test_false_successes",
         "test_recovery.Recovery.test_boundary",
         "test_recovery.Recovery.test_bit_omissions",
