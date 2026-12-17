@@ -6,12 +6,12 @@ Implements two complementary post-release protection layers for `TheCosmicPatter
   1. `--sync-check` (Bidirectional Drift & Hygiene Gate `M6` / `M10`):
      - Reads live ground-truth counts directly from executable modules:
          * `n_demos`   = len(demonstrators/run_all.py::discover_demonstrators())  [19]
-         * `n_pillars` = len(general_mathematics_continuum.py::run_all_general_verifications()) - 1  [12]
+         * `n_pillars` = number of pillar keys in GENERAL_CONTINUATION_CERTIFICATE.json [12]
          * `n_roles`   = len(IMPLICATIVE_DOSSIER_ATLAS.json["roles"])  [139]
-         * `n_fields`  = 8 Functionality Fields
+         * `n_fields`  = numbered field directories under FIELDS
      - Audits `README.md`, `CITATION.cff`, `pyproject.toml`, `.github/workflows/verify.yml`,
        `demonstrators/README.md`, `benchmarks/README.md`, `notebooks/README.md`, and every
-       staged `org_constellation/**/README.md` to ensure ZERO stale demonstrator or continuum-pillar
+       companion `org_constellation/**/README.md` to ensure ZERO stale demonstrator or continuum-pillar
        counts (`M10`), zero false `"<file> is empty/missing"` claims (`M10`), and zero leftover
        first-person session/round chronology (`M6`).
 
@@ -22,16 +22,16 @@ Implements two complementary post-release protection layers for `TheCosmicPatter
      - `E3`: Verifies every relative Markdown link `[label](target)` and image `![alt](target)`
              across all exported `.md` files resolves strictly inside the exported root.
      - `E4`: Strips ambient `RX_*` and `PYTHONPATH` environment variables and runs:
-               * `python3 -B -W error -m unittest discover -s tests`
+               * `python3 -B -W error methodologies/cleanroom_and_sync_gate.py --unit`
                * `python3 -B -W error demonstrators/run_all.py`
                * `python3 -B -W error methodologies/generate_visual_assets.py --check`
                * `python3 -B -W error methodologies/generate_notebooks.py --check`
              strictly inside the isolated temp directory.
-     - `E5`: Parses the AST of every exported `.py` file to verify zero local home-path literals
-             and zero static `open("../...")` escapes above the repository root.
+     - `E5`: Checks Python source for local home paths and selected literal absolute
+             arguments to open and Path. Computed paths require separate review.
      - `E6`: Copies EVERY individual demonstrator `.py` file (`19/19`) alone into its own empty
              temporary directory (zero sibling files, zero repo tree, stripped env) and runs
-             `python3 -B -W error <script>.py`, proving 100% drop-in standalone executability.
+             `python3 -B -W error <script>.py`, requiring success and nonempty output.
 
 Usage:
     python3 -B -W error methodologies/cleanroom_and_sync_gate.py --sync-check
@@ -48,12 +48,14 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import shutil
 import subprocess
 import sys
 import tarfile
 import tempfile
 import time
+import unittest
 from typing import Dict, List, Optional, Sequence, Tuple
 
 sys.dont_write_bytecode = True
@@ -90,7 +92,7 @@ def get_live_ground_truth_counts(root: Path = DOSSIERS_ROOT) -> Dict[str, int]:
         "demonstrators": len(demo_scripts),
         "pillars": len(pillar_keys),
         "roles": len(atlas.get("roles", {})),
-        "fields": 8,
+        "fields": sum(p.is_dir() for p in (root / "FIELDS").glob("[0-9][0-9]_*")),
     }
 
 
@@ -177,7 +179,9 @@ def run_bidirectional_sync_check(root: Path = DOSSIERS_ROOT) -> Dict[str, object
     # Version parity across pyproject.toml, CITATION.cff, cosmic_pattern/__init__.py, README.md, SECURITY.md:
     pyproj_txt = (root / "pyproject.toml").read_text(encoding="utf-8")
     m_ver = re.search(r'^version\s*=\s*"([^"]+)"', pyproj_txt, re.M)
-    if m_ver:
+    if not m_ver:
+        stale_hits.append("pyproject.toml: missing release version")
+    else:
         live_ver = m_ver.group(1)
         ver_major_minor = ".".join(live_ver.split(".")[:2])
         for v_rel, v_pat in (
@@ -187,7 +191,7 @@ def run_bidirectional_sync_check(root: Path = DOSSIERS_ROOT) -> Dict[str, object
             ("SECURITY.md", f"`{ver_major_minor}.x`"),
         ):
             v_fp = root / v_rel
-            if v_fp.exists() and v_pat not in v_fp.read_text(encoding="utf-8"):
+            if not v_fp.is_file() or v_pat not in v_fp.read_text(encoding="utf-8"):
                 stale_hits.append(f"{v_rel}: version out of sync with pyproject.toml ({live_ver})")
 
     # Scan all active reader .md files for M6 process narration & M10 false empty/missing claims:
@@ -213,7 +217,10 @@ def run_bidirectional_sync_check(root: Path = DOSSIERS_ROOT) -> Dict[str, object
                 if any(c.exists() and c.stat().st_size > 0 for c in cands):
                     stale_hits.append(f"{rel}:{lineno}: claims {ref} is empty/missing while non-empty on disk")
 
-    ok = len(stale_hits) == 0 and len(narration_hits) == 0 and n_roles == 139
+    for name, expected in (("demonstrators", 19), ("fields", 8), ("roles", 139), ("pillars", 12)):
+        if counts[name] != expected:
+            stale_hits.append(f"{name}: expected {expected}, found {counts[name]}")
+    ok = not stale_hits and not narration_hits
     return {
         "status": "PASS" if ok else "FAIL",
         "live_counts": counts,
@@ -241,6 +248,39 @@ def _build_clean_tar_bytes(root: Path) -> Tuple[bytes, int]:
     return buf.getvalue(), file_count
 
 
+def verify_unit_evidence() -> bool:
+    """Require actual successful executions. A missing or skipped test cannot count."""
+    required = {
+        "test_recovery.Recovery.test_actual_calls",
+        "test_recovery.Recovery.test_false_successes",
+        "test_recovery.Recovery.test_boundary",
+        "test_recovery.Recovery.test_bit_omissions",
+        "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_public_api_exports_and_doctests",
+        "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_core_library_calls",
+        "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_github_community_and_joss_files_present",
+        "test_suite.TestCosmicPatternCore.test_decentered_dual_planes_and_orbit_character",
+        "test_suite.TestCosmicPatternCore.test_seven_port_conservation_arbitrage_and_port_uniformity",
+        "test_suite.TestCosmicPatternCore.test_rectangular_bbp_spike_and_dual_plane_fd_sieve",
+        "test_suite.TestCosmicPatternCore.test_prime_constants_dedekind_splitting_and_euler_peeling",
+        "test_suite.TestCosmicPatternCore.test_collatz_structural_determination_and_hamming_instrument",
+        "test_suite.TestCosmicPatternCore.test_quick_ten_domain_benchmarks",
+        "test_suite.TestCosmicPatternCore.test_svg_visual_assets_in_sync",
+    }
+    passed = set()
+
+    class Evidence(unittest.TextTestResult):
+        def addSuccess(self, test):
+            passed.add(test.id())
+            super().addSuccess(test)
+
+    suite = unittest.TestLoader().discover(str(DOSSIERS_ROOT / "tests"))
+    result = unittest.TextTestRunner(resultclass=Evidence).run(suite)
+    missing = required - passed
+    if missing:
+        print("Required tests without success:", *sorted(missing), sep="\n", file=sys.stderr)
+    return result.wasSuccessful() and not missing
+
+
 def run_standalone_per_file_gate(demos_dir: Path, clean_env: Optional[Dict[str, str]] = None) -> Dict[str, object]:
     """E6: Copy every demonstrator .py file alone into an empty tempdir and run it with zero sibling files."""
     t0 = time.perf_counter()
@@ -254,6 +294,8 @@ def run_standalone_per_file_gate(demos_dir: Path, clean_env: Optional[Dict[str, 
     demo_files = sorted(
         p for p in demos_dir.glob("*.py") if p.is_file() and p.name not in {"run_all.py", "__init__.py"}
     )
+    expected = set(runpy.run_path(str(demos_dir / "run_all.py"))["required_demonstrators"]())
+    found = {p.name for p in demo_files}
 
     def _run_one(src_path: Path) -> Dict[str, object]:
         s_t0 = time.perf_counter()
@@ -269,11 +311,12 @@ def run_standalone_per_file_gate(demos_dir: Path, clean_env: Optional[Dict[str, 
                 text=True,
                 check=False,
             )
+            silent = proc.returncode == 0 and not proc.stdout.strip()
             return {
                 "script": src_path.name,
-                "returncode": proc.returncode,
+                "returncode": 1 if silent else proc.returncode,
                 "elapsed_ms": round((time.perf_counter() - s_t0) * 1000.0, 1),
-                "error_tail": (proc.stderr or proc.stdout)[-400:] if proc.returncode != 0 else "",
+                "error_tail": "No demonstration output" if silent else (proc.stderr or proc.stdout)[-400:] if proc.returncode != 0 else "",
             }
 
     workers = max(1, min(len(demo_files), os.cpu_count() or 4))
@@ -282,8 +325,11 @@ def run_standalone_per_file_gate(demos_dir: Path, clean_env: Optional[Dict[str, 
 
     passed = sum(1 for r in results if r["returncode"] == 0)
     failures = [r for r in results if r["returncode"] != 0]
+    for name in sorted(expected ^ found):
+        failures.append({"script": name, "returncode": 1,
+                         "error_tail": "missing" if name in expected else "unexpected"})
     return {
-        "status": "PASS" if (len(demo_files) > 0 and passed == len(demo_files)) else "FAIL",
+        "status": "PASS" if len(expected) == 19 and not failures else "FAIL",
         "total_standalone_scripts": len(demo_files),
         "passed_standalone_scripts": passed,
         "failures": failures,
@@ -376,7 +422,7 @@ def run_cleanroom_stranger_export_gate(root: Path = DOSSIERS_ROOT) -> Dict[str, 
         clean_env["PYTHONDONTWRITEBYTECODE"] = "1"
 
         cmds = [
-            ("unittest_suite", [sys.executable, "-B", "-W", "error", "-m", "unittest", "discover", "-s", "tests"]),
+            ("unittest_suite", [sys.executable, "-B", "-W", "error", "methodologies/cleanroom_and_sync_gate.py", "--unit"]),
             ("demonstrators_19", [sys.executable, "-B", "-W", "error", "demonstrators/run_all.py"]),
             ("visual_svg_sync", [sys.executable, "-B", "-W", "error", "methodologies/generate_visual_assets.py", "--check"]),
             ("notebooks_exec", [sys.executable, "-B", "-W", "error", "methodologies/generate_notebooks.py", "--check"]),
@@ -402,7 +448,9 @@ def run_cleanroom_stranger_export_gate(root: Path = DOSSIERS_ROOT) -> Dict[str, 
         # E6: Per-file standalone execution inside isolated empty temp directories (0 sibling files)
         e6_standalone = run_standalone_per_file_gate(exp_root_res / "demonstrators", clean_env=clean_env)
 
-    all_cmds_ok = all(c["returncode"] == 0 for c in e4_commands)
+    all_cmds_ok = {c["check"] for c in e4_commands} == {
+        "unittest_suite", "demonstrators_19", "visual_svg_sync", "notebooks_exec"
+    } and all(c["returncode"] == 0 for c in e4_commands)
     ok = (
         n_archived > 200
         and len(e2_junk) == 0
@@ -429,14 +477,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--standalone", action="store_true", help="Run E6 per-file standalone demonstrator gate.")
     parser.add_argument("--cleanroom", action="store_true", help="Run E1..E7 isolated tempdir stranger-export check.")
     parser.add_argument("--json", action="store_true", help="Print full JSON report.")
+    parser.add_argument("--unit", action="store_true", help="Require the named unit evidence and run all discovered tests.")
     args = parser.parse_args(argv)
 
-    if not args.sync_check and not args.cleanroom and not args.standalone:
+    if not args.sync_check and not args.cleanroom and not args.standalone and not args.unit:
         args.sync_check = True
         args.cleanroom = True
 
     out: Dict[str, object] = {}
     overall_ok = True
+    if args.unit:
+        overall_ok = verify_unit_evidence()
     if args.sync_check:
         sync_rep = run_bidirectional_sync_check(DOSSIERS_ROOT)
         out["bidirectional_sync"] = sync_rep

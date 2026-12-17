@@ -632,6 +632,12 @@ def rx_4lane_inv_step(next_state: Tuple[int, int, int, int], b: int) -> Tuple[in
     return (f_prev, l_prev, s_prev, r_prev)
 
 
+def three_byte_record(cp: int, drop: int = 9) -> Tuple[int, int, int]:
+    """Prefix, seven low bits of the byte XOR and low-seven scalar syndrome."""
+    a, b, c = chr(cp).encode("utf-8")
+    return cp >> drop, (a ^ b ^ c) & 127, syn7_std(cp)
+
+
 def recover_three_byte(prefix: int, folded: int, syndrome: int) -> int:
     """Inverse on attained records. The prefix is the scalar shifted right nine bits.
 
@@ -687,25 +693,24 @@ def verify_si_case_space_mathml_and_lingcode_readhead() -> Dict[str, object]:
     assert all(rx_4lane_step(st, b) == sample_state for b, st in enumerate(predecessors))
 
     # 2. 3-byte UTF-8 MathML3 invisible operators `U+2061..2064` scalar recovery:
-    def record(cp, drop):
-        a, b, c = chr(cp).encode("utf-8")
-        return cp >> drop, (a ^ b ^ c) & 127, syn7_std(cp)
-
     count = 0
     for cp in range(0x800, 0x10000):
         if 0xD800 <= cp < 0xE000:
             continue
-        assert recover_three_byte(*record(cp, 9)) == cp
+        actual = recover_three_byte(*three_byte_record(cp))
+        if actual != cp:
+            raise AssertionError(f"wrong scalar at U+{cp:04X}: {actual!r}")
         count += 1
-    assert count == 61440
-    inv_op_triples = {record(cp, 9) for cp in range(0x2060, 0x2070)}
+    if count != 61440:
+        raise AssertionError(f"incomplete scalar domain: {count}")
+    inv_op_triples = {three_byte_record(cp) for cp in range(0x2060, 0x2070)}
     assert len(inv_op_triples) == 16
     # The original 16 examples never needed the syndrome.
     assert len({r[:2] for r in inv_op_triples}) == 16
-    assert record(0x2061, 7)[:2] == record(0x2020, 7)[:2]
-    assert record(0x2061, 7)[2] != record(0x2020, 7)[2]
-    assert record(0x2061, 10) == record(0x22AA, 10)
-    assert record(0x2061, 9) != record(0x22AA, 9)
+    assert three_byte_record(0x2061, 7)[:2] == three_byte_record(0x2020, 7)[:2]
+    assert three_byte_record(0x2061, 7)[2] != three_byte_record(0x2020, 7)[2]
+    assert three_byte_record(0x2061, 10) == three_byte_record(0x22AA, 10)
+    assert three_byte_record(0x2061) != three_byte_record(0x22AA)
 
     # 3. 52-letter 1-bit functional-alphabet closure `R_P(x) = (x ^ rotl7(x,1), syn7(x))`:
     ascii52 = [ord(c) for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"]

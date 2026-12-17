@@ -80,11 +80,13 @@ class TestPublicApiAndGitHubStandards(unittest.TestCase):
             ".github/ISSUE_TEMPLATE/mathematical_question.yml",
             "paper/paper.md",
             "paper/paper.bib",
-            "cosmic_pattern/py.typed",
         )
+        # PEP 561 permits an empty marker. The actual documents need content.
+        self.assertTrue((REPO_ROOT / "cosmic_pattern/py.typed").is_file())
         for rel in required_files:
             p = REPO_ROOT / rel
-            self.assertTrue(p.is_file() and p.stat().st_size >= 0, f"Missing standard GitHub file: {rel}")
+            self.assertTrue(p.is_file(), f"Missing standard GitHub file: {rel}")
+            self.assertTrue(p.read_bytes().strip(), f"Empty standard GitHub file: {rel}")
 
         # Verify JOSS paper BibTeX citation keys resolve in paper.bib:
         paper_md = (REPO_ROOT / "paper" / "paper.md").read_text(encoding="utf-8")
