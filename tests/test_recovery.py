@@ -351,15 +351,26 @@ class Recovery(unittest.TestCase):
         from itertools import combinations
         for expanded, total in ((False,1000),(True,4035)):
             columns = deck.deck_observations(expanded=expanded)
-            # Independently project each subset, keeping the actual addresses.
-            full = {frozenset(keys) for n in range(len(columns)+1)
-                    for keys in combinations(columns,n)
-                    if len(set(zip(*(columns[k] for k in keys)))) == 72}
+            # Compare every address in each class by direct projection.
+            # Empty evidence leaves the whole population together.
+            blocks = deck.shared_blocks(columns)
+            full = set()
+            for n in range(len(columns)+1):
+                for choice in combinations(columns,n):
+                    selected = frozenset(choice)
+                    rows = {}
+                    for i in range(72):
+                        record = tuple(columns[k][i] for k in choice)
+                        rows.setdefault(record,set()).add(i)
+                    shared = {frozenset(g) for g in rows.values() if len(g)>1}
+                    self.assertEqual(blocks.get(selected,set()),shared,
+                                     f"wrong addresses under {choice}")
+                    if not shared:
+                        full.add(selected)
             tied = [(i,j) for i,j in combinations(range(72),2)
                     if columns["NOT"][i] == columns["NOT"][j]]
             self.assertEqual(tied,[(54,69)],"misplaced NOT tie")
             self.assertEqual(len(full),total)
-            blocks = deck.shared_blocks(columns)
             self.assertEqual(len(blocks), 2**len(columns) - total)
             self.assertTrue(full.isdisjoint(blocks))
             self.assertEqual(sum(not any(s < t for t in blocks) for s in blocks),

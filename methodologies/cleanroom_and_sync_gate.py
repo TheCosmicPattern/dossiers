@@ -476,6 +476,16 @@ def require_rejected_results() -> bool:
     import presentation_deck_hamming_instrument as deck
     decode = deck.decode
     observations = deck.deck_observations
+    shared = deck.shared_blocks
+
+    def exchange_addresses(columns):
+        blocks = shared(columns)
+        # Exchange 64 and 65. Even the number and size of every class survive.
+        observed.append("WHERE membership")
+        blocks[frozenset(("WHERE",))] = {
+            frozenset({64:65,65:64}.get(i,i) for i in group)
+            for group in blocks[frozenset(("WHERE",))]}
+        return blocks
 
     def move_tie(*, expanded=False):
         data = observations(expanded=expanded)
@@ -511,6 +521,8 @@ def require_rejected_results() -> bool:
 
     from fractions import Fraction
     for case, module, name, fault, contact, reason in (
+        ("test_deck_incidence", deck, "shared_blocks", exchange_addresses,
+         "WHERE membership", "wrong addresses under ('WHERE',)"),
         ("test_deck_incidence", deck, "deck_observations", move_tie,
          "same 71 classes", "misplaced NOT tie"),
         ("test_assignment_counts", deck, "decode", swap,
@@ -700,6 +712,8 @@ def run_standalone_per_file_gate(demos_dir: Path, clean_env: Optional[Dict[str, 
 
 
 REBUILT_PAGES = (
+    "PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md",
+    "PRESENTATION/PRES_15_RELATION_AND_COINCIDENCE_WITH_AND_DOSSIER.md",
     "PRESENTATION/PRES_19_FIEFDOM_AS_FRAME_PRESENTATIONS_AND_R_MUTUAL_BLOCKING_TO_ZERO_DOSSIER.md",
     "FIELDS/06_DESCRIPTION/GR_18_SIGMA_DOSSIER.md",
     "FIELDS/02_LOGIC_AND_COMPOSITION/GR_07_ETA_DOSSIER.md",
