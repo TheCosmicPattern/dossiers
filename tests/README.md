@@ -38,7 +38,9 @@ The [joint trace test](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-
 
 At the [fixed support](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-is-measurable-at-the-support-that-never-moves) the test compares the actual signed loading to the reconstruction from carry levels over one transit. The release check substitutes loads on 3, 7, 11 for those on 1, 5, 9. That preserves the entire displacement traces at a half and a third. The support check must fail at the original marks. Repeated levels and a common calibration shift are included.
 
-With levels 9 and 6 over durations 1 and 2 the calibration offset is 7. The gate substitutes the unweighted mean while keeping the recovered load at one third correct. Subdividing the longer interval, or changing the common time unit, must preserve both the load and offset.
+Levels 9 and 6 lasting 1 and 2 time units give offset 7. The gate substitutes the unweighted mean while preserving the load at one third. Subdivision and time rescaling must preserve the load and offset. With the clock varying [inside a span](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-rates-belong-to-the-interval), flattening its rate preserves duration but changes the mean from 7/12 to 1/2.
+
+[Release in motion](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-string-is-already-moving) requires the recovered velocity even when the first transit is silent. For a yielding support another fault preserves the force at the ends and midpoint and preserves its integral. The polynomial between them must disagree. At a matched damper a false stationary contact preserves the zero outgoing wave. The test checks motion there and energy balance at junctions through twelve branches.
 
 The [offset test](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-survives-a-change-of-rule) changes the odd rule through positive and negative offsets. At 13 the deliberate replacement has the correct transfer counts even at the arrivals. The counts at the original integers expose the error. At 1 the elimination and the direct shortcut calculation must agree.
 

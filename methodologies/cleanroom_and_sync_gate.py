@@ -274,6 +274,38 @@ def require_rejected_results() -> bool:
     polynomial = tests.string.contact_polynomial
     node_order = tests.string.common_node_order
     support = tests.string.support_loads
+    release = tests.string.fixed_return
+    yielding = tests.string.yielding_support
+    junction = tests.string.junction
+    elapsed = tests.string.elapsed_record
+
+    def flatten_clock(rows):
+        if rows == [(1,(0,1),(Fraction(1,2),1))]:
+            observed.append("clock")
+            return elapsed([(1,(0,1),(1,))])
+        return elapsed(rows)
+
+    def impose_rest(first,second,**params):
+        bias, spans = release(first,second,**params)
+        if second == [(1,(7,0,-6,16,-10))]:
+            observed.append(7)
+            return bias, tuple((end,f,(0,)) for end,f,g in spans)
+        return bias, spans
+
+    def lose_curvature(*args):
+        rows = yielding(*args)
+        if len(rows)==1 and rows[0][1]==(1,-2):
+            observed.append((1,-2))
+            # Keep endpoints, midpoint and integral, change the interior.
+            return ((1,(1,-2),(0,1,-5,2)),)
+        return rows
+
+    def lose_absorption(inc,zs,d):
+        speed,out = junction(inc,zs,d)
+        if inc == [(0,0,-6,16,-10)]:
+            observed.append(3)
+            return (0,),out
+        return speed,out
     record_support = tests.string.support_record
     offset_inverse = tests.collatz.recover_odd_offset_starts
 
@@ -373,6 +405,14 @@ def require_rejected_results() -> bool:
 
     from fractions import Fraction
     for case, module, name, fault, contact, reason in (
+        ("test_yielding", tests.string, "elapsed_record",
+         flatten_clock, "clock", "elapsed time inside a span"),
+        ("test_release", tests.string, "fixed_return",
+         impose_rest, 7, "velocity inside silent transit"),
+        ("test_yielding", tests.string, "yielding_support",
+         lose_curvature, (1,-2), "force within support motion"),
+        ("test_yielding", tests.string, "junction",
+         lose_absorption, 3, "absorbed pulse at the contact"),
         ("test_string_contacts", tests.string, "support_record",
          discard_durations, (1,2), "duration weighted calibration"),
         ("test_string_contacts", tests.string, "support_loads",
@@ -427,6 +467,8 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_signed_incidence",
         "test_recovery.Recovery.test_unordered_steps",
         "test_recovery.Recovery.test_string_contacts",
+        "test_recovery.Recovery.test_release",
+        "test_recovery.Recovery.test_yielding",
         "test_recovery.Recovery.test_offset_incidence",
         "test_recovery.Recovery.test_false_successes",
         "test_recovery.Recovery.test_boundary",
