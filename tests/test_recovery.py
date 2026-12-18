@@ -858,9 +858,53 @@ class Recovery(unittest.TestCase):
         self.assertEqual(conflicts(10,4,parity=True),
                          {frozenset((7,9)),frozenset((0,1,2,9))})
         self.assertEqual(conflicts(10,4,windows=((0,),)),{frozenset()})
+        self.assertEqual(conflicts(2,4,parity=True),{frozenset()})
+        self.assertEqual(conflicts(2,4,start=1,windows=((2,),),parity=True),set())
+        for b in range(3,32,2):
+            for r,s in ((2,0),(3,1),(4,2),(7,5)):
+                M = b**r
+                Q = (b**(b-1)-1)//(b-1)**2
+                q = (M*Q-1)*b**s
+                n = r+s+b+2
+                active = M-b*b+b+(b-4)%b
+                x = b**n-M*b**s+active*b**s+b**s-1
+                y = (b-2)*b**(s-1)-1 if s else 0
+                outputs = []
+                for c,value in ((b-1,x),(0,y)):
+                    w = [(value//b**j-c)%b for j in range(r+s)]
+                    self.assertFalse(any(a%2 for a in w))
+                    digits = [(value+q)//b**j%b for j in range(n)]
+                    self.assertEqual(digits[-1],0)
+                    outputs.append(continuum.digit_cuts(b,digits[:-1],digits[-1]))
+                self.assertEqual([(k,(v-u)%b) for k,(u,v) in enumerate(zip(*outputs))
+                                  if v!=u],[(s+1,b-2)])
         for windows,minimum in [(((1,2),(2,3)),7),(((1,),(2,3)),8),(((1,2),(3,)),9)]:
             result = selections(conflicts(10,4,windows=windows))
             self.assertEqual(min(map(len,result)),minimum,"which window retains cut two")
+        shared = ((1,2),(2,3))
+        four = conflicts(10,4,windows=shared)
+        five = conflicts(10,5,windows=shared)
+        self.assertEqual(Counter(map(len,four)),{2:22,3:8})
+        self.assertEqual(Counter(map(len,five)),{2:33})
+        self.assertEqual({frozenset(range(10))-s for s in selections(four) if len(s)==7},
+                         {frozenset((2,5,8))})
+        self.assertEqual(Counter(map(len,selections(five))),{8:12})
+        for r in range(6,12):
+            self.assertEqual(conflicts(10,r,windows=shared),five)
+        for k in combinations((2,5,8),2):
+            self.assertNotIn(frozenset(k),four)
+            self.assertIn(frozenset(k),five)
+        # The infinite digits already agree with their backgrounds at place 4.
+        # Only width five admits this extra deficit. Check both actual sums.
+        for r,low in ((4,(9,6,1,6,0)),(5,(0,8,4,0,5))):
+            self.assertEqual(3101 <= (10**r-1)//9,r==5)
+            q = 12345679*10**r-3101
+            def cuts(n):
+                v = [(n+q)//10**i%10 for i in range(17)]
+                return tuple(sum((i+1)*d for i,d in enumerate(v[j:]))%10 for j in range(17))
+            h,g = cuts(10**18-100000+94009),cuts(2110)
+            self.assertEqual(h[:5],low)
+            self.assertEqual(tuple((y-x)%10 for x,y in zip(h,g)),(0,9,9,9)+(0,)*13)
         for s in range(3):
             ref = conflicts(10,3,start=s,windows=((s+1,),))
             for r in (*range(4,10),1000):
