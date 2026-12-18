@@ -1130,6 +1130,126 @@ def tail_candidates(base: int, early: int, addend: int,
     return tuple(candidates)
 
 
+def _include_minimal(family, candidate):
+    if not any(s <= candidate for s in family):
+        family.difference_update([s for s in family if candidate < s])
+        family.add(candidate)
+
+
+def recognition_conflicts(base, early, *, start=0, windows=((1,),), parity=False):
+    """Minimal sets of digits whose complete anonymity can hide a background.
+
+    Test all known additions B**start * (B**early * Q - d), 0 <= d <= R_early.
+    Window indices are absolute. Each listed window has an unknown offset,
+    overlapping windows share cuts, a singleton is unread. All other cuts
+    are calibrated, including the upper region. Include all lower inputs.
+    With parity=True retain parity of every original deviation as well.
+    An empty conflict defeats even complete naming. No conflicts need no names.
+    """
+    if any(type(i) is not int for i in (base, early, start)) or min(base-2,early-1,start)<0:
+        raise ValueError("expected radix >= 2, positive width and nonnegative start")
+    if type(parity) is not bool:
+        raise ValueError("specify whether parity is retained")
+    components = []
+    for window in windows:
+        block = set()
+        for i in window:
+            if type(i) is not int or not 0 <= i < start + early:
+                raise ValueError("uncalibrated cut outside the low block")
+            block.add(i-start)
+        if block:
+            for other in components[:]:
+                if block & other:
+                    components.remove(other)
+                    block.update(other)
+            components.append(block)
+
+    # Equal upper deviations. Each triple records original and final background,
+    # then the borrow out of the entire low block. At two, Q-1 is zero.
+    cases = ((base-1,0,0),(0,0,1),(1,1,1))
+    zero = (0,0,0)
+    digits = range(base)
+    conflicts = set()
+    for (c,t,i),(e,z,j) in itertools.combinations(cases,2):
+        if c == e:
+            continue
+        # Work from the required outgoing borrows toward the free inputs.
+        # The third comparison enforces R_early - d >= 0 on the SAME digits.
+        def extend(front, delta):
+            result = {}
+            for p,q,h in itertools.product(range(2),repeat=3):
+                choices = set()
+                for x in digits:
+                    y = (x-p-t+delta+q+z)%base
+                    u,v = (x-c)%base,(y-e)%base
+                    if parity and (u-v)%2:
+                        continue
+                    need = frozenset((u,v)) if u != v else frozenset()
+                    # At fixed x,y the three comparisons change only here.
+                    for d in (0,x-p+1,y-q+1,2-h):
+                        if 0 <= d < base:
+                            key = (x < d+p, y < d+q, 1 < d+h)
+                            for suffix in front.get(key,()):
+                                _include_minimal(choices, need | suffix)
+                if choices:
+                    result[p,q,h] = choices
+            return result
+
+        # Above the last free cut, eight states and a neutral loop at the
+        # required exit suffice even for unboundedly many additional places.
+        width = max(0,1+max((k for w in components for k in w),default=-1))
+        upper = {(i,j,0):{frozenset()}}
+        for _ in range(min(7,early-width)):
+            more = extend(upper,0)
+            if more == upper:
+                break
+            upper = more
+        for offsets in itertools.product(digits,repeat=len(components)):
+            gaps = {k:a for group,a in zip(components,offsets) for k in group}
+            def delta(k):
+                return (gaps.get(k,0)-2*gaps.get(k+1,0)+gaps.get(k+2,0))%base
+            front = upper
+            for k in reversed(range(width)):
+                front = extend(front,delta(k))
+            needs = front.get(zero,())
+            # Untouched lower digits have no borrow. Each distinct required
+            # shift can be realized repeatedly with the same two digits.
+            lower = {k-jump for k in gaps for jump in range(3) if -start <= k-jump < 0}
+            shifts = {delta(k) for k in lower}
+            if len(lower) < start:
+                shifts.add(0)
+            for shift in shifts:
+                diff = (shift+z-e-t+c)%base
+                if diff:
+                    joined = set()
+                    for s in needs:
+                        for u in digits:
+                            v = (u+diff)%base
+                            if not parity or (u-v)%2 == 0:
+                                _include_minimal(joined,s | {u,v})
+                    needs = joined
+            for s in needs:
+                _include_minimal(conflicts,s)
+            if frozenset() in conflicts:
+                return conflicts
+    return conflicts
+
+
+def recognition_selections(conflicts):
+    """All inclusion-minimal selections, including alternatives of larger size."""
+    choices = {frozenset()}
+    for need in sorted(conflicts,key=len):
+        expanded = set()
+        for s in choices:
+            if s & need:
+                _include_minimal(expanded,s)
+            else:
+                for digit in need:
+                    _include_minimal(expanded,s | {digit})
+        choices = expanded
+    return choices
+
+
 def recognized_deviations(base: int, deviations: Sequence[int], digits: Iterable[int]):
     """Leave each selected value distinct and all other places occupied but unnamed."""
     selected = tuple(digits)
@@ -1184,6 +1304,17 @@ def three_place_message(base: int, deviations: Sequence[int], recognition: str) 
         if key in patterns.split():
             return symbol
     return 0
+
+
+def sparse_tail_bit(base: int, deviation: int) -> int:
+    """Single free digit, B*Q-1, cuts 0,1,3 with a common unknown offset."""
+    if (type(base) is not int or base<6 or base%2 or type(deviation) is not int
+            or not 0<=deviation<base):
+        raise ValueError("expected a digit in an even radix of at least six")
+    half = base//2
+    if half%2:
+        return deviation%2
+    return int((deviation>=half) != (deviation%half==1))
 
 
 def tail_message(base: int, deviations: Sequence[int], deficit=None) -> int:

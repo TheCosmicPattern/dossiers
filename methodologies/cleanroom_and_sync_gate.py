@@ -517,6 +517,13 @@ def require_rejected_results() -> bool:
     neighbor = tests.continuum.three_place_message
     original_candidates = tests.continuum.tail_candidates
     recognize = tests.continuum.recognized_deviations
+    conflicts = tests.continuum.recognition_conflicts
+
+    def crop_start(b,r,**kwargs):
+        if kwargs.get("start")==1:
+            observed.append("untouched units lost")
+            return conflicts(b,r,parity=True)
+        return conflicts(b,r,**kwargs)
 
     def erase_odd_names(b,w,selection):
         if w==(0,1,0):
@@ -547,6 +554,40 @@ def require_rejected_results() -> bool:
             observed.append("cyclic reduction")
             return rotation(b,0,j)
         return rotation(b,c,j)
+
+    def invent_joint_turn(b,m,steps=1):
+        if (b,m,steps)==(12,5,1):
+            if not observed:
+                observed.append("independent turns")
+            return tuple(reversed(range(b)))
+        return original_step(b,m,steps)
+
+    def collapse_quarter(b,m,steps=1):
+        if (b,m,steps)==(10,6,1):
+            observed.append("shared expansion")
+            return original_step(b,4,steps)
+        return original_step(b,m,steps)
+
+    def impose_zero(b,prefix,tail,level=0):
+        if (b,prefix,tail)==(10,(2,4),9):
+            observed.append("wrong reference")
+            tail = 0
+        return cuts(b,prefix,tail,level)
+
+    sparse_bit = tests.continuum.sparse_tail_bit
+
+    def impose_parity(b,w):
+        if (b,w)==(8,4):
+            observed.append("decimal parity at eight")
+            return w%2
+        return sparse_bit(b,w)
+
+    def lose_unmarked(b,r,q,before,after):
+        answers = original_candidates(b,r,q,before,after)
+        if (b,r,q,before)==(10,1,123456789,None):
+            observed.append("lost unmarked alternative")
+            return answers[:1]
+        return answers
 
     def assume_complement(b,m,steps=1):
         if (b,m,steps)==(10,7,3):
@@ -699,6 +740,8 @@ def require_rejected_results() -> bool:
          "early addition", "wrong one-place addition"),
         ("test_named_odds", tests.continuum, "recognized_deviations", erase_odd_names,
          "lost odd identity", "one keeps its name"),
+        ("test_recognition_windows", tests.continuum, "recognition_conflicts", crop_start,
+         "untouched units lost", "untouched units exclude both parity ties"),
         ("test_lost_interior", tests.continuum, "tail_candidates", insert_zero,
          "invented reading", "missing cut permits both backgrounds at five"),
         ("test_boundary_neighbors", tests.continuum, "three_place_message", merge_one,
@@ -711,8 +754,18 @@ def require_rejected_results() -> bool:
          "extra input", "one more unit replaces original"),
         ("test_sparse_windows", tests.continuum, "tail_witnesses", lose_window,
          "lost window", "shared occurrence at cut one"),
+        ("test_sparse_windows", tests.continuum, "sparse_tail_bit", impose_parity,
+         "decimal parity at eight", "base eight must separate zero and four"),
         ("test_continuation_agreement", tests.continuum, "digit_continuation", assume_complement,
          "outside seventh", "fixed decimal exceptions"),
+        ("test_continuation_agreement", tests.continuum, "digit_continuation", invent_joint_turn,
+         "independent turns", "no simultaneous turn at twelve"),
+        ("test_continuation_agreement", tests.continuum, "digit_continuation", collapse_quarter,
+         "shared expansion", "quarter has two continuations"),
+        ("test_continuation_agreement", tests.continuum, "digit_cuts", impose_zero,
+         "wrong reference", "unchanged two acquires the difference"),
+        ("test_output_only", tests.continuum, "tail_candidates", lose_unmarked,
+         "lost unmarked alternative", "both unmarked backgrounds"),
         ("test_common_windows", tests.continuum, "cut_components", drop_return,
          "open triangle", "incompatible return counted as a solution"),
         ("test_shared_sources", deck, "shared_sources", cross_sources,
@@ -842,6 +895,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_boundary_neighbors",
         "test_recovery.Recovery.test_lost_interior",
         "test_recovery.Recovery.test_named_odds",
+        "test_recovery.Recovery.test_recognition_windows",
         "test_recovery.Recovery.test_sparse_windows",
         "test_recovery.Recovery.test_continuation_agreement",
         "test_recovery.Recovery.test_operator_roles",
