@@ -847,6 +847,46 @@ class Recovery(unittest.TestCase):
                 self.assertTrue(any(record(b,w,c,q)==record(b,w,c+1,q)
                                     for w in product(range(b),repeat=r) for c in range(b-2)))
 
+    def test_lost_interior(self):
+        from itertools import product
+        recover = continuum.tail_candidates
+        self.assertEqual(recover(5,1,194,(1,0),(3,None,4,1,0)),(0,4),
+                         "missing cut permits both backgrounds at five")
+        self.assertEqual(recover(5,1,194,(1,0),(3,0,4,1,0)),())
+        def cuts(b,w):
+            return tuple(sum((i+1)*a for i,a in enumerate(w[j:]))%b
+                         for j in range(len(w)+1))
+        for b in range(3,11):
+            q = b*b*((b**(b-1)-1)//(b-1)**2)-b-1
+            n = b+4
+            for w in product(range(b),repeat=2):
+                for c in range(b):
+                    x = (w[0]+c)%b + b*((w[1]+c)%b)
+                    value = c*(b**n-b*b)//(b-1)+x+q
+                    h = cuts(b,[(value//b**i-value//b**(n-1))%b for i in range(n)])
+                    for start in (1,2,3):
+                        sparse = tuple(None if start<=i<n and (i-start)%3==0 else t
+                                       for i,t in enumerate(h))
+                        found = recover(b,2,q,cuts(b,w),sparse)
+                        self.assertIn(c,found)
+                        if b>=6:
+                            self.assertEqual(found,(c,))
+        q = 12345678889
+        h = (1,None,4,0,4,6,5,0,0,4,1,0,0)
+        m = lambda w: continuum.three_place_message(10,w,"one")
+        reports = {j:v for j,v in enumerate(h) if v is not None}
+        survivors = set(continuum.tail_witnesses(10,3,q,readings=reports,original_mark=(m,0)))
+        self.assertTrue({(0,(2,0,0)),(1,(0,1,9))} <= survivors)
+        for c,w in survivors:
+            self.assertEqual(recover(10,3,q,cuts(10,w),h),(c,))
+        for c,w,hidden in [(1,(2,9,9),4),(9,(5,9,9),3)]:
+            self.assertEqual(tuple(i if i in (0,1,8,9) else None for i in w),(None,9,9))
+            output = (6,hidden,3,0,4,6,5,0,0,4,1,0,0)
+            self.assertEqual(recover(10,3,q,cuts(10,w),output),(c,))
+            self.assertEqual(recover(10,3,q,cuts(10,w),(6,None)+output[2:]),(c,))
+        later = (None,3,3,0,4,6,5,0,0,4,1,0,0)
+        self.assertEqual(recover(10,3,q,cuts(10,(9,9,9)),later),(1,9))
+
     def test_boundary_neighbors(self):
         from collections import defaultdict
         from itertools import combinations

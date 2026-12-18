@@ -1084,29 +1084,29 @@ def cut_deviations(base: int, reports: Sequence[int], level: int = 0) -> Tuple[i
 
 
 def tail_candidates(base: int, early: int, addend: int,
-                    before: Optional[Sequence[int]], after: Sequence[int]) -> Tuple[int, ...]:
-    """All prior tails for complete level-zero cuts from the place of addition.
+                    before: Optional[Sequence[int]],
+                    after: Sequence[Optional[int]]) -> Tuple[int, ...]:
+    """All prior tails for level-zero cuts from the place of addition.
 
     Each record ends with a cut known to be in its respective constant part.
-    Missing reports inside the record cannot be filled with zeros.
+    Use None for unread resulting cuts and omit the original record entirely
+    if unavailable. For uncalibrated windows use tail_witnesses instead.
     """
     if (type(base) is not int or base < 2 or type(early) is not int or early < 0
             or type(addend) is not int or addend < 0):
         raise ValueError("invalid radix, extent or addition")
+    if (not after or any(v is not None and type(v) is not int for v in after)
+            or after[-1] != 0):
+        raise ValueError("resulting cuts require a known terminal zero")
+    readings = {i:v for i,v in enumerate(after) if v is not None}
     if before is None:
         return tuple(sorted({c for c, _ in tail_witnesses(
-            base, early, addend, readings=dict(enumerate(after)), terminal=len(after)-1)}))
-    if any(type(x) is not int for values in (before, after) for x in values):
-        raise ValueError("both records must be complete")
+            base, early, addend, readings=readings, terminal=len(after)-1)}))
+    if any(type(x) is not int for x in before):
+        raise ValueError("the original record must be complete")
     original = cut_deviations(base, before)
-    result = cut_deviations(base, after)
     if any(original[early:]):
         return ()
-    def trim(values):
-        values = list(values)
-        while values and not values[-1]:
-            values.pop()
-        return values
     candidates = []
     for c in range(base):
         carry = addend
@@ -1122,7 +1122,10 @@ def tail_candidates(base: int, early: int, addend: int,
                 break
             digits.append(digit)
             carry = rest
-        if trim((x-digit)%base for x in digits) == trim(result):
+        if any(x != digit for x in digits[len(after)-1:]):
+            continue
+        actual = digit_cuts(base,digits,digit)
+        if all(actual[min(i,len(digits))] == v%base for i,v in readings.items()):
             candidates.append(c)
     return tuple(candidates)
 
