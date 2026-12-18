@@ -1130,6 +1130,16 @@ def tail_candidates(base: int, early: int, addend: int,
     return tuple(candidates)
 
 
+def recognized_deviations(base: int, deviations: Sequence[int], digits: Iterable[int]):
+    """Leave each selected value distinct and all other places occupied but unnamed."""
+    selected = tuple(digits)
+    if (type(base) is not int or base<2 or any(type(v) is not int or not 0<=v<base
+                                              for row in (selected,deviations) for v in row)):
+        raise ValueError("expected digit values in the stated radix")
+    names = set(selected)
+    return tuple(v if v in names else None for v in deviations)
+
+
 def three_place_conflicts(base: int):
     """Original deviations in units-first order, with a realizing deficit.
 

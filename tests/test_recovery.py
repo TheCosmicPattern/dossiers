@@ -847,6 +847,59 @@ class Recovery(unittest.TestCase):
                 self.assertTrue(any(record(b,w,c,q)==record(b,w,c+1,q)
                                     for w in product(range(b),repeat=r) for c in range(b-2)))
 
+    def test_named_odds(self):
+        from itertools import combinations
+        odd = range(1,10,2)
+        mark = continuum.recognized_deviations
+        self.assertEqual(mark(10,(0,1,0),odd),(None,1,None),"one keeps its name")
+        self.assertNotEqual(mark(10,(0,1,0),odd),mark(10,(2,9,0),odd))
+        def signature(d,c,w):
+            n = c*1111111111111000+12345679000-d
+            n += sum(((int(v)+c)%10)*10**i for i,v in enumerate(w[::-1]))
+            digits = [n//10**i%10 for i in range(16)]
+            return tuple(sum((i+1)*(v-digits[-1]) for i,v in enumerate(digits[j:]))%10
+                         for j in range(16))
+        a,z = signature(111,0,"010"),signature(111,1,"092")
+        self.assertEqual((a[:3],z[:3]),((9,7,4),(9,6,4)))
+        self.assertEqual(a[2:],z[2:])
+        atlas = (Path(__file__).resolve().parents[1] /
+                 "NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md").read_text()
+        section = atlas.split("| Digits | Deficit | Original words | Backgrounds |")[1]
+        needs = []
+        for line in section.strip().splitlines()[1:12]:
+            labels,d,words,backgrounds = [s.strip() for s in line.split("|")[1:-1]]
+            w,v = words.split(" and ")
+            c,e = map(int,backgrounds.split(","))
+            self.assertNotEqual(c,e)
+            a,z = signature(int(d),c,w),signature(int(d),e,v)
+            self.assertEqual(a[:1]+a[2:],z[:1]+z[2:])
+            needed = {int(i) for t in zip(w,v) if t[0]!=t[1] for i in t}
+            self.assertEqual(needed,set(map(int,labels.split(","))))
+            needs.append(needed)
+        self.assertEqual(len(needs),11)
+        self.assertEqual([s for k in range(6) for s in combinations(range(10),k)
+                          if all(set(s)&v for v in needs)],[tuple(odd)])
+        # All additions, all starts. Beyond units and tens, retain deviations.
+        # With cut 1 absent only the first two weights at cut 0 remain below cut 2.
+        for b,r in ((6,2),(6,3),(8,3),(10,3)):
+            M = b**r
+            R = (M-1)//(b-1)
+            starts = []
+            digits = range(1,b,2)
+            for c in range(b):
+                for x in range(M):
+                    w = tuple((x//b**i-c)%b for i in range(r))
+                    starts.append((c,c*(b**(b+r+2)-M)//(b-1)+x,mark(b,w,digits)))
+            for d in range(R+1):
+                seen = {}
+                q = M*((b**(b-1)-1)//(b-1)**2)-d
+                for c,x,w in starts:
+                    y = x+q
+                    tail = y//b**(b+r+1)%b
+                    key = (w,(y+2*(y//b)-3*tail)%b,
+                           tuple((y//b**i-tail)%b for i in range(2,b+r+1)))
+                    self.assertEqual(seen.setdefault(key,c),c)
+
     def test_lost_interior(self):
         from itertools import product
         recover = continuum.tail_candidates
