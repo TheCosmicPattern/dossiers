@@ -847,6 +847,95 @@ class Recovery(unittest.TestCase):
                 self.assertTrue(any(record(b,w,c,q)==record(b,w,c+1,q)
                                     for w in product(range(b),repeat=r) for c in range(b-2)))
 
+    def test_boundary_neighbors(self):
+        from collections import defaultdict
+        from itertools import combinations
+        symbol = continuum.three_place_message
+        atlas = (Path(__file__).resolve().parents[1] /
+                 "NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md").read_text()
+        for labels in continuum._THREE_PLACE_CODES.values():
+            self.assertIn("| "+" | ".join(labels)+" |",atlas)
+        self.assertNotEqual(symbol(10,(1,0,0),"one"),symbol(10,(0,9,9),"one"),
+                            "001 versus 990")
+        for b in range(3,13):
+            L = b-1
+            M = b**3
+            R = b*b+b+1
+            edges = list(continuum.three_place_conflicts(b))
+            def digits(x,c):
+                return tuple((x//b**i-c)%b for i in range(3))
+            actual = set()
+            for d in range(1,R+1):
+                for x in range(d):
+                    y = M-d+x
+                    z = sum(a*b**i for i,a in enumerate(digits(y,1)))
+                    actual.add((digits(x,1),digits((z+d)%M,L if z+d<M else 0)))
+            self.assertEqual(actual,{(u,v) for u,v,d in edges})
+            if b==10:
+                self.assertEqual(len(actual),246)
+            # Rebuild each witness by ordinary addition, including upper digits.
+            n = b+5
+            for u,v,d in edges:
+                def output(w,c):
+                    x = sum((a+c)%b*b**i for i,a in enumerate(w))
+                    y = c*(b**n-M)//L + x + M*((b**L-1)//(L*L))-d
+                    return tuple((y//b**i-y//b**(n-1))%b for i in range(n))
+                self.assertIn(output(u,1),(output(v,0),output(v,L)))
+            def graph(mask):
+                def pattern(w):
+                    return tuple(i if i in mask else -1 for i in w)
+                adj = defaultdict(set)
+                for u,v in actual:
+                    a,z = pattern(u),pattern(v)
+                    adj[a].add(z)
+                    adj[z].add(a)
+                return adj
+            def fits(adj,n,marks):
+                if len(marks)==len(adj):
+                    return True
+                x = max((u for u in adj if u not in marks),
+                        key=lambda u:(len({marks[v] for v in adj[u] if v in marks}),len(adj[u]),u))
+                if x in adj[x]:
+                    return False
+                free = set(range(min(n,len(set(marks.values()))+1)))
+                return any(fits(adj,n,{**marks,x:i})
+                           for i in free-{marks[v] for v in adj[x] if v in marks})
+            thirds = {p for p in range(1,L) if fits(graph({0,p,L}),3,{})}
+            self.assertEqual(thirds,set(range(1,L)) if b<=5 else {1,L-1})
+            if b<6:
+                continue
+            def patterns(J,x,mask):
+                v = x-R+b*J
+                self.assertLessEqual(x,R-1-L*J)
+                def row(w):
+                    return "".join("H" if i==L else str(i) if i in mask else "."
+                                   for i in reversed(w))
+                return {row(digits(x,1)),row(digits(v,-int(v<0)))}
+            five = ("...", "..H", ".H.", "H..", "H.H")
+            witnesses = [(0,b*b+b),(0,b*b+1),(0,b+1),(0,2*b),(0,b*b+L),
+                         (0,b+L),(b,2*b),(0,L*b+1),(1,L*b),(0,b)]
+            self.assertEqual([patterns(J,x,set()) for J,x in witnesses],
+                             [set(pair) for pair in combinations(five,2)])
+            for p in range(2,L-1):
+                j = b-2 if p==2 else 2
+                for a,z,J,x in (("00.","H0.",b,b+2),("00.","HH.",b+1,2),
+                                 ("00.","HH0",b,1),("000","00H",0,b*b+b),
+                                 ("000","H0H",b,b),("000","HH0",b+1,1),
+                                 ("00H","H0H",b+1,b),("00H","HH.",b,L),
+                                 ("H0.","HH.",0,j),("H0.","HH0",0,1),
+                                 ("H0H","HH.",0,L)):
+                    self.assertEqual(patterns(J,x,{0,p}),{a,z})
+            for name,mask,k in (("maximum",{L},5),("ends",{0,L},4),
+                                ("one",{0,1,L},3),("penultimate",{0,L-1,L},3)):
+                self.assertFalse(fits(graph(mask),k-1,{}))
+                codes = {}
+                for u,v in actual:
+                    for w in (u,v):
+                        key = tuple(i if i in mask else -1 for i in w)
+                        self.assertEqual(codes.setdefault(key,symbol(b,w,name)),symbol(b,w,name))
+                    self.assertNotEqual(symbol(b,u,name),symbol(b,v,name))
+                self.assertEqual(set(codes.values()),set(range(k)))
+
     def test_shared_message(self):
         from collections import defaultdict
         from itertools import combinations
