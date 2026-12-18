@@ -909,14 +909,16 @@ def digit_cuts(base: int, prefix: Sequence[int], tail: int, level: int = 0) -> T
     return tuple(reports)
 
 
-def tail_addend(base: int) -> int:
+def tail_addend(base: int, early: int = 0) -> int:
     """Least nonnegative single addition separating all constant backgrounds.
 
-    The units of this addend start at a known cut in the constant tail.
+    Its first 'early' positions can have arbitrary deviations. In this case
+    use the complete original and resulting cuts, not just one difference.
     """
-    if type(base) is not int or base < 2:
-        raise ValueError("integer radix at least two required")
-    return (base**(base-1)-1)//(base-1)**2
+    if type(base) is not int or base < 2 or type(early) is not int or early < 0:
+        raise ValueError("integer radix at least two and nonnegative extent required")
+    scale = base**early
+    return scale*((base**(base-1)-1)//(base-1)**2) - (scale-1)//(base-1)
 
 
 def tail_from_cuts(base: int, here: int, following: int) -> int:
@@ -944,6 +946,47 @@ def cut_deviations(base: int, reports: Sequence[int], level: int = 0) -> Tuple[i
         return reports[i] if i < len(reports) else 0
     return tuple((value(i)-value(i+1)-value(i+span)+value(i+span+1)) % base
                  for i in range(len(reports)-span))
+
+
+def tail_candidates(base: int, early: int, addend: int,
+                    before: Sequence[int], after: Sequence[int]) -> Tuple[int, ...]:
+    """All prior tails for complete level-zero cuts from the place of addition.
+
+    Each record ends with a cut known to be in its respective constant part.
+    Missing reports inside the record cannot be filled with zeros.
+    """
+    if (type(base) is not int or base < 2 or type(early) is not int or early < 0
+            or type(addend) is not int or addend < 0):
+        raise ValueError("invalid radix, extent or addition")
+    if any(type(x) is not int for values in (before, after) for x in values):
+        raise ValueError("both records must be complete")
+    original = cut_deviations(base, before)
+    result = cut_deviations(base, after)
+    if any(original[early:]):
+        return ()
+    def trim(values):
+        values = list(values)
+        while values and not values[-1]:
+            values.pop()
+        return values
+    candidates = []
+    for c in range(base):
+        carry = addend
+        digits = []
+        for i in range(early):
+            w = original[i] if i < len(original) else 0
+            carry, digit = divmod((w+c)%base + carry, base)
+            digits.append(digit)
+        # Once the tail is reached, stop at its actual fixed carry.
+        while True:
+            rest, digit = divmod(c + carry, base)
+            if rest == carry:
+                break
+            digits.append(digit)
+            carry = rest
+        if trim((x-digit)%base for x in digits) == trim(result):
+            candidates.append(c)
+    return tuple(candidates)
 
 
 def cut_components(base: int, places: Sequence[str],

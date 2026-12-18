@@ -509,6 +509,12 @@ def require_rejected_results() -> bool:
     cuts = tests.continuum.digit_cuts
     components = tests.continuum.cut_components
     background = tests.continuum.tail_from_cuts
+    tail_addend = tests.continuum.tail_addend
+
+    def assume_constant(b, early=0):
+        if early:
+            observed.append("early addition")
+        return tail_addend(b)
 
     def miss_carry(b, here, following):
         result = background(b, here, following)
@@ -636,6 +642,8 @@ def require_rejected_results() -> bool:
          "negative decimal", "signed decimal tail lost"),
         ("test_constant_backgrounds", tests.continuum, "tail_from_cuts", miss_carry,
          "unending carry", "wrong constant background at the two cuts"),
+        ("test_early_addition", tests.continuum, "tail_addend", assume_constant,
+         "early addition", "wrong one-place addition"),
         ("test_common_windows", tests.continuum, "cut_components", drop_return,
          "open triangle", "incompatible return counted as a solution"),
         ("test_shared_sources", deck, "shared_sources", cross_sources,
@@ -758,6 +766,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_digit_lengths",
         "test_recovery.Recovery.test_digit_cuts",
         "test_recovery.Recovery.test_constant_backgrounds",
+        "test_recovery.Recovery.test_early_addition",
         "test_recovery.Recovery.test_common_windows",
         "test_recovery.Recovery.test_diamond_relation",
         "test_recovery.Recovery.test_erased_relations",
