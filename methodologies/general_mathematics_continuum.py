@@ -909,6 +909,28 @@ def digit_cuts(base: int, prefix: Sequence[int], tail: int, level: int = 0) -> T
     return tuple(reports)
 
 
+def tail_addend(base: int) -> int:
+    """Least nonnegative single addition separating all constant backgrounds.
+
+    The units of this addend start at a known cut in the constant tail.
+    """
+    if type(base) is not int or base < 2:
+        raise ValueError("integer radix at least two required")
+    return (base**(base-1)-1)//(base-1)**2
+
+
+def tail_from_cuts(base: int, here: int, following: int) -> int:
+    """Recover the prior tail after tail_addend, from adjacent level-zero cuts.
+
+    Both reports use the resulting background. A common offset cancels.
+    Their values alone cannot certify the placement or the operation.
+    """
+    if any(type(v) is not int for v in (base, here, following)) or base < 2:
+        raise ValueError("need an integer radix at least two and both integer cuts")
+    digit_sum = base-1 + (base-3)*(base-2)//2
+    return (here-following-digit_sum) % base
+
+
 def cut_deviations(base: int, reports: Sequence[int], level: int = 0) -> Tuple[int, ...]:
     """Recover only the suffix reached by this level. Final cut is in the tail."""
     if base < 2 or level < 0 or not reports or reports[-1] != 0:

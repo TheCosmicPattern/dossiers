@@ -125,6 +125,30 @@ For several signed addends write $C_i$ for the incoming carry at place $i$, star
 
 For the signed turns of the parity experiment, compatible residues modulo successive powers of two specify consistent low bits. An ordinary signed turn exists exactly when those bits are eventually constant. A demand for every finite length can produce bits outside this domain. Assigning an eventual bit without that evidence would silently change the experiment.
 
+#### Which background leaves two zeros?
+
+Every constant string has **zero at every cut**. In decimal choose a cut $N$ from which all digits are the same unknown $c$. Add **12,345,679** starting at that cut, with zeros in all lower places. Compare the new level-zero reports there and one place farther. What does it mean if both are zero?
+
+| Original background | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| At $N$ | 1 | 3 | 6 | 0 | 5 | 1 | 8 | 6 | 5 | 0 |
+| At $N+1$ | 4 | 5 | 7 | 0 | 4 | 9 | 5 | 2 | 0 | 4 |
+| Difference modulo ten | 7 | 8 | 9 | **0** | 1 | 2 | 3 | 4 | 5 | 6 |
+
+Only **3** fits both zeros. Even with the same unknown offset added to both reports, equality still identifies 3. Separate arbitrary offsets admit every background. The lower digits can be anything. The constant portion and the placement of the addition matter.
+
+**Where is 8?** Read nine places from the most significant down. For backgrounds 0, 1 and 2 the blocks are 012345679, 123456790 and 234567901. All nine rotations omit 8. For background 9 the continuing carry changes the background to zero. The block is 012345678. Now 8 is present and 9 is missing. Reducing modulo 999,999,999 instead would identify the nine nines with zero and return the first block.
+
+**Every radix.** Write $L=B-1$, $R=1+B+\cdots+B^{L-1}$ and $Q=R/L$. Each term of $R$ is one modulo $L$. For $B\ge3$ the $L$ digits of $Q$ are the increasing list from 0 through $B-1$ omitting $B-2$, as multiplication by $B-1$ verifies. At two use $Q=1$. Let $S$ be the digit sum of $Q$. Add $B^N Q$. The new reports satisfy
+
+$$c=H_0(N)-H_0(N+1)-S\pmod B.$$
+
+Indeed for $0\le c<B-1$ the block $Q+cR$ fits in $L$ places. Multiplication by $B$ rotates a block modulo $B^L-1$. Since $BQ=Q+R$ and $BR\equiv R$, advancing $c$ rotates this block. Thus the digit sum stays $S$. The difference of cuts sums the deviations, namely $S-Lc\equiv S+c$. At $c=B-1$ the block is $Q-1$ with tail zero. Its digit sum is $S-1$ because the units digit of $Q$ is nonzero. This proves the same formula across the change of tail. Only 0 and $B-1$ occur as constant tails of ordinary signed integers. The other cases use digit strings with addition by compatible finite residues.
+
+**Why this is the least such nonnegative addition at the cut.** Even with every resulting cut available, consider a fixed addend of $k$ digits and the $B-1$ backgrounds below $B-1$. Their tails stay fixed. Their deviations are the digits of the addend plus the incoming carries modulo $B$. Each outgoing carry is a nondecreasing bit as $c$ increases. With $k$ such bits at most $k+1$ different patterns occur, so $k\ge B-2$. At equality every threshold $1,\ldots,B-2$ must occur exactly once. A digit at threshold $j$ must be at least $B-j-1$ even with incoming carry. To be smaller than $Q$ it would have to beat the first differing digit from the left. Among the significant digits the initial 1 already needs the largest threshold, the next 2 needs the largest remaining threshold, and so on. At the units place threshold 1 requires $B-1$ since there is no incoming carry. Hence no smaller integer works. At two zero fails and one works. This minimum concerns one fixed addition wholly in the constant portion. A known digit, other operations or a different domain change the problem.
+
+[Addition and recovery](../methodologies/general_mathematics_continuum.py) · [Independent arithmetic and smaller competitors](../tests/test_recovery.py)
+
 #### Which changes of reference cancel?
 
 Place the cuts at $j,j+1$ above those at $j+L,j+L+1$. The recovered digit deviation is their alternating sum. Thus a disturbance is invisible there exactly when it has the form row offset plus column offset. Indeed the first three errors prescribe the last as the sum of its two neighbours minus the opposite error. At $L=1$ the middle cut occurs twice. Its two appearances must agree.

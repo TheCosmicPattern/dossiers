@@ -782,6 +782,42 @@ class Recovery(unittest.TestCase):
                     self.assertEqual({tuple((component["place",i]+k)%b for i in "ABC")
                                       for k in range(b)},allowed)
 
+    def test_constant_backgrounds(self):
+        # Independent finite arithmetic: compute the low digits as one integer.
+        # Two spare places expose the eventual digit even for an endless carry.
+        def observed(b, c, q):
+            n = 2
+            while b**(n-2) <= q:
+                n += 1
+            value = c*((b**n-1)//(b-1)) + q
+            digits = tuple(value//b**i % b for i in range(n))
+            return continuum.digit_cuts(b, digits[:-1], digits[-1])
+
+        self.assertEqual(continuum.tail_addend(10), 12345679)
+        decimal = [observed(10,c,12345679)[:2] for c in range(10)]
+        self.assertEqual(decimal, [(1,4),(3,5),(6,7),(0,0),(5,4),
+                                   (1,9),(8,5),(6,2),(5,0),(0,4)])
+        for b in range(2, 37):
+            q = continuum.tail_addend(b)
+            self.assertEqual(q*(b-1), (b**(b-1)-1)//(b-1))
+            for c in range(b):
+                if b > 2:
+                    block = c*((b**(b-1)-1)//(b-1)) + q
+                    digits = [block//b**i%b for i in range(b-2,-1,-1)]
+                    expected = list(range(b-2))+[b-1]
+                    rotated = expected[c:]+expected[:c]
+                    self.assertEqual(digits,rotated if c < b-1 else list(range(b-1)))
+                here, following = observed(b,c,q)[:2]
+                for offset in range(b):
+                    result = continuum.tail_from_cuts(b,(here+offset)%b,(following+offset)%b)
+                    self.assertEqual(result,c,"wrong constant background at the two cuts")
+            if b <= 6:
+                for smaller in range(q):
+                    self.assertLess(len({observed(b,c,smaller) for c in range(b)}), b)
+        self.assertEqual(observed(10,0,12345678), observed(10,1,12345678))
+        with self.assertRaises(ValueError):
+            continuum.tail_from_cuts(10,0,None)
+
     def test_digit_cuts(self):
         from itertools import product
         report = continuum.digit_cuts
