@@ -508,6 +508,14 @@ def require_rejected_results() -> bool:
     totals = deck.hidden_totals
     cuts = tests.continuum.digit_cuts
     components = tests.continuum.cut_components
+    background = tests.continuum.tail_from_cuts
+
+    def miss_carry(b, here, following):
+        result = background(b, here, following)
+        if b == 10 and result == 9:
+            observed.append("unending carry")
+            return 0
+        return result
 
     def drop_return(b, places, windows):
         if b == 10 and places == "ABC" and windows.get("CA") == ("CA",(8,9,0)):
@@ -626,6 +634,8 @@ def require_rejected_results() -> bool:
          "wrong number of places", "decimal triple has rival seven"),
         ("test_digit_cuts", tests.continuum, "digit_cuts", forget_tail,
          "negative decimal", "signed decimal tail lost"),
+        ("test_constant_backgrounds", tests.continuum, "tail_from_cuts", miss_carry,
+         "unending carry", "wrong constant background at the two cuts"),
         ("test_common_windows", tests.continuum, "cut_components", drop_return,
          "open triangle", "incompatible return counted as a solution"),
         ("test_shared_sources", deck, "shared_sources", cross_sources,
@@ -747,6 +757,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_hidden_totals",
         "test_recovery.Recovery.test_digit_lengths",
         "test_recovery.Recovery.test_digit_cuts",
+        "test_recovery.Recovery.test_constant_backgrounds",
         "test_recovery.Recovery.test_common_windows",
         "test_recovery.Recovery.test_diamond_relation",
         "test_recovery.Recovery.test_erased_relations",
