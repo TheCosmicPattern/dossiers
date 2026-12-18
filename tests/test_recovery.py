@@ -847,6 +847,73 @@ class Recovery(unittest.TestCase):
                 self.assertTrue(any(record(b,w,c,q)==record(b,w,c+1,q)
                                     for w in product(range(b),repeat=r) for c in range(b-2)))
 
+    def test_recognition_windows(self):
+        from itertools import combinations
+        conflicts = continuum.recognition_conflicts
+        selections = continuum.recognition_selections
+        odd = frozenset(range(1,10,2))
+        even = frozenset(range(0,10,2))
+        self.assertEqual(conflicts(10,4,start=1,windows=((2,),),parity=True),
+                         set(),"untouched units exclude both parity ties")
+        self.assertEqual(conflicts(10,4,parity=True),
+                         {frozenset((7,9)),frozenset((0,1,2,9))})
+        self.assertEqual(conflicts(10,4,windows=((0,),)),{frozenset()})
+        for windows,minimum in [(((1,2),(2,3)),7),(((1,),(2,3)),8),(((1,2),(3,)),9)]:
+            result = selections(conflicts(10,4,windows=windows))
+            self.assertEqual(min(map(len,result)),minimum,"which window retains cut two")
+        for s in range(3):
+            ref = conflicts(10,3,start=s,windows=((s+1,),))
+            for r in (*range(4,10),1000):
+                self.assertEqual(conflicts(10,r,start=s,windows=((s+1,),)),ref)
+            names = selections(ref)
+            self.assertEqual({w for w in names if len(w)<=5},{odd,even} if s else {odd})
+            if not s:
+                self.assertEqual(len(ref),25)
+                self.assertIn(frozenset((1,2,3)),ref)
+                self.assertEqual(Counter(map(len,names)),{5:1,6:2,8:9})
+                self.assertEqual({w for w in names if len(w)==6},{even|{7},even|{9}})
+        for b,minimum in enumerate((None,None,2,None,3,5,4,7,5,9,6,10),2):
+            ref = conflicts(b,3)
+            for r in range(4,10):
+                self.assertEqual(conflicts(b,r),ref)
+            self.assertEqual(min(map(len,selections(ref)),default=None),minimum)
+        # Independent forward addition, full weighted cuts and every starting
+        # block. No upper table, borrow states or elimination of unseen digits.
+        for b,r,s,windows in [(b,2,0,((1,),)) for b in range(2,8)] + [
+                (3,3,1,((2,),)),(4,2,2,((3,),)),(5,2,1,((2,),)),
+                (3,4,0,((1,2),(2,3))),(3,4,0,((1,),(2,3))),
+                (4,2,1,((0,1),)),(4,2,1,()),(3,1,1,((1,),))]:
+            n = r+s+b+2
+            M = b**(r+s)
+            Q = (b**(b-1)-1)//(b-1)**2
+            unknown = set().union(*windows)
+            actual = [set(),set()]
+            for d in range((b**r-1)//(b-1)+1):
+                groups = {}
+                for c in range(b):
+                    for x in range(M):
+                        w = tuple((x//b**i-c)%b for i in range(r+s))
+                        y = c*(b**n-M)//(b-1)+x+M*Q-d*b**s
+                        v = [y//b**i%b for i in range(n)]
+                        h = [sum((k+1)*(a-v[-1]) for k,a in enumerate(v[j:]))%b
+                             for j in range(n)]
+                        key = (tuple(a for j,a in enumerate(h) if j not in unknown),
+                               tuple((h[i]-h[g[0]])%b for g in windows for i in g))
+                        groups.setdefault(key,[]).append((c,w))
+                for group in groups.values():
+                    for (c,w),(e,v) in combinations(group,2):
+                        if c==e:
+                            continue
+                        diff = [(a,z) for a,z in zip(w,v) if a!=z]
+                        need = frozenset(a for t in diff for a in t)
+                        actual[0].add(need)
+                        if all((a-z)%2==0 for a,z in diff):
+                            actual[1].add(need)
+            for parity in (False,True):
+                expected = {w for w in actual[parity] if not any(t<w for t in actual[parity])}
+                self.assertEqual(conflicts(b,r,start=s,windows=windows,parity=parity),
+                                 expected,(b,r,s,windows,parity))
+
     def test_named_odds(self):
         from itertools import combinations
         odd = range(1,10,2)
@@ -892,6 +959,8 @@ class Recovery(unittest.TestCase):
                     starts.append((c,c*(b**(b+r+2)-M)//(b-1)+x,mark(b,w,digits)))
             for d in range(R+1):
                 seen = {}
+                ties = set()
+                parity = {}
                 q = M*((b**(b-1)-1)//(b-1)**2)-d
                 for c,x,w in starts:
                     y = x+q
@@ -899,6 +968,17 @@ class Recovery(unittest.TestCase):
                     key = (w,(y+2*(y//b)-3*tail)%b,
                            tuple((y//b**i-tail)%b for i in range(2,b+r+1)))
                     self.assertEqual(seen.setdefault(key,c),c)
+                    pw = tuple(v is not None for v in w)
+                    prior = parity.setdefault((pw,key[1:]),[])
+                    for e,v in prior:
+                        if c!=e:
+                            self.assertNotEqual(b-1 in w,b-1 in v)
+                            ties.add((d,e,c,v,w))
+                    prior.append((c,w))
+                blank = (None,)*(r-2)
+                self.assertEqual(ties,set() if d!=R else {
+                    (R,0,1,(b-3,None)+blank,(b-1,None)+blank),
+                    (R,0,1,(None,1)+blank,(None,b-1)+blank)})
 
     def test_lost_interior(self):
         from itertools import product
@@ -1121,7 +1201,11 @@ class Recovery(unittest.TestCase):
         self.assertEqual(step(10,7,3),(0,8,7,3,5,4,6,2,1,9),"fixed decimal exceptions")
         phases = [{t for t in range(1,13) if step(12,5,t)[i]==11-i} for i in range(1,11)]
         self.assertTrue(all(phases))
-        self.assertEqual(set.intersection(*phases),set())
+        self.assertEqual(set.intersection(*phases),set(),"no simultaneous turn at twelve")
+        self.assertEqual((step(10,4)[2],step(10,6)[2]),(5,4),"quarter has two continuations")
+        lo = continuum.digit_cuts(10,(2,5),0)
+        hi = continuum.digit_cuts(10,(2,4),9)
+        self.assertEqual((lo,hi),((2,5,0),(3,5,0)),"unchanged two acquires the difference")
         for b in range(2,33):
             for m in range(1,b):
                 n = b-m
@@ -1169,11 +1253,23 @@ class Recovery(unittest.TestCase):
                     self.assertEqual(sum(len(v)==2 for v in seen.values()),bound-a)
                     self.assertLessEqual(max(map(len,seen.values())),2)
         self.assertEqual(continuum.tail_candidates(10,1,123456789,None,
-                         (4,0,4,6,5,0,0,4,1,0,0)),(1,9))
+                         (4,0,4,6,5,0,0,4,1,0,0)),(1,9),"both unmarked backgrounds")
 
     def test_sparse_windows(self):
         from itertools import combinations,product
         from collections import defaultdict
+        # Two even deviations can agree across both cut differences.
+        halves = []
+        for c,w in product(range(8),(0,4)):
+            x = (c+w)%8 + c*8*(8**9-1)//7 + continuum.tail_addend(8,1)
+            digits = tuple(x//8**i%8 for i in range(10))
+            h = continuum.digit_cuts(8,digits[:-1],digits[-1])
+            halves.append((c,w,(h[0]-h[1])%8,(h[1]-h[3])%8))
+        self.assertTrue(any(c!=e and w!=v and h==g
+                            for (c,w,*h),(e,v,*g) in combinations(halves,2)),
+                        "zero and four defeat parity at eight")
+        self.assertNotEqual(continuum.sparse_tail_bit(8,0),continuum.sparse_tail_bit(8,4),
+                            "base eight must separate zero and four")
         def choices(*windows,mark=None):
             return set(continuum.tail_witnesses(10,1,123456789,windows=windows,original_mark=mark))
         a,d = {0:4,1:0},{1:6,3:2}
@@ -1208,7 +1304,7 @@ class Recovery(unittest.TestCase):
                 self.assertEqual(edges,{(i,i+k) for i in range(k)}|{(0,b-1),(1,k-1)})
                 self.assertEqual(all((w-z)%2 for w,z in edges),bool(k%2))
                 def bit(w):
-                    return (w>=k) ^ (w%k==1)
+                    return continuum.sparse_tail_bit(b,w)
                 self.assertTrue(all(bit(w)!=bit(z) for w,z in edges))
 
     def test_digit_cuts(self):
