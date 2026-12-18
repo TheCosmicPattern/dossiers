@@ -889,6 +889,36 @@ class Recovery(unittest.TestCase):
         self.assertEqual({frozenset(range(10))-s for s in selections(four) if len(s)==7},
                          {frozenset((2,5,8))})
         self.assertEqual(Counter(map(len,selections(five))),{8:12})
+        for hidden,first in [({2,5,8},1114),({2,8},2713),({2,5},3011),({5,8},6011)]:
+            for limit in (first-1,first):
+                needs = conflicts(10,5,windows=shared,max_deficit=limit)
+                self.assertEqual(any(s<=hidden for s in needs),limit==first,(hidden,limit))
+        with self.assertRaises(ValueError):
+            conflicts(10,4,windows=shared,max_deficit=1114)
+        # Reconstruct the examples from the printed words. Reversing the
+        # order of the backgrounds or using a different offset at cut 2 fails.
+        page = (Path(__file__).resolve().parents[1] /
+                "NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md").read_text()
+        section = page.split("| Digits sharing a mark | First deficit |")[1]
+        checked = []
+        for line in section.strip().splitlines()[2:6]:
+            hidden,d,words,c = [s.strip() for s in line.split("|")[1:-1]]
+            w,v = words.split(" and ")
+            checked.append(int(d))
+            self.assertEqual({int(x) for a,b in zip(w,v) if a!=b for x in (a,b)},
+                             set(map(int,hidden.split(","))))
+            records = []
+            for word,tail in ((w,9),(v,int(c))):
+                x = sum(((int(a)+tail)%10)*10**i for i,a in enumerate(word[::-1]))
+                y = tail*(10**19-10**5)//9+x+1234567900000-int(d)
+                digits = [y//10**i%10 for i in range(19)]
+                records.append(continuum.digit_cuts(10,digits[:-1],digits[-1]))
+            h,g = records
+            self.assertEqual(h[:1]+h[4:],g[:1]+g[4:])
+            self.assertEqual(len({(g[i]-h[i])%10 for i in (1,2,3)}),1)
+            if int(d)==1114:
+                self.assertEqual((h[:5],g[:5]),((9,1,3,4,4),(9,3,5,6,4)))
+        self.assertEqual(checked,[1114,2713,3011,6011])
         for r in range(6,12):
             self.assertEqual(conflicts(10,r,windows=shared),five)
         for k in combinations((2,5,8),2):
@@ -953,6 +983,10 @@ class Recovery(unittest.TestCase):
                         actual[0].add(need)
                         if all((a-z)%2==0 for a,z in diff):
                             actual[1].add(need)
+                if d in (0,1,b,(b**r-1)//(b-1)):
+                    minimal = {w for w in actual[0] if not any(t<w for t in actual[0])}
+                    self.assertEqual(conflicts(b,r,start=s,windows=windows,max_deficit=d),
+                                     minimal,(b,r,s,windows,d))
             for parity in (False,True):
                 expected = {w for w in actual[parity] if not any(t<w for t in actual[parity])}
                 self.assertEqual(conflicts(b,r,start=s,windows=windows,parity=parity),

@@ -1136,13 +1136,15 @@ def _include_minimal(family, candidate):
         family.add(candidate)
 
 
-def recognition_conflicts(base, early, *, start=0, windows=((1,),), parity=False):
+def recognition_conflicts(base, early, *, start=0, windows=((1,),), parity=False,
+                          max_deficit=None):
     """Minimal sets of digits whose complete anonymity can hide a background.
 
     Test all known additions B**start * (B**early * Q - d), 0 <= d <= R_early.
     Window indices are absolute. Each listed window has an unknown offset,
     overlapping windows share cuts, a singleton is unread. All other cuts
     are calibrated, including the upper region. Include all lower inputs.
+    max_deficit restricts d to a closed initial segment of that range.
     With parity=True retain parity of every original deviation as well.
     An empty conflict defeats even complete naming. No conflicts need no names.
     """
@@ -1150,6 +1152,15 @@ def recognition_conflicts(base, early, *, start=0, windows=((1,),), parity=False
         raise ValueError("expected radix >= 2, positive width and nonnegative start")
     if type(parity) is not bool:
         raise ValueError("specify whether parity is retained")
+    bound = None
+    if max_deficit is not None:
+        if type(max_deficit) is not int or not 0 <= max_deficit <= (base**early-1)//(base-1):
+            raise ValueError("deficit bound outside the stated addition family")
+        bound = []
+        rest = max_deficit
+        for _ in range(early):
+            rest,digit = divmod(rest,base)
+            bound.append(digit)
     components = []
     for window in windows:
         block = set()
@@ -1174,8 +1185,8 @@ def recognition_conflicts(base, early, *, start=0, windows=((1,),), parity=False
         if c == e:
             continue
         # Work from the required outgoing borrows toward the free inputs.
-        # The third comparison enforces R_early - d >= 0 on the SAME digits.
-        def extend(front, delta):
+        # The third comparison enforces the bound on the SAME deficit digits.
+        def extend(front, delta, ceiling=1):
             result = {}
             for p,q,h in itertools.product(range(2),repeat=3):
                 choices = set()
@@ -1186,9 +1197,9 @@ def recognition_conflicts(base, early, *, start=0, windows=((1,),), parity=False
                         continue
                     need = frozenset((u,v)) if u != v else frozenset()
                     # At fixed x,y the three comparisons change only here.
-                    for d in (0,x-p+1,y-q+1,2-h):
+                    for d in (0,x-p+1,y-q+1,ceiling-h+1):
                         if 0 <= d < base:
-                            key = (x < d+p, y < d+q, 1 < d+h)
+                            key = (x < d+p, y < d+q, ceiling < d+h)
                             for suffix in front.get(key,()):
                                 _include_minimal(choices, need | suffix)
                 if choices:
@@ -1199,9 +1210,11 @@ def recognition_conflicts(base, early, *, start=0, windows=((1,),), parity=False
         # required exit suffice even for unboundedly many additional places.
         width = max(0,1+max((k for w in components for k in w),default=-1))
         upper = {(i,j,0):{frozenset()}}
-        for _ in range(min(7,early-width)):
-            more = extend(upper,0)
-            if more == upper:
+        # A custom bound can change at every place. Never shorten that path.
+        stop = width if bound is not None else max(width,early-7)
+        for k in reversed(range(stop,early)):
+            more = extend(upper,0,1 if bound is None else bound[k])
+            if bound is None and more == upper:
                 break
             upper = more
         for offsets in itertools.product(digits,repeat=len(components)):
@@ -1210,7 +1223,7 @@ def recognition_conflicts(base, early, *, start=0, windows=((1,),), parity=False
                 return (gaps.get(k,0)-2*gaps.get(k+1,0)+gaps.get(k+2,0))%base
             front = upper
             for k in reversed(range(width)):
-                front = extend(front,delta(k))
+                front = extend(front,delta(k),1 if bound is None else bound[k])
             needs = front.get(zero,())
             # Untouched lower digits have no borrow. Each distinct required
             # shift can be realized repeatedly with the same two digits.
