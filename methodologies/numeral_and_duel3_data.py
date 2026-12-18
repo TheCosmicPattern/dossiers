@@ -1358,6 +1358,22 @@ The active subtraction of one borrows out only on background zero. Thus the uppe
 
 **Binary has its own boundary.** At units let $M=2^r$, $d=M-1$ and use low blocks 1 on background zero and $M-2$ on background one. The original deviations agree everywhere. Adding one leaves output deviations represented by 2 and 0 respectively. Only cut 1 differs. At higher starts parity suffices again. The same argument at the first active digit excludes the changed background. The untouched lower place then requires an even cut difference, hence zero modulo two. With identical outputs and original deviations the remaining distinct backgrounds would require opposite input bits at every active place and identical incoming borrows. A common final borrow then forces a common borrow from every lower place, down to the impossible incoming borrow at units.
 
+#### How much of the upper record has to be known?
+
+**Three cuts with a shared unknown offset suffice even when the lower windows have unrelated offsets.** Put $k=s+r$ at the first constant input place above the active block. Keep cuts $k,k+1,k+2$. Their consecutive differences are the sum of the upper deviations and that sum less the first deviation. The table above therefore identifies the entire sequence of upper deviations, including the coincidence of three explanations. From those deviations all calibrated upper cuts follow by their defining sums. This preserves every compatible start with its multiplicity. If another window overlaps those cuts it must still agree there.
+
+For $B\ge3$ and any fixed positive allowed deficit, this is the fewest upper cuts for reconstructing the upper pattern from upper cuts alone with a common unknown offset. Low blocks zero and $d$ realize both outgoing borrows on **every** background. Of $2B$ possibilities exactly three share a pattern, leaving $2B-2>B$. Any two cuts with a common unknown offset express at most $B$ differences. At deficit zero only the $B$ patterns from $Q$ occur and the first difference suffices. In binary the upper patterns are the zero sequence and a single initial one, so two cuts suffice and one cannot. Lower evidence can change a minimum for a particular report.
+
+**Can that lost overlap matter even with the lower evidence?** In decimal add 123,456,789,991 at units. Leave 2, 5 and 8 unnamed. Observe cut 0 equal to 6 and readings 1, 2, 0 on cuts 1 to 3 through windows sharing cut 2. All four original deviations are unnamed. The [inverse](../methodologies/general_mathematics_continuum.py) admits exactly these starts. The table shows calibrated values for comparison.
+
+| Background | Low digits | Deviations | Cuts 1, 2, 3 | Cuts 4, 5, 6 |
+|---|---|---|---|---|
+| 1 | 3393 | 2282 | 4, 5, 3 | 3, 5, 6 |
+| 2 | 0007 | 8885 | 1, 2, 0 | 5, 7, 7 |
+| 2 | 4400 | 2288 | 8, 9, 7 | 6, 7, 7 |
+
+To reproduce the list, each original place has three choices on each of ten backgrounds. Add the background digitwise modulo ten to recover the low digits, perform the addition with carries, then retain cut 0 and both lower differences. Of the $810$ starts exactly the three rows survive. An increase of two from cut 4 to 5 excludes only the last. A separate reading of cut 6 has no further effect with its own free offset. Include cut 5 in that window too. An increase of zero now requires the second row, one the first, and every other increase excludes all three. **Cut 6 was already observed. Sharing cut 5 makes its difference observable.**
+
 #### Which exclusions survive overlapping windows?
 
 The same question has a finite calculation for **every** base $B\ge2$, every width and every starting place in this family. At two this tests the full stated deficit interval, including additions above the binary minimum. All cuts from $s+r$ up are known. Below them allow arbitrary missing cuts and windows, each with its own unknown additive offset. For equal reports the cut differences $h_j$ are constant within each window. Shared cuts identify those constants, calibrated cuts fix them to zero, and each unread cut is independently free. Conversely these conditions permit matching reports. The required deviation differences are exactly

@@ -519,6 +519,13 @@ def require_rejected_results() -> bool:
     recognize = tests.continuum.recognized_deviations
     conflicts = tests.continuum.recognition_conflicts
 
+    def sever_window(*args,**kwargs):
+        windows = kwargs["windows"]
+        if windows[-1] == {5:0,6:0}:
+            observed.append("cut five disconnected")
+            kwargs["windows"] = windows[:-1]+({6:0},)
+        return witnesses(*args,**kwargs)
+
     def crop_start(b,r,**kwargs):
         if kwargs.get("start")==1:
             observed.append("untouched units lost")
@@ -740,6 +747,8 @@ def require_rejected_results() -> bool:
          "early addition", "wrong one-place addition"),
         ("test_named_odds", tests.continuum, "recognized_deviations", erase_odd_names,
          "lost odd identity", "one keeps its name"),
+        ("test_upper_windows", tests.continuum, "tail_witnesses", sever_window,
+         "cut five disconnected", "shared cut five distinguishes the starts"),
         ("test_recognition_windows", tests.continuum, "recognition_conflicts", crop_start,
          "untouched units lost", "untouched units exclude both parity ties"),
         ("test_lost_interior", tests.continuum, "tail_candidates", insert_zero,
@@ -895,6 +904,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_boundary_neighbors",
         "test_recovery.Recovery.test_lost_interior",
         "test_recovery.Recovery.test_named_odds",
+        "test_recovery.Recovery.test_upper_windows",
         "test_recovery.Recovery.test_recognition_windows",
         "test_recovery.Recovery.test_sparse_windows",
         "test_recovery.Recovery.test_continuation_agreement",
