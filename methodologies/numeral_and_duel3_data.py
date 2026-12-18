@@ -1224,6 +1224,26 @@ Thus parity separates every conflict exactly for odd $k$. At eight, deviations 0
 
 For any finite experiment join two original values if the remaining evidence can agree while the required answers differ. A loop excludes recovery. Otherwise symbols suffice precisely when adjacent values receive different symbols. The least alphabet size is the chromatic number. This statement requires that the message depend only on the original value. Repeated explanations still matter for recovering an occurrence.
 
+#### Can the same bit serve every addition?
+
+With two unrestricted places, compare **1,234,567,890** and **1,234,567,889**. In either experiment the decoder knows the addition and every resulting cut. The original message can use just the original deviations, written tens first here. At the first addition 99 and 00 must have different messages. At the second, 99 must differ from 90 and 90 from 00. Each addition separately needs one bit. A message usable under both needs **three symbols**. The distinction concerns access to the operation, independent of timing.
+
+Here is the complete calculation for every $B\ge3$. Put $L=B-1$, $M=B^2$, and use $A_2-d$ for $1\le d\le B+1$. Write $[i,j]$ for a word with higher digit $i$. The table lists every conflict, including those that never involve a decimal 8.
+
+| Deficit $d$ | Original deviations that must differ | Range |
+|---|---|---|
+| $1\le d<B$ | $[L,L]$ and $[L,0]$ | once |
+| $d=B$ | $[L,L]$ and $[0,0]$ | once |
+| $1\le d\le B$ | $[L,x-1]$ and $[0,x]$ | $1\le x<d$ |
+| $d=B+1$ | $[L,L]$ and $[L,0]$, then $[L,0]$ and $[0,0]$, also $[0,L]$ and $[0,0]$ | $x=0,1,B$ respectively |
+| $d=B+1$ | $[L,x-1]$ and $[0,x]$ | $2\le x<B$ |
+
+Indeed the preceding count identifies exactly the competitors with background one and original low block $0\le x<d$. Subtract one digitwise modulo $B$ from $M-d+x$ to obtain $z$. The other input has low block $(z+d)\bmod M$ and background $L$ for $z+d<M$, zero otherwise. Subtracting the respective original backgrounds gives the table. The units digit of $M-d+x$ vanishes only at $d-x=B$, accounting for the exceptional cases.
+
+One valid mark for $d<B$ indicates higher digit $L$ and lower digit different from $L$. At $d=B$ use just the higher digit being $L$. At $d=B+1$ mark $[L,0]$ and every $[0,j]$ with $j>0$. Each row separates and an actual collision excludes a constant message. For one common message, distinguish lower digit $L$, remaining words with higher digit $L$, and the rest. All rows separate. The three mutually conflicting words $[L,L],[L,0],[0,0]$ prove minimality. At $d=0$ no original mark is needed.
+
+For $r>2$ multiply each addition by $B^{r-2}$. Ignoring the lower places still permits the same messages. Could observing them remove the triangle? Append zero deviations to $[L,L]$ and ones to both $[L,0]$ and $[0,0]$. At the two conflicts involving $[L,L]$ its background stays one. Its rival's maximal background becomes zero, so each appended one becomes zero modulo $B$. In the third conflict the backgrounds one and zero both stay fixed, preserving the appended ones. Thus all three conflicts survive the same extension, even with every resulting cut available. The exact three-symbol conclusion holds for these scaled additions. With other lower digits in the addend the resulting carries need their own analysis.
+
 #### Which changes of reference cancel?
 
 Place the cuts at $j,j+1$ above those at $j+L,j+L+1$. The recovered digit deviation is their alternating sum. Thus a disturbance is invisible there exactly when it has the form row offset plus column offset. Indeed the first three errors prescribe the last as the sum of its two neighbours minus the opposite error. At $L=1$ the middle cut occurs twice. Its two appearances must agree.

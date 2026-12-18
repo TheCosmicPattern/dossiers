@@ -1127,6 +1127,31 @@ def tail_candidates(base: int, early: int, addend: int,
     return tuple(candidates)
 
 
+def tail_message(base: int, deviations: Sequence[int], deficit=None) -> int:
+    """Encode units-first input deviations for scaled two-place additions.
+
+    Use with (base**2 * tail_addend(base) - d) * base**(len(deviations)-2)
+    and complete resulting cuts. Supply d for a bit, or omit it for a common
+    three-symbol message. The decoder must still know d in either case.
+    """
+    if (type(base) is not int or base < 3 or len(deviations) < 2 or
+            any(type(v) is not int or not 0 <= v < base for v in deviations)):
+        raise ValueError("two or more deviations in radix at least three required")
+    j,i = deviations[-2:]
+    top = base-1
+    if deficit is None:
+        return 2 if j == top else int(i == top)
+    if type(deficit) is not int or not 0 <= deficit <= base+1:
+        raise ValueError("deficit outside the two-place range")
+    if deficit == 0:
+        return 0
+    if deficit < base:
+        return int(i == top and j != top)
+    if deficit == base:
+        return int(i == top)
+    return int((i,j) == (top,0) or (i == 0 and j > 0))
+
+
 def rotation_cut(base: int, background: int, cut: int) -> int:
     """Level-zero cut after the least addition in the constant region.
 
