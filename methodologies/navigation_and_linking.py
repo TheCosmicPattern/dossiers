@@ -891,7 +891,7 @@ _SUBFOLDER_READMES: List[Tuple[str, str, str, List[str], List[Tuple[str, str]]]]
         [
             "Integer addition splits into carry-free XOR plus shifted overlap (`x + y = (x ^ y) + 2*(x & y)`), `%` and `/` decompose integers into remainder and quotient, and `!` acts relative to a declared carrier $K \\setminus H$.",
             "Parentheses `( )` bracket non-associative seams (`project(R join S) != project(R) join project(S)`), while inverted `)(` marks the boundary between adjacent scopes.",
-            "Every ASCII operator pairs involutively via `0x7F ^ c` with a primary Latin register (`'+' <-> 'T'`, `'-' <-> 'R'`, `'*' <-> 'U'`, `'/' <-> 'P'`, `'%' <-> 'Z'`, `'^' <-> '!'`, `'?' <-> '@'`).",
+            "Seven-bit complementation reverses itself. Of twenty roles, fifteen have uppercase complements. The caret and exclamation mark exchange codes. Complementing the slash twice recovers its spelling while leaving its role open.",
         ],
         [(rel.split("/", 1)[1], lbl) for rel, lbl in _suite_items_by_home("OPERATORS/README.md")[1:]],
     ),

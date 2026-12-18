@@ -510,6 +510,31 @@ def require_rejected_results() -> bool:
     components = tests.continuum.cut_components
     background = tests.continuum.tail_from_cuts
     tail_addend = tests.continuum.tail_addend
+    original_step = tests.continuum.digit_continuation
+    witnesses = tests.continuum.tail_witnesses
+    rotation = tests.continuum.rotation_cut
+
+    def wrap_tail(b,c,j):
+        if (b,c,j)==(10,9,0):
+            observed.append("cyclic reduction")
+            return rotation(b,0,j)
+        return rotation(b,c,j)
+
+    def assume_complement(b,m,steps=1):
+        if (b,m,steps)==(10,7,3):
+            observed.append("outside seventh")
+            return tuple(reversed(range(10)))
+        return original_step(b,m,steps)
+
+    def lose_window(*args, **kwargs):
+        observed.append("lost window")
+        kwargs["windows"] = kwargs["windows"][:1]
+        return witnesses(*args,**kwargs)
+
+    def demand_input(b,r=0,*,original=True):
+        if not original:
+            observed.append("extra input")
+        return tail_addend(b,r)
 
     def assume_constant(b, early=0):
         if early:
@@ -644,6 +669,14 @@ def require_rejected_results() -> bool:
          "unending carry", "wrong constant background at the two cuts"),
         ("test_early_addition", tests.continuum, "tail_addend", assume_constant,
          "early addition", "wrong one-place addition"),
+        ("test_rotation_windows", tests.continuum, "rotation_cut", wrap_tail,
+         "cyclic reduction", "nines continue past the block"),
+        ("test_output_only", tests.continuum, "tail_addend", demand_input,
+         "extra input", "one more unit replaces original"),
+        ("test_sparse_windows", tests.continuum, "tail_witnesses", lose_window,
+         "lost window", "shared occurrence at cut one"),
+        ("test_continuation_agreement", tests.continuum, "digit_continuation", assume_complement,
+         "outside seventh", "fixed decimal exceptions"),
         ("test_common_windows", tests.continuum, "cut_components", drop_return,
          "open triangle", "incompatible return counted as a solution"),
         ("test_shared_sources", deck, "shared_sources", cross_sources,
@@ -767,6 +800,11 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_digit_cuts",
         "test_recovery.Recovery.test_constant_backgrounds",
         "test_recovery.Recovery.test_early_addition",
+        "test_recovery.Recovery.test_output_only",
+        "test_recovery.Recovery.test_rotation_windows",
+        "test_recovery.Recovery.test_sparse_windows",
+        "test_recovery.Recovery.test_continuation_agreement",
+        "test_recovery.Recovery.test_operator_roles",
         "test_recovery.Recovery.test_common_windows",
         "test_recovery.Recovery.test_diamond_relation",
         "test_recovery.Recovery.test_erased_relations",

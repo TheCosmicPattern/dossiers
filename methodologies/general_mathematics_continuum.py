@@ -384,6 +384,137 @@ def verify_numerical_semigroups_phase_cleave_and_arity() -> Dict[str, Any]:
         assert nonzero_modes == expected_rank
         fft_cases.append({"N": N, "lam_or_mode": lam, "g_step": g_step, "rank": nonzero_modes})
 
+    from math import gcd as common_divisor
+    # The prime power controls cannot distinguish every signed population.
+    def totals(xs, m, b):
+        return sum((b*x)%m for x in xs)
+    for b in range(-12,13):
+        for m in range(1,81):
+            a = totals([1,-1,6,-6],m,b)
+            c = totals([2,-2,3,-3],m,b)
+            divisor = m//common_divisor(m,b)
+            assert abs(a-c)==(m if divisor==6 else 0)
+    # The floor-tail identity is linear. Check every signed atom separately.
+    for b in range(2,13):
+        for x in range(-15,16):
+            for m in range(1,15*b+3):
+                n = b*abs(x)-int(x<0)
+                s = 1 if x>0 else -1
+                assert b*x+m*int(x<0)-(b*x)%m==m*s*(n//m)
+
+    # Invert the eight observations independently of the nullspace derivation.
+    refs = (9,2,7,4,3,5,1,8)
+    differences = (-4,-2,-4,-2,-6,-2,-2,-2)
+    mask = [[(i+t)%10 in (3,6,9) for i in range(10)] for t in refs]
+    solutions = set()
+    def extend(prefix, left, remaining):
+        i = len(prefix)
+        if i == 10:
+            if not left and not any(remaining):
+                solutions.add(prefix)
+            return
+        for count in range(left+1):
+            rem = tuple(y-count*row[i] for y,row in zip(remaining,mask))
+            if all(0<=y<=left-count for y in rem):
+                extend(prefix+(count,),left-count,rem)
+    # Each occurrence contributes at most 3 positive and at least 5 negative signs.
+    assert sum(differences)==-24
+    for total in range(0,13,2):
+        extend((),total,tuple((total+c)//2 for c in differences))
+    assert len(solutions)==4
+    assert sorted((x[0],x[6],sum(x),2*(x[3]+x[6]+x[9])-sum(x)) for x in solutions)==[
+        (0,0,8,-4),(0,2,10,-6),(1,1,10,-8),(2,0,10,-10)]
+    def check_comparisons():
+        from itertools import product
+        from collections import Counter
+        X=[(0,1,1,1,1,1,0,1,1,1),(2,3,3,0,1,1,0,0,0,0),(1,2,2,0,2,2,1,0,0,0),(0,1,1,0,3,3,2,0,0,0)]
+
+        def profiles(Y,mode):
+         opts=[]
+         for x in Y:
+          sets=[]
+          for a,h in product(mode,range(10)):
+           loc=lambda i:(a*i+h)%10
+           load=lambda g:tuple(sum(i==j for i in g) for j in range(10))
+           hist=tuple(x[pow(a,-1,10)*(i-h)%10] for i in range(10))
+           vals=load([loc(x[d]) for d in (0,6)])
+           sets.append(((a,h),hist,vals))
+          opts.append(sets)
+         stats=Counter();wins={}
+         for regs in product(opts[0][:1],*opts[1:]):
+          sig=tuple(sum(sum(z)**2 for z in zip(*(k[j] for k in regs))) for j in [1,2])
+          stats[sig]+=1
+          wins.setdefault(sig,[r[0] for r in regs])
+         return stats,wins
+
+        digits=tuple(x[i] for x in X for i in (0,6))
+        assert digits==(0,0,2,0,1,1,0,2)
+        masks=[sum((1<<d) for d in range(10) if (f-e+h)%10!=d)
+               for e,f,h in product(digits,digits,range(10))]
+        assert sum(bin(x).count('1') for x in masks)==5760
+        assert all(m ^ 1023==1<<((f-e+h)%10) for m,(e,f,h) in zip(masks,product(digits,digits,range(10))))
+        for units,want in [([1],{(148,16):1,(150,12):1}),([1,9],{(148,12):2}),([1,3,7,9],{(146,12):3})]:
+         stats,_=profiles(X,units)
+         assert sum(stats.values())==(10*len(units))**3
+         assert {p:c for p,c in stats.items() if not any(a<=p[0] and b<=p[1] and (a,b)!=p for a,b in stats)}==want
+        for x in X:
+         assert [(a,h) for a,h in product(units,range(10)) if tuple(x[pow(a,-1,10)*(i-h)%10] for i in range(10)) in X]==[(1,0),(9,6)]
+        fixed=Counter()
+        for r,b,c in product(range(2),repeat=3):
+         vals=[(6-x[i])%10 if flip else x[i] for x,flip in zip(X,[r,b,c,b]) for i in (0,6)]
+         fixed[sum(sum(l)**2 for l in zip(*X)),sum(n*n for n in Counter(vals).values())]+=1
+        assert fixed=={(218,16):4,(218,24):4}
+
+
+        from itertools import permutations
+        from math import factorial,prod
+        def permitted(x,y):
+            v=(x[0],x[6])
+            if sorted(x)!=sorted(y):return
+            ways=prod(factorial(m) for m in Counter(x).values())
+            options=[(i,j) for i,j in product(range(10),repeat=2) if (i==j)==(v[0]==v[1]) and y[i]==x[v[0]] and y[j]==x[v[1]]]
+            for a in options:yield a,ways//len(options)
+        costs=Counter()
+        known=Counter()
+        for p in permutations(range(4)):
+            for assignment in product(*(permitted(x,X[j]) for x,j in zip(X,p))):
+                hist=Counter(i for labels,n in assignment for i in labels)
+                V=sum(n*n for n in hist.values())
+                costs[V]+=prod(n for labels,n in assignment)
+                known[V]+=1
+        assert min(costs)==12 and costs[12]==4280706662400 and sum(costs.values())==42807066624000
+        assert solutions==set(X)
+        assert [x for x in X if all(x[i] for i in refs)]==X[:1]
+        for d in range(10):
+         for i in range(10):
+          for m in (2,3,7,10):
+           assert (i-d)%m+(d-i)%m==m*int((i-d)%m!=0)
+    check_comparisons()
+    def block(i):
+        return [int(z) for z in f"{i*142857:06d}"] if 0<i<7 else [0]*6
+    for r,word in enumerate(("000000","010101","011100","000000","100011","101010","000000")):
+        raw = [a+b for a,b in zip(block(r),block(r+1))]
+        display = [int(z) for z in f"{(sum(v*10**(5-j) for j,v in enumerate(raw))-int(word[0])*999999):06d}"]
+        assert len(display)==6
+        assert all(v==display[j]+10*int(word[j])-int(word[(j+1)%6]) for j,v in enumerate(raw))
+    assert [3*d for d in block(1)]==[a+10*c-n for a,c,n in zip(block(3),(0,1,0,2,1,2),(1,0,2,1,2,0))]
+    for base in range(2,49):
+        for width in range(1,base):
+            missing = sorted(set(range(base))-{base*i//width for i in range(width)})
+            assert missing==[(base*j-1)//(base-width) for j in range(1,base-width+1)]
+            for delta in range(-2*width,2*width+1):
+                q,r = divmod(delta,width)
+                for start in range(width):
+                    row = [(start+delta+h)//width-(start+h)//width for h in range(width)]
+                    assert sum(row)==delta
+                    assert all(v==q+((start+h)%width>=width-r) for h,v in enumerate(row))
+    for s in range(1,65):
+        for r in range(s):
+            u = [h*(s-h) for h in range(s)]
+            row = [u[h]-u[(r-h)%s] for h in range(s)]
+            assert all(row[h]==-row[(r-h)%s] for h in range(s))
+            assert all(sum(v**p for v in row)==0 for p in (1,3,5))
+
     return {
         "status": "PASS",
         "sylvester_genus_reciprocity_pairs_checked": genus_checked,
@@ -909,16 +1040,20 @@ def digit_cuts(base: int, prefix: Sequence[int], tail: int, level: int = 0) -> T
     return tuple(reports)
 
 
-def tail_addend(base: int, early: int = 0) -> int:
+def tail_addend(base: int, early: int = 0, *, original: bool = True) -> int:
     """Least nonnegative single addition separating all constant backgrounds.
 
-    Its first 'early' positions can have arbitrary deviations. In this case
-    use the complete original and resulting cuts, not just one difference.
+    The first 'early' positions can have arbitrary deviations. With original=False
+    only the resulting observations are available.
     """
     if type(base) is not int or base < 2 or type(early) is not int or early < 0:
         raise ValueError("integer radix at least two and nonnegative extent required")
     scale = base**early
-    return scale*((base**(base-1)-1)//(base-1)**2) - (scale-1)//(base-1)
+    if type(original) is not bool:
+        raise ValueError("specify whether original evidence is available")
+    if base == 2 and early and not original:
+        return scale//2
+    return scale*((base**(base-1)-1)//(base-1)**2) - ((scale-1)//(base-1) if original else 0)
 
 
 def tail_from_cuts(base: int, here: int, following: int) -> int:
@@ -949,7 +1084,7 @@ def cut_deviations(base: int, reports: Sequence[int], level: int = 0) -> Tuple[i
 
 
 def tail_candidates(base: int, early: int, addend: int,
-                    before: Sequence[int], after: Sequence[int]) -> Tuple[int, ...]:
+                    before: Optional[Sequence[int]], after: Sequence[int]) -> Tuple[int, ...]:
     """All prior tails for complete level-zero cuts from the place of addition.
 
     Each record ends with a cut known to be in its respective constant part.
@@ -958,6 +1093,9 @@ def tail_candidates(base: int, early: int, addend: int,
     if (type(base) is not int or base < 2 or type(early) is not int or early < 0
             or type(addend) is not int or addend < 0):
         raise ValueError("invalid radix, extent or addition")
+    if before is None:
+        return tuple(sorted({c for c, _ in tail_witnesses(
+            base, early, addend, readings=dict(enumerate(after)), terminal=len(after)-1)}))
     if any(type(x) is not int for values in (before, after) for x in values):
         raise ValueError("both records must be complete")
     original = cut_deviations(base, before)
@@ -987,6 +1125,74 @@ def tail_candidates(base: int, early: int, addend: int,
         if trim((x-digit)%base for x in digits) == trim(result):
             candidates.append(c)
     return tuple(candidates)
+
+
+def rotation_cut(base: int, background: int, cut: int) -> int:
+    """Level-zero cut after the least addition in the constant region.
+
+    Relative to the maximal background the first a deviations increase by
+    one. The remaining reference sum is 1*(n-1) + ... + n*0.
+    """
+    if (any(type(v) is not int for v in (base, background, cut)) or
+            base < 2 or not 0 <= background < base or cut < 0):
+        raise ValueError("need a radix, digit and nonnegative cut")
+    n = max(0, base-1-cut)
+    count = max(0, (background+1)%base-cut)
+    return (comb(n+1, 3) + count*(count+1)//2) % base
+
+
+def tail_witnesses(base, early, addend, *, readings=None, windows=(), terminal=None,
+                   original_mark=None):
+    """Yield (background, original deviations) once per compatible input.
+
+    readings maps calibrated cut indices to residues. Each window is a mapping
+    with its own unknown additive offset. Overlaps refer to the same cuts.
+    original_mark, if present, is (function of the deviations, observed value).
+    Omit unread positions. The exhaustive search costs base**(early+1) trials.
+    """
+    if any(type(i) is not int for i in (base, early, addend)) or min(base-2,early,addend)<0:
+        raise ValueError("invalid radix, extent or addition")
+    if terminal is not None and (type(terminal) is not int or terminal < 0):
+        raise ValueError("invalid terminal cut")
+    exact = {} if readings is None else readings
+    windows = tuple(windows)
+    for block in (exact, *windows):
+        if any(type(j) is not int or j < 0 or type(v) is not int for j,v in block.items()):
+            raise ValueError("omit unread positions and retain measured zeros")
+    if early == 0 and terminal is None and addend == tail_addend(base):
+        if original_mark is not None and original_mark[0](()) != original_mark[1]:
+            return
+        for c in range(base):
+            def error(j,v):
+                return (rotation_cut(base,c,j)-v)%base
+            if any(error(j,v) for j,v in exact.items()):
+                continue
+            if all(len({error(j,v) for j,v in block.items()})<=1 for block in windows):
+                yield c,()
+        return
+    # A carry beyond the addend settles after at most one further tail digit.
+    span, high = early + 1, addend // base**early
+    while high:
+        high //= base
+        span += 1
+    power = base**early
+    for c in range(base):
+        background = c*(base**(span+1)-power)//(base-1)
+        for low in range(power):
+            w = tuple((low//base**i-c)%base for i in range(early))
+            if original_mark is not None and original_mark[0](w) != original_mark[1]:
+                continue
+            value = low + background + addend
+            digits = [value//base**i % base for i in range(span+1)]
+            if terminal is not None and any(d!=digits[-1] for d in digits[terminal:]):
+                continue
+            h = digit_cuts(base, digits[:-1], digits[-1])
+            def residual(j,v):
+                return (h[min(span,j)]-v)%base
+            if any(residual(j,v) for j,v in exact.items()):
+                continue
+            if all(len({residual(j,v) for j,v in block.items()})<=1 for block in windows):
+                yield c,w
 
 
 def cut_components(base: int, places: Sequence[str],
@@ -1031,8 +1237,10 @@ def cut_components(base: int, places: Sequence[str],
     return tuple(components)
 
 
-def digit_continuation(base: int, lower: int) -> Tuple[int, ...]:
+def digit_continuation(base: int, lower: int, steps: int = 1) -> Tuple[int, ...]:
     """Next digit for every lower and complementary upper start, in digit order."""
+    if type(steps) is not int or steps < 0:
+        raise ValueError("nonnegative integer displacement required")
     upper = base - lower
     if min(lower, upper) < 1:
         raise ValueError("the lower extent must lie strictly between zero and the radix")
@@ -1040,7 +1248,15 @@ def digit_continuation(base: int, lower: int) -> Tuple[int, ...]:
     for digit in range(base):
         z = (upper * (digit + 1)) % base - upper
         result.append(base * z // lower if z >= 0 else (-base * z - 1) // upper)
-    return tuple(result)
+    if steps == 1:
+        return tuple(result)
+    current = tuple(range(base))
+    while steps:
+        if steps % 2:
+            current = tuple(result[i] for i in current)
+        result = [result[i] for i in result]
+        steps //= 2
+    return current
 
 
 def verify_perfect_apposition_and_deboor_divided_differences() -> Dict[str, Any]:

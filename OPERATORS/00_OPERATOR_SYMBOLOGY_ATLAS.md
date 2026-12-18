@@ -5,7 +5,7 @@
 <!-- COSMIC-NAV-TOP -->
 
 > **Location**: `OPERATORS/` · **20 Symbolic & Punctuation Dossiers**  
-> **Overview**: Every arithmetic, bitwise, relational, and punctuation operator pairs bit-for-bit under 7-bit ASCII complementation (`0x7F ^ c`) with uppercase alphabet primitives while isolating carry overlaps, remainders, and domain singularities from lossless identities.
+> Twenty roles use nineteen representative ASCII codes. Fifteen rows have uppercase complements. The other five end at `!`, `^`, `@`, ETX and space. Both slash roles have code 47. Its complement 80 cannot distinguish division from normalization.
 
 <details>
 <summary><strong>Mathematical Specification Summary for <code>ATLAS-OPERATORS-20</code> (Click to Expand)</strong></summary>
@@ -15,7 +15,7 @@
 | **Identifier & Notation** | `ATLAS-OPERATORS-20` (`OP_01..OP_20`) — **Symbolic and Punctuation Operator Dossier Atlas** |
 | **7-Bit Code & XOR Mirror** | `low7 = 0x2F` (`47`, `0b0101111`, 4-bit codeword `0101`) $\leftrightarrow$ `0x50` (`80` = `P`; `47 + 80 = 127`, bit weight `5 + 2 = 7`) |
 | **Verification Domain ($K$)** | `interaction_constitution:alphabet_encoding_return` ($\lvert K \rvert = 117$, $\lvert H(p) \rvert \in [1, 2]$, $\lvert H(\Omega) \rvert \in [1, 1]$; anchor `('A', 65)`) |
-| **Evaluated Coordinate $O(x)$** | **State**: `20 symbolic and punctuation operators (0x20..0x7E) paired with uppercase Latin roles and [7,4,3] codewords` \| **Evaluation**: `7-bit bitwise complement involution c \|-> 0x7F ^ c and arithmetic-bitwise bridge x + y = (x ^ y) + 2(x & y)` \| **Difference**: `Carry/overlap fiber x & y, Euclidean remainder x mod m, and off-diagonal equivalence kernel Eq(q) Delta` |
+| **Evaluated Coordinate $O(x)$** | **State**: `20 roles, 19 representative ASCII codes and [7,4,3] decoding of each representative` \| **Evaluation**: `7-bit bitwise complement involution c \|-> 0x7F ^ c and arithmetic-bitwise bridge x + y = (x ^ y) + 2(x & y)` \| **Difference**: `Carry/overlap fiber x & y, Euclidean remainder x mod m, and off-diagonal equivalence kernel Eq(q) Delta` |
 | **Forward Projection ($q : K \twoheadrightarrow I_p$)** | 7-bit bitwise complement involution $c \mapsto \mathtt{0x7F} \oplus c$ and arithmetic-bitwise bridge $x + y = (x \oplus y) + 2(x \mathbin{\&} y)$ |
 | **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Canonical operator section $q \circ s = \mathrm{id}$ and `[7,4,3]` syndrome-zero core section |
 | **Kernel Residual ($\ker(q; s)$)** | Carry/overlap fiber $x \mathbin{\&} y$, Euclidean remainder $x \bmod m$, and off-diagonal equivalence kernel $\mathrm{Eq}(q) \setminus \Delta$ |
@@ -24,10 +24,16 @@
 
 </details>
 
-## 1. Universal Identities Across the 20 Symbolic Operators
+## 1. Which operation does the inscription permit?
+
+An uppercase complement requires $65 \le 127-c \le 90$, hence $37 \le c \le 62$. The table uses the first character of the first spelling in each role. A code is one observation of a role.
+
+For example, at numerator 5 and divisor 2, exact division admits 5/2 and floor division admits 2. They agree at 6 and 2. At divisor zero neither is defined here. In the ambient set of integer inputs and rational answers the complement of either graph contains every answer at divisor zero. None is thereby a quotient. An unread divisor leaves a different question about possible completions.
+
+An identification of inputs respects an operation on the retained descriptions exactly when equivalent inputs have the same attainable output classes, including the empty set. For composition, an intermediate occurrence must fit both operations. For example, knowing only that a digit belongs to the repeating seventh hides the difference between three turns and decimal complementation. Digits 0, 3, 6 and 9 expose it. See the numeral atlas under complementary boundaries.
 
 1. **Exact 7-Bit ASCII Bitwise Complements (`0x7F ^ c`)**:
-   - **Six-Step Consecutive Ladder (`'9' : ; < = >` $\leftrightarrow$ `'F' 'E' 'D' 'C' 'B' 'A'`)**: `'9'` (`57`), `':'` (`58`), `';'` (`59`), `'<'` (`60`), `'='` (`61`), and `'>'` (`62`) map under `0x7F ^ c` in exact reverse order onto `'F'` (`70`), `'E'` (`69`, Exposure), `'D'` (`68`, Difference), `'C'` (`67`, Container), `'B'` (`66`, Balance), and `'A'` (`65`, Admission). Because `0x7F` is itself a `[7,4,3]` codeword, each mirrored pair shares the same syndrome (`':'`/`'E'` have `syn=5`, `';'`/`'D'` have `syn=4`, `'<'`/`'C'` have `syn=4`, `'='`/`'B'` have `syn=5`, `'>'`/`'A'` have `syn=6`), while `'-'` (`0x2D`, mirror `'R'`) and `'*'` (`0x2A`, mirror `'U'`) are exact `syn=0` `[7,4,3]` codewords.
+   - **Six consecutive codes.** The codes 57 through 62 for `9 : ; < = >` correspond in reverse order to 70 through 65 for `F E D C B A` (Exposure E, Difference D, Container C, Balance B, Admission A). For the seven-bit checks here, 127 has syndrome zero. Linearity therefore preserves the syndrome through complementation. Both lists in the order shown have syndromes **6, 5, 4, 4, 5, 6**. None is a codeword. In contrast, `-` and `R`, `*` and `U` all have syndrome zero.
    - **Radix Point & Quotient (`'.' ^ 'Q' == 0x7F`)**: `'.'` (`0x2E = 46`, separating integer from fractional tail) complements `'Q'` (`0x51 = 81`, integer floor quotient in [`Q/Q_DOSSIER.md`](../Q/Q_DOSSIER.md)), with `46 + 81 = 127` and weight `4 + 3 = 7`.
    - **Underscore & Space (`'_' ^ ' ' == 0x7F`)**: `'_'` (`0x5F = 95`, weight 6, decoding to codeword `0x7F`) complements ASCII Space `' '` (`0x20 = 32`, weight 1, decoding to codeword `0x00`).
    - **Arithmetic, Bitwise & Relational Mirrors**: `'|'` (`0x7C = 124`) $\leftrightarrow$ `0x03` (`ETX`, satisfying De Morgan duality with `'&'` `0x26 = 38` $\leftrightarrow$ `'Y'` `89`); `'^'` (`0x5E = 94`) $\leftrightarrow$ `'!'` (`0x21 = 33`); `'-'` (`0x2D = 45`) $\leftrightarrow$ `'R'` (`0x52 = 82`, both in the shared `[7,3,3]` code core); `'*'` (`0x2A = 42 = 0b0101010`) $\leftrightarrow$ `'U'` (`0x55 = 85 = 0b1010101`, the two pure alternating `[7,4,3]` codewords); `','` (`44`) $\leftrightarrow$ `'S'` (`83`); `'%'` (`37`) $\leftrightarrow$ `'Z'` (`90`); `'/'` (`47`) $\leftrightarrow$ `'P'` (`80`); `'+'` (`43`) $\leftrightarrow$ `'T'` (`84`); `'?'` (`63`) $\leftrightarrow$ `'@'` (`64`); and `'('` (`40`) / `')'` (`41`) $\leftrightarrow$ `'W'` (`87`) / `'V'` (`86`).
@@ -39,9 +45,9 @@
    - **16-Operation Prefix-Carry Unification (`CROSS(Lp, Lg, Lc, Ln)`)**: Propagating parallel carry $C$ from $(P, G) = (a \oplus b,\, a \mathbin{\&} b)$ **first** (`evaluation order`) unifies all Boolean gates with modular `ADD` (`(M, 0, M, 0)`) and ones'-complement `SUB` (`~CROSS(M, 0, M, 0; ~a, b)`), while ordered-pair recovery from $(u \mathbin{\&} v,\, u \oplus v)$ needs **only** $\mathrm{wt}(u \oplus v)$ orientation bits (`minimal interface`).
    - **Affine Record Transport (`880 / 1,023`) & Cyclotomic Overlap (`7,680` Pairs)**: Centering/rescaling affine records $R(x) = \alpha x + \beta$ **first** before multiplying prevents the `880 / 1,023` nonzero-pair product failure across `(3,2)..(19,21)`, and $P(u)P(v) = P(u \oplus v)P(u \mathbin{\&} v)^2$ holds across all `7,680` cyclotomic pairs ($b = 2..31$).
 
-## 2. 7-Bit ASCII Complement Table of the 20 Symbolic Operators
+## 2. Seven-bit complements of representative codes
 
-| Role ID | Symbol | 7-Bit ASCII `c` | `[7,4,3]` Decoding | 7-Bit Complement `0x7F ^ c` | Sum & Weight Conservation |
+| Role ID | Spelling | Representative ASCII code | `[7,4,3]` Decoding | 7-Bit Complement `0x7F ^ c` | Sum & Weight Conservation |
 |---|---|---|---|---|---|
 | [`OP-PAREN`](OP_01_PAREN_ENCLOSURE_DOSSIER.md) | `()` / `)(` | `0x28` (40, `0b0101000`) | `cw=0x2A, syn=2` | `0x57` (87, 'W') | `40 + 87 = 127`, `wt=2+5=7` |
 | [`OP-MINUS`](OP_02_MINUS_SUB_DIFF_DOSSIER.md) | `-` | `0x2D` (45, `0b0101101`) | `cw=0x2D, syn=0` | `0x52` (82, 'R') | `45 + 82 = 127`, `wt=4+3=7` |
