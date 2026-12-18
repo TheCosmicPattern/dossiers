@@ -70,6 +70,211 @@ class Recovery(unittest.TestCase):
     def test_actual_calls(self):
         self.check_calls(demo.verify_si_case_space_mathml_and_lingcode_readhead)
 
+    def test_window_pyramid(self):
+        from itertools import combinations, product
+        from math import gcd
+
+        unit = 142857
+        carried = ("142857", "428571", "714285", "999999", "285714", "571428", "857142")
+        interior = ("142857", "478521", "214785", "785214", "521478", "857142")
+        square = carried[:3] + carried[4:]
+        atlas = (Path(__file__).resolve().parents[1] /
+                 "NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md").read_text(encoding="utf-8")
+        table = atlas.split("start   carried", 1)[1].split("~~~", 1)[0].splitlines()[2:9]
+        self.assertEqual(len(table), 7)
+        for i, word in enumerate(carried):
+            side = interior[i - (i > 3)] if i != 3 else "·"
+            fields = table[i].split()
+            self.assertEqual(fields[:3], [str(i), word, side])
+            if i != 3:
+                self.assertEqual("".join(fields[4:10]), side)
+        minima = [27] * 8
+        for a, s in product(range(7), range(1, 7)):
+            totals = {}
+            for k in range(8):
+                columns = continuum.window_columns(10, 7, a, s, k, 6)
+                positions = [(a + s*h) % 7 for h in range(k)]
+                # Independent block expansion retains the raw digits before carry.
+                blocks = [f"{i*unit:06d}" for i in positions]
+                self.assertEqual(columns, tuple(sum(int(w[j]) for w in blocks) for j in range(6)))
+                value = sum(v*10**(5-j) for j, v in enumerate(columns))
+                self.assertEqual(value, unit * sum(positions))
+                totals[k] = value // unit % 7
+                if k == 2 and s == 1:
+                    self.assertEqual(1 + (value - 1) % 999999, int(carried[a]))
+                if s == 1:
+                    minima[k] = min(minima[k], min(columns))
+                rest = continuum.window_columns(10, 7, a + k*s, s, 7-k, 6)
+                self.assertEqual(tuple(map(sum, zip(columns, rest))), (27,)*6)
+                self.assertEqual(continuum.window_columns(10, 7, 10*a, 10*s, k, 6),
+                                 columns[1:] + columns[:1])
+            for k, l in combinations(range(1, 7), 2):
+                self.assertEqual(continuum.recover_window(7, k, totals[k], l, totals[l]), (a, s))
+        self.assertEqual(minima, [0, 0, 1, 3, 7, 12, 19, 27])
+        self.assertEqual(continuum.recover_window(7, 1, 1, 2, 3), (1, 1))
+        self.assertEqual(continuum.recover_window(7, 1, 1, 2, 30), (1, 0),
+                         "misaligned tier silently repaired")
+        with self.assertRaises(ValueError):
+            continuum.recover_window(6, 1, 1, 3, 6)
+        self.assertEqual(continuum.window_columns(10, 7, 1, 0, 3, 6), (3,12,6,24,15,21))
+
+        # Enumerate the swaps that fix the outer rows. Count equivalence under
+        # whole complementary row/column swaps using all corner parities.
+        layouts = set()
+        classes = Counter()
+        for bits in product(range(2), repeat=6):
+            mark = (0,0,0) + bits
+            board = tuple("".join(row[(j+3*mark[3*min(i,5-i)+j%3]) % 6]
+                                  for j in range(6)) for i, row in enumerate(square))
+            layouts.add(board)
+            for line in (*board, *zip(*board)):
+                self.assertEqual(sorted(line), sorted(square[0]))
+            key = tuple(mark[3*i+j] ^ mark[3*i+l] ^ mark[3*k+j] ^ mark[3*k+l]
+                        for i,k in combinations(range(3), 2) for j,l in combinations(range(3), 2))
+            classes[key] += 1
+            if board == interior:
+                self.assertEqual(bits, (0,1,0,1,0,0))
+                self.assertTrue(any(key))
+        self.assertIn(interior, layouts)
+        self.assertEqual((len(layouts), len(classes), set(classes.values())), (64,16,{4}))
+        for board, rows, cols in [(square, ("12","34","56"), ("135","246")),
+                                  (interior, ("14","25","36"), ("123","456"))]:
+            for r, c in product(rows, cols):
+                self.assertEqual(sorted(board[int(i)-1][int(j)-1] for i,j in product(r,c)),
+                                 sorted("142857"))
+        self.assertEqual(square[0][:3]+square[3][:3], "142285")
+
+        def partitions(indices, size):
+            if not indices:
+                yield ()
+                return
+            for others in combinations(indices[1:], size-1):
+                part = (indices[0],) + others
+                for rest in partitions(tuple(i for i in indices if i not in part), size):
+                    yield (part,) + rest
+
+        for height in (2,3):
+            grids = list(product(partitions(tuple(range(6)),height),
+                                 partitions(tuple(range(6)),6//height)))
+            self.assertEqual(len(grids),150)
+            for board, expected in ((square,9),(interior,7)):
+                self.assertEqual(sum(all(len({board[i][j] for i,j in product(r,c)}) == 6
+                                         for r,c in product(rows,cols))
+                                     for rows,cols in grids),expected)
+
+        # Count simultaneous orbits directly, then independently by their invariants.
+        offsets = {sum(((r[i]^c[j]) << (3*i+j)) for i,j in product(range(3),repeat=2))
+                   for r,c in product(product(range(2),repeat=3),repeat=2)}
+        self.assertEqual(len(offsets),32)
+        representatives = {x:min(x^d for d in offsets) for x in range(512)}
+        self.assertEqual(len(set(representatives.values())),16)
+        self.assertEqual(len({(representatives[x],x^y)
+                              for x,y in product(range(512),repeat=2)}),8192)
+        self.assertEqual(representatives[0],representatives[7])
+        self.assertNotIn((0,7), {(d,d) for d in offsets})
+
+        for b in range(2, 33):
+            for m in range(1, b):
+                r = b-m
+                nxt = continuum.digit_continuation(b, m)
+                # Take two successive digits directly from the defining fractions.
+                for n, offset in ((m, 0), (r, 1)):
+                    for i in range(offset, n+offset):
+                        first = (b*i-offset)//n
+                        self.assertEqual(nxt[first], (b*b*i-offset)//n % b)
+                image = list(range(b))
+                for t in range(1, 7):
+                    image = [nxt[i] for i in image]
+                    self.assertEqual(sum(i == v for i,v in enumerate(image)),
+                                     gcd(b**t-1,m)+gcd(b**t-1,r))
+                    self.assertEqual(len(set(image)), m//gcd(b**t,m)+r//gcd(b**t,r))
+
+    def test_independent_tiers(self):
+        from itertools import product
+        from math import gcd
+
+        recover = continuum.independent_tiers
+        full = tuple(enumerate((4, 2, 1, 1, 2, 4), 1))
+        def ratios(reports):
+            return {a*pow(s, -1, 7) % 7 for a,s in recover(10, 7, reports)}
+        self.assertEqual(ratios(full), {4}, "all six widths observed nonzero")
+        self.assertEqual(ratios(full[:1] + full[2:]), {3,4})
+        self.assertFalse(recover(10, 7, full + ((2,0),)))
+        self.assertEqual(len(recover(10, 7, [])), 42)
+        with self.assertRaises(ValueError):
+            recover(10, 5, [(1,0)])
+
+        # Directly sum the rotated occurrences, without the quadratic formula.
+        for b, m in [(10,7), (2,7), (10,9), (3,8), (2,11)]:
+            choices = {}
+            for a,s in product(range(m), range(1,m)):
+                if gcd(s,m) != 1:
+                    continue
+                choices[a,s] = {k:{sum(((a+h*s)*b**t) % m for h in range(k)) % m
+                                   for t in range(m)} for k in range(1,m+1)}
+            for k,v in product(range(1,m+1),range(m)):
+                self.assertEqual(recover(b,m,[(k,v)]),
+                                 {x for x,rows in choices.items() if v in rows[k]})
+            if m == 9:
+                for a in (2,5,8):
+                    self.assertEqual({k for k in range(1,m) if 0 in choices[a,1][k]}, {3,6})
+            if (b,m) != (10,7):
+                continue
+            table = {}
+            for (a,s),rows in choices.items():
+                zeros = tuple(k for k in range(1,7) if 0 in rows[k])
+                table.setdefault(zeros,set()).add(a*pow(s,-1,7)%7)
+                for mask in range(64):
+                    reports = tuple((k,max(rows[k])) for k in range(1,7) if mask & (1<<(k-1)))
+                    self.assertEqual(recover(b,m,reports),
+                                     {x for x,r in choices.items() if all(v in r[k] for k,v in reports)})
+            self.assertEqual(len(table),7)
+            keys = [(i,) for i in range(1,7)] + [()]
+            self.assertTrue(all(len(table[k]) == 1 for k in keys))
+            line = "| Start divided by stride modulo seven | " + " | ".join(
+                str(next(iter(table[k]))) for k in keys) + " |"
+            page = (Path(__file__).resolve().parents[1] /
+                    "NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md").read_text(encoding="utf-8")
+            self.assertIn(line, page.splitlines())
+
+    def test_shared_numeral_phase(self):
+        from itertools import combinations
+        labels = (9,2,7,4,3,5,1,8)
+        nxt = continuum.digit_continuation(10,7)
+        rows = {}
+        atlas = (Path(__file__).resolve().parents[1] /
+                 "NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md").read_text(encoding="utf-8")
+        for loads, ways in decimal_check.compatible_populations(1):
+            name = "".join(map(str, loads))
+            positions = [i for i, count in enumerate(loads) for _ in range(count)]
+            records = []
+            for phase in range(6):
+                obs = {t: sum(1 if (i+t)%10 in (3,6,9) else -1 for i in positions) for t in labels}
+                if phase:
+                    rows[name,phase] = obs
+                    records.append(f"{obs[9]},{obs[5]}".replace("-", "−"))
+                else:
+                    self.assertEqual(tuple(obs.values()), (-4,-2,-4,-2,-6,-2,-2,-2))
+                positions = [nxt[i] for i in positions]
+            self.assertTrue("| " + " | ".join([name]+records) + " |" in atlas,
+                            "phase reports differ from the numeral atlas")
+        self.assertEqual(len(rows), 20)
+        sufficient = []
+        for k in range(9):
+            for chosen in combinations(sorted(labels), k):
+                records = {}
+                for (name, phase), obs in rows.items():
+                    records.setdefault(tuple(obs[t] for t in chosen), set()).add(name)
+                if all(len(v)==1 for v in records.values()):
+                    sufficient.append(chosen)
+        self.assertEqual([x for x in sufficient if not any(set(y)<set(x) for y in sufficient)],
+                         [(5,9),(1,4,5),(2,4,5),(4,5,8),(5,7,8)])
+        joint = {n for (n,_), x in rows.items() if (x[9], x[5]) == (-4,-2)}
+        separate = ({n for (n,_), x in rows.items() if x[9] == -4} &
+                    {n for (n,_), x in rows.items() if x[5] == -2})
+        self.assertEqual(joint, {"0111110111"})
+        self.assertEqual(len(separate), 4)
+
     def test_joint_vacancies(self):
         from itertools import combinations_with_replacement
         from collections import defaultdict
@@ -466,6 +671,242 @@ class Recovery(unittest.TestCase):
                     todo.extend(new)
                     reached.update(new)
                 self.assertEqual(reached, {y for y in words if answers[x] == answers[y]})
+
+    def test_hidden_totals(self):
+        from itertools import combinations, product
+        import presentation_deck_hamming_instrument as deck
+        resolve = deck.hidden_totals
+        self.assertTrue(resolve(10, [(0,1),(1,0)]) == {0}, "measured zero at adjacent shift")
+        self.assertEqual(resolve(10, [(0,1),(1,2)]), {8})
+        self.assertEqual(resolve(10, [(0,1),(5,4)]), {0,8})
+        self.assertEqual(resolve(10, [(0,1),(0,0)]), set())
+        for m in range(2,20):
+            counts, hist = [], []
+            self.assertEqual(resolve(m, []), set(range(m)))
+            for h in range(m):
+                points = [(x,y) for x,y in product(range(m),repeat=2) if (x+y)%m==h]
+                hist.append(Counter((u-x,v-y) for (x,y),(u,v) in product(points,repeat=2)))
+                counts.append(hist[-1][m//2,m-m//2])
+            for h in range(m):
+                rivals = {x for x in range(m) if hist[x] == hist[h]}
+                self.assertEqual(resolve(m, [(0,counts[h])]), rivals)
+                for shift in range(m):
+                    reports = [(0,counts[h]),(shift,counts[(h-shift)%m])]
+                    self.assertEqual(resolve(m,reports), rivals if (2*shift)%m==0 else {h})
+            if m==10:
+                self.assertEqual(counts,[1,2,3,4,5,4,3,2,1,0])
+                page = (Path(__file__).resolve().parents[1] /
+                        "PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md").read_text()
+                self.assertIn("| Comparisons with displacement $(5,5)$ | " +
+                              " | ".join(map(str,counts)) + " |", page.splitlines())
+
+        # Derive the forbidden assignments using only membership of full tuples.
+        for m in (2,3,4):
+            alphabet = range(m)
+            sets = [[],[]]
+            for row in product(alphabet,repeat=5):
+                a,b,c,d,e = row
+                for p in (0,1):
+                    if (a+d+e)%m == (b+c+d+e)%m == p:
+                        sets[p].append(row)
+            bad, separating = [set(),set()],set()
+            for k in range(6):
+                for places in combinations(range(5),k):
+                    counts = [Counter(tuple(row[i] for i in places) for row in rows) for rows in sets]
+                    if counts[0]!=counts[1]:
+                        separating.add("".join("ABCDE"[i] for i in places))
+                    for p in (0,1):
+                        for v in product(alphabet,repeat=k):
+                            if v in counts[p]:
+                                continue
+                            partial = frozenset(zip(places,v))
+                            if not any(earlier <= partial for earlier in bad[p]):
+                                bad[p].add(partial)
+            self.assertEqual(separating, {"ADE","ABDE","ACDE","BCDE","ABCDE"})
+            for p in (0,1):
+                self.assertEqual(Counter("".join("ABCDE"[i] for i,_ in sorted(x)) for x in bad[p]),
+                                 {"ABC":m*m*(m-1),"ADE":m*m*(m-1),"BCDE":m**3*(m-1)})
+                self.assertEqual(len(bad[p]-bad[1-p]),m*m*(m+1))
+
+    def test_digit_lengths(self):
+        from itertools import product
+        import presentation_deck_hamming_instrument as deck
+
+        resolve = deck.hidden_totals
+        self.assertTrue(resolve(10, [(0,2)], places=3) == {0,7},
+                        "decimal triple has rival seven")
+        self.assertEqual(resolve(10, [(0,2),(1,1)], places=3), {0})
+        self.assertEqual(resolve(2, [(0,1)], places=11), {0,1})
+        with self.assertRaises(ValueError):
+            resolve(10, [(0,0)], places=3)
+        for m,n in [(2,3),(2,6),(3,3),(3,5),(4,4),(5,3),(6,3),(10,3)]:
+            words = [[] for _ in range(m)]
+            for word in product(range(m), repeat=n):
+                words[sum(word)%m].append(word)
+            hist = [Counter(tuple(y-x for x,y in zip(u,v))
+                            for u,v in product(family, repeat=2)) for family in words]
+            step = deck.distinguishing_displacement(m,n)
+            for h, row in enumerate(hist):
+                rivals = {i for i, other in enumerate(hist) if row == other}
+                self.assertEqual(rivals, {h,(-n-h)%m})
+                self.assertEqual(resolve(m, [(0,row[step])], places=n), rivals)
+                for t in range(m):
+                    evidence = [(0,row[step]),(t,hist[(h-t)%m][step])]
+                    self.assertEqual(resolve(m,evidence,places=n),
+                                     {h} if 2*t%m else rivals)
+
+    def test_common_windows(self):
+        from itertools import product
+        solve = continuum.cut_components
+        windows = {"AB":("AB",(2,1,0)), "BC":("BC",(2,1,0)), "CA":("CA",(8,9,0))}
+        self.assertIsNone(solve(10,"ABC",windows), "incompatible return counted as a solution")
+        for omit in windows:
+            self.assertEqual(len(solve(10,"ABC",{k:v for k,v in windows.items() if k!=omit})),1)
+        windows["CA"] = ("CA",(6,8,0))
+        self.assertEqual(len(solve(10,"ABC",windows)),1)
+        self.assertEqual(len(solve(10,"ABCD",windows)),2)
+        self.assertEqual(len(solve(10,"ABCD",{"AB":windows["AB"]})),3)
+        self.assertIsNone(solve(10,"A",{"repeat":("AA",(2,1,0))}))
+        self.assertEqual(continuum.cut_deviations(10,(0,1,0)),(8,1))
+        for b in range(2,6):
+            for ds in product(range(b),repeat=3):
+                allowed = {(x,y,z) for x,y,z in product(range(b),repeat=3)
+                           if ((y-x)%b,(z-y)%b,(x-z)%b)==ds}
+                cases = {xy:(xy,(2*v%b,v,0)) for xy,v in zip(("AB","BC","CA"),ds)}
+                for order in ("ABC","CAB"):
+                    result = solve(b,order,cases)
+                    if not allowed:
+                        self.assertIsNone(result)
+                        continue
+                    (component,) = result
+                    self.assertEqual({tuple((component["place",i]+k)%b for i in "ABC")
+                                      for k in range(b)},allowed)
+
+    def test_digit_cuts(self):
+        from itertools import product
+        report = continuum.digit_cuts
+        with self.assertRaisesRegex(ValueError, "shorter"):
+            continuum.cut_deviations(10,(1,0),1)
+        for b,level,n in ((2,1,4),(3,1,4),(4,1,5),(2,2,3)):
+            records = Counter(report(b,x,0,level) for x in product(range(b),repeat=n))
+            for digits in product(range(b),repeat=n):
+                record = digits+(0,)
+                if record not in records:
+                    with self.assertRaises(ValueError):
+                        continuum.cut_deviations(b,record,level)
+                else:
+                    suffix = continuum.cut_deviations(b,record,level)
+                    self.assertEqual(records[record], b**(n-len(suffix)))
+                    self.assertEqual(report(b,(0,)*(n-len(suffix))+suffix,0,level),record)
+        self.assertTrue(report(10,(0,1,2),9) == (4,8,3,0), "signed decimal tail lost")
+        for b in range(2,13):
+            for level in range(3):
+                span = b**level
+                data = tuple((3*i+1)%b for i in range(2*span+3))
+                for c in (0,b-1):
+                    # Compare each label directly, without the suffix recurrence.
+                    expected = tuple(sum(((i+1)//span%b)*(d-c) for i,d in enumerate(data[k:]))%b
+                                     for k in range(len(data)+1))
+                    self.assertEqual(report(b,data,c,level),expected)
+                    self.assertEqual(continuum.cut_deviations(b,expected,level),
+                                     tuple((d-c)%b for d in data[span-1:]))
+            def cuts(x):
+                return report(b, tuple(x//b**i%b for i in range(5)), b-1 if x<0 else 0)
+            for d,e in product(range(b),repeat=2):
+                u,v = d+b*e, (d-1)%b+b*((e-1)%b)-b*b
+                self.assertEqual(cuts(u),cuts(v))
+                delta = b-d if d else 1
+                self.assertNotEqual(cuts(u+delta),cuts(v+delta))
+            for xs in ((-1,1),(-3,4,-5,6),(b-1,)*(2*b+1),(-b,)*3):
+                size = 9
+                digits = lambda x: tuple(x//b**i%b for i in range(size))
+                def values(x):
+                    return report(b,digits(x),b-1 if x<0 else 0)
+                carry = 0
+                incoming = []
+                for col in zip(*(digits(x) for x in xs)):
+                    incoming.append(carry)
+                    carry = (sum(col)+carry)//b
+                self.assertEqual(carry, incoming[-1])
+                diff = tuple((out-sum(terms))%b for out,*terms in
+                             zip(values(sum(xs)),*(values(x) for x in xs)))
+                self.assertEqual(diff,report(b,incoming,carry))
+
+    def test_five_reports(self):
+        """Use the printed deck reports and direct integer counts as independent evidence."""
+        from itertools import product
+        import presentation_deck_hamming_instrument as deck
+
+        rows = list(deck.five_reports())
+        expected = []
+        for marks in product(range(2), repeat=5):
+            addresses = tuple(options[bit] for options, bit in
+                              zip(((8,9), (66,65), (70,69), (0,0), (1,1)), marks))
+            a,b,c,d,e = marks
+            expected.append((addresses, marks, ((a+d+e) % 2, (b+c+d+e) % 2)))
+        self.assertTrue(Counter(rows) == Counter(expected),
+                        "wrong joint choices at the unchanged addresses")
+        page = (Path(__file__).resolve().parents[1] /
+                "PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md").read_text(encoding="utf-8")
+        groups = {}
+        for addresses, marks, checks in rows:
+            groups.setdefault(checks, []).append((addresses, marks))
+            a,b,c,d,e = addresses
+            if a+c == 78:
+                self.assertEqual(b, 66 if checks[0] == checks[1] else 65)
+                if a+b == 74 and checks[0] == checks[1]:
+                    self.assertEqual(addresses, (8,66,70,0,1))
+        visible_counts = []
+        for checks, group in groups.items():
+            diffs = Counter()
+            zero = Counter()
+            for (x,u),(y,v) in product(group, repeat=2):
+                diffs[tuple(b-a for a,b in zip(x,y))] += 1
+                if x == y:
+                    zero[u == v] += 1
+                    if u != v:
+                        dd, de = v[3]-u[3], v[4]-u[4]
+                        self.assertEqual(abs(dd*de), 1)
+                        h = int(dd*de < 0)
+                        self.assertEqual((u[0]^h, u[1]^u[2]^h), checks)
+            self.assertEqual(zero, {True:8, False:8})
+            visible_counts.append(diffs)
+        self.assertEqual(len(visible_counts), 4)
+        self.assertTrue(all(d == visible_counts[0] for d in visible_counts))
+        signed, modular = {}, {}
+        for key, group in groups.items():
+            signed[key] = Counter(tuple(y-x for x,y in zip(u,v))
+                                  for (_,u),(_,v) in product(group,repeat=2))
+            modular[key] = Counter(tuple(x^y for x,y in zip(u,v))
+                                   for (_,u),(_,v) in product(group,repeat=2))
+            self.assertEqual(signed[key][0,1,1,1,1],int(key[1]==0))
+        for x,y in product(groups,repeat=2):
+            self.assertEqual(signed[x]==signed[y],x[1]==y[1])
+            self.assertEqual(modular[x],modular[y])
+        for x in ((8,66,70,0,1), (9,66,69,0,1)):
+            cells = [", ".join(map(str,x))]
+            for key in ((0,0),(1,1)):
+                choices = sorted(str(8+u[3])+str(8+u[4]) for addr,u in groups[key] if addr==x)
+                self.assertEqual(len(choices), 2)
+                cells.append(" or ".join(choices))
+            self.assertIn("| " + " | ".join(cells) + " |", page.splitlines())
+
+        # Compare the formula with all oriented differences for small alphabets.
+        for n in range(1,8):
+            for parity in (0,1):
+                words = [x for x in product((0,1), repeat=n) if sum(x)%2 == parity]
+                counts = Counter(tuple(b-a for a,b in zip(x,y)) for x,y in product(words,repeat=2))
+                for delta in product((-1,0,1), repeat=n):
+                    free = delta.count(0)
+                    ways = 0 if (n-free)%2 else (2**(free-1) if free else
+                                               int(delta.count(-1)%2 == parity))
+                    self.assertEqual(counts[delta], ways)
+                if n >= 3 and n%2:
+                    changes = [(0,)+(1,)*(n-1), (1,)*(n-1)+(0,)]
+                    self.assertTrue(all(counts[c] for c in changes))
+                    starts = [x for x in words if all(tuple(a+b for a,b in zip(x,c)) in words
+                                                       for c in changes)]
+                    self.assertEqual(starts, [] if parity else [(0,)*n])
 
     def test_shared_sources(self):
         import presentation_deck_hamming_instrument as deck

@@ -844,6 +844,140 @@ def verify_projective_spaces_srg_and_schur() -> Dict[str, Any]:
 # Pillar 6: Law of Perfect Apposition & Carl de Boor Divided Differences
 # ---------------------------------------------------------------------------
 
+def window_columns(base: int, modulus: int, start: int, stride: int,
+                   width: int, places: int) -> Tuple[int, ...]:
+    """Raw place sums, retaining every occurrence even on a repeated orbit."""
+    if base < 2 or modulus < 2 or width < 0 or places < 0:
+        raise ValueError("base and modulus ≥ 2, nonnegative width and places required")
+    residues = [(start + h * stride) % modulus for h in range(width)]
+    columns = []
+    for _ in range(places):
+        divided = [divmod(base * x, modulus) for x in residues]
+        columns.append(sum(q for q, _ in divided))
+        residues = [r for _, r in divided]
+    return tuple(columns)
+
+
+def recover_window(modulus: int, width: int, total: int,
+                   other_width: int, other_total: int) -> Tuple[int, int]:
+    """Recover start and stride residues from aligned window sums at invertible widths."""
+    if modulus < 2 or min(width, other_width) < 0:
+        raise ValueError("modulus ≥ 2 and nonnegative widths required")
+    c, d = comb(width, 2), comb(other_width, 2)
+    inv = pow(width * d - other_width * c, -1, modulus)
+    return ((d * total - c * other_total) * inv % modulus,
+            (width * other_total - other_width * total) * inv % modulus)
+
+
+def independent_tiers(base: int, modulus: int, reports: Iterable[Tuple[int, int]]
+                      ) -> Set[Tuple[int, int]]:
+    """All starts and unit strides compatible with separately rotated width residues."""
+    if base < 2 or modulus < 2 or gcd(base, modulus) != 1:
+        raise ValueError("rotations require coprime radix and modulus, both at least two")
+    powers = {1}
+    power = base % modulus
+    while power != 1:
+        powers.add(power)
+        power = power * base % modulus
+    allowed = []
+    for width, value in reports:
+        if width < 0:
+            raise ValueError("negative width")
+        # Inverse rotations run over the same powers. Keep repeats and measured zeros.
+        allowed.append((width, comb(width, 2), {h * value % modulus for h in powers}))
+    return {(a, s) for s in range(1, modulus) if gcd(s, modulus) == 1
+            for a in range(modulus)
+            if all((k*a + c*s) % modulus in orbit for k, c, orbit in allowed)}
+
+
+def digit_cuts(base: int, prefix: Sequence[int], tail: int, level: int = 0) -> Tuple[int, ...]:
+    """Reports at cuts through a units-first prefix and one cut in the constant tail.
+
+    Values can be full incoming carries. Only differences modulo the radix enter.
+    """
+    if base < 2 or level < 0:
+        raise ValueError("radix at least two and nonnegative level required")
+    span = base**level
+    n = len(prefix)
+    reports = [0]*(n+1)
+    # Suffix sums along each congruence class of label boundaries.
+    boundary = [0]*n
+    for i in range(n-1, -1, -1):
+        boundary[i] = (prefix[i]-tail + (boundary[i+span] if i+span < n else 0)) % base
+        edge = i+span-1
+        reports[i] = (reports[i+1] + (boundary[edge] if edge < n else 0)) % base
+    return tuple(reports)
+
+
+def cut_deviations(base: int, reports: Sequence[int], level: int = 0) -> Tuple[int, ...]:
+    """Recover only the suffix reached by this level. Final cut is in the tail."""
+    if base < 2 or level < 0 or not reports or reports[-1] != 0:
+        raise ValueError("need a valid radix, level and known terminal zero")
+    span = base**level
+    # Every suffix shorter than a label boundary has zero weight throughout.
+    # Differencing alone would silently accept an impossible short record.
+    if any(value % base for value in reports[-span:]):
+        raise ValueError("nonzero cut in a suffix shorter than the boundary")
+    def value(i):
+        return reports[i] if i < len(reports) else 0
+    return tuple((value(i)-value(i+1)-value(i+span)+value(i+span+1)) % base
+                 for i in range(len(reports)-span))
+
+
+def cut_components(base: int, places: Sequence[str],
+                   windows: Dict[str, Tuple[Sequence[str], Sequence[int]]]):
+    """One relative assignment per component, or None on a conflicting return.
+
+    A window is (place names in local order, units-level cuts including terminal zero).
+    The tuple of components represents all choices of an independent shift in each.
+    """
+    if base < 2 or len(set(places)) != len(places):
+        raise ValueError("distinct place names and radix at least two required")
+    edges = {("place", name): [] for name in places}
+    for name, (labels, reports) in windows.items():
+        ref = ("window", name)
+        edges[ref] = []
+        if len(reports) != len(labels)+1:
+            raise ValueError("one cut at each place and one terminal cut required")
+        for label, value in zip(labels, cut_deviations(base, reports)):
+            place = ("place", label)
+            if place not in edges:
+                raise ValueError("unknown place")
+            edges[ref].append((place, value))
+            edges[place].append((ref, -value))
+    seen = set()
+    components = []
+    for first in edges:
+        if first in seen:
+            continue
+        relative = {first: 0}
+        pending = [first]
+        while pending:
+            here = pending.pop()
+            for there, delta in edges[here]:
+                value = (relative[here] + delta) % base
+                if there not in relative:
+                    relative[there] = value
+                    pending.append(there)
+                elif relative[there] != value:
+                    return None
+        components.append(relative)
+        seen.update(relative)
+    return tuple(components)
+
+
+def digit_continuation(base: int, lower: int) -> Tuple[int, ...]:
+    """Next digit for every lower and complementary upper start, in digit order."""
+    upper = base - lower
+    if min(lower, upper) < 1:
+        raise ValueError("the lower extent must lie strictly between zero and the radix")
+    result = []
+    for digit in range(base):
+        z = (upper * (digit + 1)) % base - upper
+        result.append(base * z // lower if z >= 0 else (-base * z - 1) // upper)
+    return tuple(result)
+
+
 def verify_perfect_apposition_and_deboor_divided_differences() -> Dict[str, Any]:
     """Verify nominal Law of Perfect Apposition flat(x) intersect flat(S-x) == flat(x) intersect flat(S)
     over integers and polynomials, plus division-free Carl de Boor divided differences D_r f(X_0..X_r).
