@@ -1364,6 +1364,22 @@ The active subtraction of one borrows out only on background zero. Thus the uppe
 
 For $B\ge3$ and any fixed positive allowed deficit, this is the fewest upper cuts for reconstructing the upper pattern from upper cuts alone with a common unknown offset. Low blocks zero and $d$ realize both outgoing borrows on **every** background. Of $2B$ possibilities exactly three share a pattern, leaving $2B-2>B$. Any two cuts with a common unknown offset express at most $B$ differences. At deficit zero only the $B$ patterns from $Q$ occur and the first difference suffices. In binary the upper patterns are the zero sequence and a single initial one, so two cuts suffice and one cannot. Lower evidence can change a minimum for a particular report.
 
+**How little of the second rise matters?** Write $x=H(k+1)-H(k)$ and $y=H(k+2)-H(k+1)$ modulo $B$. The first upper deviation is $y-x$. For $B\ge3$, with outgoing borrow $p$ and original background $c$, the table reads
+
+$$y-x=-1-p-[c=B-1]\pmod B.$$
+
+Thus at every start and width in this family, even with unknown deficit, equal rises are impossible for $B\ge4$. In ternary they occur on background 2 with a borrow. In binary they occur for the zero upper pattern. In an even base from four up, the rises have equal parity precisely when exactly one of the borrow and maximal background occurs. Both present and both absent give opposite parities. At odd radix subtracting a whole base changes the parity of a representative.
+
+**Keep $x$ and just the bit $[y-x=-1\bmod B]$.** Put $t=[-x-S]_B$. The [inverse](../methodologies/general_mathematics_continuum.py) returns every upper explanation $(c,p)$.
+
+| Bit | $t$ | Explanations |
+|---|---|---|
+| 1 | $0$ through $B-2$ | $(t,0)$ |
+| 0 | $1$ through $B-2$ | $(t+1,1)$ |
+| 0 | $B-1$ | $(B-1,0),(0,1),(1,1)$ |
+
+All other entries are impossible. This follows by subtracting $S$ in the upper table. Directly at two, the single initial one has bit 1 and the three zero patterns have bit 0. The low digits and actual deficit must still admit the listed borrow. For positive deficit and $B\ge3$ one bit beyond $x$ is necessary by the count above. Parity alone as that extra bit fails even in decimal. At $t=B-2$ the explanations $(B-2,0)$ and $(B-1,1)$ have differences $-1$ and $-3$. At ten their rises are $(5,4)$ and $(5,2)$. The second rises are both even.
+
 **Can that lost overlap matter even with the lower evidence?** In decimal add 123,456,789,991 at units. Leave 2, 5 and 8 unnamed. Observe cut 0 equal to 6 and readings 1, 2, 0 on cuts 1 to 3 through windows sharing cut 2. All four original deviations are unnamed. The [inverse](../methodologies/general_mathematics_continuum.py) admits exactly these starts. The table shows calibrated values for comparison.
 
 | Background | Low digits | Deviations | Cuts 1, 2, 3 | Cuts 4, 5, 6 |

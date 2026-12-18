@@ -519,6 +519,14 @@ def require_rejected_results() -> bool:
     recognize = tests.continuum.recognized_deviations
     conflicts = tests.continuum.recognition_conflicts
 
+    upper = tests.continuum.upper_explanations
+
+    def lose_borrow(base,rise,flag):
+        if (base,rise,flag)==(10,5,False):
+            observed.append("even rises merged")
+            return upper(base,rise,True)
+        return upper(base,rise,flag)
+
     def sever_window(*args,**kwargs):
         windows = kwargs["windows"]
         if windows[-1] == {5:0,6:0}:
@@ -747,6 +755,8 @@ def require_rejected_results() -> bool:
          "early addition", "wrong one-place addition"),
         ("test_named_odds", tests.continuum, "recognized_deviations", erase_odd_names,
          "lost odd identity", "one keeps its name"),
+        ("test_upper_windows", tests.continuum, "upper_explanations", lose_borrow,
+         "even rises merged", "even second rise two retains the borrow"),
         ("test_upper_windows", tests.continuum, "tail_witnesses", sever_window,
          "cut five disconnected", "shared cut five distinguishes the starts"),
         ("test_recognition_windows", tests.continuum, "recognition_conflicts", crop_start,

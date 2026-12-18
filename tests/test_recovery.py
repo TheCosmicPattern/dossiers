@@ -849,9 +849,13 @@ class Recovery(unittest.TestCase):
 
     def test_upper_windows(self):
         from itertools import product
+        self.assertEqual(continuum.upper_explanations(10,5,False), ((9,1),),
+                         "even second rise two retains the borrow")
+        self.assertEqual(continuum.upper_explanations(10,5,True), ((8,0),))
         for b in range(2, 33):
             q = (b**(b-1)-1)//(b-1)**2
             patterns = {}
+            codes = {}
             for borrow, c in product((0,1), range(b)):
                 n = b+3
                 y = c*(b**n-1)//(b-1)+q-borrow
@@ -859,7 +863,16 @@ class Recovery(unittest.TestCase):
                 h = continuum.digit_cuts(b, digits[:-1], digits[-1])
                 signature = ((h[0]-h[1])%b, (h[1]-h[2])%b)
                 self.assertEqual(patterns.setdefault(signature,h), h)
+                x,y = (h[1]-h[0])%b,(h[2]-h[1])%b
+                if b >= 3:
+                    self.assertEqual((y-x)%b,(-1-borrow-(c==b-1))%b)
+                codes.setdefault((x,(y-x)%b==b-1),[]).append((c,borrow))
             self.assertEqual(len(patterns), 2*b-2)
+            for key in product(range(b),(False,True)):
+                self.assertCountEqual(continuum.upper_explanations(b,*key),
+                                      codes.get(key,[]))
+        with self.assertRaises(ValueError):
+            continuum.upper_explanations(10,5,None)
 
         # Reconstruct every row independently of the inverse and its offsets.
         page = (Path(__file__).resolve().parents[1] /
