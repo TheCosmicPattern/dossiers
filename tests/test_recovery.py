@@ -847,6 +847,43 @@ class Recovery(unittest.TestCase):
                 self.assertTrue(any(record(b,w,c,q)==record(b,w,c+1,q)
                                     for w in product(range(b),repeat=r) for c in range(b-2)))
 
+    def test_shared_message(self):
+        from collections import defaultdict
+        from itertools import combinations
+        mark = continuum.tail_message
+        self.assertEqual(len({mark(10,w) for w in [(9,9),(0,9),(0,0)]}),3,
+                         "a common message needs three symbols")
+        for b,r in [(b,2) for b in range(3,13)]+[(3,3),(4,4),(10,3)]:
+            L = b-1
+            M = b**r
+            n = r+b+2
+            def word(x,c,size):
+                return tuple((x//b**i-c)%b for i in range(size))
+            def extended(i,j):
+                return (int((i,j)!=(L,L)),)*(r-2)+(j,i)
+            a,f,g = extended(L,L),extended(L,0),extended(0,0)
+            for d in range(b+2):
+                q = M*((b**L-1)//(L*L)) - d*b**(r-2)
+                records = defaultdict(list)
+                for c in range(b):
+                    high = c*(b**n-M)//L
+                    for x in range(M):
+                        value = high+x+q
+                        records[word(value,value//b**(n-1)%b,n)].append((c,word(x,c,r)))
+                conflicts = set()
+                for group in records.values():
+                    for (c,u),(e,v) in combinations(group,2):
+                        if c != e:
+                            conflicts.add(frozenset((u,v)))
+                            self.assertEqual({mark(b,u,d),mark(b,v,d)},{0,1})
+                            self.assertNotEqual(mark(b,u),mark(b,v))
+                self.assertEqual(len(conflicts),d*b**(r-2))
+                if d == b:
+                    self.assertIn(frozenset((a,g)),conflicts)
+                if d == b+1:
+                    self.assertIn(frozenset((a,f)),conflicts)
+                    self.assertIn(frozenset((f,g)),conflicts)
+
     def test_rotation_windows(self):
         self.assertEqual(continuum.rotation_cut(10,9,0),0,"nines continue past the block")
         for b in range(2,65):

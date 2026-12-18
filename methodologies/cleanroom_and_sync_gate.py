@@ -513,6 +513,13 @@ def require_rejected_results() -> bool:
     original_step = tests.continuum.digit_continuation
     witnesses = tests.continuum.tail_witnesses
     rotation = tests.continuum.rotation_cut
+    message = tests.continuum.tail_message
+
+    def force_bit(b,w,deficit=None):
+        if deficit is None and w==(9,9):
+            observed.append("premature choice")
+            return message(b,w,b)
+        return message(b,w,deficit)
 
     def wrap_tail(b,c,j):
         if (b,c,j)==(10,9,0):
@@ -669,6 +676,8 @@ def require_rejected_results() -> bool:
          "unending carry", "wrong constant background at the two cuts"),
         ("test_early_addition", tests.continuum, "tail_addend", assume_constant,
          "early addition", "wrong one-place addition"),
+        ("test_shared_message", tests.continuum, "tail_message", force_bit,
+         "premature choice", "a common message needs three symbols"),
         ("test_rotation_windows", tests.continuum, "rotation_cut", wrap_tail,
          "cyclic reduction", "nines continue past the block"),
         ("test_output_only", tests.continuum, "tail_addend", demand_input,
@@ -802,6 +811,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_early_addition",
         "test_recovery.Recovery.test_output_only",
         "test_recovery.Recovery.test_rotation_windows",
+        "test_recovery.Recovery.test_shared_message",
         "test_recovery.Recovery.test_sparse_windows",
         "test_recovery.Recovery.test_continuation_agreement",
         "test_recovery.Recovery.test_operator_roles",
