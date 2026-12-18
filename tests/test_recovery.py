@@ -847,6 +847,52 @@ class Recovery(unittest.TestCase):
                 self.assertTrue(any(record(b,w,c,q)==record(b,w,c+1,q)
                                     for w in product(range(b),repeat=r) for c in range(b-2)))
 
+    def test_upper_windows(self):
+        from itertools import product
+        for b in range(2, 33):
+            q = (b**(b-1)-1)//(b-1)**2
+            patterns = {}
+            for borrow, c in product((0,1), range(b)):
+                n = b+3
+                y = c*(b**n-1)//(b-1)+q-borrow
+                digits = [y//b**i%b for i in range(n)]
+                h = continuum.digit_cuts(b, digits[:-1], digits[-1])
+                signature = ((h[0]-h[1])%b, (h[1]-h[2])%b)
+                self.assertEqual(patterns.setdefault(signature,h), h)
+            self.assertEqual(len(patterns), 2*b-2)
+
+        # Reconstruct every row independently of the inverse and its offsets.
+        page = (Path(__file__).resolve().parents[1] /
+                "NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md").read_text()
+        rows = page.split("| Background | Low digits | Deviations | Cuts 1, 2, 3 |")[1]
+        printed = [[x.strip() for x in line.split("|")[1:-1]]
+                   for line in rows.splitlines()[2:5]]
+        actual = []
+        for c in range(10):
+            for w in product((2,5,8), repeat=4):
+                x = sum(((v+c)%10)*10**i for i,v in enumerate(w))
+                y = x+c*(10**19-10000)//9+123456789991
+                digits = [y//10**i%10 for i in range(19)]
+                h = [sum((i-j+1)*(digits[i]-digits[-1]) for i in range(j,18))%10
+                     for j in range(7)]
+                if (h[0],(h[2]-h[1])%10,(h[3]-h[2])%10)==(6,1,8):
+                    actual.append([str(c),f"{x:04d}","".join(map(str,w[::-1])),
+                                   ", ".join(map(str,h[1:4])),", ".join(map(str,h[4:]))])
+        self.assertEqual(sorted(actual), sorted(printed))
+        def mark(w):
+            return tuple(None if i in (2,5,8) else i for i in w)
+        def starts(*upper):
+            return sorted(continuum.tail_witnesses(
+                10,4,123456789991,readings={0:6},
+                windows=({1:1,2:2},{2:2,3:0})+upper,
+                original_mark=(mark,(None,)*4)))
+        a,b,c = (1,(2,8,2,2)),(2,(5,8,8,8)),(2,(8,8,2,2))
+        self.assertEqual(starts(), [a,b,c])
+        self.assertEqual(starts({4:5,5:7},{6:0}), [a,b])
+        for delta,expected in [(0,[b]),(1,[a]),(2,[])]:
+            self.assertEqual(starts({4:5,5:7},{5:0,6:delta}), expected,
+                             "shared cut five distinguishes the starts")
+
     def test_recognition_windows(self):
         from itertools import combinations
         conflicts = continuum.recognition_conflicts
