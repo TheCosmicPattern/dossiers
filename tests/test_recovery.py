@@ -847,6 +847,151 @@ class Recovery(unittest.TestCase):
                 self.assertTrue(any(record(b,w,c,q)==record(b,w,c+1,q)
                                     for w in product(range(b),repeat=r) for c in range(b-2)))
 
+    def test_rotation_windows(self):
+        self.assertEqual(continuum.rotation_cut(10,9,0),0,"nines continue past the block")
+        for b in range(2,65):
+            q = continuum.tail_addend(b)
+            initial = set()
+            for c in range(b):
+                value = c*(b**(b+1)-1)//(b-1)+q
+                digits = [value//b**j%b for j in range(b+1)]
+                w = [(v-digits[-1])%b for v in digits[:-1]]
+                a = (c+1)%b
+                self.assertEqual(w,[b-2-i+(i<a) for i in range(b-1)]+[0])
+                self.assertEqual(set(range(b))-set(w[:-1]),{b-1-a})
+                h = [sum((i+1)*v for i,v in enumerate(w[j:]))%b for j in range(b+1)]
+                self.assertEqual([continuum.rotation_cut(b,c,j) for j in range(b+1)],
+                                 h,"carry interval at every cut")
+                initial.add(h[0])
+                self.assertEqual(list(continuum.tail_witnesses(b,0,q,
+                    windows=({0:h[0]+3,1:h[1]+3},{1:h[1]-7,b:-7}))),[(c,())])
+            self.assertEqual(len(initial)==b, (b & (b-1))==0)
+            later = {j:continuum.rotation_cut(b,0,j) for j in range(1,b)}
+            self.assertEqual(list(continuum.tail_witnesses(b,0,q,readings=later)),
+                             [(0,()),(b-1,())])
+
+    def test_operator_roles(self):
+        import re
+        from internal_relations_and_registry import syndrome7
+        root = Path(__file__).resolve().parents[1]
+        page = (root/"OPERATORS/00_OPERATOR_SYMBOLOGY_ATLAS.md").read_text()
+        rows = [line for line in page.splitlines() if line.startswith("| [\x60OP-")]
+        self.assertEqual(len(rows),20)
+        codes = {}
+        for line in rows:
+            role = line.split(chr(96))[1]
+            code, inverse = [int(x,16) for x in re.findall(r"\x600x([A-F0-9]{2})\x60",line)]
+            self.assertEqual(code^inverse,127)
+            codes[role] = code
+        self.assertEqual(len(set(codes.values())),19)
+        self.assertEqual({k for k,v in codes.items() if v==47},{"OP-SLASH","OP-NORM-SCENE"})
+        self.assertEqual({chr(v) for v in codes.values() if not 65<=127-v<=90},set("^!?|_"))
+        self.assertIn("Fifteen rows",page)
+        for codes in ("9:;<=>","FEDCBA"):
+            checks = [syndrome7(ord(c)) for c in codes]
+            self.assertEqual(checks,[6,5,4,4,5,6])
+            self.assertIn(", ".join(map(str,checks)),page)
+        self.assertTrue(all(syndrome7(ord(c))==0 for c in "-R*U"))
+        self.assertNotIn("are all `[7,4,3]` Hamming codewords",page)
+        for name in ("OPERATORS/README.md","CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md"):
+            self.assertNotRegex((root/name).read_text(),"primary Latin register|matching structural roles")
+
+    def test_continuation_agreement(self):
+        from math import gcd
+        step = continuum.digit_continuation
+        self.assertEqual(step(10,7,3),(0,8,7,3,5,4,6,2,1,9),"fixed decimal exceptions")
+        phases = [{t for t in range(1,13) if step(12,5,t)[i]==11-i} for i in range(1,11)]
+        self.assertTrue(all(phases))
+        self.assertEqual(set.intersection(*phases),set())
+        for b in range(2,33):
+            for m in range(1,b):
+                n = b-m
+                low = [(b*i//m,i,m,0) for i in range(m)]
+                high = [((b*i-1)//n,i,n,1) for i in range(1,n+1)]
+                for t in range(1,9):
+                    x = step(b,m,t)
+                    y = step(b,n,t)
+                    self.assertEqual(x,tuple(b-1-v for v in reversed(y)))
+                    for d,i,k,e in low+high:
+                        self.assertEqual(x[d],((b**(t+1)*i-e)//k)%b)
+                    self.assertEqual(sum(v+d==b-1 for d,v in enumerate(x)),
+                                     gcd(b**t+1,m)+gcd(b**t+1,n)-2)
+                    self.assertEqual(sum(u!=v for u,v in zip(x,y)),
+                                     sum(gcd(b**(t+1),k)-gcd(b,k) for k in (m,n)))
+        self.assertEqual([step(10,4,t)[2] for t in range(4)],[2,5,0,0])
+        self.assertEqual([step(10,6,t)[2] for t in range(4)],[2,4,9,9])
+        for b in range(2,33):
+            for k in range(1,16):
+                a = tuple(j%b for j in range(k-1))
+                for level in range(3):
+                    lo = continuum.digit_cuts(b,a+(1,),0,level)
+                    hi = continuum.digit_cuts(b,a+(0,),b-1,level)
+                    for j in range(k+1):
+                        self.assertEqual((hi[j]-lo[j])%b,
+                                         sum(t//(b**level) for t in range(1,k-j))%b)
+
+    def test_output_only(self):
+        from collections import defaultdict
+        q = continuum.tail_addend
+        self.assertEqual(q(10,1,original=False),123456790,"one more unit replaces original")
+        for b,r in [(2,i) for i in range(7)]+[(3,1),(3,2),(4,1),(4,2),(5,1),(6,0)]:
+            M = b**r
+            bound = q(b,r,original=False)
+            n = r+b+2
+            for a in range(bound+1):
+                seen = defaultdict(set)
+                for c in range(b):
+                    for x in range(M):
+                        y = x + c*(b**n-M)//(b-1)+a
+                        digits = tuple(y//b**i%b for i in range(n))
+                        seen[tuple((v-digits[-1])%b for v in digits)].add(c)
+                self.assertEqual(max(map(len,seen.values()))==1,a==bound)
+                if b>=3 and a>=q(b,r):
+                    self.assertEqual(sum(len(v)==2 for v in seen.values()),bound-a)
+                    self.assertLessEqual(max(map(len,seen.values())),2)
+        self.assertEqual(continuum.tail_candidates(10,1,123456789,None,
+                         (4,0,4,6,5,0,0,4,1,0,0)),(1,9))
+
+    def test_sparse_windows(self):
+        from itertools import combinations,product
+        from collections import defaultdict
+        def choices(*windows,mark=None):
+            return set(continuum.tail_witnesses(10,1,123456789,windows=windows,original_mark=mark))
+        a,d = {0:4,1:0},{1:6,3:2}
+        self.assertEqual(choices(a,d),{(1,(9,)),(9,(0,))},"shared occurrence at cut one")
+        self.assertEqual(choices(a,d,mark=(lambda w:w[0]%2,1)),{(1,(9,))})
+        self.assertGreater(len(choices(a)),2)
+        self.assertEqual(choices(a,d,{0:0,3:0}),set())
+        self.assertEqual(len(choices({0:0},{1:0},{3:0})),100)
+        for b in range(3,33):
+            groups = defaultdict(list)
+            for c,w in product(range(b),repeat=2):
+                x=(c+w)%b
+                y=x+c*b*(b**(b+1)-1)//(b-1)+continuum.tail_addend(b,1)
+                digits=tuple(y//b**i%b for i in range(b+2))
+                h=continuum.digit_cuts(b,digits[:-1],digits[-1])
+                u,v=(h[0]-h[1])%b,(h[1]-h[3])%b
+                groups[u,v].append((c,w,h))
+            if b==10:
+                self.assertEqual(Counter(map(len,groups.values())),{1:18,2:41})
+            edges=set()
+            full=set()
+            for group in groups.values():
+                for (c,w,h),(other,z,g) in combinations(group,2):
+                    if c!=other:
+                        edge=tuple(sorted((w,z)))
+                        edges.add(edge)
+                        if (h[1]-h[2]-g[1]+g[2])%b==0:
+                            full.add(edge)
+            self.assertEqual(full,{(0,b-1)})
+            if b%2==0 and b>=6:
+                k=b//2
+                self.assertEqual(edges,{(i,i+k) for i in range(k)}|{(0,b-1),(1,k-1)})
+                self.assertEqual(all((w-z)%2 for w,z in edges),bool(k%2))
+                def bit(w):
+                    return (w>=k) ^ (w%k==1)
+                self.assertTrue(all(bit(w)!=bit(z) for w,z in edges))
+
     def test_digit_cuts(self):
         from itertools import product
         report = continuum.digit_cuts

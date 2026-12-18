@@ -1170,6 +1170,60 @@ For the induction write $Bz+a<Q_{r+1}$ with $0\le a<B$. When $a<B-1$, we have $z
 
 The implementation retains all compatible backgrounds even for an insufficient addition. A terminal cut must be known to be in the constant part. A single zero report cannot establish that fact.
 
+#### When is the original observation unnecessary?
+
+One more unit changes the decimal experiment. With **123,456,790** the units digit stays free. The higher places receive exactly 12,345,679 for every choice of that digit. Hence the difference of the resulting cuts at 1 and 2 minus seven recovers the old background modulo ten. No original report is needed. A common offset cancels.
+
+**Why 8 and 1?** In the block of length $B-1$ for $B\ge3$, the units digit must cross the very first carry threshold, at background 1. It must therefore be $B-1$. The preceding place already has a carry there. Its threshold must be 2 in the least addition, so its digit is $B-3$. This skips $B-2$, the complement of 1. At maximal background the continuing carry replaces the whole block by $Q-1$. Just its units digit decreases, restoring $B-2$ in place of $B-1$. Complementing this comparison exchanges 0 and 1. All positions participate in the rotations. For a window of positions in the block, the omitted digits are the exceptional digit together with the digits outside that window. A rotation changes the latter assignment. At two there is only one position, with blocks 1 and 0.
+
+There is also an exact rounding statement. The value of $B^{B-1}/(B-1)^2$ exceeds $Q$ by $1/(B-1)^2$. For $B\ge3$ its floor and nearest integer both equal $Q$. The carry and the omitted digit already follow from exact integer arithmetic. A rounded display is unnecessary.
+
+#### Where does a missing place matter?
+
+**Read every start at once.** Put $L=B-1$ and $a=(c+1)\bmod B$ in $0,\ldots,L$. In units-first order, the deviations after adding $Q$ are
+
+$$w_i=L-1-i+[i<a]\quad (0\le i<L),\qquad w_i=0\quad(i\ge L).$$
+
+For background $B-1$ this is the block $Q-1$. Otherwise its difference from that block is one at the units place and at each subsequent place receiving a carry. Indeed the digit at index $i>0$ is $L-1-i$ in $Q$. The incoming carry there is $[c\ge i]$, by induction from units digit $B-1$. Subtracting the unchanged background leaves exactly the displayed deviations. This includes binary, with no interior place. The same proof applies at any known start in the constant part by translating every index.
+
+In decimal, from the most significant place down, the deviations are **012345678 plus a suffix of ones** of length $a$. The missing digit in the deviations is exactly $9-a$. The printed rotations all omit 8 because adding the background back translates that missing digit to $9-a+c=8$ modulo ten for $c<9$. At $c=9$ the new background is zero. Now the missing digit is 9. More generally each of the $B$ digits is missing from exactly one relative block. Each place separates two consecutive lengths that agree everywhere else. Thus every place is necessary for identification from individual calibrated deviations, yet their sum alone suffices.
+
+**Any selection and overlap.** For lengths $a<b$ the difference is one exactly on $[a,b)$. An observation with weights $p_i$ changes by $\sum_{a\le i<b}p_i$ modulo $B$. This includes repeated positions with their multiplicities, reversed inscriptions with their actual weights and cuts translated to a different starting place. Two lengths agree in all reports precisely when those sums vanish on calibrated reports and are constant within each window sharing an unknown offset. Overlapping reports require the same constant throughout their connected component. Necessity follows by subtracting the observations. Conversely those constants are exactly the offset adjustments realizing agreement. The test applies to every nonempty interval, with no ordering imposed on the windows. With independent offsets even all the individual deviations in one uncalibrated window leave lengths 0 and $L$ tied. Including a known tail position in that window breaks the tie.
+
+**One calibrated cut.** Relative to $a=0$, the level-zero report at $j$ changes by $T(\max(a-j,0))$, with $T(v)=v(v+1)/2$. Without cut zero even all later cuts miss the distinction between lengths zero and one. Cut zero alone distinguishes every length exactly in radices that are powers of two. Indeed $2(T(b)-T(a))=(b-a)(b+a+1)$. Only one factor is even and neither reaches $2B$ for distinct lengths. For $B=2^s u$ with odd $u>1$, take $v=0$ modulo $2^{s+1}$ and $v=-1$ modulo $u$, in $[0,2B)$. Both $v$ and $2B-1-v$ have triangular number zero modulo $B$. Neither is 0 or $2B-1$, so the smaller collides with length zero. In every radix the difference of the first two cuts removes a common offset and separates all lengths since $T(a)-T(\max(a-1,0))=a$.
+
+**Price of forgetting the input.** Write $M=B^r$, $R_r=(M-1)/(B-1)$. With only the resulting cuts, the least fixed addition for $B\ge3$ is $A_r=M Q$. Its excess over $Q_r$ is the repunit $R_r$. Sufficiency follows at cuts $r,r+1$. Anything below $Q_r$ already fails with the original observations. In fact for every $0\le d\le R_r$ the addition $A_r-d$ leaves **exactly $d$ ambiguous complete output records, each admitting two inputs**. All other attained records have one. At two uncertain decimal places the eleven ambiguities disappear one per unit.
+
+To see this, fix the resulting low block $y$ in $[0,M)$. The original low block is $y+d$ modulo $M$. For $y<M-d$ the upper addition is $Q$, otherwise $Q-1$. Compare the upper deviations from their own resulting tail. In the following table the sum and units deviation are modulo $B$, and $S$ is the digit sum of $Q$.
+
+| Upper addition | Original background | Units deviation | Sum of deviations |
+|---|---|---|---|
+| $Q$ | $0$ through $B-2$ | $-1$ | $S+c$ |
+| $Q$ | $B-1$ | $-2$ | $S-1$ |
+| $Q-1$ | $0,1$ | $-2$ | $S-1$ |
+| $Q-1$ | $2$ through $B-2$ | $-2$ | $S+c-1$ |
+| $Q-1$ | $B-1$ | $-3$ | $S-2$ |
+
+The empty range for $B=3$ contributes nothing. Subtracting one from a rotation borrows only at background 1. There the block is $BQ-1$. Subtract one from each of its digits to measure relative to 1. The result is $BQ-1-(B-1)Q=Q-1$. Thus the three coincident entries agree in **all** upper deviations. All others separate already in the table. Upper units and sum require only the cuts $r,r+1,r+2$.
+
+For every resulting low deviation block $z$, the upper cases $(Q,B-1)$ and $(Q-1,0)$ both require $y=z$ since the resulting background is zero. Exactly one is available, according to the threshold $M-d$. The remaining case $(Q-1,1)$ contributes exactly the $d$ values of $y$ at or above that threshold, shifted digitwise by minus one. These are distinct. This proves the count, including multiplicity. A single bit from the **whole input** indicating background 1 would separate the collisions. Such access is different from encoding only the original deviations.
+
+At two and $r>0$, the minimum without input observations is $2^{r-1}$. Adding at the last unrestricted place leaves a sum of deviations from there onward equal to one for background zero and zero for background one, whether or not that place carries. Below this amount the resulting low blocks $2^{r-1}$ and $2^{r-1}-1$ can both occur without carry. Relative to backgrounds zero and one their deviations agree. For $r=0$ the minimum is one.
+
+#### Which bit can be kept?
+
+At $Q_1$ retain only the cuts 0, 1, 3 with a common unknown offset. Put $x$ equal to the original units digit, $w=x-c$ modulo $B$, $e=[x>0]$, $\delta=[c=B-1]$, $t=(1-e)(1+[c=1])$. For $B\ge3$ the upper block receives $Q$ when $e=1$ and $Q-1$ otherwise. Its sum of deviations is $S+c-t$ by the table. Subtract the upper units deviation from twice that sum to obtain the second contrast below. The first includes the changed low digit.
+
+$$U=H_0(0)-H_0(1)-S=x-1-\delta-t,\qquad V=H_0(1)-H_0(3)-2S=2c+2-e+\delta-2t\pmod B.$$
+
+For even $B=2k\ge6$, conflicting values of $w$ are exactly $(i,i+k)$ for $0\le i<k$, plus $(0,B-1)$ and $(1,k-1)$. Here is the elimination. For positive $x$ below maximal background the contrasts are $(x-1,2c+1)$, so equalities require the same $x$ and backgrounds separated by $k$. Every such conflict occurs by varying $x$ with backgrounds 0 and $k$. At maximal background positive $x$ gives $(x-2,0)$. At $x=0$ the ordinary cases give $(-2,2c)$, and the exceptions $c=1,B-1$ give $(-3,0),(-3,-1)$. Matching these rows adds only the two stated exceptions.
+
+Thus parity separates every conflict exactly for odd $k$. At eight, deviations 0 and 4 defeat it. For every such even base the bit $[w\ge k]\oplus[w\bmod k=1]$ separates all conflicts. Decimal has 59 contrast values among 100 inputs, 41 with two explanations. At differences 4 and 4 the alternatives $(c,x)=(1,0),(9,9)$ survive even every output cut. Their deviations are 9 and 0. One bit is necessary.
+
+**Recover the omitted cut 2.** In every radix at least three, cuts 0 through 3 now retain the upper units and sum in the table, plus the low deviation. The only conflict is $w=0$ against $w=B-1$ by the preceding count with $d=1$. The single bit $[w=0]$ suffices even in odd bases. At three and four the original three cuts can leave a conflict with itself, so even the whole $w$ can fail there. The code accepts overlapping windows with independent offsets. Windows on 0,1 and 1,3 retain both original contrasts through the shared occurrence. Unlinked singleton windows retain neither. Omit an unread position rather than writing a measured zero.
+
+For any finite experiment join two original values if the remaining evidence can agree while the required answers differ. A loop excludes recovery. Otherwise symbols suffice precisely when adjacent values receive different symbols. The least alphabet size is the chromatic number. This statement requires that the message depend only on the original value. Repeated explanations still matter for recovering an occurrence.
+
 #### Which changes of reference cancel?
 
 Place the cuts at $j,j+1$ above those at $j+L,j+L+1$. The recovered digit deviation is their alternating sum. Thus a disturbance is invisible there exactly when it has the form row offset plus column offset. Indeed the first three errors prescribe the last as the sum of its two neighbours minus the opposite error. At $L=1$ the middle cut occurs twice. Its two appearances must agree.
@@ -1209,6 +1263,28 @@ next digit  0  4  8   3  2  7   6  1  5   9
 ~~~
 
 The six rotating digits trace $142857$. The upper starts give the repeating thirds $3,6,9$. Zero is a fixed lower start. Seven increments of $+3$ and three of $-7$ cancel. Both increments are odd here. For odd radix they have opposite parity. The upper boundary and zero can coincide modulo one while retaining different digit histories.
+
+#### When is a turn indistinguishable from a complement?
+
+On $142857$ a displacement of three places agrees with $C(d)=9-d$. On 0,3,6,9 continuation fixes each digit and complementation moves all four. Consequently $C$ after three places fixes the six moving digits and exchanges 0 with 9 and 3 with 6. In particular the exchange of 1 and 8 on the seventh says nothing by itself about the treatment of 0 and 9.
+
+For $t>0$ the number of agreements is
+
+$$\gcd(B^t+1,m)+\gcd(B^t+1,r)-2.$$
+
+In an extent $n$, a nonzero residue $x$ qualifies exactly when $(B^t+1)x=0$ modulo $n$. Indeed at an interior fraction away from a digit boundary complementation corresponds to $n-x$. A solution has reduced denominator $q=n/\gcd(n,x)$ coprime to $B$, so it never reaches a boundary. Conversely an initial exact boundary has a fixed exterior continuation and cannot qualify. Away from boundaries the digit identifies the start within its extent. The two exterior representatives exchange under complementation and stay fixed under continuation, hence both subtractions.
+
+All prescribed interior starts qualify together precisely when $B^t=-1$ modulo the least common multiple of their reduced denominators. In twelve with extents five and seven the digits 2,4,7,9 need $t=2$ modulo four. The other six interior digits need $t=3$ modulo six. Every interior digit admits a turn. No common turn works. For odd prime extents this test uses the actual orders. At twin primes $p,p+2$, the same radix $2p+2$ acts by $+2$ and $-2$. Negating a unit start preserves its reduced denominator. Changing stride can change that denominator.
+
+**Exchange the conventions.** Reflection of the fractions interchanges the two boundary conventions and complements every digit. Thus $P_{B-m}=C P_m C$. At each initial exact grid boundary the two descriptions of the same first digit use the same side of that boundary, hence the same exterior continuation. Elsewhere they use the same fraction with opposite conventions. They first disagree when that fraction terminates, by one unit at that place. Later they continue at zero and the maximal digit. Thus at displacement $t$ the number of disagreements is
+
+$$\sum_{n\ \mathrm{in}\ (m,r)}\left(\gcd(B^{t+1},n)-\gcd(B,n)\right).$$
+
+Count both extents, even when equal. The first term counts fractions reaching an integer after multiplication by $B^{t+1}$ and the second removes those already on the initial grid. For 7 and 3 in decimal there is no disagreement. For 4 and 6 the starts 2 and 7 distinguish the conventions. For 2 and 8 the count grows from two to six.
+
+**Where is the difference?** Here read fractional places in increasing order, starting at one. In $0.25000\ldots=0.24999\ldots$ one unit at place two equals the entire maximal tail after it. Subtracting each inscription's own eventual digit modulo ten leaves deviations $(2,5,0,\ldots)$ and $(3,5,0,\ldots)$. The printed 2 is unchanged. It is the only place where the deviations differ. At a general branch $k$ the change is $+1$ before $k$ and zero thereafter. At the branch the decrement cancels the reference change. Thus $0.5000\ldots$ and $0.4999\ldots$ agree even at all cuts.
+
+In any window of deviations with an unknown additive offset, a shift constant throughout the window disappears. The two inscriptions therefore separate precisely when a measured window crosses the branch, or a calibrated deviation in the unchanged prefix is available. For overlapping windows with free offsets, each connected component admits one common shift. For weighted cuts the change at cut $j$ (numbered from zero) is the sum of the label weights on the first $\max(k-1-j,0)$ positions modulo $B$. The same component test now applies to those sums. A crossing alone need not survive this weighting.
 
 After $t$ places the fixed count is $\gcd(B^t-1,m)+\gcd(B^t-1,r)$ and the number of attained positions is $m/\gcd(B^t,m)+r/\gcd(B^t,r)$. On each side multiplication by $B^t$ modulo its denominator $n$ has $\gcd(B^t,n)$ inputs per attained value, and the fixed positions solve $(B^t-1)x=0$ modulo $n$. The upper side represents residue zero by $r$. In radix sixteen with seven lower starts the fixed digits are $0,5,10,15$ with signed residuals $0,-3,-6,-9$. At width twenty with fourteen lower starts, digits ten apart agree from the next place onward. In general $z_d=z_e$ precisely when $d-e$ is divisible by $B/\gcd(B,m)$, the same classes that occur in the translated measurements below."""
 
