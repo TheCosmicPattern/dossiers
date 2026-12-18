@@ -1056,6 +1056,10 @@ def tail_addend(base: int, early: int = 0, *, original: bool = True) -> int:
     return scale*((base**(base-1)-1)//(base-1)**2) - ((scale-1)//(base-1) if original else 0)
 
 
+def _tail_digit_sum(base):
+    return base-1 + (base-3)*(base-2)//2
+
+
 def tail_from_cuts(base: int, here: int, following: int) -> int:
     """Recover the prior tail after tail_addend, from adjacent level-zero cuts.
 
@@ -1064,8 +1068,26 @@ def tail_from_cuts(base: int, here: int, following: int) -> int:
     """
     if any(type(v) is not int for v in (base, here, following)) or base < 2:
         raise ValueError("need an integer radix at least two and both integer cuts")
-    digit_sum = base-1 + (base-3)*(base-2)//2
-    return (here-following-digit_sum) % base
+    return (here-following-_tail_digit_sum(base)) % base
+
+
+def upper_explanations(base: int, rise: int, minus_one: bool):
+    """All (original background, outgoing borrow) for a compressed upper pattern.
+
+    The upper addition is Q or Q-1. The rise is H[k+1]-H[k]. The flag
+    records whether the next rise minus this one equals -1 modulo base.
+    Check the borrow against the same low digits and deficit at the caller.
+    Empty means impossible. The flag must be measured, never inferred from parity.
+    """
+    if type(minus_one) is not bool:
+        raise ValueError("the upper flag must be Boolean")
+    t = tail_from_cuts(base, 0, rise)
+    last = base-1
+    if minus_one:
+        return ((t,0),) if t != last else ()
+    if t == last:
+        return ((last,0),(0,1),(1,1))
+    return ((t+1,1),) if t else ()
 
 
 def cut_deviations(base: int, reports: Sequence[int], level: int = 0) -> Tuple[int, ...]:
@@ -1177,7 +1199,10 @@ def recognition_conflicts(base, early, *, start=0, windows=((1,),), parity=False
 
     # Equal upper deviations. Each triple records original and final background,
     # then the borrow out of the entire low block. At two, Q-1 is zero.
-    cases = ((base-1,0,0),(0,0,1),(1,1,1))
+    # Only the common upper pattern has multiple explanations.
+    common_rise = 1 - _tail_digit_sum(base)
+    cases = tuple((c, 0 if not borrow else c, borrow)
+                  for c,borrow in upper_explanations(base,common_rise,False))
     zero = (0,0,0)
     digits = range(base)
     conflicts = set()
