@@ -516,6 +516,13 @@ def require_rejected_results() -> bool:
     message = tests.continuum.tail_message
     neighbor = tests.continuum.three_place_message
     original_candidates = tests.continuum.tail_candidates
+    recognize = tests.continuum.recognized_deviations
+
+    def erase_odd_names(b,w,selection):
+        if w==(0,1,0):
+            observed.append("lost odd identity")
+            return tuple(v%2 for v in w)
+        return recognize(b,w,selection)
 
     def insert_zero(b,r,q,prior,after):
         if None in after:
@@ -690,6 +697,8 @@ def require_rejected_results() -> bool:
          "unending carry", "wrong constant background at the two cuts"),
         ("test_early_addition", tests.continuum, "tail_addend", assume_constant,
          "early addition", "wrong one-place addition"),
+        ("test_named_odds", tests.continuum, "recognized_deviations", erase_odd_names,
+         "lost odd identity", "one keeps its name"),
         ("test_lost_interior", tests.continuum, "tail_candidates", insert_zero,
          "invented reading", "missing cut permits both backgrounds at five"),
         ("test_boundary_neighbors", tests.continuum, "three_place_message", merge_one,
@@ -832,6 +841,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_shared_message",
         "test_recovery.Recovery.test_boundary_neighbors",
         "test_recovery.Recovery.test_lost_interior",
+        "test_recovery.Recovery.test_named_odds",
         "test_recovery.Recovery.test_sparse_windows",
         "test_recovery.Recovery.test_continuation_agreement",
         "test_recovery.Recovery.test_operator_roles",

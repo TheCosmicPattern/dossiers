@@ -304,6 +304,40 @@ Otherwise order the comparison so both differences lie in $\{0,1,2\}$. Then $a+ 
 
 The boundary matters. At base five with one uncertain place and addition $5Q-1$, …00001 and …44440 have original deviation one. Their cuts are $(3,1,4,1,0,\ldots)$ and $(3,4,4,1,0,\ldots)$. In decimal, losing cut **zero** at 12,345,678,889 ties …11000 and …99888. Both have original deviations 999 and the later cuts all agree. The inverse accepts missing resulting entries as None when the original deviations are recoverable and the terminal cut is known. It retains every actual completion even outside the spacing theorem.
 
+#### What returns when the odd digits keep their names?
+
+Keep every resulting cut except cut 1. For the same 112 decimal additions the **unique smallest** selection of individually recognizable original deviation digits is now **1, 3, 5, 7, 9**. All unrecognized digits share a mark. This asks which original digits must remain recognizable, a different minimum from the number of message symbols with complete cuts.
+
+Merely retaining parity fails. At deficit 111 the words 010 and 092 both read even, odd, even. The starts have backgrounds zero and one and low blocks 010 and 103. Their resulting cuts start at $(9,7,4)$ and $(9,6,4)$ and agree thereafter.
+
+**Why five and why these five?** The following cycle lists conflicts. For each edge either digit must be recognized because the words differ only through those digits. The decoder knows the deficit. Cuts other than 1 coincide within each row.
+
+| Digits | Deficit | Original words | Backgrounds |
+|---|---|---|---|
+| 0,1 | 2 | 001 and 010 | 0,9 |
+| 1,4 | 4 | 991 and 994 | 1,9 |
+| 4,7 | 7 | 994 and 997 | 1,9 |
+| 7,2 | 12 | 997 and 992 | 1,9 |
+| 2,5 | 5 | 992 and 995 | 1,9 |
+| 5,8 | 8 | 995 and 998 | 1,9 |
+| 8,3 | 13 | 998 and 993 | 1,9 |
+| 3,6 | 6 | 993 and 996 | 1,9 |
+| 6,9 | 1 | 999 and 966 | 1,9 |
+| 9,0 | 1 | 999 and 990 | 1,9 |
+| 7,9 | 111 | 007 and 009 | 0,1 |
+
+A digit covers two of the first ten edges. Five suffice to cover the cycle only by covering each edge exactly once. This leaves the alternating selections, all even or all odd. The last row excludes all even. The closing edge 9,0 even agrees at cut 1. The obligation to distinguish its original words persists with complete outputs.
+
+**Sufficiency extends to every even radix $B\ge6$ and every $r\ge2$.** Use any known addition $A_r-d$ with $0\le d\le R_r$. Suppose different backgrounds agree on the recognized odd digits and all resulting cuts except possibly cut 1. All original deviations agree in parity. At units the resulting deviations can differ only by twice the missing cut difference, hence by an even quantity. Since no carry enters, the changes of background must agree. Above place 1 all resulting deviations coincide. The original differences there are differences of carry bits up to sign, hence zero by parity.
+
+In the upper table the only remaining competitors are backgrounds zero and one, both with addition $Q-1$. The maximal background would have changed. Write $x_0,x_1<d$ for the low input blocks. Their low outputs are $B^r-d+x_i$.
+
+Read the low blocks from the highest digit down to the tens place (place 1 in any radix). At place $j$ the remaining inputs are bounded by $R_{j+1}-1$, initially because $x_i<d$. Each leading digit is zero or one. The corresponding original deviations are in $\{0,1\}$ and $\{B-1,0\}$. With odd digits distinguished only zero agrees. Thus the actual digits are 0 and 1 respectively.
+
+For $j\ge2$ the same bound repeats one place lower. Indeed the higher digits already fixed in $x_1$ and the current 1 must all be ones in $d$ as well, since $x_1<d\le R_r$. Hence $1\le d-x_1\le R_j$, so the output digit at $j$ for background one is maximal. The equal resulting deviation requires the other output digit to be $B-2$. The low $j+1$ digits of $d$ form $B^j+s$ with $0\le s\le R_j$. Those of $x_0$ form $u<B^j$. For the output digit to be $B-2$ requires $u<s$. This proves the smaller bound for $x_0$, and $x_1<d$ proves it for the other remainder.
+
+Thus all nonunit digits of $x_1$ are ones. Its units digit must be zero because $x_1<R_r$. Its original units deviation is the recognizable maximal digit. Both original words therefore agree throughout. We have $x_0=B-1$, $x_1=R_r-1$ and $d=R_r$. The missing-cut result above now implies equal output deviations throughout. The difference of the low output blocks is $R_r-B$. Equal deviations would require a digitwise increase by one modulo $B$, changing the integer by $R_r$ minus a sum of $B^{i+1}$ over maximal digits of the first block. That would require a maximal units digit, whereas $B^r-R_r+B-1$ ends in $B-2$.
+
 #### Which changes of reference cancel?
 
 Place the cuts at $j,j+1$ above those at $j+L,j+L+1$. The recovered digit deviation is their alternating sum. Thus a disturbance is invisible there exactly when it has the form row offset plus column offset. Indeed the first three errors prescribe the last as the sum of its two neighbours minus the opposite error. At $L=1$ the middle cut occurs twice. Its two appearances must agree.
