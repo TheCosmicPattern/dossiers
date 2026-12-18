@@ -1150,6 +1150,26 @@ Indeed for $0\le c<B-1$ the block $Q+cR$ fits in $L$ places. Multiplication by $
 
 [Addition and recovery](../methodologies/general_mathematics_continuum.py) · [Independent arithmetic and smaller competitors](../tests/test_recovery.py)
 
+#### What if the addition starts too early?
+
+Allow up to $r$ arbitrary digits at the place of addition before the constant part begins. Observe every level-zero cut from there onward both before and after one fixed addition. The original deviations are known. The actual digits and their common background are unknown.
+
+**One place changes the minimum.** Start with …00001 or …11112. Both have deviations $1,0,0,\ldots$ from the units place. Add 12,345,679. Both now have deviations $0,8,6,5,4,3,2,1,0,\ldots$. Even the complete cut records agree in both experiments. The least addition that always separates backgrounds with this much uncertainty is **123,456,789**.
+
+For radix $B$ the least nonnegative addition working for every allowed string is
+
+$$Q_0=Q,\qquad Q_{r+1}=B Q_r-1,\qquad Q_r=B^r Q-\frac{B^r-1}{B-1}.$$
+
+**Why it works.** At the first place the difference of new and old deviations equals the added units digit minus the change of background, modulo $B$. Thus the change of background is known. At every place, subtracting the added digit from the change in deviation and restoring that background change recovers the incoming carry modulo $B$. Each such carry is zero or one. The cuts therefore disclose which carries actually occurred, including the first outgoing carry.
+
+The units digit of $B Q_r-1$ is $B-1$. No outgoing carry means the first original digit was zero. Its deviation then fixes the background. With a carry the remaining digits experience addition of $(Q_r-1)+1=Q_r$. The same argument applies with one fewer uncertain digit. The constant case above completes the induction.
+
+**Why any smaller addition fails.** For $B\ge3$ every addition below $Q_r$ leaves examples with consecutive backgrounds $c,c+1<B-1$ indistinguishable. For $r=0$ this follows from the threshold argument above. Distinguishing all consecutive backgrounds below $B-1$ requires every threshold.
+
+For the induction write $Bz+a<Q_{r+1}$ with $0\le a<B$. When $a<B-1$, we have $z<Q_r$. Extend the indistinguishable examples for $z$ with low digits 0 and 1 respectively. Their low deviations agree since $0-c=1-(c+1)$, and neither carries. When $a=B-1$, we have $z+1<Q_r$. Extend the examples for $z+1$ with low digits 1 and 2. Both carry. In either case the backgrounds stay unchanged. The new low deviations agree and the higher deviations agree by induction. At two the proposed addition is always one and zero cannot suffice.
+
+The implementation retains all compatible backgrounds even for an insufficient addition. A terminal cut must be known to be in the constant part. A single zero report cannot establish that fact.
+
 #### Which changes of reference cancel?
 
 Place the cuts at $j,j+1$ above those at $j+L,j+L+1$. The recovered digit deviation is their alternating sum. Thus a disturbance is invisible there exactly when it has the form row offset plus column offset. Indeed the first three errors prescribe the last as the sum of its two neighbours minus the opposite error. At $L=1$ the middle cut occurs twice. Its two appearances must agree.

@@ -818,6 +818,35 @@ class Recovery(unittest.TestCase):
         with self.assertRaises(ValueError):
             continuum.tail_from_cuts(10,0,None)
 
+    def test_early_addition(self):
+        from itertools import product
+        probe = continuum.tail_addend
+        recover = continuum.tail_candidates
+        self.assertEqual(probe(10,1),123456789,"wrong one-place addition")
+        self.assertEqual(probe(10,2),1234567889)
+        # Independent arithmetic in a long enough residue, then direct weighted sums.
+        def record(b, w, c, q):
+            n = len(w) + b + 2
+            value = c*((b**n-1)//(b-1)) + q
+            value += sum((((c+x)%b)-c)*b**i for i,x in enumerate(w))
+            digits = [value//b**i%b for i in range(n)]
+            return tuple(sum((i+1)*(d-digits[-1]) for i,d in enumerate(digits[j:]))%b
+                         for j in range(n))
+        for b in (2,3,4,5,7,10,12):
+            for r in range(3):
+                q = probe(b,r)
+                for w in product(range(b),repeat=r):
+                    before = record(b,w,0,0)
+                    for c in range(b):
+                        self.assertEqual(recover(b,r,q,before,record(b,w,c,q)),(c,))
+        tied = (4,5,6,5,0,0,4,1,0)
+        self.assertEqual(recover(10,1,12345679,(1,0),tied),(0,1))
+        self.assertEqual(recover(10,0,12345679,(1,0),tied),())
+        for b,r in ((3,1),(4,1),(5,1),(3,2),(4,2)):
+            for q in range(probe(b,r)):
+                self.assertTrue(any(record(b,w,c,q)==record(b,w,c+1,q)
+                                    for w in product(range(b),repeat=r) for c in range(b-2)))
+
     def test_digit_cuts(self):
         from itertools import product
         report = continuum.digit_cuts
