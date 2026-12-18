@@ -1127,6 +1127,52 @@ def tail_candidates(base: int, early: int, addend: int,
     return tuple(candidates)
 
 
+def three_place_conflicts(base: int):
+    """Original deviations in units-first order, with a realizing deficit.
+
+    The decoder knows the addition and all resulting cuts. Repeated edges
+    can have different witnesses. This enumerates support, not frequencies.
+    """
+    if type(base) is not int or base < 3:
+        raise ValueError("radix at least three required")
+    def word(x,change):
+        return tuple((x//m+change)%base for m in (1,base,base*base))
+    R = 1+base+base*base
+    for zeros in (0,1,base,base+1):
+        for x in range(R-(base-1)*zeros):
+            v = x-R+base*zeros
+            yield word(x,-1),word(v,int(v<0)),x+1+(base-1)*zeros
+
+
+_THREE_PLACE_CODES = {
+    "maximum": ("H..", ".H. HH.", "..H .HH HHH", "H.H"),
+    "ends": ("000 H.. H.0 H.H HH.", "0H. 0H0 H0. H0H", "H00 HH0"),
+    "one": ("0.p 00p 0H. 0HH 0Hp 0pp H.H H0. H0H HHH Hp. HpH Hpp",
+            "000 0p0 H.. H.p H0p HH. HHp"),
+    "penultimate": ("00H 0H. 0H0 0p0 H.p H00 HH. HH0",
+                    "0.0 000 H.. H.0 H0. H0p HHp Hp. Hp0 Hpp"),
+}
+
+
+def three_place_message(base: int, deviations: Sequence[int], recognition: str) -> int:
+    """One symbol for all deficits 0 through 111 (in the given radix)."""
+    if (type(base) is not int or base < 6 or len(deviations)!=3 or
+            any(type(i) is not int or not 0<=i<base for i in deviations)):
+        raise ValueError("three deviations in radix at least six required")
+    if recognition not in _THREE_PLACE_CODES:
+        raise ValueError("unknown recognition rule")
+    names = {base-1:"H"}
+    if recognition != "maximum":
+        names[0] = "0"
+    if recognition in ("one","penultimate"):
+        names[1 if recognition=="one" else base-2] = "p"
+    key = "".join(names.get(d,".") for d in reversed(deviations))
+    for symbol,patterns in enumerate(_THREE_PLACE_CODES[recognition],1):
+        if key in patterns.split():
+            return symbol
+    return 0
+
+
 def tail_message(base: int, deviations: Sequence[int], deficit=None) -> int:
     """Encode units-first input deviations for scaled two-place additions.
 

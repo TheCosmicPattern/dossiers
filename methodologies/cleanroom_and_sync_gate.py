@@ -514,6 +514,13 @@ def require_rejected_results() -> bool:
     witnesses = tests.continuum.tail_witnesses
     rotation = tests.continuum.rotation_cut
     message = tests.continuum.tail_message
+    neighbor = tests.continuum.three_place_message
+
+    def merge_one(b,w,rule):
+        if (b,w,rule)==(10,(1,0,0),"one"):
+            observed.append("boundary omission")
+            return neighbor(b,(0,9,9),rule)
+        return neighbor(b,w,rule)
 
     def force_bit(b,w,deficit=None):
         if deficit is None and w==(9,9):
@@ -676,6 +683,8 @@ def require_rejected_results() -> bool:
          "unending carry", "wrong constant background at the two cuts"),
         ("test_early_addition", tests.continuum, "tail_addend", assume_constant,
          "early addition", "wrong one-place addition"),
+        ("test_boundary_neighbors", tests.continuum, "three_place_message", merge_one,
+         "boundary omission", "001 versus 990"),
         ("test_shared_message", tests.continuum, "tail_message", force_bit,
          "premature choice", "a common message needs three symbols"),
         ("test_rotation_windows", tests.continuum, "rotation_cut", wrap_tail,
@@ -812,6 +821,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_output_only",
         "test_recovery.Recovery.test_rotation_windows",
         "test_recovery.Recovery.test_shared_message",
+        "test_recovery.Recovery.test_boundary_neighbors",
         "test_recovery.Recovery.test_sparse_windows",
         "test_recovery.Recovery.test_continuation_agreement",
         "test_recovery.Recovery.test_operator_roles",

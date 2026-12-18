@@ -243,6 +243,53 @@ One valid mark for $d<B$ indicates higher digit $L$ and lower digit different fr
 
 For $r>2$ multiply each addition by $B^{r-2}$. Ignoring the lower places still permits the same messages. Could observing them remove the triangle? Append zero deviations to $[L,L]$ and ones to both $[L,0]$ and $[0,0]$. At the two conflicts involving $[L,L]$ its background stays one. Its rival's maximal background becomes zero, so each appended one becomes zero modulo $B$. In the third conflict the backgrounds one and zero both stay fixed, preserving the appended ones. Thus all three conflicts survive the same extension, even with every resulting cut available. The exact three-symbol conclusion holds for these scaled additions. With other lower digits in the addend the resulting carries need their own analysis.
 
+#### Why do 1 and 8 matter together?
+
+**One code for all the additions between the two minima.** Allow three initial digits. The decoder knows $d$ and all resulting cuts for $A_3-d$, $0\le d\le R=B^2+B+1$. The encoder sees the three original deviations. At each place it can recognize only the specified digits. Every other digit has the same mark, a dot. Positions remain distinct. In decimal, how many message symbols are necessary?
+
+| Recognizable digits | Least alphabet |
+|---|---|
+| 9 | 5 |
+| 0 and 9 | 4 |
+| 0 and 9 with any one of 2 through 7 | 4 |
+| 0 and 9 with either 1 or 8 | 3 |
+| Every digit | 3 |
+
+For every $B\ge6$ replace 9 by $L=B-1$ and 8 by $L-1$. These are the neighbors of the boundaries. The answer concerns the allowed observation and the whole range of additions. At five the middle digit 2 works too.
+
+**All conflicts without searching the additions.** In the preceding proof the input with background one has low block $x<d$ and resulting low block $y=B^3-d+x$. Let $J$ have a 1 wherever $y$ has a zero and zeros elsewhere. Only the two lowest digits can vanish. Thus $J$ is one of $0,1,B,B+1$. The largest possible $y$ with these zeros is $B^3-1-LJ$, attained by filling the rest with $L$. Hence the complete range is
+
+$$0\le x\le R-1-LJ,\qquad v=x-R+BJ.$$
+
+The original words requiring different messages are $x$ with one subtracted digitwise and $v\bmod B^3$ with $[v<0]$ added digitwise, always modulo $B$. Indeed subtracting one digitwise from $y$ produces $y-R+BJ$. Adding back $d$ leaves $B^3+v$, which fixes the other low input and its background. Conversely $d=x+1+LJ$ realizes each listed conflict. More than one addition can realize it. Decimal has 6,216 ambiguous records across additions but only 246 different conflicts on the original words.
+
+**Why four?** Write H for $L$. With just 0 and H recognized, consider two triangles of conflicts on 00., 90., 99. and 00., 90., 990 (here 9 denotes H). With only three symbols, 99. and 990 must share a symbol. Two more triangles with shared edge 009, 909 force 000 and 99. to share a symbol. But 000 conflicts with 990. Here are the actual witnesses in all bases. In the table use H for the maximal digit.
+
+| Conflicting patterns | $(J,x)$ |
+|---|---|
+| 00. with H0., HH., HH0 | $(B,B+2),(B+1,2),(B,1)$ |
+| 000 with 00H, H0H, HH0 | $(0,B^2+B),(B,B),(B+1,1)$ |
+| 00H with H0H, HH. | $(B+1,B),(B,L)$ |
+| H0. with HH., HH0 | $(0,j),(0,1)$ |
+| H0H with HH. | $(0,L)$ |
+
+Even if one more digit $p$ from 2 through $B-3$ is recognized, the same conflicts persist. Choose $j=2$ or $B-2$ so that neither $j-1$ nor $j$ equals $p$. These choices use disjoint sets at $B\ge6$. The other rows use only 1 and $L-1$ in dotted places. Recognizing either neighbor breaks this obstruction. Three symbols remain necessary by the scaled two-place triangle.
+
+With only H recognized, the patterns ..., ..H, .H., H.., H.H are all mutually conflicting. Read the ten comparisons in that order, each pattern against all later ones. Their $(J,x)$ are $(0,B^2+B),(0,B^2+1),(0,B+1),(0,2B)$, then $(0,B^2+L),(0,B+L),(B,2B)$, then $(0,LB+1),(1,LB)$, then $(0,B)$.
+
+**Sufficient codes.** In each row assign a different symbol to each listed column. All unlisted patterns receive one further symbol. The dot denotes one unrecognized digit, never a wildcard. With an extra recognized digit write p for it.
+
+| Recognition | First | Second | Third | Fourth |
+|---|---|---|---|---|
+| H | H.. | .H. HH. | ..H .HH HHH | H.H |
+| 0 H | 000 H.. H.0 H.H HH. | 0H. 0H0 H0. H0H | H00 HH0 |  |
+| 0 H and 1 | 0.p 00p 0H. 0HH 0Hp 0pp H.H H0. H0H HHH Hp. HpH Hpp | 000 0p0 H.. H.p H0p HH. HHp |  |  |
+| 0 H and $L-1$ | 00H 0H. 0H0 0p0 H.p H00 HH. HH0 | 0.0 000 H.. H.0 H0. H0p HHp Hp. Hp0 Hpp |  |  |
+
+These finite certificates can be checked by substituting the four ranges above in bases 6, 7 and 8. **Why does that suffice?** For $B>8$ keep digits 0 through 3, preserve distances 0 through 2 from the maximum, and replace every other digit by 4 in base eight. The four upper bounds on $x$ are $B^2+B,B^2+1,2B,B$. Their comparisons are unchanged. In forming $v$, each digit has adjustment $-1$ plus the preceding indicator from $J$ minus the borrow, hence between $-2$ and zero. The borrow and the final sign are preserved. Adding the sign indicator digitwise leaves net adjustments between $-2$ and 1. Every middle digit remains outside the four distinguished values after these adjustments in either base. The extremes keep their exact recognized values or distances, including wraparound. Thus every tested pattern conflict in the larger radix already occurs at eight. For a different extra digit the four-symbol code may ignore its extra recognition.
+
+[The four ranges and messages](../methodologies/general_mathematics_continuum.py) · [Direct additions and deliberate losses](../tests/test_recovery.py)
+
 #### Which changes of reference cancel?
 
 Place the cuts at $j,j+1$ above those at $j+L,j+L+1$. The recovered digit deviation is their alternating sum. Thus a disturbance is invisible there exactly when it has the form row offset plus column offset. Indeed the first three errors prescribe the last as the sum of its two neighbours minus the opposite error. At $L=1$ the middle cut occurs twice. Its two appearances must agree.
