@@ -515,6 +515,13 @@ def require_rejected_results() -> bool:
     rotation = tests.continuum.rotation_cut
     message = tests.continuum.tail_message
     neighbor = tests.continuum.three_place_message
+    original_candidates = tests.continuum.tail_candidates
+
+    def insert_zero(b,r,q,prior,after):
+        if None in after:
+            observed.append("invented reading")
+            after = tuple(0 if v is None else v for v in after)
+        return original_candidates(b,r,q,prior,after)
 
     def merge_one(b,w,rule):
         if (b,w,rule)==(10,(1,0,0),"one"):
@@ -683,6 +690,8 @@ def require_rejected_results() -> bool:
          "unending carry", "wrong constant background at the two cuts"),
         ("test_early_addition", tests.continuum, "tail_addend", assume_constant,
          "early addition", "wrong one-place addition"),
+        ("test_lost_interior", tests.continuum, "tail_candidates", insert_zero,
+         "invented reading", "missing cut permits both backgrounds at five"),
         ("test_boundary_neighbors", tests.continuum, "three_place_message", merge_one,
          "boundary omission", "001 versus 990"),
         ("test_shared_message", tests.continuum, "tail_message", force_bit,
@@ -822,6 +831,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_rotation_windows",
         "test_recovery.Recovery.test_shared_message",
         "test_recovery.Recovery.test_boundary_neighbors",
+        "test_recovery.Recovery.test_lost_interior",
         "test_recovery.Recovery.test_sparse_windows",
         "test_recovery.Recovery.test_continuation_agreement",
         "test_recovery.Recovery.test_operator_roles",

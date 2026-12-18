@@ -290,6 +290,20 @@ These finite certificates can be checked by substituting the four ranges above i
 
 [The four ranges and messages](../methodologies/general_mathematics_continuum.py) · [Direct additions and deliberate losses](../tests/test_recovery.py)
 
+#### What if an interior cut is unread?
+
+The three-symbol code assumes complete output evidence. At 12,345,678,889, take starts …00002 and …11021 with backgrounds zero and one. Their original deviation words are 002 and 910. Both receive the unlisted symbol under recognition of 0, 9 and 1. The resulting cuts start with $(1,7,4)$ and $(1,8,4)$ and agree thereafter. Losing cut 1 defeats this particular code.
+
+**Could a better code work?** The same addition at …11003 and …99884 has original deviations 992 and 995. Even recognizing 0, 1, 8 and 9 together leaves the pattern 99. in both. Their resulting cuts are $(6,4,3,0,4,6,5,0,0,4,1,0,\ldots)$ and $(6,3,3,0,4,6,5,0,0,4,1,0,\ldots)$. Without cut 1 no message computed solely from that pattern can distinguish the backgrounds, regardless of its length.
+
+**A different result with all original deviations.** For any one known nonnegative addition in radix $B\ge6$, keep cut zero. Allow any missing positive indices at mutual distances at least three. All other level-zero cuts are known, including a terminal reference. Then every compatible completion has the same resulting cuts. Consequently the set of possible backgrounds stays exactly as with full output evidence. This need not be a singleton. An unknown common offset cancels against the terminal reading. At each overlap the difference of the two readings of a shared cut equals the difference of the offsets. Every window connected to the terminal reading is therefore calibrated.
+
+Write $H$ for the resulting cuts. The deviation at place $i$ is $H_i-2H_{i+1}+H_{i+2}$ modulo $B$. Subtract the original deviation and the known addend digit. The remainder is the incoming carry bit minus the change of background, which is zero or one. Compare any two completions with the same original deviations. If the cut at $j>0$ differs by $a$, the differences at places $j,j-1$ are $a,-2a$ because the neighboring cuts agree. With equal background changes both must be in $\{-1,0,1\}$, forcing $a=0$.
+
+Otherwise order the comparison so both differences lie in $\{0,1,2\}$. Then $a+ a+(-2a)$, evaluated with those representatives, is a multiple of $B$ between zero and six. A nonzero difference requires base six and both representatives equal to two. At place zero the difference must be one since no carry enters. If $j=1$, the second representative would be one. If $j=2$, the difference at place zero would equal $a=2$. If neither index differs, place zero has difference zero. This excludes the remaining possibility.
+
+The boundary matters. At base five with one uncertain place and addition $5Q-1$, …00001 and …44440 have original deviation one. Their cuts are $(3,1,4,1,0,\ldots)$ and $(3,4,4,1,0,\ldots)$. In decimal, losing cut **zero** at 12,345,678,889 ties …11000 and …99888. Both have original deviations 999 and the later cuts all agree. The inverse accepts missing resulting entries as None when the original deviations are recoverable and the terminal cut is known. It retains every actual completion even outside the spacing theorem.
+
 #### Which changes of reference cancel?
 
 Place the cuts at $j,j+1$ above those at $j+L,j+L+1$. The recovered digit deviation is their alternating sum. Thus a disturbance is invisible there exactly when it has the form row offset plus column offset. Indeed the first three errors prescribe the last as the sum of its two neighbours minus the opposite error. At $L=1$ the middle cut occurs twice. Its two appearances must agree.
