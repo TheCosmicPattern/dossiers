@@ -262,6 +262,31 @@ def require_rejected_results() -> bool:
     retime = tests.timing.retime_window8
     observed = []
 
+    recover_window = tests.continuum.recover_window
+
+    def align_without_evidence(m, k, total, other, second):
+        if (m, k, total, other, second) == (7, 1, 1, 2, 30):
+            observed.append("width two")
+            second //= 10
+        return recover_window(m, k, total, other, second)
+
+    tiers = tests.continuum.independent_tiers
+
+    def drop_nonzero(base, modulus, reports):
+        if (base, modulus) == (10, 7) and tuple(reports) == tuple(enumerate((4,2,1,1,2,4),1)):
+            observed.append("width two omitted")
+            reports = reports[:1] + reports[2:]
+        return tiers(base, modulus, reports)
+
+    continuation = tests.continuum.digit_continuation
+
+    def reverse_phase(base, lower):
+        image = continuation(base, lower)
+        if (base, lower) == (10, 7):
+            observed.append("reversed six-cycle")
+            return tuple(image.index(i) for i in range(base))
+        return image
+
     def move_crossing(scale, base):
         profile = signed(scale,base)
         if (scale,base)==(53,2):
@@ -479,6 +504,41 @@ def require_rejected_results() -> bool:
     shared = deck.shared_blocks
     sources = deck.shared_sources
     linked = deck.linked_sources
+    five = deck.five_reports
+    totals = deck.hidden_totals
+    cuts = tests.continuum.digit_cuts
+    components = tests.continuum.cut_components
+
+    def drop_return(b, places, windows):
+        if b == 10 and places == "ABC" and windows.get("CA") == ("CA",(8,9,0)):
+            observed.append("open triangle")
+            windows = {k:v for k,v in windows.items() if k != "CA"}
+        return components(b, places, windows)
+
+    def force_two_places(m, reports, *, places=2):
+        if places == 3:
+            observed.append("wrong number of places")
+            return totals(m,reports)
+        return totals(m,reports,places=places)
+
+    def skip_zero(m, reports):
+        if (m,reports) == (10,[(0,1),(1,0)]):
+            observed.append("zero diagonal")
+            reports = reports[:1]
+        return totals(m,reports)
+
+    def forget_tail(b, digits, tail, level=0):
+        if (b,digits,tail) == (10,(0,1,2),9):
+            observed.append("negative decimal")
+            tail = 0
+        return cuts(b,digits,tail,level)
+
+    def reverse_hidden_agreement():
+        # Both check results change together. Every visible count and B at 78 survive.
+        observed.append("both checks inverted")
+        for addresses, marks, (p, q) in five():
+            yield addresses, marks, (1-p, 1-q)
+
     import nonabelian_gauge_holonomy_and_cographic_faults as graph
     transport = graph.diamond_transport
     relations = deck.surviving_parities
@@ -558,6 +618,16 @@ def require_rejected_results() -> bool:
          "moved fault", "rise with moving heights"),
         ("test_erased_relations", deck, "surviving_parities", uncorrected,
          "erased label", "corrected relation at erased label 1"),
+        ("test_five_reports", deck, "five_reports", reverse_hidden_agreement,
+         "both checks inverted", "wrong joint choices at the unchanged addresses"),
+        ("test_hidden_totals", deck, "hidden_totals", skip_zero,
+         "zero diagonal", "measured zero at adjacent shift"),
+        ("test_digit_lengths", deck, "hidden_totals", force_two_places,
+         "wrong number of places", "decimal triple has rival seven"),
+        ("test_digit_cuts", tests.continuum, "digit_cuts", forget_tail,
+         "negative decimal", "signed decimal tail lost"),
+        ("test_common_windows", tests.continuum, "cut_components", drop_return,
+         "open triangle", "incompatible return counted as a solution"),
         ("test_shared_sources", deck, "shared_sources", cross_sources,
          "modulus at c", "misplaced address under the common modulus"),
         ("test_shared_sources", deck, "linked_sources", drop_indirect_link,
@@ -620,6 +690,12 @@ def require_rejected_results() -> bool:
          stop_early, (4,2,1,0), "propagated carry at eight"),
         ("test_carry_context", tests.decimal_check, "recover_contributors",
          ignore_carry, 4, "carry inversion k=2 inputs=(1, 3)"),
+        ("test_window_pyramid", tests.continuum, "recover_window",
+         align_without_evidence, "width two", "misaligned tier silently repaired"),
+        ("test_independent_tiers", tests.continuum, "independent_tiers",
+         drop_nonzero, "width two omitted", "all six widths observed nonzero"),
+        ("test_shared_numeral_phase", tests.continuum, "digit_continuation",
+         reverse_phase, "reversed six-cycle", "phase reports differ from the numeral atlas"),
         ("test_joint_vacancies", tests.decimal_check, "compatible_populations",
          lose_incidence, (2,2,2), "wrong contributors k=2 at 2,2"),
         ("test_relative_dilation", tests.timing, "retime_window8", delayed_error, 9/4,
@@ -648,6 +724,9 @@ def verify_unit_evidence() -> bool:
     required = {
         "test_recovery.Recovery.test_actual_calls",
         "test_recovery.Recovery.test_joint_vacancies",
+        "test_recovery.Recovery.test_window_pyramid",
+        "test_recovery.Recovery.test_independent_tiers",
+        "test_recovery.Recovery.test_shared_numeral_phase",
         "test_recovery.Recovery.test_carry_context",
         "test_recovery.Recovery.test_vacancy_and_carry",
         "test_recovery.Recovery.test_signed_substitution",
@@ -664,6 +743,11 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_assignment_counts",
         "test_recovery.Recovery.test_deck_incidence",
         "test_recovery.Recovery.test_shared_sources",
+        "test_recovery.Recovery.test_five_reports",
+        "test_recovery.Recovery.test_hidden_totals",
+        "test_recovery.Recovery.test_digit_lengths",
+        "test_recovery.Recovery.test_digit_cuts",
+        "test_recovery.Recovery.test_common_windows",
         "test_recovery.Recovery.test_diamond_relation",
         "test_recovery.Recovery.test_erased_relations",
         "test_recovery.Recovery.test_thermal_bounds",

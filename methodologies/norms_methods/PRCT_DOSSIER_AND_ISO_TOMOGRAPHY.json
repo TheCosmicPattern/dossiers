@@ -268,8 +268,8 @@
     },
     "manual_jargon_dictionary_families": 81,
     "active_markdown_files_scanned": 165,
-    "at_rest_symmetric_co_incidence_pairs": 1909,
-    "non_coincident_file_pairs": 11621,
+    "at_rest_symmetric_co_incidence_pairs": 1911,
+    "non_coincident_file_pairs": 11619,
     "radial_asymmetry_defects_I_minus_IT": 0,
     "indexed_markdown_paths": [
       "00_PROGRAM_PLAN.md",
@@ -438,7 +438,7 @@
       "VINCULUM/VINCULUM_DOSSIER.md",
       "WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md"
     ],
-    "inline_link_directions": 2645,
+    "inline_link_directions": 2647,
     "mutual_inline_link_pairs": 736,
     "one_way_inline_links": [
       [
@@ -3423,6 +3423,10 @@
       ],
       [
         "NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md",
+        "NOMINAL/NOMINAL_DOSSIER.md"
+      ],
+      [
+        "NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md",
         "README.md"
       ],
       [
@@ -4288,6 +4292,10 @@
       [
         "PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md",
         "NOMINAL/NOMINAL_DOSSIER.md"
+      ],
+      [
+        "PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md",
+        "NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md"
       ],
       [
         "PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md",

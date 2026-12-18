@@ -895,7 +895,7 @@ NUMERAL_SPECS: tuple[dict[str, Any], ...] = (
                 (
                     "Across $16 \\times 16 = 256$ 4-qubit Pauli operators $P_{x, \\alpha} = X^x Z^\\alpha$ indexed by $(x, \\alpha) \\in \\mathbb{F}_2^4 \\times \\mathbb{F}_2^4$ ($X^x Z^\\alpha = (-1)^{x \\cdot \\alpha} Z^\\alpha X^x$), transpose/time-reversal parity $P_{x, \\alpha}^T = (-1)^{x \\cdot \\alpha} P_{x, \\alpha}$ partitions all **`256` operators** into **`136` symmetric two-boson operators** and **`120` skew-symmetric/skew-Hermitian two-fermion operators**:\n\n"
                     "$$256 \\;=\\; \\binom{17}{2} + \\binom{16}{2} \\;=\\; 136 + 120, \\qquad x \\cdot \\alpha \\equiv 0 \\pmod 2 \\;\\;(136\\text{ symmetric}) \\quad\\text{vs.}\\quad x \\cdot \\alpha \\equiv 1 \\pmod 2 \\;\\;(120\\text{ skew}).$$\n\n"
-                    "- **Exact Fiber Count (`1 + 15 x 9` vs. `0 + 15 x 8`)**: At $x = 0$, all $16$ pure-$Z$ operators satisfy $0 \\cdot \\alpha = 0$; at each of the $15$ nonzero $x \\in \\mathbb{F}_2^4 \\setminus \\{0\\}$, the hyperplane $x \\cdot \\alpha \\equiv 0 \\pmod 2$ contains $8$ elements ($16 + 15 \\times 8 = 136 = \\binom{17}{2}$, matching symmetric two-boson bilinears on $16 + 1$ modes or $1 + 135$) while the affine coset $x \\cdot \\alpha \\equiv 1 \\pmod 2$ contains $8$ elements ($15 \\times 8 = 120 = \\binom{16}{2}$, matching Majorana/fermion wedge bilinears $\\gamma_i \\gamma_j$ for $1 \\le i < j \\le 16$).\n"
+                    "- **Exact Fiber Count (`16 + 15 x 8` vs. `0 + 15 x 8`)**: At $x = 0$, all $16$ pure-$Z$ operators satisfy $0 \\cdot \\alpha = 0$; at each of the $15$ nonzero $x \\in \\mathbb{F}_2^4 \\setminus \\{0\\}$, the hyperplane $x \\cdot \\alpha \\equiv 0 \\pmod 2$ contains $8$ elements ($16 + 15 \\times 8 = 136 = \\binom{17}{2}$, matching symmetric two-boson bilinears on $16 + 1$ modes or $1 + 135$) while the affine coset $x \\cdot \\alpha \\equiv 1 \\pmod 2$ contains $8$ elements ($15 \\times 8 = 120 = \\binom{16}{2}$, matching Majorana/fermion wedge bilinears $\\gamma_i \\gamma_j$ for $1 \\le i < j \\le 16$).\n"
                     "- **Contragredient `GL_4(F_2)` Invariance (`evaluation order`)**: Under any invertible linear change of 4-qubit coordinates $T \\in \\mathrm{GL}_4(\\mathbb{F}_2)$ (`|GL_4(F_2)| = 20,160`), transforming shift $x \\mapsto T x$ and phase $\\alpha \\mapsto T^{-T}\\alpha$ contragrediently FIRST preserves $(T x) \\cdot (T^{-T}\\alpha) = x^T T^T T^{-T}\\alpha = x \\cdot \\alpha \\pmod 2$ identically across all `256` operators, whereas co-transforming $(T x, T\\alpha)$ introduces the parity defect $x^T(T^T T - I_4)\\alpha \\pmod 2$ whenever $T$ is non-orthogonal."
                 ),
             ),
@@ -1027,6 +1027,162 @@ NUMERIC_FORM_AND_SCALING_ATLAS: dict[str, Any] = {
 }
 
 
+WINDOW_PYRAMID = r"""## Which twists can the rows conceal?
+
+**The same six symbols fill every row and column in both squares below. Which six cells can form a complete region?** The left display comes from adding adjacent sevenths. The right display is the interior of an eight-by-eight arrangement with a border of threes, sixes and nines. The line of nines belongs to the addition table alone. Omit it when numbering the six interior rows.
+
+~~~text
+  start   carried     interior     complete bordered arrangement
+                                   3 6 9 6 9 6 9 3
+    0      142857      142857      9 1 4 2 8 5 7 6
+    1      428571      478521      6 4 7 8 5 2 1 9
+    2      714285      214785      9 2 1 4 7 8 5 6
+    3      999999        ·
+    4      285714      785214      6 7 8 5 2 1 4 9
+    5      571428      521478      9 5 2 1 4 7 8 6
+    6      857142      857142      6 8 5 7 1 4 2 9
+                                   3 9 6 9 6 9 6 3
+~~~
+
+Try rows 1 and 4 with columns 1, 2, 3. The left has **142 / 285**, with 2 twice and 7 missing. The right has **142 / 785**, with each symbol once. In the right square the row sets 14, 25, 36 crossed with column sets 123, 456 partition the entire square into complete regions. In the left square use 12, 34, 56 crossed with 135, 246. Each region here consists of all intersections of its named rows and columns. The first and last rows alone do not specify a puzzle.
+
+**What changed?** Rows equidistant from the outer edges are digitwise complements to nine. So are columns three places apart. Each intersection of these row and column sets is a rectangle with entries $x,9-x$ in one row and $9-x,x$ in the other. Exchange the diagonals on rows 2,5 at columns 2,5 and on rows 3,4 at columns 1,4. This recovers the right square exactly. Both exchanges preserve every row and column inventory. They change place values. For example $478521-428571=49950$.
+
+There are nine disjoint rectangles. Within this family fixing the outer rows leaves six independent exchanges, hence 64 layouts. To see which exchanges amount to interchanging entire complementary rows or columns, record a mark at each exchanged rectangle in a three-by-three array. Such relabellings toggle whole rows or columns of marks. The parity at the four corners of every rectangle of marks survives. Conversely toggle rows and columns to clear one row and one column. Each remaining mark is exactly the corner parity using that row and column. All four can vary freely. Thus there are 16 classes under these relabellings, with four layouts per class when the outer rows are fixed. The two squares above differ in class. This count does not quotient by arbitrary permutations.
+
+How many ways can the whole square be partitioned in this manner? There are 15 partitions of six rows into sets of two and 10 partitions of the columns into sets of three. Of these 150 grids, **nine** work on the left and **seven** on the right. Exchanging the region dimensions gives nine and seven again. The [enumeration](../tests/test_recovery.py) includes a partition once by placing the least unused index with every possible choice of companions. Regional completeness depends on the crossings even when the separate inventories agree.
+
+### The pyramid of widths, starts, strides and phases
+
+Write $[x]_m$ for the least nonnegative residue. In radix $B$ coprime to $m>1$, let $L$ be the least positive exponent with $B^L\equiv1\pmod m$. A window of width $k$, start $a$ and stride $s$ contains the occurrences $x_h=[a+hs]_m$ for $0\le h<k$. Retain repeats. At phase $j$ the raw column is
+
+$$U_k(a,s,j)=\sum_{h<k}\left\lfloor B[B^j x_h]_m/m\right\rfloor.$$
+
+Over a period the place-weighted sum is $(B^L-1)\sum_h x_h/m$. Indeed each digit times $m$ is $B[B^jx_h]_m-[B^{j+1}x_h]_m$. The intermediate terms cancel and the final residue equals the initial one. Keep the integer quotient on division by $B^L-1$ if recovering the full sum. Use nine-filled blocks for positive exact multiples in decimal, retaining the remaining wraps separately.
+
+At seven in ten the unit is $142857$. Width two and stride one have sums $1,3,5,7,9,11,6$. The sums 9 and 11 include a whole wrap each. At start 3, $428571+571428=999999$. The [column carries](NUM_11_REPTEND_CARRY_AND_RADIX_DILATION_DOSSIER.md) keep information the printed blocks alone omit.
+
+**Twist a slice.** Multiplying both start and stride by $B$ advances the phase by one, since every residue advances together. For a stride coprime to seven the complementary windows at $(a,k)$ and $(a+ks,7-k)$ tile all seven places. Their corresponding raw columns sum to 27. The minima over starts and phases for stride one and widths zero through seven are $0,0,1,3,7,12,19,27$. The smallest $k$ digits give a lower bound attained at start and phase zero. The successive differences recover the seven occupied digits, including zero.
+
+**What information crosses tiers?** The carried block with its wrap forgotten still specifies
+
+$$S_k=\sum_h x_h\equiv ka+\binom{k}{2}s\pmod m.$$
+
+For $m=7$ and $1\le k\le6$, every nonzero stride permits exactly one start for any given $S_k$. At a fixed width, changing the stride by $t$ and the start by $-(k-1)t/2$ preserves that residue. Division here is modulo seven. Across distinct widths $k,l$ in that range on the same window family,
+
+$$s=2(S_l/l-S_k/k)/(l-k),\qquad a=S_k/k-(k-1)s/2\pmod7.$$
+
+The comparison requires aligned phases. A shared phase shift multiplies both recovered coordinates by the same power of ten modulo seven. The ratio $a/s$ survives. Separately shifted tiers can suggest a stride that neither used. For instance $(a,s)=(1,1)$ has $S_1=1,S_2=3$. Shift only the second tier by one digit. Its residue becomes 2, falsely suggesting stride zero if the phases are identified.
+
+The determinant of the two width equations is $kl(l-k)/2$ computed over the integers. For arbitrary $m$ the full map on residue coordinates is invertible precisely when that determinant is coprime to $m$. An inverse follows by the adjugate formula. Otherwise reduction modulo a common prime divisor has deficient rank, so even surjectivity fails. At width seven in this example every unit stride covers the whole and every raw digit is 27. The full tier carries no preference for a start or direction.
+
+### What survives when every tier twists independently?
+
+**Cover every digit except the widths where the residue vanishes.** In sevenths these are the blocks of nines or zeros, with the wrap set aside. Use the same start and nonzero stride throughout. Each tier may turn by any number of digits of its own. Can we still locate the start relative to the stride?
+
+| Width with zero residue among 1 through 6 | 1 | 2 | 3 | 4 | 5 | 6 | None |
+|---|---|---|---|---|---|---|---|
+| Start divided by stride modulo seven | 0 | 3 | 6 | 2 | 5 | 1 | 4 |
+
+The middle line of nines in the opening arrangement is width two at start three with stride one. In a different pyramid start four and stride one have residues $4,2,1,1,2,4$. **No proper tier vanishes.** That observation locates the start just as exactly. Leave width two unread and the other five nonzero reports admit both ratios 3 and 4.
+
+For any odd prime $p$ coprime to the radix, put $u=a/s$ modulo $p$. Rotation multiplies the residue by a power of the radix, so at any proper width
+
+$$S_k=0\quad\Longleftrightarrow\quad k=1-2u\pmod p.$$
+
+Indeed $2S_k=ks(2u+k-1)$ and $ks$ is invertible. Each nonzero observation excludes exactly one ratio when only vanishing is retained. If none vanishes, the missing width is zero modulo $p$ and $u=1/2$. This is an inference from all the observed exclusions. The actual full tier vanishes for every ratio.
+
+**How much can the turns conceal?** At seven the powers of ten run through every nonzero residue. Each nonzero result can therefore match any prescribed nonzero result independently. The table exhausts the information in the separately rotated residues. Omitting any one width makes its ratio indistinguishable from the last column in some case. Six widths are necessary in the worst case for this observation rule. When the phases agree, two suffice. At radix two modulo seven the powers reach only 1, 2 and 4. A measurement of 3 then rules out an unrotated 1 even though neither is zero.
+
+For arbitrary linear observations on a vector over a finite field, a zero places it in the kernel of the observed form. A nonzero excludes that kernel. With independent unknown multiplication by any nonzero scalar at each observation, these conditions are sufficient too. On a nonzero value choose the multiplier by division. Consequently a direction is identifiable exactly when all compatible nonzero vectors are scalar multiples of one another. For digit rotations the allowed multipliers are the powers of the radix. The [calculation](../methodologies/general_mathematics_continuum.py) retains that restriction for every reported width.
+
+Primality matters to the table. Modulo nine with stride one, starts 2, 5 and 8 all have zero residues precisely at proper widths 3 and 6. In each case $2S_k=k(2a+k-1)$ has both factors divisible by three exactly there, and both are units elsewhere. A shared pattern of exclusions can still leave several relative starts.
+
+### What do the same digits say at different cuts?
+
+Consider the decimal strings ending in $00321$ and $99210$, extended to the left by zeros and nines respectively. They represent 321 and $-790$. Read from units toward larger places. Relative to their own eventual digits, both have deviations $1,2,3,0,\ldots$ modulo ten. What can all the cuts together recover?
+
+For any radix $B\ge2$, let the digits $x_i$ be eventually constant at $c$ and put $w_i=x_i-c\bmod B$. At cut $j$, label the remaining places $1,2,3,\ldots$ from that cut. For each place $\ell$ of the labels, retain the sum of their digits weighted by the deviations, modulo $B$:
+
+$$H_\ell(j)=\sum_{i\ge j}\left\lfloor\frac{i-j+1}{B^\ell}\right\rfloor w_i\pmod B.$$
+
+All sums are finite. At two, the coordinates at cut zero are the XOR of the labels at deviations from the eventual bit. This is the unbounded bit observation. At other radices the definition uses modular addition in each coordinate. Ordinary addition has carries.
+
+**A cut can conceal what the surrounding cuts express.** For $L=B^\ell$ subtraction at consecutive cuts leaves exactly the terms whose labels are multiples of $L$. All equalities here are modulo $B$.
+
+$$D_\ell(j)=H_\ell(j)-H_\ell(j+1)=\sum_{r\ge1}w_{j+rL-1}.$$
+
+The sum at $j+L$ contains every term except the first. Hence
+
+$$D_\ell(j)-D_\ell(j+L)=w_{j+L-1}.$$
+
+Each coordinate therefore recovers deviations from its first boundary onward. At $\ell=0$ the ordinary second difference recovers every deviation. In the example the reports are $4,8,3,0,0$ modulo ten. Their second differences are $1,2,3$. The calculation uses the numeral’s place order. It works with either sign and in any order of inspection.
+
+All cuts together agree exactly under common digit shifts modulo $B$, including a shift of the tail. One actual digit fixes that remaining freedom. For arbitrary constant tails there are $B$ possible backgrounds and one digit suffices. For signed integers the tails are 0 and $B-1$. Even at every cut, the examples above coincide.
+
+**Can the arithmetic itself expose the tail?** Let $d$ be the recovered units deviation. Add $B-d$ if $d>0$, or one if $d=0$, to the actual integer. Compare the new cuts. For $d>0$ the nonnegative candidate has units digit $d$ and carries. The negative candidate has units digit $d-1$ and reaches $B-1$ without a carry. For $d=0$ the negative candidate carries and the nonnegative one does not. Thus the tens deviations separate them, except when $-1$ becomes zero and the background changes. In that case the units deviations separate them. In the example adding nine gives 330 and $-781$, with tens deviations 3 and 2.
+
+For several signed addends write $C_i$ for the incoming carry at place $i$, starting with zero at the units place. The output digit is the sum of the input digits plus $C_i$ modulo $B$. The carries eventually stabilize since all inputs have constant tails and the bounded carry recurrence there is monotone as a function of the preceding carry. Subtracting the respective tails proves that the output reports minus the input reports are exactly the reports of the carry deviations, including when carries exceed a digit. Componentwise modular addition has no such discrepancy. At two this specializes to the XOR and carry laws. An operation on descriptions is well defined precisely when all realizations of the same input descriptions agree on the output description. The signed examples show why ordinary addition cannot discard the background prematurely.
+
+For the signed turns of the parity experiment, compatible residues modulo successive powers of two specify consistent low bits. An ordinary signed turn exists exactly when those bits are eventually constant. A demand for every finite length can produce bits outside this domain. Assigning an eventual bit without that evidence would silently change the experiment.
+
+#### Which changes of reference cancel?
+
+Place the cuts at $j,j+1$ above those at $j+L,j+L+1$. The recovered digit deviation is their alternating sum. Thus a disturbance is invisible there exactly when it has the form row offset plus column offset. Indeed the first three errors prescribe the last as the sum of its two neighbours minus the opposite error. At $L=1$ the middle cut occurs twice. Its two appearances must agree.
+
+This is the same calculation as the [exchanges in the square](#which-twists-can-the-rows-conceal). In a complete rectangular array choose any row and column. Subtract the corresponding row and column entries from each entry and restore the shared corner once. The result vanishes exactly for sums of row and column offsets. For dimensions $n_1,\ldots,n_d$ take a difference from a chosen level on every axis. Expanding the product of these differences leaves the original array plus terms each missing an axis. Conversely every term missing an axis cancels. The residual vanishes on the chosen levels and every assignment off them is possible by taking the array itself zero on those levels. Thus there are exactly $\prod_i(n_i-1)$ free residues after allowing arbitrary sums of terms missing an axis. This works even in composite radix.
+
+**Whose offsets are shared?** For $t$ labelled three-by-three arrays of exchange marks, independent row and column changes leave $4t$ free bits. With the same row and column changes throughout, keep the four corner parities of any tier and all nine differences from it on each other tier. They suffice because any alignment of that tier now aligns them all. They vary freely, hence $4+9(t-1)$ bits are necessary. Two tiers admit 8,192 classes instead of 256. Flipping one entire row on just one tier preserves every separate corner parity but changes the shared arrangement. This concerns the mark arrays with no outside rows fixed. Arithmetic rotation of the carried windows has its own law above.
+
+**Which cut records can occur?** With $N$ digits and a terminal cut, the last $\min(L,N+1)$ reports must vanish. Every label in those suffixes is below $L$. Conversely each earlier report has coefficient one on the digit $L-1$ places beyond its cut and involves only later digits otherwise. The rectangular differences recover exactly those digits relative to the background, with the first $\min(N,L-1)$ deviations free. A single high level can therefore admit no digit reconstruction at all and still reject a proposed report. In decimal at $L=10$ one digit allows only $(0,0)$, never $(1,0)$.
+
+#### Does the argument need a last digit?
+
+Use arbitrary finite windows of a possibly infinite inscription. Each has its own unknown reference $c_W$. Use the cut sums above restricted to that window, with zeros beyond its boundary for this calculation. These are finite sums even when the inscription has no constant tail. The second differences recover $w_{W,i}=x_i-c_W$ for each occurrence in the window. The ordering of the sums may differ between windows. Keep the correspondence of their shared places.
+
+**Try three decimal windows.** AB reads $(0,1)$, BC reads $(0,1)$, CA reads $(0,8)$. All ten choices for A work. Replace 8 by 9. Each window still works, and any two still work together. The three require a change of $1+1+9=1$ modulo ten on return to A. No arrangement fits.
+
+In general, form the incidence graph of windows and their observed places. On every incidence the required difference from reference to digit is $w_{W,i}$ and the reverse difference is its negative. The observations fit exactly when these differences sum to zero around every finite closed walk. Necessity follows by cancellation. For sufficiency assign any residue at one vertex of each connected component. Add the differences along a finite path to each other vertex. Two such paths agree because following one and reversing the other closes a walk. All solutions differ by a common shift per component. The choice of an initial vertex has no effect on the relative values. This applies even to an infinite graph with ordinary choice of representatives. No infinite digit sum was used.
+
+For a finite consistent graph with $V$ vertices including all named places and references, $E$ incidences and $r$ components there are exactly $B^r$ assignments. A known value anywhere in a component fixes its shift. Any spanning forest has $V-r$ incidences whose differences can vary freely. Each of the remaining $E-V+r$ incidences must agree with the path already present in the forest. These conditions are independent since altering just one such incidence changes only its own discrepancy. Repeated contacts count separately. Isolated places count as components.
+
+In the three windows, the two contacts of CA introduce one new reference and one condition on return. Omitting that window preserves all ten digit assignments when its last reading is 8, yet hides the contradiction when it is 9. Retaining the reference but leaving both its contacts blank also leaves its own offset free. Thus a report redundant for recovering digits can be indispensable for checking compatibility.
+
+If a different right boundary is used for every cut, the second differences need not be local. For instance weights on digits $(0,1)$ with zero reference give reports $(2,1,0)$ in a common window. End the first sum before the second digit and they become $(0,1,0)$. At ten the apparent first deviation becomes 8 instead of 0. The unknown shift of a whole window and a change of membership within it are different freedoms.
+
+### Which digits occur at the complementary boundaries?
+
+Put $r=B-m>0$. The $m$ lower readings at $i/m$ for $0\le i<m$ and the $r$ upper readings at $j/r$ for $1\le j\le r$ occupy exactly the digits listed by the complementary formulas below. At an upper boundary use the digit immediately below it, so one has the repeating maximal digit. For digit $d$ the signed residual is
+
+$$z_d=[r(d+1)]_B-r,\qquad z_d-z_{d-1}=r-Bv(d),$$
+
+where $v(d)=\lfloor r(d+1)/B\rfloor-\lfloor rd/B\rfloor$ and the preceding place is cyclic. Indeed $z_d=rd-B\lfloor r(d+1)/B\rfloor$. At a lower reading this equals $Bi-md$ in $[0,m)$, at an upper reading it equals $rd-Bj$ in $[-r,0)$. The next start is $z_d$ on the lower side or $-z_d$ on the upper side. The sign records the boundary convention. For seven in ten the residuals in digit order are
+
+~~~text
+digit       0  1  2   3  4  5   6  7  8   9
+residual    0  3  6  -1  2  5  -2  1  4  -3
+next digit  0  4  8   3  2  7   6  1  5   9
+~~~
+
+The six rotating digits trace $142857$. The upper starts give the repeating thirds $3,6,9$. Zero is a fixed lower start. Seven increments of $+3$ and three of $-7$ cancel. Both increments are odd here. For odd radix they have opposite parity. The upper boundary and zero can coincide modulo one while retaining different digit histories.
+
+After $t$ places the fixed count is $\gcd(B^t-1,m)+\gcd(B^t-1,r)$ and the number of attained positions is $m/\gcd(B^t,m)+r/\gcd(B^t,r)$. On each side multiplication by $B^t$ modulo its denominator $n$ has $\gcd(B^t,n)$ inputs per attained value, and the fixed positions solve $(B^t-1)x=0$ modulo $n$. The upper side represents residue zero by $r$. In radix sixteen with seven lower starts the fixed digits are $0,5,10,15$ with signed residuals $0,-3,-6,-9$. At width twenty with fourteen lower starts, digits ten apart agree from the next place onward. In general $z_d=z_e$ precisely when $d-e$ is divisible by $B/\gcd(B,m)$, the same classes that occur in the translated measurements below."""
+
+
+SHARED_PHASE = r"""**What if those same occurrences share a different phase?** Apply the digit continuation above to each occurrence in the four populations. This is an additional experiment. No phase is implied by the inscription. With a common shift of 1 through 5 places, the two original contrasts at 9 and 5 suffice even when the shift is unknown.
+
+| Counts at 0 through 9 | Shift 1 | Shift 2 | Shift 3 | Shift 4 | Shift 5 |
+|---|---|---|---|---|---|
+| 0111110111 | −4,−2 | −4,−2 | −4,−2 | −4,−2 | −4,−2 |
+| 2330110000 | 2,2 | −6,−6 | 2,−2 | −4,−4 | 6,0 |
+| 1220221000 | 0,−2 | −8,−2 | 0,−2 | −4,−6 | 0,2 |
+| 0110332000 | −2,−6 | −10,2 | −2,−2 | −4,−8 | −6,4 |
+
+No entry appears in different rows. In contrast, **every row permits −4 at 9 and −2 at 5** if the shifts can differ. In the second row these require shifts 4 and 3. Admitting shift zero also makes the original readings possible for all four populations. At shift four the first and third populations agree on every printed contrast except the one at 5.
+
+The inclusion-minimal selections among the eight printed positions for a shared nonzero shift are $\{5,9\},\{1,4,5\},\{2,4,5\},\{4,5,8\},\{5,7,8\}$. To reproduce the comparison, retain each population and shift together and discard a selection whenever distinct populations have equal selected values at any of their allowed shifts. See [the executable checks](../tests/test_recovery.py) for all 256 selections and the [window calculation](../methodologies/general_mathematics_continuum.py) for the arithmetic."""
+
+
 def render_numeral_atlas(numeral_rows_index: list[tuple[str, str, str, str, str]]) -> str:
     """Render `NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md`."""
     lines = [
@@ -1054,6 +1210,156 @@ def render_numeral_atlas(numeral_rows_index: list[tuple[str, str, str, str, str]
         "",
         "---",
         "",
+        WINDOW_PYRAMID,
+        "",
+        "## What the positions outside the quotient image determine",
+        "",
+        "For $0<m<b$ and $0\\le x<m$, write $bx=mq+r$ with $0\\le r<m$. The complementary positions in increasing order are $\\lfloor(bj-1)/(b-m)\\rfloor$, for $1\\le j\\le b-m$. Indeed the number of occupied positions strictly below $i$ is $\\lceil mi/b\\rceil$, leaving $\\lfloor(b-m)i/b\\rfloor$ others. At seven in ten, $3,6,9$ are all available as measuring positions. The full quotient and remainder grid has 70 cells and seven attained. Restricting both axes to 0 through 6 hides $(7,1)$ and $(8,4)$. A grid of starts and remainders instead has all seven in 49 cells.",
+        "",
+        "**When the complementary places are the measuring positions.** There is a stronger use of the ranks than listing them. At width $b$ with $0<m<b$ put $g=\\gcd(b,m)$, $n=b/g$, $k=(b-m)/g$. The complementary indicator is $v(i)=\\lfloor k(i+1)/n\\rfloor-\\lfloor ki/n\\rfloor$. For loads $x_i$ of total $N$ let $Y_t=\\sum_i v(i+t)x_i$. At each translate suppose both $Y_t$ and $N-Y_t$ have the same additive error. It may vary arbitrarily between translates. Their difference $C_t=2Y_t-N$ survives. This agreement of the errors is a hypothesis about the observation.",
+        "",
+        "Group the counts at addresses congruent modulo $n$ into $X_j$. Choose $h$ with $hk\\equiv1\\pmod n$. Then",
+        "",
+        "$$\\sum_{t=0}^{n-1}C_t=(2k-n)N,\\qquad C_{t+h}-C_t=2(X_{-h-1-t}-X_{-h-t}).$$",
+        "",
+        "Each address is counted $k$ times in one period. Increasing the argument of $\\lfloor ki/n\\rfloor$ by $h$ adds a constant plus the indicator of $i\\equiv-h\\pmod n$. Taking its consecutive difference proves the second identity. All adjacent differences together determine the $X_j$ up to a common addition. The first identity fixes that addition unless $2k=n$. In that exceptional case every common addition survives and an independent total suffices. Redistributing inside a congruence class is invisible. Conversely these changes exhaust the ambiguity. With independently changing errors on the complementary measurements the cancellation itself can fail.",
+        "",
+        "At ten the three positions $3,6,9$ give $h=7$ and every load is determined. Omitting these three positions from the measurement would discard the very calculation that identifies the whole. The same initial pattern at width thirteen has four complementary ranks for $m=9$. At width twenty and $m=14$ the pattern repeats and only the sums at addresses ten apart are determined. Scaling numerator and denominator preserves their ratio while changing what the measurements recover.",
+        "",
+        "**The inscription as a partial observation.** Take $9,2,7,4,3,5,1,8$. This time use one occurrence per printed label as a test population. Retain the differences at precisely the printed labels. This assigns no timing to the inscription. It gives",
+        "",
+        "$$(-4,-2,-4,-2,-6,-2,-2,-2).$$",
+        "",
+        "Suppose the receiving description has only those labelled differences. There is no implied count at 0, no bound of one at a place and no given total. Every compatible nonnegative integer population in address order is",
+        "",
+        "$$x=(0,1,1,1,1,1,0,1,1,1)+u(-1,-1,-1,0,1,1,1,0,0,0)+v(-2,-2,-2,1,0,0,0,1,1,1).$$",
+        "",
+        "Substitution shows both variations preserve all eight differences. They are independent and exhaustive because the ten rows are invertible by the preceding calculation. Integrality follows at addresses 6 and 3. The inequalities reduce to $u\\ge0$, $v\\ge-1$ and $u+2v\\le0$. Hence there are exactly four possibilities, $(0,0),(0,-1),(1,-1),(2,-1)$. Their totals are $8-2v$. Knowing the total eight uniquely selects the original population. Prescribing vacancy at 0 leaves two. Prescribing one occupant at 0 uniquely selects the population with one also at 6. Leaving the observation at 0 blank imposes neither condition. Reporting the numerical difference zero at 0 is incompatible with all four, since the possible reports there are $-4,-10,-8,-6$ respectively. Thus a blank, a vacancy, a zero and the occurrence of the numeral 0 have verifiably different effects on the same example.",
+        "",
+        SHARED_PHASE,
+        "",
+        "**Which occurrences does a complete carry record identify?** The seven rows in [the carry table](NUM_11_REPTEND_CARRY_AND_RADIX_DILATION_DOSSIER.md) use the six repeating blocks of $x/7$ for $x=1,\\ldots,6$, with zero blocks at the outer indices 0 and 7. Row $r$ adds the blocks indexed by $r$ and $r+1$ before carrying. For $r=1$ the columns of $142857+285714$ sum to $(3,12,7,15,6,11)$. Three occurrences of $142857$ give $(3,12,6,24,15,21)$. Both displays are $428571$ with zero wrap. Their carries are $(0,1,0,1,0,1)$ and $(0,1,0,2,1,2)$. Even a correct multiplier does not specify the occurrences.",
+        "",
+        "Here is a simultaneous determination for any finite multiplicities $x_i$ at starting residues $0\\le i<m$, base $b\\ge2$. Let $r_{ij}$ be the least nonnegative residue of $i b^j$ modulo $m$. Write $S_j=\\sum_i x_i r_{ij}$ and $S_j=m c_j+R_j$. Use ordinary remainders for $R_j$, or the representative $m$ for zero throughout a repeating block of nines in decimal. Then the raw column $u_j$ and displayed digit $a_j$ satisfy",
+        "",
+        "$$u_j=\\frac{bS_j-S_{j+1}}m,\\qquad a_j=\\frac{bR_j-R_{j+1}}m,\\qquad u_j-a_j=b c_j-c_{j+1}.$$",
+        "",
+        "These follow by summing the division identities. No starting carry has to be supplied. A cyclic block requires the phases to return. With $b=10,m=7$ the third row index $r=3$ has $S_j=7$ throughout. Choosing $R_j=7$ gives six nines with zero carries. Choosing $R_j=0$ gives six zeros with carry one everywhere. The wrap retains the difference in integer value.",
+        "",
+        "**The full inverse at seven.** Suppose all six labelled $S_j$ are known, equivalently the carries and total remainders with the convention specified. Phases three apart have sum $7N$, where $N$ counts nonzero starts. Their differences are the following matrix applied to $(x_1-x_6,x_2-x_5,x_3-x_4)$ in that order.",
+        "",
+        "$$\\begin{pmatrix}-5&-3&-1\\\\-1&5&-3\\\\-3&1&5\\end{pmatrix}.$$",
+        "",
+        "Indeed the multipliers are $1,3,2$ followed by their negatives modulo seven. The determinant is $-196$. Thus the whole ambiguity consists of redistributing complete complementary contributions and varying $x_0$ freely. More precisely, the three differences $d_i$ must be integral and the three sums of opposite counts have the form $|d_i|+2p_i$. The $p_i$ are arbitrary nonnegative integers of total $P=(N-\\sum_i|d_i|)/2$. For consistent data the number of nonzero-start populations is $\\binom{P+2}{2}$ by counting these allocations. For $S_j=7$ there are three. For $S_j=7P$ there is no bound on the ambiguity as $P$ increases.",
+        "",
+        "Even collecting every base at this modulus cannot distinguish these allocations. A multiplier divisible by seven contributes zero and every other multiplier permutes the six residues compatibly with negation. Compare the translated sums $S(t)=\\sum_i x_i((i+t)\\bmod 7)$. With $N_*=\\sum_i x_i$ including zeros, $\\sum_t S(t)=21N_*$ and $S(t+1)-S(t)=N_*-7x_{6-t\\bmod 7}$. Every count is present in these simultaneous equations. In particular $7x_0=N_*+S(6)-S(0)$. At that boundary an occurrence at zero changes the difference even though it contributes zero to every unshifted multiplication. This is the unit-change calculation for the floor sections in [Nominal](../NOMINAL/NOMINAL_DOSSIER.md).",
+        "",
+        '**What all prime powers still miss.** Allow finite populations of signed integer starts, with repetitions. For modulus $m\\ge1$ and integer multiplier $b$ retain the sum $S_m(b)=\\sum_x [bx]_m$, where brackets give the least nonnegative residue and the sum includes every occurrence. A start $a$ and a start $-a$ together contribute zero if $m$ divides $ba$, and $m$ otherwise. Thus $\\{1,-1,6,-6\\}$ and $\\{2,-2,3,-3\\}$ give identical sums for every multiplier at every prime power. At modulus six and multiplier one the sums are six and twelve.',
+        '',
+        'The loss has no fixed order. Take any $n\\ge1$ distinct primes. For each subset use the product of its members (empty product one) with both signs. Put the even subsets in one population and the odd subsets in another. These populations agree for every multiplier whenever $m/\\gcd(m,b)$ omits any one of the primes. Toggling that prime reverses the subset parity without affecting the divisibility test. This holds even if the modulus contains further primes or repeated factors. With the whole product as modulus and a multiplier coprime to it, only the full subset contributes zero. The sums differ by exactly the modulus. Adding any common population, however asymmetric, preserves every agreement and this difference. Each signed contribution to the sum of residues is zero or one full width when combined with its negative. The next inverse allows unrelated multiplicities at every sign.',
+        '',
+        '**A single base over all widths.** Fix any integer $b\\ge2$. The labelled sums $S_m(b)$ over all widths determine every nonzero signed multiplicity. Let $p_j,n_j$ be the counts at $j,-j$ for $j>0$. For all sufficiently large $m$,',
+        '',
+        '$$S_m(b)=A+mL,\\qquad A=b\\sum_{j>0}j(p_j-n_j),\\quad L=\\sum_{j>0}n_j.$$',
+        '',
+        'Thus the eventual affine function determines $A,L$. Define a finitely supported signed list $w$ with $w_{bj}=p_j$, $w_{bj-1}=-n_j$, and all other entries zero. These addresses are positive and disjoint. Integer division, including exact multiples on the negative side, gives',
+        '',
+        '$$\\frac{A+mL-S_m(b)}{m}=\\sum_{k\\ge1}w_k\\lfloor k/m\\rfloor=\\sum_{\\ell\\ge1}T_{\\ell m},\\qquad T_r=\\sum_{k\\ge r}w_k.$$',
+        '',
+        'Indeed $[-bj]_m=m-bj+m\\lfloor(bj-1)/m\\rfloor$. The sums over multiples determine the tails uniquely. A largest differing tail would give a differing sum at that very index. Their successive differences give $w$. Even the order of a reconstruction is dispensable. The multiples of $b$ and their immediate predecessors distinguish the signs. At multiplier one this distinction can fail. Starts $1,-2$ and starts $0,-1$ agree at every width, including in total size.',
+        '',
+        'An arbitrary number of zeros is invisible throughout. For known size $N_*$ the zero count is $N_*-\\sum_{j>0}(p_j+n_j)$. With a known bound $|x|\\le K$, widths through $bK+2$ suffice, since the last two give the affine function. Without a bound, every finite family admits an extra nonzero start divisible by all its moduli. Even with known positive size, translating a start by their common multiple leaves all those reports unchanged. The result concerns sums on one fixed population. Compare the [signed additions](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-all-carry-measurements-recover-without-a-given-total). A repeated intermediate value there can disappear from every carry because its input and result counts agree. The same cancellation in a balanced collection of steps retains the transfers.',
+        '',
+        "**What each occurrence excludes.** At every occurrence with digit $i$, retain the ten truth values $[i\\ne d]$, one for each decimal reference $d$. Exactly nine hold. The remaining place is the occurrence's own address. This is a ten-bit record even before adding context. It has ten possible words for a single known decimal digit. Ten independent binary choices would have $2^{10}$ words. Those are different claims. At a place of unknown occupancy the record itself is undecided. A recorded 0 differs from all nine other digits.",
+        '',
+        'For an alphabet of size $b>1$, let $x_d$ count occurrences at $d$ and $N$ count all occurrences. The column totals of these exclusions satisfy',
+        '',
+        '$$E_d=N-x_d,\\qquad \\sum_d E_d=(b-1)N.$$',
+        '',
+        'Thus the complete exclusion totals determine all the counts. They need no selected reference. For the eight printed occurrences, in decimal address order the totals are $(8,7,7,7,7,7,8,7,7,7)$. Every occurrence excludes both 0 and 6. The four populations above arose after discarding these incidences and retaining eight different measurements. Even keeping just the requirement that each printed label occur eliminates the other three populations in that experiment. All three have zero at 3. The inscription by itself does not prohibit additional unprinted occurrences in a larger population.',
+        '',
+        '**What can be additional to the ten fields?** If a digit records the units place of a signed integer $x=i+10k$, the same ten fields allow every integer $k$. Even the parity of $x$ follows from the digit, but its sign need not. Keeping the fractions of $x$ at three and seven on this occurrence distinguishes exactly 21 possibilities for $k$ modulo 21. Indeed $10$ is invertible at both widths. The combined record distinguishes 210 residue classes. Every class still permits both strict signs. Zero occurs in one class that also contains $210$ and $-210$. The joint membership in a class, sign and equality to zero imposes constraints on which further fields coexist. Changing $x$ by $210$ preserves all three residues but adds $21,70,30$ to the respective quotients at ten, three and seven.',
+        '',
+        '**Sign, parity and the fractions on the same occurrences.** Where the addresses are integers, attach to each contact the signed difference $s=i-d$. Its sign, parity and the statement $s\\ne0$ coexist. Zero is even and has neither strict sign. Negation preserves parity and exchanges the strict signs. The decimal reflection $i\\mapsto9-i$ reverses the parity of an individual digit, yet reflecting both participants preserves the parity of their difference. A change of the reference alone has its own effect. For example from digit 6 the references 3 and 9 give opposite odd differences, and 0 gives a positive even one.',
+        '',
+        'For every positive width $m$ put $s=mq_m+r_m$, $0\\le r_m<m$, and $t_m(s)=r_m/m$. For the fractions at seven and three the division identities give',
+        '',
+        '$$3r_7-7r_3+4s=21(q_3-q_7).$$',
+        '',
+        'For every width the two orientations obey',
+        '',
+        '$$t_m(s)+t_m(-s)=[m\\nmid s],\\qquad q_m(s)+q_m(-s)=-[m\\nmid s].$$',
+        '',
+        'Here $q_m(s)$ denotes the quotient at $s$. These follow by division of $-s$, including the integral boundary. At zero remainder both fractional parts vanish. The endpoint $1-0=1$ is a different representative from the fractional part zero. For $s=3$ the fractions at seven contribute $3/7$ and $4/7$, those at three contribute zero in both orientations, and the parity fraction is $1/2$ in both. For $s=-3$ the seven fractions exchange. For $s=0$ they all vanish. At $s=7$ the seven fractions vanish but the three fractions sum to one. At $s=21$ both vanish despite a positive displacement. The full quotients still distinguish it from zero.',
+        '',
+        '**Recovery with the original places fixed.** Sum the two fractional contributions on each occurrence relative to a given residue $a$ at width $m>1$. The result $E_{m,a}$ counts the occurrences outside that residue. Every occurrence contributes to $m-1$ exclusions. Hence the sum over $a$ gives $(m-1)N$ and the remainder counts are $N-E_{m,a}$. This argument compares both directions of one contact. Independent records of presence alone need not identify their multiplicities.',
+        '',
+        'Seven and three together leave precisely one freedom on decimal counts. The populations supported once each on $0,1,2$ and on $7,8,9$ have identical remainder counts at both widths. At seven the possible differences are confined to the transfers between $i$ and $i+7$ for $i=0,1,2$. At three these transfers form a circuit through all three residues, so their amounts must agree. Since seven is odd, the common transfer changes the even count by one unit per unit transferred. Parity determines it. The occurrence at zero is therefore determined too, without any change of the starts.',
+        '',
+        'There is an integral inverse using ten exclusion totals. Keep both parity exclusions, any two at three and any six at seven. The parity exclusions sum to $N$. Complete the other rows by their known sums. To see integrality, first solve the seven counts by assigning the loads at residues 0, 1, 2 to their lower addresses. The discrepancies at three have sum zero. They are corrected by integer transfers along the circuit, since one may route every surplus to a deficit. The remaining parity discrepancy is corrected by the common transfer with coefficient of absolute value one. Check all counts for nonnegativity. These ten scalar measurements are minimal among integer linear measurements on unrestricted nonnegative decimal populations. Fewer have a nonzero rational kernel vector. Clearing denominators and separating its positive and negative parts gives two populations with the same measurements. This minimality concerns population totals. It gives no lower bound of ten independent bits for the name of a digit.',
+        '',
+        '**What changes with the alphabet and the signed range?** For a known interval of $B$ consecutive integers, encode a difference of populations as a polynomial with exponents $0,\\ldots,B-1$ relative to the lower end. For any nonempty finite set of widths $m>1$ put',
+        '',
+        '$$L(z)=\\mathrm{lcm}_m(z^m-1),\\qquad D=\\deg L.$$',
+        '',
+        'Agreement of every exclusion total is equivalent to divisibility by $L$. Indeed reduction modulo $z^m-1$ sums coefficients in each residue class, with a common change of labels for the lower end. Divisibility by every factor is exactly divisibility by the least common multiple. Consequently the dimension of the invisible differences over the rationals is $\\max(0,B-D)$. The monic polynomial $L$ has integer coefficients by cyclotomic factorization, so its translates give integer differences as well. At $B=D+1$, write $L=\\sum_i a_i z^i$. The populations $\\max(a_i,0)$ and $\\max(-a_i,0)$ have identical reports and differ at the leading coefficient. Neither the order of the measurements nor a preferred zero of the interval enters this test.',
+        '',
+        'For widths $2,3,7$ the degree is ten. At eleven places the populations with counts $1,2,2,1$ on $0,1,2,3$ and the same counts on $7,8,9,10$ agree in every row. Their difference is $(1-z^7)(1+z+z^2)(1+z)$. If the association of the residues on each occurrence survives, the same three widths distinguish 42 consecutive positions, since a common difference must be divisible by 42. At 43 there is a repeated address. Complete rows separately and complete incidence together have different ranges.',
+        '',
+        'For coprime $W>M>1$ with $\\mu=W-M>1$, the widths $W,M,\\mu$ are pairwise coprime. Their root sets share just 1, giving $D=2W-2$. For $10,7,3$ parity is already contained in width ten. On the nineteen signed addresses $-9,\\ldots,9$ the sole undetected direction is proportional to',
+        '',
+        '$$(1-z^{10})(1+z+\\cdots+z^6)(1+z+z^2).$$',
+        '',
+        'The first block occupies the negative side and the second the positive side. Each has mass 21. Neither touches zero. Hence the count at zero is fixed even while the signed distribution varies. A count of positive occurrences removes the entire ambiguity. At $16,9,7$ the corresponding threshold is thirty places. Changing the widths, the permitted signs or the association of reports changes what is determined.',
+        '',
+        '**Refraction across changes of description.** A single collection of occurrences can have different coincidences, exclusions and directions under different conditions. We use refraction here for that dependence, reserving optical predictions for a specified propagation law. The relation among the descriptions can itself be the unknown. Let $S$ be the admitted situations. Each may carry its own participants, allowed contacts, coordinates and correspondences. For every supplied observation let $p_i$ give its record on $S$, including any relevant status. For evidence $y_i$ retain the whole intersection of the inverse images. Include a missing measurement as a restriction only when the mechanism of its absence is evidence.',
+        '',
+        'For any further description $q$, a record $z$ is excluded exactly when',
+        '',
+        '$$q^{-1}(z)\\ \\subseteq\\ \\bigcup_i\\{s:p_i(s)\\ne y_i\\}.$$',
+        '',
+        'This follows by taking complements in $S$. The right side keeps all reasons for exclusion, including overlaps. The same proof uses arbitrary admissible subsets in place of equalities and arbitrary families, with no fixed number of tessellations. A complete list of the exclusions in the target recovers its support. It does not count how many ways a permissible outcome occurs. If an outcome is possible, a condition $A$ is forced there precisely when no compatible occurrence lies outside $A$. It is undecided when both kinds of witness remain. Projecting the complement alone can therefore give a misleading answer.',
+        '',
+        'There is an exact test for carrying *every* exclusion through a change of tessellation. Let $p,q$ label the cells containing each situation, restricting both ranges to attained cells. Put $C_z=p(q^{-1}(z))$. For a set $U$ of old cells the new cell $z$ admits membership in $U$ if $C_z$ meets $U$ and forces it if $C_z\\subseteq U$. Thus taking possible images commutes with every complement precisely when every $C_z$ is a singleton. A mixed cell proves necessity by choosing just one of its old labels. A singleton proves sufficiency by direct membership. In both directions this requires the same partition up to renaming. When the test fails, the nonempty intersections of the cells are the coarsest refinement that retains both memberships. Any preserving cell must sit inside one of those intersections. The argument applies to any family by retaining each jointly attained assignment. Overlapping covers work by retaining the full set of memberships at each occurrence, including no membership. Counts, timing and identity require the corresponding witnesses within these intersections.',
+        '',
+        'For instance with decimal labels read by residue modulo seven, 0 and 7 coincide. The image of the digits other than 0 still contains residue zero. A digit at residue zero that is also outside residue one modulo three cannot be 7. It must be 0. The exclusions have to refer to the same occurrence. The complementary reports at seven and three considered separately in the population calculation lose this association.',
+        '',
+        'A second example changes the base in the division of one by seven. The same starting remainder 1 gives digit 1 and next remainder 0 at base seven, digit 1 and next remainder 1 at base eight, digit 1 and next remainder 3 at base ten. At the first interface the identical visible digit accompanies termination, indefinite repetition or a six-place cycle. The permitted continuations come from the new remainders and the continuing base. In particular, each of the bases eight and ten has four invertible digits. Their sets are $\\{1,3,5,7\\}$ and $\\{1,3,7,9\\}$. Five stays a digit and loses invertibility. Nine gains eligibility as a digit. Every invertible digit squares to 1 modulo eight, whereas 3 squares to 9 modulo ten. No bijection can preserve their multiplication. A count of four in each base hides that exclusion.',
+        '',
+        '**The counts themselves as numerals.** Take the four populations allowed by the eight differences, labelled $A,B,C,D$ by their respective loads $(0,0),(2,0),(1,1),(0,2)$ at addresses 0 and 6. Keep each count at 0 and 6 as a written digit in its own right. These are eight occurrences with values $(0,0;2,0;1,1;0,2)$. Four are written zeros. A vacant place has contributed an actual numeral. The other eight decimal addresses in each description retain their loads. This comparison concerns alternative records, without assuming that four populations occurred together.',
+        '',
+        'Let $v_e$ be the digit on occurrence $e$. For every ordered choice of occurrences $e,f$, including coincidence, every relative displacement $h$ and every reference $d$ modulo ten, record',
+        '',
+        '$$[\\,v_f-v_e+h\\not\\equiv d\\pmod {10}\\,].$$',
+        '',
+        'There are $8^2\\cdot10^2=6400$ truth positions and 5760 exclusions. Separate offsets on the two occurrences enter through their difference. For a change of direction or scale substitute the actual transformed values for $v_e,v_f$. This is one explicit field of comparisons. Its size is no assertion of independence or preferred encoding. For any number of occurrences with independent decimal values the complete relative record determines them up to a common translation. Indeed the missing exclusion at $h=0$ gives each difference. Equal differences force all changes of value to agree. Conversely a common translation cancels in every difference. Thus for eight unrestricted values there are $10^7$ distinct relative records. Exactly 24 bits are necessary and sufficient for an arbitrary fixed-length binary index since $2^{23}<10^7\\le2^{24}$. Including the direct exclusions distinguishes all $10^8$ assignments. With the four descriptions already specified, these counts describe the comparison language, not further independent uncertainty in their values.',
+        '',
+        '**A simultaneous packing test.** For each record $j$ let $g_j(d)=a_jd+h_j$ modulo ten. Transport all its addresses by $g_j$. Also place its two written digits by this same rule, retaining their roles. A written count 0 may be repositioned. The number of occupants it describes never changes. Coupling the two placements is a testable extra condition. Across the four overlays let $P_d$ count occupants at $d$ and $V_d$ count written digits there. Their totals are 38 and 8. Compare the sums of squares $P=\\sum_d P_d^2$ and $V=\\sum_d V_d^2$. A common change of chart permutes both totals, so every relative arrangement has exactly one description with $g_A$ the identity. This removes no relational distinction for these costs. Keep the common transformation too when an absolute reference matters.',
+        '',
+        '| Permitted multipliers | Relative arrangements | Least simultaneous costs $(P,V)$ | Number at each |',
+        '|---|---:|---|---|',
+        '| $1$ | 1000 | $(148,16)$ and $(150,12)$ | 1 each |',
+        '| $1,9$ | 8000 | $(148,12)$ | 2 |',
+        '| $1,3,7,9$ | 64000 | $(146,12)$ | 3 |',
+        '',
+        'Here a cost survives if no other lowers at least one without raising the other. Each row includes all translations. For a reproducible enumeration, for each choice of three maps from the indicated set form',
+        '',
+        '$$P_d=x^A_d+\\sum_{j=B,C,D}x^j_{g_j^{-1}(d)},\\qquad V_d=\\sum_{j=A,B,C,D}\\sum_{i\\in\\{0,6\\}}[g_j(x_i^j)=d].$$',
+        '',
+        'Count the resulting cost entries and remove exactly the dominated ones. The three maps vary freely, which exhausts the stated competitors. The first row has incompatible minima. In the last row take $g_B(d)=d+1$, $g_C(d)=d+4$, $g_D(d)=7d+2$. The loads are $(4,3,4,4,4,4,4,4,3,4)$. Equalizing integer loads gives the lower bound 146. For the eight numerals, the repeated 0 in $A$ and repeated 1 in $C$ force at least two coincidences, giving the lower bound $8+2\\cdot2=12$. The example attains both. No wider class of permutations preserving these repetitions can lower either cost. The number of ties depends on the allowed maps. Holding the original absolute observations fixed would be another problem. Of the forty affine maps on a single row only the identity and $d\\mapsto6-d$ send each of these four populations to a member of the same family. The latter interchanges $B,D$ and fixes $A,C$. Requiring the original named occurrences further restricts the comparison.',
+        '',
+        'Require the four original alternatives to remain available exactly once while the absolute observations stay fixed. Testing each of the forty maps on each row gives only the same two choices per row. The choices on $B,D$ must agree to avoid losing a row. This leaves eight assignments, with $P=218$ throughout. The placements of the two zeros in $A$ either coincide with the placements of zeros in $B,D$ or avoid them. The repeated numeral in $C$ goes to 1 or 5. Thus four assignments have $V=24$ and four have $V=16$. If all eight numerals can move independently instead, eight distinct positions give $V=8$ in $10!/2!$ ways. These different minima specify exactly which relationships the freedom to displace has cost.',
+        '',
+        'There is a further test that a list of distinct placements misses. On any finite set of places with permitted sets $U_e$ for each labelled occurrence, the coefficient of $\\prod_d z_d^{n_d}$ in',
+        '',
+        '$$\\prod_e\\left(\\sum_{d\\in U_e} z_d\\right)$$',
+        '',
+        'counts placements with precisely those loads when choices are independent. An exclusion removes a term. A blank with no placement restriction leaves all terms. A written zero with a fixed address contributes its own factor. With shared maps, sum the monomials of the allowed joint assignments instead. Each exponent is the total of contributions to that place from the same assignment. Independent multiplication after forgetting shared conditions invents placements. This is why the allowed motions and the exclusions belong to the packing problem itself.',
+        '',
+        'Does the bound 16 come from the eight reports? Allow any permutation of the addresses within each row, still moving its written numerals by the same permutation. Keep the original four solutions exactly once. Now $P=218$ and the minimum of $V$ falls to 12. In row order the placed numerals can be $(6,6),(1,0),(4,4),(3,2)$. This keeps each population unchanged. The same printed digit need not have the same new address across different rows. A single permutation shared across all rows would preserve $V=24$.',
+        '',
+        'For an exact count, a source row $x$ can go to $y$ precisely when their load multisets agree. Only $B,D$ can exchange. A mark of value $v$ must land at some $i$ with $y_i=x_v$. Equal marks within a row have the same image and distinct ones have distinct images. The permitted choices number $2,2,4,10$ respectively for either matching of rows. For each choice complete the permutation freely within equal-load classes. The numbers of completions are $40320,240,288,48$ respectively, by multiplying the factorials of the remaining class sizes. Of the $2\\cdot2\\cdot2\\cdot4\\cdot10=320$ choices, 32 attain 12. To see this with rows fixed, the zeros in $A$ must go to 6 to avoid the forced 0 in $B$. The marks of $B,D$ drawn from $\\{1,2\\}$ must occupy different positions. This leaves 4 or 5 for the repeated mark of $C$ and four choices for the zero of $D$. This gives sixteen choices. The common permutation $d\\mapsto(6-d)\\bmod 10$ preserves $V$, exchanges $B,D$ and is its own inverse. Hence there are exactly sixteen choices with rows exchanged as well. In all, 4,280,706,662,400 of the 42,807,066,624,000 admissible permutations minimize $V$. This test preserves the observed solutions. Preserving the arithmetic of every possible input would require further conditions.',
+        '',
         "## 1. Five Scaling Axes Converging on Slice Index `s = N + m - 1`",
         "",
         "Across the verified equation domains, numerals act simultaneously as coordinates along **five interacting scaling axes** tied to the slice parameter **`s = N + m - 1`**:",

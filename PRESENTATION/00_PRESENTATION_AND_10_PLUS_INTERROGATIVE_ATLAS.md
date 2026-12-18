@@ -235,6 +235,95 @@ When all three reports share one unknown modulus, read a whole column. Both assi
 
 This is an observation rule for the calculation. The deck itself imposes no common modulus. See the [joint reconstruction](../demonstrators/presentation_deck_hamming_instrument.py), [deliberate failure](../tests/README.md) and [account atlas](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#what-can-persist-through-a-change-of-participants).
 
+### What can the total 78 tell us about a hidden choice?
+
+Keep the three reports above. Add two more, D and E, at addresses 0 and 1 with remainders 0 and 1. Either divisor fits each of them. **At the identical display (8, 66, 70, 0, 1), can we tell whether the last two divisors agree?**
+
+Try completing the missing choices. Use lowercase letters for the marks, 0 for eight and 1 for nine. Let $p$ be the parity of the marks on ADE, and $q$ the parity on BCDE. The same D and E participate in both checks. These are additional observations we can choose to retain in the experiment. They are not printed on the slips.
+
+| Display, including D and E | Both counts even | Both counts odd |
+|---|---|---|
+| 8, 66, 70, 0, 1 | 88 or 99 | 89 or 98 |
+| 9, 66, 69, 0, 1 | 89 or 98 | 88 or 99 |
+
+Here 89 means eight at D and nine at E. Each cell allows either divisor at D and either at E. Inside a cell the **agreement** of those choices is certain. Across a row it reverses. Across a column it reverses again. Cover the headings and the two answers coexist as possibilities. Even every individual divisor count is unchanged.
+
+**Why 66?** The first three addresses are $8+a,66-b,70-c$. The outer sum is 78 exactly when $a=c$. Until we use the other evidence, B can still be 65 or 66. If $A+B=74$ is also supplied, all three marks agree. That is the shared convention in the opening example. In the table we keep 78 and release 74.
+
+$$p=a\oplus d\oplus e,\qquad q=b\oplus c\oplus d\oplus e,\qquad A+C=78\ \Longrightarrow\ b=p\oplus q.$$
+
+Thus equal check results require 66 and unequal results require 65. Conversely, given either outer choice and both checks, take $b=p\oplus q$. Choose D freely. The required agreement at D and E is now fixed by $d\oplus e=p\oplus a$, and both checks hold. This accounts for every completion. In particular the joint report 74, 78 **and** equal checks selects the first row. The equality of the checks alone does not say which column.
+
+**How little evidence suffices?** Given the five addresses and 78, one additional yes-or-no observation of whether D and E agree recovers both check results. It is necessary in the sense that zero additional bits leave both columns possible. Recovering the individual choices still takes one more bit. If one of the checks is already supplied, the agreement is already accessible. A minimum depends on the evidence available together and on the distinction promised.
+
+**What could a zero hide?** For fixed $p,q$ release 78 as well. There are four visible triples, each with two explanations. Of the 64 ordered comparisons, 16 have zero visible difference. Eight compare each explanation with itself. In the other eight both hidden marks change. Their signed differences have the same sign when the original marks agree and opposite signs when they differ. Reversing the comparison preserves that distinction. Both orientations occur at the same visible zero.
+
+What if BCDE uses other occurrences $d',e'$? The same inference for B at 78 holds exactly when $d\oplus e=d'\oplus e'$. Simultaneously inverting both marks preserves it. Replacing just one with an independent choice permits either B. Evidence of equal parity alone cannot certify identical participants. Other relationships may settle identity.
+
+### What changes when the marks range over every digit?
+
+In decimal, hide two digits with sum ending in **0**. List the possibilities. Now use **8**. Each digit at each place occurs once. Even the complete counts of signed differences between the explanations agree. Can a change in the surrounding evidence separate them?
+
+Use marks in the residues modulo $m\ge2$. This extends the check equations. The original slips still have their actual two divisor choices. Write
+
+$$a+d+e=p,\qquad b+c+d+e=q,\qquad h=d+e.$$
+
+The visible condition $a-b-c=p-q$ is exact for **existence**. Indeed $h=p-a=q-b-c$ and any $d$ admits $e=h-d$. For a supplied explanation both original equations must hold. The visible condition merely says their errors agree. For each fixed $p,q$ it admits $m^4$ complete assignments, of which $m^3$ satisfy both checks. The omitted error can have any of $m$ values, each equally often. If the two checks use different occurrences the visible condition holds precisely when their hidden totals agree, assuming both checks hold. Every redistribution $(d+t,e-t)$ qualifies. Allowing all of them multiplies the explanations of each retained assignment by $m$.
+
+**Which exclusions change?** A partial assignment with no completion is minimal when removing any specified place permits a completion. Exactly three sets of places can support one here.
+
+| Places | Condition for completion | Minimal exclusions |
+|---|---|---:|
+| ABC | $a-b-c=p-q$ | $m^2(m-1)$ |
+| ADE | $a+d+e=p$ | $m^2(m-1)$ |
+| BCDE | $b+c+d+e=q$ | $m^3(m-1)$ |
+
+To see completeness, consider the three expressions $a,b+c,d+e$. Each is either fixed or free over every residue. Any one fixes the required values of the others. A conflict already occurs between two fixed expressions. Releasing a place of either frees its expression. This proves the table, including for composite $m$. The same argument works for any three disjoint nonempty collections of freely varying summands, and for sums in any finite abelian group. If the collections overlap or have restricted domains, use their actual joint completions.
+
+Change $p,q$ by the same nonzero amount. ABC retains every exclusion. Each of the other two sets loses one forbidden value and gains another per assignment to all but one place. In decimal each setting has **10,800** minimal exclusions. Exactly **1,100** leave and **1,100** enter. At two, four persist and twelve reverse. Among the 32 selections of places, exactly the five containing ADE or BCDE distinguish these settings. Every other selection has the same multiplicities because a hidden summand can absorb the change, or both visible expressions can. The minimal exclusions recover membership by ruling out all their extensions. They do not count witnesses. For infinitely many places this finite evidence can miss an exclusion entirely. Every finite list of natural numbers extends to a bounded sequence, yet the increasing sequence of all natural numbers is unbounded.
+
+**Why 0 and 8 agree, and how to separate them.** Keep the ordinary representatives $0,\ldots,m-1$ for signed differences. At a given visible triple let $F_h$ contain all $m$ hidden explanations. Count the ordered comparisons within it with displacement $(j,m-j)$, where $j=\lfloor m/2\rfloor$. They cross a whole period together. Their starting digits satisfy $0\le d<m-j$, $0\le e<j$. Their ordinary sum is at most $m-2$, so it must equal $h$. Counting this diagonal in the rectangle gives
+
+$$C(h)=\min(h+1,m-1-h).$$
+
+The maximum is $j$. Thus the count leaves just $h$ and $m-2-h$ modulo $m$, possibly coincident. Even every signed difference together cannot refine this answer in isolation. Complementing both digits about $m-1$ exchanges these families and reverses every difference. Reversing the ordered comparisons restores every count.
+
+| Decimal total $h$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Comparisons with displacement $(5,5)$ | 1 | 2 | 3 | 4 | 5 | 4 | 3 | 2 | 1 | 0 |
+
+Keep the same checks and change $a$ and $b+c$ by one together. The candidates 0 and 8 become 9 and 7. Their counts are **0 and 2**. A zero here locates a total exactly. An unread comparison would preserve both possibilities.
+
+More generally an available shift $t$ separates every unresolved reflection precisely when $2t\ne0$ modulo $m$. A distinct rival must be $h'=m-2-h$. For it to remain a rival requires $h'-t=m-2-(h-t)$ modulo $m$, equivalent to $2t=0$. Thus at ten a shift by five never resolves a tie, while a shift by one always does. At two there is no tie. These are joint observations of two different visible triples in one setting. Once $h$ is known, $p=a+h$ and $q=b+c+h$ recover both checks. The individual hidden choices still range over $F_h$.
+
+At two the decisive comparison is $(1,1)$. Equivalently on a nonidentical visible zero put $h=1$ for opposite signs of the hidden changes and $h=0$ for equal signs. Even without fixing the visible triple, the signed five-mark difference $(0,1,1,1,1)$ occurs once exactly when $q=0$. All four changing marks must start at zero. Complementing all marks toggles $p$ and preserves $q$, so the full signed distribution alone cannot do better. Every visible triple has $a-b-c=p-q$. Componentwise differences modulo two have identical distributions in all four settings because translation carries any setting to any other. These observations retain different relationships on the same assignments.
+
+### How many places can share the ambiguity?
+
+**Three decimal places change the rival of zero from eight to seven.** Take all ordered digit strings with sum ending in $h$, including leading zeros, each once. A comparison with signed difference $(-9,5,4)$ must start at $(9,x,y)$ with $0\le x\le4$ and $0\le y\le5$. For ending zero we need $x+y=1$. For seven we need $x+y=8$. Both counts are two. Try ending eight instead. Only $(9,4,5)$ works.
+
+In **every radix** $m\ge2$ and length $n\ge2$, one such count leaves exactly the same possible endings as the entire histogram of ordered signed differences. They are $h$ and $-n-h$ modulo $m$, possibly equal. Complement every digit to $m-1$ and reverse each comparison. This exchanges the two families while keeping each signed displacement. To prove there are no more rivals, write $n=2k+e$ with $e=0$ or $1$ and $j=\lfloor m/2\rfloor$.
+
+* Use $k-1+e$ changes of $-(m-1)$ and $k-1$ changes of $m-1$. They force their starts to the upper and lower limits respectively. Use changes $j,m-e-j$ at the remaining places. Their combined change cancels the others modulo $m$. The order of the places is immaterial.
+* The free starting digits lie in intervals of lengths $m-j$ and $j+e$ beginning at zero. Their sum must be the least residue $t$ of $h+k-1+e$. Their largest sum is $m+e-2$. The diagonal count rises by one until the shorter interval is filled and falls symmetrically, with at most two equal central counts. Explicitly $c=\min(t+1,m+e-1-t)$. This includes the unattainable sum $m-1$ at even length, with count zero.
+* Solving either side gives $h=c-k-e$ or $h=-c-k$ modulo $m$. These sum to $-n$ as claimed. The [implementation](../demonstrators/presentation_deck_hamming_instrument.py) uses this inverse. After a joint shift by $t'$ a distinct rival survives exactly when $2t'=0$ modulo $m$. The shift test is independent of length.
+
+For odd length at radix two every ending has count one. For even length both endings are individually recognizable. At length one every family is a singleton and all differences vanish. For restricted strings or nonuniform multiplicities the argument needs the actual admissible starts and weights. Even for the complete families the count recovers alternatives for a total. It cannot identify which comparisons meet at one occurrence.
+
+### Which differences can coexist?
+
+With $p=q$ the visible marks ABC have even sum. With $p\ne q$ they have odd sum. In either case every allowed triple occurs twice. A single list of all ordered differences with counts misses the distinction. Look for the address differences $(0,-1,-1)$ and $(1,0,-1)$ **at the same triple**. Together they require $(8,66,70)$ and both are available there in the even case. In the odd case each occurs, at different triples. The shared start is a conclusion of the signs.
+
+The reason extends to any positive number $n$ of binary marks. Take every word of a specified parity once. Which signed difference vectors can all occur from a common word? Each entry must be $0,1$ or $-1$. Every vector must change an even number of places. A positive entry requires a starting zero, a negative entry a starting one. Conflicting requirements at the same place exclude the whole collection.
+
+Suppose these tests pass and the union of changed places has size $k$. If $k<n$, each parity has exactly $2^{n-k-1}$ compatible starts. Choose all but one free mark arbitrarily. Exactly one value of the remaining mark has the required parity. If $k=n$, the signs fix a single start and its parity is the parity of the number of **distinct places** requiring one. These conditions suffice because adding each vector to that start stays within the alphabet and preserves parity. Zero vectors and repeated requirements introduce no new restrictions.
+
+For one difference this proves that the two complete distributions agree in odd dimension. In even dimension an all-positive difference separates them. In odd dimension at least three, the all-positive changes omitting the last place and omitting the first place each work alone at either parity. Together they require the all-zero start. That is precisely the three-slip phenomenon above after accounting for the reversed signs at B and C.
+
+**Without a numerical alphabet.** For any set of proposed conditions, keep the actual whole arrangements satisfying each one. Their intersection consists exactly of the explanations that work together. If the available description is $f$ on arrangements $X$, membership in $R\subseteq X$ is expressible from that description alone exactly when $R=f^{-1}(f(R))$. Indeed every arrangement sharing a description with a member must also belong. Conversely, under this equality $x$ belongs to $R$ exactly when $f(x)$ belongs to $f(R)$. The criterion concerns membership. Counts and correspondences among explanations require their own evidence. Here the two columns have the same visible image and counts. The observation of agreement separates them **within each row**.
+
+**Try the same inference in a different setting.** In the [numeral experiment](../NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md#what-the-positions-outside-the-quotient-image-determine), four populations each permit the report $-4$ at position 9 and $-2$ at position 5. Which permit both at one common nonzero phase? Find the two numbers together in the shift table. Only the population with neither 0 nor 6 occupied does. In the second population the two reports require shifts four and three. Combining those separate successes would invent an explanation. The deck has no clock. The numeral calculation has a specified permutation. What carries across is the requirement that the evidence be jointly realizable.
+
 <!-- COSMIC-NAV-BOTTOM -->
 ---
 

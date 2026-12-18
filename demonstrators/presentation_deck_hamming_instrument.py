@@ -380,6 +380,64 @@ def possible_sources(columns, known, alternatives):
     return index
 
 
+def five_reports():
+    """All explanations of the five atlas slips, retaining hidden choices on 0 and 1.
+
+    The two parities label proposed conditions on the same five occurrences.
+    A row records addresses, divisor marks and both parities. Equal displayed
+    addresses can therefore retain distinct explanations.
+    """
+    from itertools import product
+
+    deck = deck_observations(expanded=True)
+    known = ("WHO", "HOW", "WHICH")
+    sources = ("mod8", "mod9")
+    index = possible_sources(deck, known, sources)
+    slips = ((8, 0), (66, 2), (70, 6), (0, 0), (1, 1))
+    options = []
+    for i, remainder in slips:
+        report = tuple(deck[k][i] for k in known) + (remainder,)
+        options.append([(addr, bit) for bit, source in enumerate(sources)
+                        for addr in sorted(index[report].get(source, ()))])
+    for row in product(*options):
+        addresses, marks = zip(*row)
+        a, b, c, d, e = marks
+        yield addresses, marks, (a ^ d ^ e, b ^ c ^ d ^ e)
+
+
+def distinguishing_displacement(modulus, places):
+    """One signed displacement with the resolving power of the full histogram.
+
+    Every digit word of the stated length and sum residue occurs once.
+    The last two places are convenient for counting. Any permutation works.
+    """
+    if type(modulus) is not int or modulus < 2 or type(places) is not int or places < 2:
+        raise ValueError("at least two digits and two places required")
+    k, odd = divmod(places, 2)
+    edge = modulus - 1
+    return ((-edge,) * (k - 1 + odd) + (edge,) * (k - 1)
+            + (modulus // 2, modulus - odd - modulus // 2))
+
+
+def hidden_totals(modulus, readings, *, places=2):
+    """Totals compatible with all (joint shift, displacement count) observations.
+
+    An unread shift is omitted. A measured count of zero is evidence.
+    Counts refer to distinguishing_displacement. A shift t changes h to h-t.
+    """
+    if type(modulus) is not int or modulus < 2 or type(places) is not int or places < 2:
+        raise ValueError("at least two digits and two places required")
+    k, odd = divmod(places, 2)
+    possible = set(range(modulus))
+    for shift, count in readings:
+        if (type(shift) is not int or type(count) is not int
+                or not odd <= count <= (modulus + odd)//2):
+            raise ValueError("integer shift and attainable count required")
+        possible.intersection_update({(shift + count - k - odd) % modulus,
+                                      (shift - count - k) % modulus})
+    return possible
+
+
 def shared_sources(index, reports):
     """All common sources with the full preimage at each named contact.
 
@@ -512,7 +570,15 @@ def main() -> int:
     example = surviving_parities((None, 1, 0, 0, 0, 1, 0))
     print("  9. Erase position 1. Corrected parities:",
           [(sorted(group), bit) for group, bit in example.items()])
+    print(" 10. Outer sum 78. Which hidden divisors agree at addresses 0 and 1?")
+    for addresses, marks, checks in five_reports():
+        a, b, c, _, _ = addresses
+        if a + c == 78:
+            print(f"     {addresses}   checks {checks}   divisors {8+marks[3]}, {8+marks[4]}")
     print("-" * 78)
+    print(" 11. Decimal hidden totals compatible with the same initial count")
+    for reports in ([(0,1)], [(0,1),(5,4)], [(0,1),(1,0)], [(0,1),(1,2)]):
+        print("    ", reports, "allow", sorted(hidden_totals(10, reports)))
     print("  dossier anchors : PRESENTATION/PRESENTATION_DOSSIER.md, PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md")
     return 0
 
