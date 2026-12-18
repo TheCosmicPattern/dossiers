@@ -479,6 +479,23 @@ def require_rejected_results() -> bool:
     shared = deck.shared_blocks
     sources = deck.shared_sources
     linked = deck.linked_sources
+    import nonabelian_gauge_holonomy_and_cographic_faults as graph
+    transport = graph.diamond_transport
+    relations = deck.surviving_parities
+
+    def first_route(row, mul, inv):
+        value, votes = transport(row, mul, inv)
+        if row == (8,7,7,3,4):
+            observed.append("moved fault")
+            value = votes[0]
+        return value, votes
+
+    def uncorrected(received):
+        out = relations(received)
+        if received == (None,1,0,0,0,1,0):
+            observed.append("erased label")
+            out[frozenset((4,5))] = 0
+        return out
 
     def drop_indirect_link(index, reports, links):
         if links == ["ab", "bc"]:
@@ -537,6 +554,10 @@ def require_rejected_results() -> bool:
 
     from fractions import Fraction
     for case, module, name, fault, contact, reason in (
+        ("test_diamond_relation", graph, "diamond_transport", first_route,
+         "moved fault", "rise with moving heights"),
+        ("test_erased_relations", deck, "surviving_parities", uncorrected,
+         "erased label", "corrected relation at erased label 1"),
         ("test_shared_sources", deck, "shared_sources", cross_sources,
          "modulus at c", "misplaced address under the common modulus"),
         ("test_shared_sources", deck, "linked_sources", drop_indirect_link,
@@ -643,6 +664,8 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_assignment_counts",
         "test_recovery.Recovery.test_deck_incidence",
         "test_recovery.Recovery.test_shared_sources",
+        "test_recovery.Recovery.test_diamond_relation",
+        "test_recovery.Recovery.test_erased_relations",
         "test_recovery.Recovery.test_thermal_bounds",
         "test_recovery.Recovery.test_offset_incidence",
         "test_recovery.Recovery.test_false_successes",

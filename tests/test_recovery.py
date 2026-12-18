@@ -390,6 +390,83 @@ class Recovery(unittest.TestCase):
         self.assertEqual(deck.minimal_selections({"same": (0,0,0)}),set())
         self.assertEqual(deck.minimal_selections({"one": (0,)}),{frozenset()})
 
+    def test_diamond_relation(self):
+        from itertools import permutations, product, combinations
+        import nonabelian_gauge_holonomy_and_cographic_faults as graph
+        read = graph.diamond_transport
+        self.assertEqual(read((8,7,7,3,4), int.__add__, int.__neg__),
+                         (4, (-1,4,4)), "rise with moving heights")
+        for invalid in ((None,7,7,3,4), (8,7,7,3,0)):
+            with self.assertRaises(ValueError):
+                read(invalid, int.__add__, int.__neg__)
+        # Columns encode g_v * inverse(g_u). Enumerate every anchored
+        # assignment of three-symbol permutations and every single fault.
+        perms = list(permutations(range(3)))
+        def mul(a,b):
+            return tuple(a[i] for i in b)
+        def inv(a):
+            return tuple(a.index(i) for i in range(3))
+        edges = [(0,1),(1,3),(0,2),(2,3),(1,2)]
+        targets = list(combinations(range(4), 2))
+        seen = {}
+        count = 0
+        for tail in product(perms, repeat=3):
+            poses = (perms[0],) + tail
+            def transport(u,v):
+                # Solve T(g_u(i)) = g_v(i) directly on the three symbols.
+                return tuple(dict(zip(poses[u], poses[v]))[i] for i in range(3))
+            row = tuple(transport(*e) for e in edges)
+            answers = tuple(transport(*e) for e in targets)
+            reports = [row] + [row[:i]+(p,)+row[i+1:] for i in range(5)
+                               for p in perms if p != row[i]]
+            for report in reports:
+                seen.setdefault(report, set()).add(answers)
+                self.assertEqual(read(report, mul, inv)[0], transport(1,2))
+                count += 1
+        self.assertEqual((count,len(seen)), (5616,3456))
+        self.assertEqual([e for j,e in enumerate(targets)
+                          if all(len({a[j] for a in group}) == 1 for group in seen.values())],
+                         [(1,2)])
+
+    def test_erased_relations(self):
+        import presentation_deck_hamming_instrument as deck
+        from itertools import combinations
+        recover = deck.surviving_parities
+        self.assertEqual(recover((None,1,0,0,0,1,0)),
+                         {frozenset(pair):1 for pair in ((2,3),(4,5),(6,7))},
+                         "corrected relation at erased label 1")
+        for bad in ((), (0,0), (None,2,1), (True,0,0)):
+            with self.assertRaises(ValueError):
+                recover(bad)
+        # Independent criterion: join clean words whose visible records
+        # share a possible receipt. The components must be exactly the
+        # classes of recovered relations, even under dependent erasures.
+        words = deck.codewords()
+        for erased in range(128):
+            answers = {}
+            edges = {x:{x} for x in words}
+            for x in words:
+                record = tuple(None if erased >> j & 1 else x >> j & 1 for j in range(7))
+                relations = recover(record)
+                answers[x] = relations
+                for group, value in relations.items():
+                    self.assertEqual(value, sum(record[j-1] for j in group) % 2)
+                for j,bit in enumerate(record):
+                    if bit is not None:
+                        self.assertEqual(recover(record[:j]+(1-bit,)+record[j+1:]), relations)
+            for x,y in combinations(words,2):
+                if bin((x ^ y) & ~erased).count("1") <= 2:
+                    edges[x].add(y)
+                    edges[y].add(x)
+            for x in words:
+                reached = {x}
+                todo = [x]
+                while todo:
+                    new = edges[todo.pop()] - reached
+                    todo.extend(new)
+                    reached.update(new)
+                self.assertEqual(reached, {y for y in words if answers[x] == answers[y]})
+
     def test_shared_sources(self):
         import presentation_deck_hamming_instrument as deck
         cols = deck.deck_observations(expanded=True)

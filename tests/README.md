@@ -10,6 +10,14 @@ Run discovery and the deliberate failures with the standard library.
 python3 -B -W error methodologies/cleanroom_and_sync_gate.py --unit
 ```
 
+### What remains certain when the source is ambiguous?
+
+In the [diamond](../shipping_pack/E3_SLAM_HOLONOMY_BRIEF.md#what-remains-certain-when-both-heights-change) the rise from 1 to 2 survives a single faulty measurement. The test solves for the transport on each of three symbols directly. All 5,616 cases, with at most one replacement, occupy 3,456 distinct reports. Every other vertex combination has at least one ambiguous report. The gate substitutes the faulty route through zero for the recovered rise.
+
+For [marked erasures](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#what-can-be-certified-when-the-source-remains-unknown), all 128 erasure patterns on seven positions are checked. Each clean word and each single surviving error must have the correct parities. Join clean words when the same report can fit both. The test checks that the recovered parities distinguish exactly the connected components of this graph. The gate leaves a wrong parity in positions 4 and 5.
+
+### Which observations have to stay together?
+
 For the [72 addresses](../PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md#which-distinctions-persist-while-the-description-changes), the largest tie at each selection size shared by both descriptions stays the same. The test checks the actual members across all 5,120 selections. Exchanging 64 and 65 in the report for WHERE alone preserves all class sizes and the entire list of successful selections. It changes who shares the record of 13. Moving the NOT tie from 69 to 68 in the source columns changes which selections suffice. Both faults must be detected.
 
 For [a shared unknown modulus](../PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md#what-changes-when-the-modulus-is-unnamed), the test checks all 144 labelled records against integer division. The gate exchanges 69 and 70 between the joint assignments. Every local choice survives. Both new assignments violate the common modulus and the sum of the outer entries changes. The gate requires the failure at that association.

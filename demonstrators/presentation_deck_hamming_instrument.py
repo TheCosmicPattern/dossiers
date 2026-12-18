@@ -51,6 +51,10 @@ with a particular instrument requires measurements.
   7. The 72 occurrences. Compare all choices of observations on the same
      positions. Opening one bundled observation changes the minimal choices.
 
+  8. An unlabelled remainder. Retain every compatible source across reports.
+  9. Marked erasures. Correct the surviving parity relations, including
+     when the data no longer admit a uniform guarantee on any single bit.
+
 Syndromes specify no parsing order. Integer sum alone can lose the overlap
 (1 + 1 = 0 + 2). The ten deck observations and ten presentation headings
 have different domains. A common count supplies no correspondence.
@@ -440,6 +444,36 @@ def check_ten_interrogatives() -> None:
     assert frozenset(("mod8","mod9")) in opened
 
 
+def surviving_parities(received):
+    """Binary Hamming positions 1..2**r-1, None for erasure, at most one error.
+
+    Keys are all labels of a nonzero coset of the erased span. Each value
+    is the corrected parity of that whole coset. No choice of origin or
+    recovery of an individual erased bit is needed.
+    """
+    word = tuple(received)
+    n = len(word)
+    if not n or n & (n + 1) or any(
+            x is not None and (type(x) is not int or x not in (0, 1)) for x in word):
+        raise ValueError("expected 2**r - 1 positions with bits or None")
+    span = {0}
+    syndrome = 0
+    for label, bit in enumerate(word, 1):
+        if bit is None:
+            span |= {v ^ label for v in span}
+        elif bit:
+            syndrome ^= label
+    unseen = set(range(1, n + 1)) - span
+    result = {}
+    while unseen:
+        label = min(unseen)
+        group = frozenset(label ^ v for v in span)
+        unseen -= group
+        parity = sum(word[j - 1] for j in group) % 2
+        result[group] = parity ^ int(syndrome in group)
+    return result
+
+
 def main() -> int:
     check_glyph_code_identity()
     check_complement_fold()
@@ -475,6 +509,9 @@ def main() -> int:
     for name, solution in sorted(shared_sources(index, slips).items()):
         print(f"     {name} at remainders 0, 2, 6: "
               f"{[sorted(solution[k]) for k in (0, 2, 6)]}")
+    example = surviving_parities((None, 1, 0, 0, 0, 1, 0))
+    print("  9. Erase position 1. Corrected parities:",
+          [(sorted(group), bit) for group, bit in example.items()])
     print("-" * 78)
     print("  dossier anchors : PRESENTATION/PRESENTATION_DOSSIER.md, PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md")
     return 0
