@@ -1185,6 +1185,104 @@ def thermal_exchange_relation(temperatures, contacts):
         equilibrium_domain='all T_i>0 and B_active*T=0 at the supplied conductances')
 
 
+def integer_kernel_parity(matrix, columns=None):
+    """Exact integer kernel read modulo two, not the kernel of reduced rows.
+
+    Independent rational equations are cleared to integers. Halving a
+    dependent row combination preserves their rational row space and
+    terminates by descent of a nonzero maximal minor. The returned rows
+    have independent reductions and characterize all parity lifts. This
+    does not impose integrality on an otherwise real scene.
+    """
+    source = tuple(tuple(Fraction(x) for x in row) for row in matrix)
+    columns = len(source[0]) if columns is None and source else (columns or 0)
+    selected = exact_evaluation(source, columns)['independent_rows']
+    rows = []
+    for index in selected:
+        r = source[index]
+        denom = lcm(*(v.denominator for v in r))
+        rows.append(tuple(int(denom*v) for v in r))
+    halvings = 0
+    while True:
+        pivots = {}
+        for i, row in enumerate(rows):
+            bits = sum((v % 2) << j for j,v in enumerate(row))
+            recipe = 1 << i
+            while bits:
+                pivot = bits.bit_length()-1
+                if pivot not in pivots:
+                    pivots[pivot] = bits, recipe
+                    break
+                known, preceding = pivots[pivot]
+                bits ^= known
+                recipe ^= preceding
+            if not bits:
+                # The recipe contains i and some earlier rows. Its sum
+                # is even coordinatewise; replace only the participating i.
+                dependent = tuple(rows[j] for j in range(i+1) if (recipe >> j) & 1)
+                summed = tuple(sum(v) for v in zip(*dependent))
+                if any(v % 2 for v in summed):
+                    raise ArithmeticError("invalid parity dependency")
+                rows[i] = tuple(v//2 for v in summed)
+                halvings += 1
+                break
+        else:
+            return dict(rows=tuple(rows), columns=columns,
+                        parity_rows=tuple(tuple(v % 2 for v in r) for r in rows),
+                        dimension=columns-len(rows), halvings=halvings)
+
+
+def thermal_triangle_shared_conductance(rates, signs=None):
+    """All common conductance regimes for actual three-site heat contacts.
+
+    Edges are (0,1), (1,2), (0,2), in that order. None is an unread
+    contrast; 0 is equality. Rates must be nonnegative. Each branch keeps
+    the attainable sign tuple and conductance condition: fixed,
+    positive (arbitrary positive), or closed (zero). A missing branch
+    is incompatibility, not zero conductance. No other contacts are assumed.
+    """
+    rates = tuple(map(Fraction, rates))
+    signs = (None,)*3 if signs is None else tuple(signs)
+    if (len(rates) != 3 or len(signs) != 3 or any(s < 0 for s in rates)
+            or any(s not in (None, -1, 0, 1) for s in signs)):
+        raise ValueError("three addressed nonnegative rates and valid contrasts required")
+    edges = ((0,1), (1,2), (0,2))
+    possible = set()
+    for h in product(range(3), repeat=3):
+        profile = tuple((h[i]>h[j])-(h[i]<h[j]) for i,j in edges)
+        if all(s is None or s == q for s,q in zip(signs,profile)):
+            possible.add(profile)
+    branches = []
+    for profile in sorted(possible):
+        if not any(rates):
+            branches.append(dict(signs=profile, condition='closed', conductance=Fraction(0)))
+            if not any(profile):
+                branches.append(dict(signs=profile, condition='positive', conductance=None))
+            continue
+        if any(bool(s) != bool(rate) for s,rate in zip(profile,rates)):
+            continue
+        positive = [rate for rate in rates if rate]
+        if len(positive) == 2 and positive[0] == positive[1]:
+            branches.append(dict(signs=profile, condition='positive', conductance=None))
+        elif len(positive) == 3:
+            s, t, w = sorted(positive)
+            d = w-s-t
+            denom = d*d-4*s*t
+            if d <= 0 or denom <= 0:
+                continue
+            # For the oriented edges (0,1), (1,2), (0,2), the largest
+            # difference is the sum of the two others iff its sign
+            # coefficient is the opposite of theirs in circuit closure.
+            weights = (profile[0],profile[1],-profile[2])
+            largest = rates.index(w)
+            if any(weights[i] != -weights[largest] for i in range(3) if i != largest):
+                continue
+            branches.append(dict(signs=profile, condition='fixed', conductance=s*t*w/denom))
+    return dict(rates=rates, signs=signs, branches=tuple(branches),
+                compatible=bool(branches))
+
+
+
 def thermal_shared_rate_families(labels, readings):
     """Positive entropy rates with actual shared unknown conductance groups.
 
@@ -1251,7 +1349,8 @@ def thermal_shared_rate_families(labels, readings):
             k = {g: rates[g]/(q+1/q-2) for g,q in ratios.items()}
             native = thermal_exchange_relation(T, (
                 (address,left,right,k[group]) for address,left,right,group,_,_ in rows))
-            entry.update(group_log_direction=ell, temperature_log_particular=z,
+            entry.update(group_parity=integer_kernel_parity(A,m),
+                         group_log_direction=ell, temperature_log_particular=z,
                          witness_temperatures=T, witness_conductances=k,
                          witness_contacts=native['contacts'])
         branches.append(entry)
