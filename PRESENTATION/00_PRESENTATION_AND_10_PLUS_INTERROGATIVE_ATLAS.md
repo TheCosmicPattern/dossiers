@@ -128,11 +128,11 @@ Across nested observation subsets $J_0 = \varnothing \subset J_1 \subset J_2 \su
 
 ---
 
-## 4. Overview of the `10 x 10` Interrogative Self-Return Diagonal & Full Matrix (`PRES_08..18`)
+## 4. Ten routes into the questions (`PRES_08..18`)
 
-Loaded directly from `norms_methods/TEN_INTERROGATIVE_SELF_RETURN_MATRIX.tsv`, each of `PRES_08..17` owns one row of the `10 x 10` Interrogative Matrix, while [`PRES_18`](PRES_18_CONTINUATION_AND_SCOPE_PLUS4_PRCT_INTERWORKING_DOSSIER.md) couples all **10 Self-Return Diagonals `(D_k, D_k)`** with the **4 PRCT Interworking Axes `(S, D, R = D - S, K -> K' scope guard)`**:
+The ten rows of `norms_methods/TEN_INTERROGATIVE_SELF_RETURN_MATRIX.tsv` are worked mathematical readings, not a grammar of English or an exhaustive set of relations. Read the construction of the whole question before choosing a row. *When* can introduce a condition rather than time; *with* can specify simultaneous restrictions rather than a path; *how many* asks for a count, not an operation; *not known* is not *known not*. The same interrogative can take a different scope or participate in several readings. [`PRES_18`](PRES_18_CONTINUATION_AND_SCOPE_PLUS4_PRCT_INTERWORKING_DOSSIER.md) relates the ten worked diagonals to four PRCT comparisons.
 
-### 4.1 The Ten Self-Return Diagonals `(D_1, D_1)` .. `(D_10, D_10)`
+### 4.1 Worked self-return diagonals
 
 | Row `k` | Interrogative Axis & Dossier | `TSV` Key | Live Self-Return Role `(D_k, D_k)` | Diagonal Mathematical Invariant |
 |---:|---|---|---|---|
@@ -147,7 +147,7 @@ Loaded directly from `norms_methods/TEN_INTERROGATIVE_SELF_RETURN_MATRIX.tsv`, e
 | `9` | **[`PRES_16: Not / Unresolved`](PRES_16_EXCLUSION_AND_ALIASING_NOT_NT_DOSSIER.md)** | `NOT` | **Exclusion self test without universal Boolean complement** | $K \setminus (K \setminus H(x; J)) = H(x; J)$ and $U(x; J) + E(x; J) = M(x)$ (carrier-relative double-complement self-test) |
 | `10` | **[`PRES_17: Whether / Or`](PRES_17_ALTERNATIVE_AND_CLOSURE_WHETHER_OR_DOSSIER.md)** | `unresolved-alias` | **Blind remainder self returned as next joint** | $J \mapsto J \cup \{g^*\}$ driving $U(x; J^*) \to 0$ with $U(x; J)/M(x) + E(x; J)/M(x) = 1$ (Three-Gate Closure) |
 
-### 4.2 Complete `10 x 10` Live Interrogative Cross-Coupling Grid (`TEN_INTERROGATIVE_SELF_RETURN_MATRIX.tsv`)
+### 4.2 Cross-couplings in this instrument
 
 | Row `D_i` \ Col `D_j` | `1:Who` | `2:What` | `3:When` | `4:Where` | `5:Why` | `6:How` | `7:Which way` | `8:With / And` | `9:Not / Unresolved` | `10:Whether / Or` |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -321,6 +321,8 @@ The reason extends to any positive number $n$ of binary marks. Take every word o
 Suppose these tests pass and the union of changed places has size $k$. If $k<n$, each parity has exactly $2^{n-k-1}$ compatible starts. Choose all but one free mark arbitrarily. Exactly one value of the remaining mark has the required parity. If $k=n$, the signs fix a single start and its parity is the parity of the number of **distinct places** requiring one. These conditions suffice because adding each vector to that start stays within the alphabet and preserves parity. Zero vectors and repeated requirements introduce no new restrictions.
 
 For one difference this proves that the two complete distributions agree in odd dimension. In even dimension an all-positive difference separates them. In odd dimension at least three, the all-positive changes omitting the last place and omitting the first place each work alone at either parity. Together they require the all-zero start. That is precisely the three-slip phenomenon above after accounting for the reversed signs at B and C.
+
+**Can each mark differ? Can every mark differ in the same comparison?** Across the even-parity triples $000,011,101,110$, every mark can differ, even from the same $000$; any two can differ together, but no pair differs in all three. In the original three-slip example the two admitted rows differ in all three addresses. Neither fact asserts motion or designates a cause. In the parity scene, for q=2, the three readings are $x,y,x+y$; the [general finite-field argument](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#can-each-change-or-can-all-change-together) proves that q+1 individually changeable readings can be incompatible together while every proper subfamily is compatible, and counts the comparisons. Joining separate marks of difference is not the same as discerning a difference in which they participate together.
 
 **Without a numerical alphabet.** For any set of proposed conditions, keep the actual whole arrangements satisfying each one. Their intersection consists exactly of the explanations that work together. If the available description is $f$ on arrangements $X$, membership in $R\subseteq X$ is expressible from that description alone exactly when $R=f^{-1}(f(R))$. Indeed every arrangement sharing a description with a member must also belong. Conversely, under this equality $x$ belongs to $R$ exactly when $f(x)$ belongs to $f(R)$. The criterion concerns membership. Counts and correspondences among explanations require their own evidence. Here the two columns have the same visible image and counts. The observation of agreement separates them **within each row**.
 
