@@ -2007,6 +2007,62 @@ class Recovery(unittest.TestCase):
                                         (False, True, -1):6, (False, True, 1):6})
         self.assertEqual((len(laws.ALPHABET_SCENE_REFS),total,distinct), (33,1501,1293))
 
+    def test_scene_parity_and_unequal_rates(self):
+        from itertools import product
+        import internal_relations_and_registry as laws
+        classify = laws.thermal_triangle_shared_conductance
+        for x,y,z,k in product(range(1,7),repeat=4):
+            T = (x,y,z)
+            pairs = ((0,1),(1,2),(0,2))
+            rates = tuple(F(k*(T[i]-T[j])**2,T[i]*T[j]) for i,j in pairs)
+            signs = tuple((T[i]>T[j])-(T[i]<T[j]) for i,j in pairs)
+            got = classify(rates,signs)
+            self.assertTrue(got['compatible'])
+            if all(rates):
+                self.assertEqual(got['branches'],(
+                    dict(signs=signs,condition='fixed',conductance=k),))
+            else:
+                self.assertIn(dict(signs=signs,condition='positive',conductance=None),
+                              got['branches'])
+        self.assertFalse(classify((1,1,1))['compatible'])
+        self.assertFalse(classify((1,1,4))['compatible'])
+        self.assertFalse(classify((1,0,0))['compatible'])
+        self.assertFalse(classify((1,2,0))['compatible'])
+        self.assertEqual(classify((F(1,2),F(1,2),F(9,4)),(1,1,1))['branches'][0]['conductance'],1)
+        self.assertFalse(classify((F(1,2),F(1,2),F(9,4)),(-1,1,1))['compatible'])
+        self.assertTrue(classify((1,1,0),(1,-1,0))['compatible'])
+        zero = classify((0,0,0))['branches']
+        self.assertEqual(sum(b['condition']=='closed' for b in zero),13)
+        self.assertEqual(sum(b['condition']=='positive' for b in zero),1)
+        # Independent exact lifting for all nonzero single three-coordinate
+        # rows, using the full residue range modulo twice a pivot.
+        for a in product(range(-2,3),repeat=3):
+            if not any(a):
+                continue
+            i = next(j for j,v in enumerate(a) if v)
+            j,k = (z for z in range(3) if z != i)
+            want = set()
+            for x,y in product(range(2*abs(a[i])),repeat=2):
+                numerator = -a[j]*x-a[k]*y
+                if numerator % a[i] == 0:
+                    z = [0,0,0]; z[i],z[j],z[k] = numerator//a[i],x,y
+                    want.add(tuple(x%2 for x in z))
+            p = laws.integer_kernel_parity((a,))
+            got = {u for u in product(range(2),repeat=3)
+                   if all(sum(x*y for x,y in zip(row,u))%2==0 for row in p['parity_rows'])}
+            self.assertEqual(got,want)
+        # Dependence among different rows must be discerned as well:
+        # a+b even individually permits both odd; (r1+r2)/2 forces both even.
+        out = laws.integer_kernel_parity(((1,1),(1,-1)))
+        self.assertEqual(out['dimension'],0)
+        self.assertEqual(out['halvings'],1)
+        self.assertEqual(laws.integer_kernel_parity(((2,-2),))['parity_rows'],((1,1),))
+        triangle = (('ab','a','b','G',1,1),('bc','b','c','G',1,1),
+                    ('ac','a','c','H',1,1))
+        p = laws.thermal_shared_rate_families('abc',triangle)['branches'][0]['group_parity']
+        self.assertEqual(p['dimension'],1)
+        self.assertEqual(p['parity_rows'],((0,1),))
+
     def test_shared_thermal_conditions(self):
         from itertools import combinations, product
         import internal_relations_and_registry as laws
