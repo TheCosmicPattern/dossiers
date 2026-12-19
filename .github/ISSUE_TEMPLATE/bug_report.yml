@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for reporting an issue or counterexample. Minimal standard-library Python reproductions are especially helpful.
+        A hand calculation or a link to a failed run is welcome. Include code only when it helps reproduce the result.
   - type: input
     id: module
     attributes:
@@ -18,22 +18,19 @@ body:
   - type: textarea
     id: repro
     attributes:
-      label: Minimal Reproducible Example
-      description: Self-contained Python 3.9+ snippet demonstrating the issue or counterexample
-      render: python
+      label: How can we see the discrepancy?
+      description: Give the input and calculation, a proof step, a run link or a small example.
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
       label: Expected vs. Observed Mathematical Result
-      description: State the exact rational/integer identity expected vs. what was returned
+      description: What does the passage predict and what happens in this case?
     validations:
       required: true
   - type: input
     id: env
     attributes:
-      label: OS & Python Version
+      label: OS and Python version, if relevant
       placeholder: "e.g., macOS 15 / Python 3.12.7"
-    validations:
-      required: true
