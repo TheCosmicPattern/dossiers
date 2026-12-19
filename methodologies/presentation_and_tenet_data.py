@@ -774,17 +774,25 @@ def _render_pres_06_register_and_deconvolution_section(
 
     body = "\n".join(
         [
-            "### Seven-Row Notation & Structural Bias Deconvolution Matrix",
-            "",
             "| Masked Habit | Silent Null Assumption | Concrete Counterexample Witness | Explicit Mathematical Repair |",
             "|---|---|---|---|",
-            "| **1. Radial Hub / Asymmetric Citation Bias** (`out_deg` vs. `in_deg`) | Assumes choosing one node $f$ as a directed origin measures intrinsic mathematical centrality | $\\sum_f (\\mathrm{out\\_deg}(f) - \\mathrm{in\\_deg}(f)) = 0$ vanishes identically on *every* directed graph solely because each edge adds $+1$ and $-1$ | Replace asymmetric hub counts with uncentered symmetric co-incidence $I(f, g) = I(g, f)$ satisfying $I - I^T = 0$ |",
+            r"""| **1. Radial Hub / Asymmetric Citation Bias** (`out_deg` vs. `in_deg`) | Assumes choosing one node $f$ as a directed origin measures intrinsic mathematical centrality | $\sum_f (\mathrm{out\_deg}(f) - \mathrm{in\_deg}(f)) = 0$ vanishes identically on *every* directed graph solely because each edge adds $+1$ and $-1$ | For an undirected question use $I$. If directional flow matters, keep the skew residual and vertex imbalances; see the exact return below. |""",
             f"| **2. Implicit Radix, Domain & Zero-vs.-Empty Conflation** | Assumes unannotated numerals fix base $10$ and collapses `0`, `()`, and `undefined` into `False` | In `empty_source_not_zero` ($\\lvert K\\rvert = {sc_emp['carrier_size']}$), real $x^2 = -1 \\mapsto ()$, $1/0 \\mapsto \\text{{undefined}}$, $\\log(0) \\mapsto \\text{{outside-domain}}$, and $x^2 = 0 \\mapsto (0,)$ are distinct fibers | Tag availability explicitly as `(0, unavailable)` vs. `(1, O_j(x))` and declare carrier $K$ and modulus/radix before evaluation |",
-            "| **3. 1D Inline Flattening & Antidiagonal Scan Privilege** | Assumes linearizing 2D layout (`a+b/c`) or scanning $(n, k)$ only along $s = n + k$ preserves full 2D structure | $(a + b)/c \\ne a + (b/c)$, and antidiagonal-only serialization obscures constant-offset main diagonals $d = k - n$ | Maintain 2D vinculum/script grouping (`R0..R10`) and evaluate all four grid directions (`row`, `col`, `offset d`, `slice s`) equally |",
+            r"""| **3. 1D Inline Flattening & Antidiagonal Scan Privilege** | Assumes linearizing 2D layout (`a+b/c`) or scanning $(n, k)$ only along $s = n + k$ preserves full 2D structure | The difference $(a+b)/c-(a+b/c)=a(1/c-1)$, for $c\ne0$ in a field; it vanishes exactly at $a=0$ or $c=1$. An antidiagonal scan is also not the same as a constant-offset scan. | Maintain 2D vinculum/script grouping (`R0..R10`) and evaluate all four grid directions (`row`, `col`, `offset d`, `slice s`) equally |""",
             "| **4. Artificial Staircase Curvature Bias** | Mistakes floor-step jumps in $\\kappa_m(u, h) = \\lfloor(u+h-1)/m\\rfloor$ for intrinsic substrate curvature | Raw carry $\\kappa_m(u,h)+\\kappa_m(v,h)-\\kappa_m(u+v,h)$ retains operand $u$'s staircase chart prior to cancellation | Apply Delta-Cancellation $\\Gamma(m; u, v, h) = \\kappa_m(v, h) - \\kappa_m(v, \\sigma_m(u, h))$ ($\\sum_{h=1}^m \\Gamma = 0$) and $\\kappa \\cdot R - 1 = 0$ |",
             "| **5. Discarded-Fiber & Unpinned-Section Bias** | Treats quotient $q(x)$ as erasing $x - s(q(x))$ or assumes one right-inverse section $s$ is canonical without hypotheses | Out of $16^3 = 4096$ linear `[7,4,3]` $H$-sections, $4095$ fail cyclic-difference equivariance; `join_projection_order` fabricates $\\lvert N(R)\\rvert = 4$ phantom pairs if projected before joining | Retain the split-exact triple $(q(x), s, r(x; s) = x - s(q(x)))$ and state the equivariance or datum pin selecting $s$ |",
             "| **6. State-Identity vs. Step-Transition Conflation** | Conflates standing conservation equations ($\\mathrm{lhs} - \\mathrm{rhs} = 0$) with step-indexed transition maps ($x_{t+1} = T(x_t)$) | Treating the fixed affine conservation $W x_L - M x_0 - C = 0$ as an ordered step procedure obscures its symmetry | State conservation laws in equilibrium form (`lhs - rhs = 0`) and isolate step transitions in explicit trajectory maps |",
-            "| **7. Envelope-Stripping & Order-Illusion Bias** | Conflates surface formatting with semantic value or claims sequence sensitivity on an abelian sum | Tokens `\"52\"`, `\" 52\"`, `\"\\n52\"`, `\"(52)\"`, `\"52.\"` share core `52` yet differ in envelope; abelian sums stay invariant across all `20` permutation shuffles | Factor `token = core x envelope` first and verify non-abelian order sensitivity via loop holonomy and permutation null tests |",
+            r"""| **7. Envelope-Stripping & Order-Illusion Bias** | Conflates surface formatting with semantic value or claims sequence sensitivity on an abelian sum | Under the stated scalar reading those five tokens agree on 52; that does not authorize erasing spaces or punctuation in other grammars. An abelian sum is invariant under every permutation, not only 20 shuffles. | Specify the reader and envelope reconstruction separately. Compare [all groupings of subtraction](../OPERATORS/OP_02_MINUS_SUB_DIFF_DOSSIER.md#how-much-information-does-grouping-carry); test order sensitivity on the actual operation. |""",
+            "",
+            r"""### When is the discarded direction recoverable?
+
+Let a finite undirected support graph have n vertices, m edges and c connected components, no loops. For each oriented edge e=(u,v), retain its total nonnegative directed mass $s_e=A_{uv}+A_{vu}>0$. The missing signed flow is $f_e=A_{uv}-A_{vu}$, with $|f_e|\le s_e$; the two directed entries are $(s_e\pm f_e)/2$. Symmetrization alone leaves every such split available.
+
+Now retain every vertex's net inflow $b=Bf$, with $-1$ at the tail and $+1$ at the head in the vertex-edge incidence matrix $B$. Rival flows differ by a circulation $z$ with $Bz=0$. Choose a spanning tree in each component. Each chord flow is a free coefficient on its fundamental cycle. Once these flows are fixed, solve for the tree flows from the leaves inward. The last equation requires zero total inflow in the component. Thus the residual dimension is $m-n+c$ before inequalities. If $|f_e|<s_e$ on every edge, sufficiently small nonzero variations along any cycle remain admissible.
+
+If actual signed readings are additionally retained on a set of edges, delete those edges when computing the residual. With U the unread edges (all vertices retained), its dimension is $|U|-n+c(U)$. **Every admissible flow is recoverable from masses, imbalances and these readings iff U is a forest.** A cycle in U permits two distinct interior flows with equal readings; forest leaf elimination proves sufficiency. A minimum uniform set of edge readings has $m-n+c$ members, namely the chords of a spanning forest. Particular saturated mass bounds can resolve more; this minimum concerns the entire mass scene, not one boundary point.
+
+In a directed triangle, equal positive edge masses and zero vertex imbalance admit both directions of circulation and every intermediate split. One chord reading fixes all three flows. On the five-link [SLAM diamond](https://github.com/TheCosmicPattern/notes/blob/main/notes/E3_SLAM_HOLONOMY_BRIEF.md), two chord readings suffice for **flows**. The pose problem on those same links retains differences of vertex potentials and measures errors on cuts. The incidence is identical, yet the unresolved variations belong to different spaces.""",
         ]
     )
     return [("Seven-Row Notation & Structural Bias Deconvolution Matrix", body)]
@@ -1286,6 +1294,17 @@ TEN_PLUS_ONTOLOGICAL_TENETS: tuple[dict[str, Any], ...] = (
         "axes": "Exponential / Permutational / Conditional (`Constraint Theory` — 3rd `{3,6,9}` Seam)",
         "dossier_id": "PRES-16-EXCLUSION-AND-ALIASING-NOT-NT",
         "filename": "PRES_16_EXCLUSION_AND_ALIASING_NOT_NT_DOSSIER.md",
+        "scene_rows": {
+            r"$$0 \longrightarrow \ker(q; s)": r"""The five records are a set of typed inputs, not an additive group. A section chooses one representative of each attained output; $q(s(v))=v$ for every attained v. The residual is the rest of that representative's fibre, not a subtraction of typed states. Double complementation is a separate set identity and does not construct a section.""",
+            "| `3:` [`When`]": r"""| `3:` [`When`](PRES_10_PRESENCE_AND_ORDER_WHEN_DOSSIER.md) `(D_9, D_3)` | When negation reversal or complement changes | $E(x; J_1) \le E(x; J_2)$ for $J_1 \subseteq J_2$ ($\Delta E = -\Delta U$ monotonic exclusion growth) |""",
+            "| `5:` [`Why`]": r"""| `5:` [`Why`](PRES_12_CAUSATION_AND_WARRANT_WHY_DOSSIER.md) `(D_9, D_5)` | Why the counterexample blocks the claim | For $j\in J$, $O_j(y) \ne O_j(x) \implies y \notin H(x; J)$ |""",
+            "### Distinct Negative, Zero": r"""### Distinct Negative, Zero & Boundary Conditions
+
+“Not both agree” and “neither agrees” are different questions: with agreement counts (both, 1 alone, 2 alone, neither) = (1,2,0,2), four fail joint agreement, but only two fail both. A single misplaced quantifier discards two real exclusions. The difference is the sum of the two single-agreement cells. See [joint comparisons](00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md#which-differences-can-coexist).""",
+            "| **Joint Exclusion / Out-of-Domain**": r"""| **Excluded by the joint reading** | At least one observation disagrees: $K\setminus\bigcap_j H(x;j)=\bigcup_j(K\setminus H(x;j))$ | At the anchor: four states (2 fail only Obs 2, 2 fail both). |
+| **Excluded by every observation** | Every observation disagrees: $\bigcap_j(K\setminus H(x;j))$ | At the same anchor: two states. |
+| **Out of domain** | The predicate or operation is not defined there. | Neither a numerical zero nor a proved negation of that predicate. |""",
+        },
         "symbol_display": "`EXCLUSION & ALIASING` (`[142857]` — Excluded $E(x; J)$ vs. Unresolved Alias $U(x; J)$)",
         "primary_scenes": (
             "interaction_constitution:empty_source_not_zero",
@@ -2094,6 +2113,20 @@ PRESENTATION_SUITE_SPECS: tuple[dict[str, Any], ...] = (
     {
         "id": "PRES-06-FIVE-MASKED-BIASES",
         "filename": "PRES_06_FIVE_MASKED_BIASES_DECONVOLUTION_DOSSIER.md",
+        "introduction": r"""## 1. Overview, Intuition & Concrete Witness (Masked Notation Biases)
+
+- **Mathematical Insight (`PRES-06-FIVE-MASKED-BIASES`)**: Tests which directed, spatial and typed relations survive changes of presentation. Symmetric incidence retains undirected co-occurrence; it may omit real direction. Typed zero, empty, undefined and excluded are distinct.
+- **Misunderstanding Addressed**: People routinely treat directed hub counts `out_deg - in_deg`, 1D linearized formulas `a+b/c`, or untyped `False` flags as neutral exposition, unaware that each silently injects a bias or erases a fiber.
+- **Space Bridged**: Bridges the 7-row Bias Deconvolution Matrix (`I - I^T = 0`, 4-direction grid balance, Delta-Cancellation `Gamma = 0`, `lhs - rhs = 0` rest vs transition) with typed `empty_source_not_zero` separation (`|K| = 5`, `U = 2 -> 0`).
+- **7-Bit Complement & Parity Geometry**: `0x49` ('I') $\oplus \mathtt{0x7F} = \mathtt{0x36}$ ('6'; `73 + 54 = 127`, bit-weights `3 + 4 = 7`) — distinct from carrier exclusion ($E = 2$).
+- **Concrete Picture (`PRES-06-FIVE-MASKED-BIASES` on `empty source not zero`)**: Five silent defaults distort formal specifications: asymmetric hub counts, implicit radix/domain assumptions, collapsing `0` with empty/undefined, flattening 2D grouping, and omitting section choices.
+  - **Reason:** Symmetrizing a directed graph removes its skew part, whether artificial or real. Retain it when direction is a target. Typed status and reason distinguish `()`, `undefined`, `outside-domain`, and `(0,)`.
+  - **Failing Twin:** Summing `out_deg(f) - in_deg(f)` vanishes identically on every directed graph regardless of structure, and collapsing `empty_source_not_zero` onto raw `False` conflates `x^2 = -1` with `1/0`.""",
+        "domain_description": r"""The five-state `empty_source_not_zero` table above tests typed availability. It does not itself test every graph, parse or section claim in the deconvolution matrix below. Its projection is the coarse solvability flag, its refinement the typed outcome. In other scenes retain the actual additional data: a chosen section, the grouping or order of operations, or the orientation residual. A standing equation is not an update rule.""",
+        "scene_rows": {
+            "| **`PRES-06-FIVE-MASKED-BIASES`": r"""| **`PRES-06-FIVE-MASKED-BIASES`** | Imposes asymmetric hub-citation arrows and mixes dynamic trajectory verbs into standing criteria; collapses empty solution sets `()`, undefined inputs, and numeric `0` into a single untyped `False` or null state. | Separates empty `()`, `undefined`, `outside-domain`, and `(0,)` by typed status (`U -> 0`); compares orientation-independent incidence against directed and ordered readings rather than identifying them. |""",
+            r"$$0 \longrightarrow \ker(q; s)": "Each solvability flag admits a set of typed records. Choosing one representative per flag defines a section. The remaining records in that fibre need no subtraction. The additive decomposition below concerns real matrices.",
+        },
         "symbol_display": "`BIAS DECONVOLUTION & SYMMETRIC CO-INCIDENCE` ($I - I^T = 0$ & `lhs - rhs = 0`)",
         "glyphs": ("I", "P", "/", "="),
         "name": "Deconvolving Five Masked Notation Biases & Symmetric Co-Incidence ($I - I^T = 0$)",
@@ -2116,16 +2149,9 @@ PRESENTATION_SUITE_SPECS: tuple[dict[str, Any], ...] = (
             "5. **Bias 5 — Discarded-Fiber & Unpinned-Section Bias**: Quotienting without retaining $r(x; s) = x - s(q(x))$ or declaring which of the $4096$ linear `[7,4,3]` sections is chosen hides gauge assumptions. "
             "6. **Bias 6 — State-Identity vs. Step-Transition Conflation**: Standing conservation equations (`lhs - rhs = 0`) remain distinct from step-indexed state transitions ($x_{t+1} = T(x_t)$)."
         ),
-        "bound_quotient": (
-            "1. **Symmetrization & Typed-Failure Deconvolution**: Maps directed adjacency $A \\mapsto I = \\mathrm{sym}(A)$ ($I - I^T = 0$) and separates `empty_source_not_zero` into its 5 exact `(admissible, fiber_or_reason)` states. "
-            "2. **Transition-vs.-Equilibrium Split**: Separates step-indexed trajectory updates $x_t \\mapsto x_{t+1}$ from standing conservation laws $\\Phi(x) = 0$."
-        ),
-        "bound_section": (
-            "Standing zero-discrepancy normal form $\\mathrm{lhs} - \\mathrm{rhs} = 0$ for conservation laws, paired with explicit step-indexed trajectory witnesses."
-        ),
-        "bound_void": (
-            "Skew-symmetric citation arrow orientations $A - A^T$, self-cancelled staircase terms $\\kappa_m(u, h) - \\kappa_m(u, h)$, and conflated `False` failure buckets (`U = 2` on `empty_source_not_zero`)."
-        ),
+        "bound_quotient": "The solvability flag combines inputs with different typed outcomes.",
+        "bound_section": "Choose one input for each attained flag. A different choice leaves the same fibres.",
+        "bound_void": "At the recorded input two other records share its flag. Recording the typed outcome separates them.",
         "exaptation_from_whole": (
             "**Separating Standing Conservation Criteria From Step Transitions**: "
             "In equivalence theorems of the form *\"a trajectory satisfies descent iff $W x_L - M x_0 - C < 0$\"*, the trajectory condition tracks step updates while the algebraic inequality holds as a fixed relation on $(W, M, C, x_0, x_L)$."
@@ -2134,17 +2160,19 @@ PRESENTATION_SUITE_SPECS: tuple[dict[str, Any], ...] = (
             "Aligns symmetric co-incidence ($I - I^T = 0$) and typed zero/empty separation across [`NOMINAL/NOMINAL_DOSSIER.md`](dossier://NOMINAL/NOMINAL_DOSSIER.md), [`PRESENTATION/PRESENTATION_DOSSIER.md`](dossier://PRESENTATION/PRESENTATION_DOSSIER.md), and [`OFFSET/OFFSET_DOSSIER.md`](dossier://OFFSET/OFFSET_DOSSIER.md)."
         ),
         "selective_null": (
-            "1. **Skew-Symmetric Orientation Null ($C_{\\mathrm{sym}}(A - A^T) = 0$)**: Identically annihilates arbitrary hub directionality. "
-            "2. **Origin-Staircase Cancellation ($\\kappa_m(u, h) - \\kappa_m(u, h) = 0$)**: Identically nulls operand $u$'s floor chart inside $\\Gamma(m; u, v, h)$."
+            r"**Symmetrization ($C_{\mathrm{sym}}(A - A^T) = 0$)**: Annihilates every skew part, not only unwanted orientation. "
+            r"**Cancellation**: For the floor chart, $\kappa_m(u,h)-\kappa_m(u,h)=0$ at every admissible argument."
         ),
         "countercorollary_law": (
-            "$$A_{\\text{raw}} = I_{\\text{symmetric}} \\;\\oplus\\; (A_{\\text{raw}} - I_{\\text{symmetric}}), \\qquad I_{\\text{symmetric}} - I_{\\text{symmetric}}^T = 0.$$"
+            r"""$A=I+J,\quad I=(A+A^T)/2,\quad J=(A-A^T)/2.\qquad I^T=I,\ J^T=-J.$
+
+The decomposition is unique over the reals. Knowing only I cannot establish that J is an artifact."""
         ),
         "bespoke_sections_fn": _render_pres_06_register_and_deconvolution_section,
         "extra_questions": (
             (
                 "**Symmetric Co-Incidence (`I - I^T = 0`)**: Why does $\\sum_f (\\mathrm{out\\_deg}(f) - \\mathrm{in\\_deg}(f)) = 0$ fail to distinguish directed hub bias from intrinsic mathematical centrality?",
-                "Because every directed edge $(u, v)$ adds $+1$ to $\\mathrm{out\\_deg}(u)$ and $+1$ to $\\mathrm{in\\_deg}(v)$, the sum vanishes identically on every finite directed graph regardless of topology; replacing $A$ by symmetric co-incidence $I = \\mathrm{sym}(A)$ eliminates the arbitrary orientation skew $A - A^T$.",
+                r"""Because every directed edge $(u, v)$ adds $+1$ to $\mathrm{out\_deg}(u)$ and $+1$ to $\mathrm{in\_deg}(v)$, the sum vanishes identically on every finite directed graph regardless of topology; symmetrization does erase skew, but real circulations can have zero imbalance at every vertex. The exact residual and sufficient chord readings are proved above.""",
             ),
         ),
         "are_oeis": "Symmetric bitwise AND overlap $n \\mathbin{\\&} k$, floor-quotient and divisor-incidence matrices $H^T = Q K = S D K$ ($\\lfloor n/k \\rfloor, \\mathbf{1}_{d \\mid k}$), slice-start sum $B(s) = s \\cdot 2^{s-1}$",

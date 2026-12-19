@@ -1806,6 +1806,16 @@ OPERATOR_DOSSIER_SPECS: tuple[dict[str, Any], ...] = (
     {
         "id": "OP-MINUS",
         "filename": "OP_02_MINUS_SUB_DIFF_DOSSIER.md",
+        "introduction": r"""## 1. Misunderstanding Addressed, Intuition & Concrete Witness
+
+- **Misunderstanding Addressed:** Treating a differential reading `signal - reference - path` as an absolute potential, or multiplying an affine-biased record `R(x) = alpha*x + beta` by `a` *before* subtracting `beta` (`a*R(x) - beta` vs. `a*(R(x) - beta)`).
+- **Space Bridged:** Between a floating differential voltage (`U <= 18` aliases) and its pinned ground `(signal, reference)`, and between complement-conjugated subtraction `~ADD(~a, b)` and affine centering `R(x) - beta`.
+- **Concrete Picture (`Floating Voltmeter` & `880 / 1,023` Affine Defect):**
+  1. Measuring `signal - reference - path = 0` on `common_reference_return` (`|K| = 125`) leaves `19` states sharing reading `0` (`U = 18` aliases) until `(signal, reference)` pins ground (`(-2, -2)` vs `(-2, -1)`).
+  2. In `a*(R(x) - beta) = a*alpha*x`, centering first kills `beta` cleanly; multiplying first (`a*R(x) - beta`) leaves the nonzero defect `(a - 1)*beta`, failing on `880 / 1,023` nonzero prime-base reptend pairs.
+- **Reason:** Subtraction annihilates common-mode shifts `(x, y) -> (x + c, y + c)`, while `a` scales `beta` unless `beta` is subtracted first.
+- **Failing Twin:** Scaling before centering leaves `(a - 1)*beta != 0` (`880 / 1,023` pairs); masking carry before Kogge–Stone propagation severs multi-bit borrows.
+- **7-Bit Complement & Parity Geometry:** `0x2D` (`'-'`) $\oplus \mathtt{0x7F} = \mathtt{0x52}$ (`'R'`; `45 + 82 = 127`, bit-weights `4 + 3 = 7`) — fixed-width bitwise duality, distinct from carrier exclusion ($E = 106$).""",
         "symbol_display": "`-`",
         "glyphs": ("-",),
         "name": "Directed Difference, Unary Negation, Prefix-Complement Subtraction & Coboundary",
@@ -1822,24 +1832,29 @@ OPERATOR_DOSSIER_SPECS: tuple[dict[str, Any], ...] = (
         "bound_section": "Zero-reference section $s(d) = (0, d)$ anchoring the subtracted reference at `0`.",
         "bound_void": "The omitted common-mode translation / reference ground $x$ (or `(signal, reference)` in `common_reference_return`, and total mass $N = D(m)$ in $D(h) - D(h-1) = 2\\nu(m-h)$).",
         "exaptation_from_whole": (
-            "Across discrete composition profiles and fixed-width arithmetic (`|K(op)| = 27` for `Delta`, `|K(op)| = 62` for `Eta_unit`), `-` is driven by two exact structural mechanisms:\n"
-            "1. **Unit-Shift & Signed-Cut Recovery**: Subtracting `1` from positive compositions $\\alpha \\in \\mathbb{Z}_{>0}^m$ produces zero-capable weak compositions $\\nu(r) = \\alpha_r - 1$; subtracting the prefix sum $\\sum_{r < m-h} \\nu(r)$ from the suffix sum $\\sum_{r \\ge m-h} \\nu(r)$ yields $D(h) = 2\\sum_{r \\ge m-h} \\nu(r) - N$, whose adjacent difference $D(h) - D(h-1) = 2\\nu(m-h)$ recovers every histogram entry without dividing by $m$.\n"
-            "2. **Modular Two's-Complement & Prefix-Conjugated Subtraction**: In `Eta_unit`, modular negation $(-x) \\bmod 2^w$ splits into ones'-complement bitwise inversion `(2^w - 1) ^ x` plus unit carry `+1`; in the 16-op prefix-carry selector $\\mathrm{CROSS}(L_p, L_g, L_c, L_n;\\, a, b) = (P \\mathbin{\\&} L_p) \\oplus (G \\mathbin{\\&} L_g) \\oplus ((C \\ll 1) \\mathbin{\\&} L_c) \\oplus L_n$, modular subtraction $(a - b) \\bmod 2^w = \\lnot\\mathrm{CROSS}(M, 0, M, 0;\\, \\lnot a, b)$ conjugates `a` by ones'-complement **first** before running the prefix-carry adder.\n"
-            "3. **Affine Centering Before Multiplication (`880 / 1,023` Defect Prevention)**: Under any affine record $R(x) = \\alpha x + \\beta$, subtracting the offset $R(x) - \\beta$ **first** (`evaluation order`) is mandatory before multiplying; omitting subtraction/rescaling corrupts `880 / 1,023` nonzero pairs across the first `7` prime-base reptend blocks (`minimal interface`: retain `(reference, scale)` alongside differential readings)."
+            r"""Across discrete composition profiles and fixed-width arithmetic (`|K(op)| = 27` for `Delta`, `|K(op)| = 62` for `Eta_unit`), distinguish three mechanisms:
+1. **Unit-Shift & Signed-Cut Recovery**: Subtracting `1` from positive compositions $\alpha \in \mathbb{Z}_{>0}^m$ produces zero-capable weak compositions $\nu(r) = \alpha_r - 1$; subtracting the prefix sum $\sum_{r < m-h} \nu(r)$ from the suffix sum $\sum_{r \ge m-h} \nu(r)$ yields $D(h) = 2\sum_{r \ge m-h} \nu(r) - N$, whose adjacent difference $D(h) - D(h-1) = 2\nu(m-h)$ recovers every histogram entry without dividing by $m$.
+2. **Modular Two's-Complement & Prefix-Conjugated Subtraction**: In `Eta_unit`, modular negation $(-x) \bmod 2^w$ splits into ones'-complement bitwise inversion `(2^w - 1) ^ x` plus unit carry `+1`; in the 16-op prefix-carry selector $\mathrm{CROSS}(L_p, L_g, L_c, L_n;\, a, b) = (P \mathbin{\&} L_p) \oplus (G \mathbin{\&} L_g) \oplus ((C \ll 1) \mathbin{\&} L_c) \oplus L_n$, modular subtraction $(a - b) \bmod 2^w = \lnot\mathrm{CROSS}(M, 0, M, 0;\, \lnot a, b)$ conjugates `a` by ones'-complement **first** before running the prefix-carry adder.
+3. **Affine Centering Before Multiplication (`880 / 1,023` Defect Prevention)**: Under any affine record $R(x) = \alpha x + \beta$, the two orders differ by $(a-1)\beta$. In a field they agree exactly when $a=1$ or $\beta=0$; the reported nonzero defect corrupts `880 / 1,023` nonzero pairs across the first `7` prime-base reptend blocks (`minimal interface`: retain `(reference, scale)` alongside differential readings)."""
         ),
         "exaptation_to_siblings": (
-            "Because directed subtraction $y - x$ annihilates any common translation $(x, y) \\mapsto (x + c, y + c)$, the omitted common-mode fiber defines the invariant reference ground "
-            "needed by `+` (`OP-PLUS`, `Theta_total` $a+b+c$) and `LAT-G` (`grounded_harmonic_offset`, where $d_n = y_{n+1} - y_n$ cancels $g$ to isolate $\\chi$, and then recovers $g$)."
+            r"""Because directed subtraction $y - x$ annihilates any common translation $(x, y) \mapsto (x + c, y + c)$, the omitted common-mode fiber defines the invariant reference ground needed by `+` ([`OP-PLUS`](OP_03_PLUS_ADD_SUM_DOSSIER.md), `Theta_total` $a+b+c$) and [`LAT-G`](../FIELDS/04_NUMERALS_AND_CODES/LAT_G_DOSSIER.md) (`grounded_harmonic_offset`, where $d_n = y_{n+1} - y_n$ cancels $g$ to isolate $\chi$, and then recovers $g$).
+
+### How much information does grouping carry?
+
+Keep n ordered independent integer arguments, n≥2, and only binary minus signs between them. Vary every full binary grouping while retaining the order. Each evaluation is a signed sum: signs are the parity of right-subtree traversals. Its first coefficient is +1 and the second −1 (the first split separating these adjacent leaves puts the latter on the right; earlier traversals are left). Every remaining sign can be chosen freely.
+
+For the constructive converse, begin at the first argument. At each requested negative coefficient start a block and include all following positive coefficients up to the next negative. Left-associate subtraction within that block; subtract the grouped blocks from the first argument, left-associatively. This gives exactly the requested linear sum. Distinct signatures are distinct functions of independent integer arguments (vary one argument). Even the single test tuple $(1,3,9,\ldots,3^{n-1})$ distinguishes them: in a difference of two signatures the leading nonzero power exceeds the sum of the lower ones.
+
+Thus there are exactly $2^{n-2}$ different evaluations as functions, and exactly n−2 bits suffice and are necessary for an arbitrary fixed-width code of a grouping that must recover the evaluation for all argument assignments. Actual grouping has $C_{n-1}=\binom{2n-2}{n-1}/n$ possibilities: splitting after each possible left subtree gives the Catalan recurrence. For n=4, $a-(b-(c-d))$ and $(a-(b-c))-d$ have the same signed function though they are different parses. Addition has just one function for every n by associativity. Equal numeric arguments or characteristic two can further collapse the evaluation scene. The mathematical role of parentheses is not a universal bit cost attached to their glyphs."""
         ),
         "selective_null": (
-            "On any vector space or abelian group, the difference operator $C_- = \\begin{pmatrix} 1 & -1 \\end{pmatrix}$ annihilates the diagonal common-mode subspace $B_{\\mathrm{diag}} = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ ($C_- B_{\\mathrm{diag}} = 0$). "
+            "On any vector space or abelian group, the difference operator $C_- = \\begin{pmatrix} -1 & 1 \\end{pmatrix}$ annihilates the diagonal common-mode subspace $B_{\\mathrm{diag}} = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ ($C_- B_{\\mathrm{diag}} = 0$). "
             "In `common_reference_return` ($|K|=125$), Observation 1 (`signal - reference - path`) applies $C_- = \\begin{pmatrix} 1 & -1 & -1 \\end{pmatrix}$, annihilating the 2D plane $\\mathrm{span}((1,1,0)^T, (1,0,1)^T)$ ($|H(p)| \\in [1, 19]$, unresolved aliases $U \\in [0, 18]$, $M = 124$); "
             "adjoining Observation 2 `(signal, reference)` resolves every fiber to a singleton ($|H(\\Omega)| = 1, U = 0$)."
         ),
         "countercorollary_law": (
-            "ASCII `-` (`0x2D` = `45` = `0b0101101`) is one of the **8 codewords of the shared `[7,3,3]` code core** `{0, 25, 45, 52, 75, 82, 102, 127}`, "
-            "meaning its syndrome is `0` in **both** the standard `[7,4,3]` Hamming code and the cyclic `[7,4,3]` Hamming code. "
-            "Its 7-bit bitwise complement `0x7F ^ 0x2D = 0x52` (`82` = `'R'`, Return) lies in the same shared `[7,3,3]` core (`45 + 82 = 127`), showing at the bit level that subtraction `-` (`45`) and return `R` (`82`) form an exact complementary pair."
+            r"""ASCII `-` (`0x2D` = `45` = `0b0101101`) is one of the **8 codewords of the shared `[7,3,3]` code core** `{0, 25, 45, 52, 75, 82, 102, 127}`, meaning its syndrome is `0` in **both** the standard `[7,4,3]` Hamming code and the cyclic `[7,4,3]` Hamming code. Its 7-bit bitwise complement `0x7F ^ 0x2D = 0x52` (`82` = `'R'`, Return) lies in the same shared `[7,3,3]` core (`45 + 82 = 127`), so their **codes** form a complementary pair; the arithmetic roles require the separately declared operation."""
         ),
         "are_oeis": "Canonical alternating signed integers $a_n = (-1)^{n+1}\\lfloor(n+1)/2\\rfloor$ ($0, 1, -1, 2, -2, \\dots$), non-divisor count $n - \\tau(n)$, and Euler cototient $n - \\varphi(n)$",
         "not_oeis": "Constant all-ones sequence $1, 1, 1, \\dots$ (annihilated by finite difference $\\Delta$) and cumulative positive integers $n = \\sum_{k=1}^n 1$ (antidifference inverse of $\\Delta$)",
@@ -2803,7 +2818,9 @@ def render_operator_or_concept_dossier(
         ("Kernel Residual ($\\ker(q; s)$)", spec["bound_void"]),
     )
     domain_proj_lines: list[str] = []
-    if any(len(v) > 420 or ("1." in v and "2." in v) for _, v in bound_fields):
+    if spec.get("domain_description"):
+        domain_proj_lines = ["### Domain & Projection Structure", "", spec["domain_description"], ""]
+    elif any(len(v) > 420 or ("1." in v and "2." in v) for _, v in bound_fields):
         domain_proj_lines.extend(["### Domain & Projection Structure", ""])
         for label, val in bound_fields:
             domain_proj_lines.extend(_format_structured_field(label, val))
@@ -2941,15 +2958,7 @@ If the two selected cells have lengths $r,s$, exactly $rs$ assignments remain. F
         *sec4_lines,
         *sec5_lines,
     ]
-    if spec.get("scene_rows"):
-        # Section helpers may supply a complete block as a single string.
-        lines = "\n".join(lines).split("\n")
-        for label, row in spec["scene_rows"].items():
-            matches = [i for i, line in enumerate(lines) if line.startswith(label)]
-            if len(matches) != 1:
-                raise ValueError(f"{role_id}: expected one row for {label!r}, found {len(matches)}")
-            lines[matches[0]] = row
-    return "\n".join(lines)
+    return num_duel3_mod.render_scene_sections(lines, spec)
 
 
 def build_operators_concepts_and_synthesis(

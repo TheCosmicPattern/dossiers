@@ -39,7 +39,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | In `passive_storage_balance` ($\lvert K\rvert=25$) and `section_independent_calibration` ($\lvert K\rvert=32$), shifting the reference subscript $s(0) \mapsto s(1)$ adds a constant gauge offset that is canceled by the difference coboundary $\Delta(s(0), s(2)) - (\Delta(s(0), s(1)) + \Delta(s(1), s(2))) = 0$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Positive integer subscript indices $n \in \mathbb{Z}_{>0} = \{1, 2, 3, \dots\}$, non-negative subscript indices $n \in \mathbb{N} = \{0, 1, 2, \dots\}$ including ground index $0$ \| **Complementary**: Constant zero sequence $0, 0, 0, \dots$ (distinct from the unfilled template slot `____`) \| `python3 methodologies/implicative_math_engine.py --lookup "OP-UNDERSCORE-SCRIPT"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+Distinct strings can share a case label. A section selects a spelling for each attained label. That choice leaves the other spellings in its fibre, just as decoding a codeword leaves the role of the underscore unresolved.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `_` (`U+005F` = 95 = `0x5F`, 7-bit `0b1011111`, `[7,4,3]` codeword `0x7F`, syndrome `6`, leader `0x20`, 7-bit complement `0x7F ^ 0x5F = 0x20` = `' '`)
 
@@ -98,7 +98,6 @@ To prove this, equal retained counts force $q_i=0$ for i<r. Orient Q as above; l
 Both are attained at k=r: prepend r common counts of 2b+2 to the tails $(2b+2,1,1)$ and $(b+2,b+2)$, or r common counts of 2b+1 to the tails $(2b+1,b,1,1)$ and $(b+1,b+1,b+1)$. The respective differences arise from $Q=X^r(1-X)$ and $Q=X^r(1-X^2)$, so each pair agrees on n, the sum and every retained count.
 
 The mechanisms exchange precedence at r=b−1. At radix ten, retaining the block count delays the first collision from 24 to 46 ones; the two mechanisms meet at nine retained counts (222 ones). The effect of an additional observation is therefore not a fixed increment: the first r width counts change which rival construction can emerge earliest. This is an exact recovery threshold for unordered widths, not for the order of the blocks.
-
 
 ## 4. Ambiguity Resolution, Null-Place Structure & Boundary Limits
 
