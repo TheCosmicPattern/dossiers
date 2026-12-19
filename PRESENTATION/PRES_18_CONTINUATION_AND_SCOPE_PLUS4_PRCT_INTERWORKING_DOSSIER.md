@@ -65,6 +65,21 @@ The sampled occurrences have typed channel and preparation parameters. Selecting
 
 Over $\mathbb F_2^r$, let A be the set of distinct nonzero check columns actually retained. For a nonzero syndrome t absent from A, the number of two-bit corrections is $|A\cap(A+t)|/2$: every element in the intersection has the distinct mate $a+t$, and each unordered pair is counted twice. If $|A|>2^{r-1}$ there is always such a pair. In the specific prefix $A=\{1,\ldots,m\}$, $2^{r-1}\le m<2^r$, every missing t has its highest bit set. Each of the $m-2^{r-1}+1$ retained high columns has exactly one low mate (nonzero because t itself is absent), and each pair has one high and one low column. Thus every missing syndrome has exactly that many shortest corrections. At m=10 all five missing syndromes have three; at m=8 a missing syndrome has precisely one two-bit correction, not a single-bit correction. No assumption of correction beyond the stated error relation follows. Return to [the code's error horizon](https://github.com/TheCosmicPattern/Rubicon/blob/main/HORIZON_AND_EVERSION.md#3-the-743-to-844-crossing-horizon).
 
+**The whole error-support scene.** Minimum weight is only one interrogation of these reports. For the actual retained set of positions A, let $\mathcal F$ be the family of admissible error supports (all subsets in an unrestricted noise model, or the specified restricted family otherwise). For each F retain its syndrome $\sigma(F)=\bigoplus_{a\in F}a$ and size $|F|$. In the parity-check group algebra write $e_t e_v=e_{t\oplus v}$. The coefficient of $z^k e_t$ in
+
+$\sum_{F\in\mathcal F}z^{|F|}e_{\sigma(F)}$
+
+counts exactly the admissible whole supports satisfying the two reports. For freely varying errors this equals $\prod_{a\in A}(1+ze_a)$ by distributivity; arbitrary restrictions require the actual sum instead. This product is not an order of events or an assumption that errors occur in pairs. When independent layouts examine the same physical error support, replace $e_{\sigma(F)}$ by the tuple of all its actual syndromes; when the error supports are themselves related across layouts, sum over that whole admitted relation.
+
+In the ten-place scene there are 64 supports of each syndrome (all 1024 supports; four independent checks). The missing syndromes 11 and 13 each have three supports of minimum size two, but their full counts by size $0,\ldots,10$ differ:
+
+| Syndrome | Whole-support counts in ascending size |
+|---|---|
+| 11 | 0, 0, 3, 10, 12, 12, 16, 10, 0, 0, 1 |
+| 13 | 0, 0, 3, 9, 13, 15, 13, 7, 3, 1, 0 |
+
+Thus the equality of shortest-leader counts and total counts conceals real differences in their admitted support families. In particular the all-ten support has syndrome 11, not 13. A weight restriction or a new joint reading can distinguish these scenes; neither the ambient leader nor a minimum-weight picture describes their whole relation.
+
 **Which preparations can share a damping report?** In the continuous amplitude-damping scene let a Bloch vector be $(p,z)$, $p=(r_x,r_y)$, put $d=1-z$, and let $s\in[0,1]$. The actual physical inequality is $\|p\|^2\le d(2-d)$, $0\le d\le2$. The reported $(p',d')=(sp,s^2d)$ obeys the same inequality. For a nonnorth report ($d'>0$) write $v=p'/\sqrt{d'}$. All possible preparations and survival parameters are exactly
 
 $p=v\sqrt d,\quad z=1-d,\quad s=\sqrt{d'/d},\qquad d'\le d\le 2-\|v\|^2.$
