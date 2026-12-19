@@ -5,7 +5,7 @@ Maintains first-principles clarity and mathematical consistency across every act
 dossier, guide, and atlas in `dossiers/`:
 
 1. **Reference Scene Model (`Contain + Exclusion = Scene Context`)**:
-   - A `Scene` `(K, Omega)` is the whole set of candidates `K` and readings `Omega`
+   - In this finite verification chart, `(K, Omega)` is the declared set of candidates `K` and readings `Omega`
      held in mind at once. Around any placed instance `x in K`, active readings
      `J <= Omega` partition `K` simultaneously into:
        * Shared core `H(x; Omega)` (exact matches across all declared readings, or
@@ -36,14 +36,16 @@ dossier, guide, and atlas in `dossiers/`:
      forced binary `"Dualities"` headings; genuine order-2 maps (`tau^2 = id`) are named
      accurately as *involutions*.
 
-4. **First-Principles Verbs-Only-For-Reality-At-Locality**:
-   - Verbs of motion or action (`steps`, `lands`, `crosses`, `carries`, `arrives`) describe
-     only actual events or transitions occurring at a locality (a trajectory step, carry bit,
-     packet arrival, or physical current). Static mathematical objects, equations, sets,
-     matrices, codes, and fields take standing first-principles descriptors (`is`, `equals`,
-     `holds`, `stands`, `partitions`, `shares`, `differs by`, `leaves`, `excludes`)—never
-     non-local anthropomorphic agency verbs (`governs`, `enforces`, `triggers`, `supplies`,
-     `recruits`, `protects`, `dictates`, `emits`).
+4. **Native grammatical and material participation**:
+   - Motion, rest, agency, modality, scope, reference, conjunction, notation and their
+     placement have the functions the actual scene warrants. A finite observation
+     chart is not the field of fields. Shared material conditions, observers,
+     instruments and the expression can themselves change native admissibility.
+   - IMMUNE-4 identifies possible unsupported agency for source-context review.
+     A lexical match alone cannot establish a false relation, and substituting a
+     standing verb cannot repair one. Keep the actual sentence and its evidence.
+     Neither a mechanically clean report nor absence of flagged verbs certifies
+     comprehension or mathematical validity.
 
 Evaluation Order (Immune Evaluation Order):
   1. Strip fenced code blocks and inline code/math tokens FIRST while retaining raw line text
@@ -197,14 +199,14 @@ VOCABULARY_DIFFERENTIATION_LEDGER: Tuple[Tuple[str, str, str, str, str], ...] = 
         "Symmetry Peer (`H(x; Omega)`)",
         "Candidates in `K` agreeing with `x` across *all* declared readings `Omega` ($\\lvert H(x; \\Omega)\\rvert > 1$).",
         r"$H(x; \Omega) = \bigcap_{j \in \Omega} H(x; \{j\})$",
-        "Cannot be split by `Omega`; requires an explicit external reference datum.",
+        "Cannot be split by those readings; further native conditions or distinctions may separate them.",
     ),
     (
         "Locality, Chart & Transition",
         "Local Transition (`x -> x'`)",
-        "An actual step, carry, packet arrival, or state trajectory occurring at a locality inside a scene (described with motion verbs).",
+        "An actual step, carry, packet arrival, or state trajectory under its stated native conditions.",
         r"$x_{t+1} = T(x_t)$",
-        "Static relations (`lhs - rhs = 0`) stand at rest and take no motion/agency verbs.",
+        "The display states a relation; what its expression does depends on its actual mathematical and grammatical participation.",
     ),
     (
         "Locality, Chart & Transition",
@@ -277,7 +279,7 @@ IMMUNE_DUALITIS_PATTERNS: Tuple[Tuple[str, re.Pattern[str], str], ...] = (
     ("dualitis_codified_col", re.compile(r"Codified Duality\s*&\s*Kernel Handoff"), "Use 'Simultaneous Scene Equation & Retained Distinctions'"),
 )
 
-# Gate IMMUNE-4: Non-local agency verbs applied to static relations/symbols/fields in prose
+# IMMUNE-4: Candidate review, not a lexical verdict of nonlocal agency
 IMMUNE_NONLOCAL_VERB_PATTERNS: Tuple[Tuple[str, re.Pattern[str], str], ...] = (
     ("nonlocal_governs", re.compile(r"\bgovern(?:s|ed|ing)?\b", re.IGNORECASE), "Use 'defining', 'holds across', 'applies to', 'is defined by', or 'stands on'"),
     ("nonlocal_enforces", re.compile(r"\benforc(?:e|es|ed|ing)\b", re.IGNORECASE), "Use 'satisfies', 'maintains', 'keeps', or 'requires'"),
@@ -349,7 +351,7 @@ def audit_word_implication_scene_immune(dossiers_root: Path = DOSSIERS_ROOT) -> 
             # IMMUNE-4: Non-local agency verbs on prose outside code/math
             for name, pat, hint in IMMUNE_NONLOCAL_VERB_PATTERNS:
                 if pat.search(prose_only):
-                    nonlocal_verb_hits.append(f"{rel}:{lineno} [{name}] -> {hint}")
+                    nonlocal_verb_hits.append(f"{rel}:{lineno} [{name}] Review actual scene and claim, not the token alone: {line.strip()}")
 
         # IMMUNE-5: File-level implication consistency checks on role dossiers
         if p.name.endswith("_DOSSIER.md"):
@@ -395,7 +397,6 @@ def audit_word_implication_scene_immune(dossiers_root: Path = DOSSIERS_ROOT) -> 
         len(jargon_hits) == 0
         and len(chaining_hits) == 0
         and len(dualitis_hits) == 0
-        and len(nonlocal_verb_hits) == 0
         and len(scene_implication_hits) == 0
     )
 
@@ -410,6 +411,7 @@ def audit_word_implication_scene_immune(dossiers_root: Path = DOSSIERS_ROOT) -> 
         "chaining_mentalities": chaining_hits[:40],
         "dualitis_framing_count": len(dualitis_hits),
         "dualitis_framings": dualitis_hits[:40],
+        "nonlocal_agency_review_status": "CANDIDATES" if nonlocal_verb_hits else "NO_LEXICAL_MATCHES",
         "nonlocal_agency_verb_count": len(nonlocal_verb_hits),
         "nonlocal_agency_verbs": nonlocal_verb_hits[:40],
         "scene_implication_mismatch_count": len(scene_implication_hits),
@@ -431,8 +433,7 @@ def run_self_test() -> Dict[str, Any]:
             assert not pat.search(meaning + " " + guard), f"Self-test jargon {name} in {term}"
         for name, pat, _ in IMMUNE_CHAINING_PATTERNS:
             assert not pat.search(meaning + " " + guard), f"Self-test chaining {name} in {term}"
-        for name, pat, _ in IMMUNE_NONLOCAL_VERB_PATTERNS:
-            assert not pat.search(prose), f"Self-test nonlocal verb {name} in {term}"
+        # IMMUNE-4 is a contextual review cue, not a vocabulary prohibition.
     md_tbl = render_vocabulary_differentiation_markdown()
     assert len(md_tbl.splitlines()) == 22
 
@@ -453,6 +454,12 @@ def run_self_test() -> Dict[str, Any]:
     assert any(p.search("Observation 1 hands the residual directly to Observation 2.") for _, p, _ in IMMUNE_CHAINING_PATTERNS)
     assert any(p.search("## 3. Stand-Alone Invariants, Residual Handoffs & Dualities of WHO") for _, p, _ in IMMUNE_DUALITIS_PATTERNS)
     assert any(p.search(_strip_inline_code_and_math("The matrix governs the basis and enforces parity.")) for _, p, _ in IMMUNE_NONLOCAL_VERB_PATTERNS)
+    # These legitimate uses are also caught: the shared actual conductance
+    # requires equal log differences; a label alone does not imply that law.
+    assert any(p.search("The actual shared material condition supplies the constraint.")
+               for _, p, _ in IMMUNE_NONLOCAL_VERB_PATTERNS)
+    assert any(p.search("A word supplies no thermal law on its own.")
+               for _, p, _ in IMMUNE_NONLOCAL_VERB_PATTERNS)
     bad_sec1 = "## 1. Overview\nChecking Obs 1 leaves **$E = 0$ excluded states**.\n| x | 0 | 1 | **Excluded State** (ruled out by Obs 1) |\n## 2. Spec"
     s1 = bad_sec1.split("## 2.")[0]
     assert ("`E = 0`" in s1 or "leaves **$E = 0$ excluded states**" in s1) and "ruled out by Obs 1" in s1
