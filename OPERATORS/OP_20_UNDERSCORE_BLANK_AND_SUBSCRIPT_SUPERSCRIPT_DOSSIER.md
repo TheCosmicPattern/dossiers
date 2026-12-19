@@ -89,6 +89,17 @@ At equality we must have $d_0=d_1=b+2$ and all later d's zero. The bound then fo
 
 Before this threshold the partition number p(n) counts distinct sums; at the threshold the count is p(n)−1. At radix ten, 24 ones are needed for the first multiset collision: twelve `11` blocks versus one `111` and twenty-one single ones, each summing to 132. Moving the same blocks had already lost spatial order at smaller n. Thus exact recovery of the **sum**, of the lengths, and of actual space positions are three different tasks. Changing reader, alphabet or block constraints changes the question.
 
+**What if the reader retains the first r width counts as well as the sum?** For r≥0 let the reading be $(n,\sum c_i b^i,c_0,\ldots,c_{r-1})$. Its first multiset collision is exactly
+
+$N_b(r)=\min\{r(2b+2)+2b+4,\ r(2b+1)+3(b+1)\}.$
+
+To prove this, equal retained counts force $q_i=0$ for i<r. Orient Q as above; let k≥r be its first nonzero index and j>k its first negative index. Again $c_j\ge1$ and $d_j\ge b+1$. If j=k+1 then $d_j\ge b+2$, $d_k\ge b+2$ and $c_k=d_k+bq_k\ge2b+2$. Thus each of the k common prefix counts is at least 2b+2 and the remaining d-counts sum to at least 2b+4. If j≥k+2 the first three d-counts from k onwards are at least b+1, and $c_k\ge2b+1$; the lower bound is then $k(2b+1)+3(b+1)$. Both bounds increase with k.
+
+Both are attained at k=r: prepend r common counts of 2b+2 to the tails $(2b+2,1,1)$ and $(b+2,b+2)$, or r common counts of 2b+1 to the tails $(2b+1,b,1,1)$ and $(b+1,b+1,b+1)$. The respective differences arise from $Q=X^r(1-X)$ and $Q=X^r(1-X^2)$, so each pair agrees on n, the sum and every retained count.
+
+The mechanisms exchange precedence at r=b−1. At radix ten, retaining the block count delays the first collision from 24 to 46 ones; the two mechanisms meet at nine retained counts (222 ones). The effect of an additional observation is therefore not a fixed increment: the first r width counts change which rival construction can emerge earliest. This is an exact recovery threshold for unordered widths, not for the order of the blocks.
+
+
 ## 4. Ambiguity Resolution, Null-Place Structure & Boundary Limits
 
 - **Distinguishability Partition (`interaction_constitution:alphabet_encoding_return`, $|K| = 117$)**: Evaluating Observation 1 at anchor `('A', 65)` leaves $U(x; a) = |H(p)| - |H(\Omega)| = 2 - 1 = 1$ unresolved aliases and excludes $E(x; a) = |K| - |H(p)| = 115$ states ($M(x) = 116$, signed contrast $D(x; a) = 2|H(x; a)| - |K| = -113$ across $[-115, -113]$):
