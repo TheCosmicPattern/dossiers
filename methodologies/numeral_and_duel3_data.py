@@ -1445,6 +1445,38 @@ $$B^s d=X-Y+pB^k.$$
 
 Keep exactly integral deficits in range. Conversely this equality fixes the low output and the prescribed borrow. Two actual upper cuts and all the second differences fix the cuts back down to units. Thus the reconstruction also suffices. The same calculation applies in odd bases and binary without imposing parity.
 
+#### Why can two alternatives require three labels?
+
+Return to the 975 occurrences with deviations 2,5,8. Keep the deficit and both upper rises. The [background](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#why-would-recognizing-1-or-8-help) is unique throughout. What about the original word? Of the 876 distinct reports, 777 admit one word and 99 admit two. Here are three of the ties, with words printed thousands first.
+
+| Deficit | Rises | Background | Possible deviation words |
+|---:|---|---:|---|
+| 1037 | 4,2 | 9 | 8222 or 5525 |
+| 254 | 6,5 | 7 | 8222 or 2828 |
+| 47 | 8,7 | 5 | 5525 or 2828 |
+
+One bit suffices to select within any known tie. Now mark the original word **without access to the report**. Every two of these three words must have different marks because they coincide somewhere. Thus even a decoder with the complete report needs at least three possible marks. The units digit achieves three.
+
+Why that placement? In every tie the upper cuts agree. The overlapping windows allow a common difference $h$ on cuts 1,2,3, with zero elsewhere. Second differences then change the output digits by $(-h,0,-h,h)$ modulo ten, units first. The same deficit acts on both words. At units the original difference is exactly $-h$ modulo ten, necessarily nonzero for distinct words. Hence $h$ is among $\pm3,\pm6$. At any higher place a difference of incoming borrows can change the digit comparison by at most one. At tens only zero fits the original alphabet. At hundreds and thousands even a changed borrow cannot cancel the difference. Thus **any one of those three informative places suffices, while tens never separates a tie**.
+
+The full enumeration in `test_deficit_placements` checks this reasoning. In increasing units order the original changes are $(3,0,3,-3)$ in 86 cases, $(6,0,6,-6)$ in ten and $(6,0,6,3)$ in three. The last two changes agree through hundreds and differ in the thousands place.
+
+#### Can the reports belong to one operation?
+
+The tens digit becomes decisive when the operation itself is unknown. Keep the same lower observations in each experiment. Let the starting words and backgrounds vary freely across experiments, with one shared deficit. The upper rises $(3,2),(5,4),(7,6)$ admit exactly the following possibilities. Each entry lists all deviation words at that deficit and those rises.
+
+| Deficit | 3,2 | 5,4 | 7,6 | Further possible rises |
+|---:|---|---|---|---|
+| 149 | 2525 or 5222 | 8228 | 2822 | none |
+| 479 | 2855 or 5552 | 8558 | 2252 | 2,0 and 8,7 and 9,8 |
+| 509 | 2885 or 5582 | 8588 | 2282 | 8,7 |
+
+Six joint assignments survive. The tens digit of **any** one word distinguishes the operations. It never selects between the two words in the first column at that operation. If no other reports were collected, all six assignments remain. If a complete survey establishes that $(8,7)$ is impossible, only the two at 149 remain. Even then the units of the first word can vary.
+
+Sometimes every three reports fit and the four together cannot. Try $(2,1),(7,6),(8,7),(9,8)$. Omitting each in turn permits respectively 277, 882, 852 and 549. With the last omitted, 549 is the only possibility and excludes $(9,8)$.
+
+To reproduce the count, put each of the 975 occurrences under its rises and deficit. Intersect the sets of deficits for all required reports and remove the union for all certified impossibilities. At each surviving deficit multiply the word counts across the independently chosen starts, then sum over deficits. This counts every assignment once because it has one common operation. For the 13 distinct patterns there are 198 compatible nonempty selections among 8191. The inclusion-minimal incompatible selections comprise 18 of size two, 53 of size three and just the one of size four above. These counts concern the stated measurements and allowed starts. Requiring the same start again would change the calculation.
+
 #### Which exclusions survive overlapping windows?
 
 The same question has a finite calculation for **every** base $B\ge2$, every width and every starting place in this family. At two this tests the full stated deficit interval, including additions above the binary minimum. All cuts from $s+r$ up are known. Below them allow arbitrary missing cuts and windows, each with its own unknown additive offset. For equal reports the cut differences $h_j$ are constant within each window. Shared cuts identify those constants, calibrated cuts fix them to zero, and each unread cut is independently free. Conversely these conditions permit matching reports. The required deviation differences are exactly

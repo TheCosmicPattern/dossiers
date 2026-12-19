@@ -895,6 +895,57 @@ class Recovery(unittest.TestCase):
         self.assertEqual(Counter(rises(h) for w,c,d,h in rows),
                          {(0,9):102,(1,0):63,(2,0):27,(2,1):93,(3,2):107,(4,2):81,
                           (5,4):78,(6,4):27,(6,5):96,(7,6):108,(8,7):95,(9,7):15,(9,8):83})
+        groups = {}
+        for w,c,d,h in rows:
+            groups.setdefault((d,*rises(h)),[]).append((w,c,h))
+        self.assertEqual(Counter(map(len,groups.values())),{1:777,2:99})
+        self.assertTrue(all(len({c for w,c,h in g})==1 for g in groups.values()))
+        changes = Counter()
+        for g in groups.values():
+            if len(g)==2:
+                (a,_,h),(b,_,k) = sorted(g)
+                changes[tuple(y-x for x,y in zip(a,b))] += 1
+                shift = (a[0]-b[0])%10
+                self.assertEqual(tuple((y-x)%10 for x,y in zip(h,k)),
+                                 (0,shift,shift,shift)+(0,)*(len(h)-4))
+        self.assertEqual(changes,{(3,0,3,-3):86,(6,0,6,-6):10,(6,0,6,3):3})
+        a,b,c = (2,2,2,8),(5,2,5,5),(8,2,8,2)
+        for report,bg,words in (((1037,4,2),9,(a,b)),((254,6,5),7,(a,c)),((47,8,7),5,(b,c))):
+            self.assertCountEqual([(w,v) for w,v,h in groups[report]],[(w,bg) for w in words])
+        from itertools import combinations
+        supports = {}
+        for d,x,y in groups:
+            supports.setdefault((x,y),set()).add(d)
+        def common(subset):
+            return set.intersection(*(supports[r] for r in subset))
+        reports = ((3,2),(5,4),(7,6))
+        self.assertEqual(common(reports),{149,479,509})
+        self.assertEqual(common(reports)-supports[8,7],{149})
+        page = (Path(__file__).resolve().parents[1]/"NUMERALS"/
+                "00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md").read_text(encoding="utf-8")
+        for d,words in ((149,((2525,5222),(8228,),(2822,))),
+                        (479,((2855,5552),(8558,),(2252,))),
+                        (509,((2885,5582),(8588,),(2282,)))):
+            extra = sorted(r for r in supports if r not in reports and d in supports[r])
+            cells = [str(d)]+[" or ".join(map(str,sorted(group))) for group in words]
+            cells.append(" and ".join(f"{x},{y}" for x,y in extra) or "none")
+            self.assertIn("| " + " | ".join(cells) + " |",page,"wrong word placement in published table")
+            for (x,y),expected in zip(reports,words):
+                self.assertCountEqual([sum(v*10**j for j,v in enumerate(w)) for w,_,_ in groups[d,x,y]],expected)
+        possible = {frozenset()}
+        excluded = []
+        for n in range(1,len(supports)+1):
+            for subset in combinations(sorted(supports),n):
+                if common(subset):
+                    possible.add(frozenset(subset))
+                elif all(frozenset(subset)-{r} in possible for r in subset):
+                    excluded.append(subset)
+        self.assertEqual((len(possible)-1,Counter(map(len,excluded))),(198,{2:18,3:53,4:1}))
+        four = ((2,1),(7,6),(8,7),(9,8))
+        self.assertIn(four,excluded)
+        self.assertEqual(common(four[:-1]),{549})
+        for drop,d in zip(four,(277,882,852,549)):
+            self.assertIn(d,common(set(four)-{drop}))
         for i in range(4):
             extra = cases(product(*[(1,) if i==j else digits for j in range(4)]))
             regained = [(w,c,d) for w,c,d,h in extra if rises(h)==(5,2)]
@@ -1404,6 +1455,38 @@ class Recovery(unittest.TestCase):
             later = {j:continuum.rotation_cut(b,0,j) for j in range(1,b)}
             self.assertEqual(list(continuum.tail_witnesses(b,0,q,readings=later)),
                              [(0,()),(b-1,())])
+
+    def test_shift_placements(self):
+        from itertools import product
+        import implicative_math_engine as engine
+        def recover(m,reports):
+            return [xy for a,b in engine.mixed_defect_cells(m,reports) for xy in product(a,b)]
+        self.assertIn((3,6),recover(10,{5:1,6:1}))
+        self.assertNotIn((3,6),recover(10,{4:0,5:1,6:1}),
+                         "zero at shift four excludes the translated assignment")
+        self.assertEqual(engine.h_from_tallies(4,[0,1],0),())
+        for m in range(2,8):
+            pairs = list(product(range(m),repeat=2))
+            rows = {}
+            for u,v in pairs:
+                terms = engine.mixed_defect_xi_remainder_recovery(m,u,v)["xi_non_zero_coset_terms"]
+                rows[u,v] = terms
+                bits = engine.h_incidence_pair_reconstruction(u,v,(m-1).bit_length())["levels"]
+                tally = [row["two_column_sum"] for row in bits]
+                self.assertEqual(engine.h_from_tallies(m,tally,sum(terms)),((u,v),))
+            for pattern in product((None,-1,0,1),repeat=m-1):
+                reports = {i:v for i,v in enumerate(pattern,1) if v is not None}
+                expected = [xy for xy,terms in rows.items() if all(terms[i-1]==v for i,v in reports.items())]
+                self.assertCountEqual(recover(m,reports),expected)
+        for h in range(-10,11):
+            def report(u,v):
+                return engine.mixed_defect_xi_remainder_recovery(10,u,v,h)
+            self.assertEqual(-report(2,-h)["xi_sum"],(2+h)%10)
+            self.assertEqual(-report(2,0)["xi_sum"],(2+h)%10-h%10)
+            self.assertEqual(report(2,5)["xi_non_zero_coset_terms"],
+                             engine.mixed_defect_xi_remainder_recovery(10,2+h,5+h)["xi_non_zero_coset_terms"])
+            terms = engine.mixed_defect_xi_remainder_recovery(10,-8,15,h)["xi_non_zero_coset_terms"]
+            self.assertEqual(recover(10,dict(enumerate(terms,1))),[((-8+h)%10,(15+h)%10)])
 
     def test_port_records(self):
         import internal_relations_and_registry as laws

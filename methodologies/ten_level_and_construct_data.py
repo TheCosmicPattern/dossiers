@@ -3041,7 +3041,7 @@ EMERGENT_CONSTRUCT_SPECS: tuple[dict[str, Any], ...] = (
             "2. **Mixed-Defect Antisymmetry**: Swapping $u \\leftrightarrow v$ negates $\\sum_{j \\ne 0} \\Xi(u, v, v+j) = -(\\rho(u,h) - \\rho(v,h))$."
         ),
         "are_oeis": "Signed suffix-prefix balance sequence $a(n) = D(\\nu; h)$, Euclidean quotient table $Q(n,k) = C(k; n, 0) = \\lfloor n/k \\rfloor$ in $H^T = Q K$, divisibility incidence $D(n,k) = [k \\mid n]$ in $Q = S D$, dyadic slice sum $B(s) = s\\cdot 2^{s-1}$ and slice length $L(s) = (s+2)2^{s-1}$",
-        "not_oeis": "Remainder $\\rho(u, h) = (u + h) \\bmod M$ recovered via $-\\sum_{j \\ne 0} \\Xi(u, 0, j)$ without `mod`, next-level carry $\\kappa(j+1) = C(2; H(w,j), 0)$",
+        "not_oeis": "Remainder $\\rho(u,h)=-\\sum_{j=1}^{M-1}\\Xi(u,-h,j-h)$ since $\\rho(-h,h)=0$. With $v=0$ the same recovery is relative to $\\rho(0,h)$. Next-level carry $\\kappa(j+1) = C(2; H(w,j), 0)$",
     },
     {
         "id": "CONCEPT-DESCRIPTION-AS-SUBJECT-16-NOTS",

@@ -778,6 +778,46 @@ def mixed_defect_xi_remainder_recovery(m: int, u: int, v: int, h: int = 0) -> di
     }
 
 
+def mixed_defect_cells(m, reports):
+    """Disjoint rectangles of compatible remainder values, in u,v order.
+
+    reports maps measured j in 1..m-1 to Xi(u,v,v+j). Each rectangle
+    contains two half-open ranges. Omit unread shifts. Empty means excluded.
+    """
+    if type(m) is not int or m<1:
+        raise ValueError("positive integer modulus required")
+    if any(type(j) is not int or not 0<j<m or type(v) is not int or v not in (-1,0,1)
+           for j,v in reports.items()):
+        raise ValueError("expected measured nonzero shifts with signed unit or zero values")
+    boundaries = sorted(m-j for j in reports)
+    cells = [range(a,b) for a,b in zip([0]+boundaries,boundaries+[m])]
+    values = [reports[m-b] for b in boundaries]
+    occupied = [i for i,x in enumerate(values) if x]
+    if not occupied:
+        return tuple((c,c) for c in cells)
+    lo,hi = occupied[0],occupied[-1]+1
+    if any(x!=values[lo] for x in values[lo:hi]):
+        return ()
+    a,b = cells[lo],cells[hi]
+    return ((a,b),) if values[lo]==1 else ((b,a),)
+
+
+def h_from_tallies(m, totals, xi_sum):
+    """Check the reported bit counts and full mixed sum at offset zero."""
+    totals = tuple(totals)
+    if (type(m) is not int or m<1 or 2**len(totals)<m or type(xi_sum) is not int
+            or any(type(a) is not int or a not in (0,1,2) for a in totals)):
+        raise ValueError("need complete binary width, incidence counts and integer sum")
+    total = sum(v<<i for i,v in enumerate(totals))
+    u,odd = divmod(total-xi_sum,2)
+    v = total-u
+    if odd or not (0<=u<m and 0<=v<m):
+        return ()
+    if any(((u>>i)&1)+((v>>i)&1)!=x for i,x in enumerate(totals)):
+        return ()
+    return ((u,v),)
+
+
 def h_incidence_pair_reconstruction(u: int, v: int, width_bits: int = 4) -> dict[str, Any]:
     """Reconstruct ordered integer pair `(u, v)` and its bitwise `AND` (`h`), `XOR` (`k`), and
     carry `kappa(j+1)` purely from the sequence's dyadic section differences `H^T = Q K = S D K`
