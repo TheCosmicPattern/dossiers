@@ -570,6 +570,55 @@ def require_rejected_results() -> bool:
             return rotation(b,0,j)
         return rotation(b,c,j)
 
+    def swap_late_turns(b,m,steps=1):
+        actual = original_step(b,m,steps)
+        if (b,m)==(12,5) and steps in (9,10):
+            if not observed:
+                observed.append("late turns")
+            swap = (0,2,1,3,4,5,6,7,8,10,9,11)
+            return tuple(swap[actual[swap[i]]] for i in range(b))
+        return actual
+
+    read_page = Path.read_text
+    def alter_page(prefix, old, new):
+        def read(path,*args,**kwargs):
+            text = read_page(path,*args,**kwargs)
+            if path.name.startswith(prefix) and old in text:
+                observed.append(prefix)
+                return text.replace(old,new,1)
+            return text
+        return read
+
+    port_inverse = laws.port_explanations
+    def unique_scale(*key):
+        rows = port_inverse(*key)
+        if key==(2,1,2):
+            observed.append("false uniqueness")
+            return rows[:1]
+        return rows
+
+    upper_patterns = tests.continuum.upper_patterns
+    def omit_upper_repeat(b,**kwargs):
+        result = upper_patterns(b,**kwargs)
+        if b==10 and not kwargs:
+            observed.append("lost explanation")
+            result[4,2] = result[4,2][:1]
+        return result
+
+    deficit_rows = tests.continuum.deficit_witnesses
+    def lose_leading(*args,**kwargs):
+        for row in deficit_rows(*args,**kwargs):
+            if row[:3]==((2,2,8,1),9,838):
+                observed.append("leading one")
+                continue
+            yield row
+
+    def relax_deficit(*args,**kwargs):
+        if kwargs.get("fixed_deficit")==1115:
+            observed.append("ceiling")
+            kwargs["max_deficit"] = kwargs.pop("fixed_deficit")
+        return conflicts(*args,**kwargs)
+
     def invent_joint_turn(b,m,steps=1):
         if (b,m,steps)==(12,5,1):
             if not observed:
@@ -775,6 +824,25 @@ def require_rejected_results() -> bool:
          "lost window", "shared occurrence at cut one"),
         ("test_sparse_windows", tests.continuum, "sparse_tail_bit", impose_parity,
          "decimal parity at eight", "base eight must separate zero and four"),
+        ("test_port_records", laws, "port_explanations", unique_scale,
+         "false uniqueness", "missing port explanation"),
+        ("test_port_records", Path, "read_text",
+         alter_page("OP_04","48 | 40 | 4 | 0","48 | 48 | 0 | 0"),
+         "OP_04","wrong allocation by zero axis"),
+        ("test_port_records", Path, "read_text",
+         alter_page("OP_04","16 stand alone","24 stand alone"),
+         "OP_04","wrong scale answer"),
+        ("test_port_records", Path, "read_text",
+         alter_page("OP_13","(25/73, 48/73)","(26/74, 48/74)"),
+         "OP_13","missing intermediate normalization"),
+        ("test_upper_access", tests.continuum, "upper_patterns", omit_upper_repeat,
+         "lost explanation", "upper incidence including repeats"),
+        ("test_deficit_placements", tests.continuum, "deficit_witnesses", lose_leading,
+         "leading one", "wrong position of restored borrow"),
+        ("test_window_labels", tests.continuum, "recognition_conflicts", relax_deficit,
+         "ceiling","fixed deficit confused with ceiling"),
+        ("test_continuation_agreement", tests.continuum, "digit_continuation", swap_late_turns,
+         "late turns","misplaced complementary turns"),
         ("test_continuation_agreement", tests.continuum, "digit_continuation", assume_complement,
          "outside seventh", "fixed decimal exceptions"),
         ("test_continuation_agreement", tests.continuum, "digit_continuation", invent_joint_turn,
@@ -878,6 +946,19 @@ def require_rejected_results() -> bool:
     return True
 
 
+def shadowed_tests(source):
+    """Python replaces an earlier method of the same name before discovery."""
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node,(ast.Module,ast.ClassDef)):
+            seen = {}
+            for item in node.body:
+                if (isinstance(item,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef))
+                        and (isinstance(item,ast.ClassDef) or item.name.startswith("test"))):
+                    if item.name in seen:
+                        yield item.name,seen[item.name],item.lineno
+                    seen[item.name] = item.lineno
+
+
 def verify_unit_evidence() -> bool:
     """Require actual successful executions. A missing or skipped test cannot count."""
     required = {
@@ -919,6 +1000,10 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_sparse_windows",
         "test_recovery.Recovery.test_continuation_agreement",
         "test_recovery.Recovery.test_operator_roles",
+        "test_recovery.Recovery.test_port_records",
+        "test_recovery.Recovery.test_upper_access",
+        "test_recovery.Recovery.test_deficit_placements",
+        "test_recovery.Recovery.test_window_labels",
         "test_recovery.Recovery.test_common_windows",
         "test_recovery.Recovery.test_diamond_relation",
         "test_recovery.Recovery.test_erased_relations",
@@ -947,6 +1032,10 @@ def verify_unit_evidence() -> bool:
             passed.add(test.id())
             super().addSuccess(test)
 
+    for path in (DOSSIERS_ROOT/"tests").rglob("test*.py"):
+        for name,first,last in shadowed_tests(path.read_bytes()):
+            print(f"{path}:{last} shadows {name} at line {first}",file=sys.stderr)
+            return False
     suite = unittest.TestLoader().discover(str(DOSSIERS_ROOT / "tests"))
     result = unittest.TextTestRunner(resultclass=Evidence).run(suite)
     missing = required - passed

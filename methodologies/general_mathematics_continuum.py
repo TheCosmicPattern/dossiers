@@ -1077,7 +1077,7 @@ def upper_explanations(base: int, rise: int, minus_one: bool):
     The upper addition is Q or Q-1. The rise is H[k+1]-H[k]. The flag
     records whether the next rise minus this one equals -1 modulo base.
     Check the borrow against the same low digits and deficit at the caller.
-    Empty means impossible. The flag must be measured, never inferred from parity.
+    Empty means impossible. A substitute for the flag needs its own support check.
     """
     if type(minus_one) is not bool:
         raise ValueError("the upper flag must be Boolean")
@@ -1088,6 +1088,50 @@ def upper_explanations(base: int, rise: int, minus_one: bool):
     if t == last:
         return ((last,0),(0,1),(1,1))
     return ((t+1,1),) if t else ()
+
+
+def upper_mark(base, rise, *, retained="first"):
+    """Encode only the other rise. Assumes an attained pattern, B >= 3."""
+    residue = tail_from_cuts(base,0,rise)
+    if base < 3:
+        raise ValueError("the two encodings require radix at least three")
+    if retained == "first":
+        return ((residue-2)%(base-1))%2
+    if retained == "second":
+        if residue == base-1:
+            return 2
+        return residue%2 if residue else (base-1)%2
+    raise ValueError("retain first or second")
+
+
+def upper_patterns(base, *, first=None, second=None, mark=None, maximal_borrow=True):
+    """Match actual rises or one rise and the independent mark of its neighbour.
+
+    Return every (background, borrow) at each attainable pair. Omit the
+    maximal-background borrow only when lower evidence rules it out.
+    """
+    if type(base) is not int or base < 3 or type(maximal_borrow) is not bool:
+        raise ValueError("expected radix >= 3 and Boolean borrow permission")
+    if any(type(v) is not int for v in (first,second,mark) if v is not None):
+        raise ValueError("expected integer rises and marks")
+    if mark is not None and (first is None)==(second is None):
+        raise ValueError("one retained rise is required with a mark")
+    result = {}
+    for c,borrow in itertools.product(range(base),range(2)):
+        if c == base-1 and borrow and not maximal_borrow:
+            continue
+        t = c if not borrow and c < base-1 else (c-1 if borrow and c>1 else base-1)
+        x = (-_tail_digit_sum(base)-t)%base
+        y = (x-1-borrow-(c==base-1))%base
+        if first is not None and x != first%base or second is not None and y != second%base:
+            continue
+        if mark is not None:
+            value = (upper_mark(base,y) if first is not None else
+                     upper_mark(base,x,retained="second"))
+            if value != mark:
+                continue
+        result.setdefault((x,y),[]).append((c,borrow))
+    return result
 
 
 def cut_deviations(base: int, reports: Sequence[int], level: int = 0) -> Tuple[int, ...]:
@@ -1158,8 +1202,70 @@ def _include_minimal(family, candidate):
         family.add(candidate)
 
 
+def _upper_cut_rows(base):
+    n = base+3
+    for c,borrow in itertools.product(range(base),range(2)):
+        total = c*((base**n-1)//(base-1)) + tail_addend(base) - borrow
+        word = [total//base**k%base for k in range(n)]
+        yield c,word[-1],borrow,digit_cuts(base,word[:-1],word[-1])
+
+
+def deficit_witnesses(base, words, *, start=0, readings=None, windows=()):
+    """Yield (units-first deviations, background, deficit, cuts) for B^s(B^m Q-d).
+
+    Words include the s untouched places. Each window maps absolute cut
+    indices to readings with one unknown additive offset. Unread cuts stay
+    free. Work per choice of offsets and missing cuts, not per deficit.
+    """
+    if type(base) is not int or base < 2 or type(start) is not int or start < 0:
+        raise ValueError("invalid radix or start")
+    words = set(map(tuple,words))
+    if not words:
+        return
+    k = len(next(iter(words)))
+    if k<=start or any(len(w)!=k or any(type(u) is not int or not 0<=u<base for u in w)
+                       for w in words):
+        raise ValueError("need equal widths and at least one active digit")
+    windows = tuple(dict(w) for w in windows if w)
+    exact = {} if readings is None else dict(readings)
+    if any(type(j) is not int or j<0 or type(v) is not int
+           for w in (exact,*windows) for j,v in w.items()):
+        raise ValueError("omit unread positions")
+    size, step = base**k, base**start
+    limit = (size//step-1)//(base-1)
+    free = [j for j in range(k) if j not in exact and all(j not in w for w in windows)]
+    blocks = windows + tuple({j:0} for j in free)
+
+    def compatible(h, remaining):
+        if not remaining:
+            yield h
+            return
+        block = remaining[0]
+        known = {(h[j]-v)%base for j,v in block.items() if j in h}
+        if len(known)>1:
+            return
+        for offset in known or range(base):
+            yield from compatible(h | {j:(v+offset)%base for j,v in block.items()},remaining[1:])
+
+    for c,tail,p,high in _upper_cut_rows(base):
+        h = {j:v%base for j,v in exact.items()}
+        h.update(enumerate(high,k))
+        for j in set(exact).union(*blocks):
+            if j>=k+len(high):
+                h[j] = 0
+        if any(h[j]!=v%base for j,v in exact.items()):
+            continue
+        for cuts in compatible(h,blocks):
+            after = sum(((cuts[j]-2*cuts[j+1]+cuts[j+2]+tail)%base)*base**j for j in range(k))
+            for w in words:
+                before = sum(((u+c)%base)*base**j for j,u in enumerate(w))
+                d,residual = divmod(before-after+p*size,step)
+                if not residual and 0<=d<=limit:
+                    yield w,c,d,tuple(cuts[j] for j in range(k))+high
+
+
 def recognition_conflicts(base, early, *, start=0, windows=((1,),), parity=False,
-                          max_deficit=None):
+                          max_deficit=None, fixed_deficit=None, labels=None, upper=None):
     """Minimal sets of digits whose complete anonymity can hide a background.
 
     Test all known additions B**start * (B**early * Q - d), 0 <= d <= R_early.
@@ -1167,6 +1273,10 @@ def recognition_conflicts(base, early, *, start=0, windows=((1,),), parity=False
     overlapping windows share cuts, a singleton is unread. All other cuts
     are calibrated, including the upper region. Include all lower inputs.
     max_deficit restricts d to a closed initial segment of that range.
+    fixed_deficit selects one d instead. labels supplies a common integer
+    label per original digit. Return only conflicts surviving those labels.
+    upper=None retains calibrated high cuts. A tuple instead retains just
+    those relative upper cuts under one free offset (zero starts the tail).
     With parity=True retain parity of every original deviation as well.
     An empty conflict defeats even complete naming. No conflicts need no names.
     """
@@ -1174,6 +1284,18 @@ def recognition_conflicts(base, early, *, start=0, windows=((1,),), parity=False
         raise ValueError("expected radix >= 2, positive width and nonnegative start")
     if type(parity) is not bool:
         raise ValueError("specify whether parity is retained")
+    if labels is not None:
+        labels = tuple(labels)
+        if len(labels)!=base or any(type(a) is not int for a in labels):
+            raise ValueError("supply one integer label per deviation")
+    if upper is not None:
+        upper = tuple(upper)
+        if any(type(k) is not int or k not in (0,1,2) for k in upper):
+            raise ValueError("select among the first three upper cuts")
+    if fixed_deficit is not None:
+        if max_deficit is not None:
+            raise ValueError("choose an interval or a fixed deficit")
+        max_deficit = fixed_deficit
     bound = None
     if max_deficit is not None:
         if type(max_deficit) is not int or not 0 <= max_deficit <= (base**early-1)//(base-1):
@@ -1201,13 +1323,19 @@ def recognition_conflicts(base, early, *, start=0, windows=((1,),), parity=False
     # then the borrow out of the entire low block. At two, Q-1 is zero.
     # Only the common upper pattern has multiple explanations.
     common_rise = 1 - _tail_digit_sum(base)
-    cases = tuple((c, 0 if not borrow else c, borrow)
-                  for c,borrow in upper_explanations(base,common_rise,False))
+    if upper is None:
+        cases = [(c, 0 if not borrow else c, borrow, ())
+                 for c,borrow in upper_explanations(base,common_rise,False)]
+    else:
+        cases = [(c,t,p,h[:3]) for c,t,p,h in _upper_cut_rows(base)]
     zero = (0,0,0)
     digits = range(base)
     conflicts = set()
-    for (c,t,i),(e,z,j) in itertools.combinations(cases,2):
+    for (c,t,i,a),(e,z,j,b) in itertools.combinations(cases,2):
         if c == e:
+            continue
+        boundary = {early+k:(v-u)%base for k,(u,v) in enumerate(zip(a,b))}
+        if upper is not None and len({boundary[early+k] for k in upper})>1:
             continue
         # Work from the required outgoing borrows toward the free inputs.
         # The third comparison enforces the bound on the SAME deficit digits.
@@ -1220,9 +1348,12 @@ def recognition_conflicts(base, early, *, start=0, windows=((1,),), parity=False
                     u,v = (x-c)%base,(y-e)%base
                     if parity and (u-v)%2:
                         continue
+                    if labels is not None and labels[u]!=labels[v]:
+                        continue
                     need = frozenset((u,v)) if u != v else frozenset()
                     # At fixed x,y the three comparisons change only here.
-                    for d in (0,x-p+1,y-q+1,ceiling-h+1):
+                    for d in ((ceiling,) if fixed_deficit is not None else
+                              (0,x-p+1,y-q+1,ceiling-h+1)):
                         if 0 <= d < base:
                             key = (x < d+p, y < d+q, ceiling < d+h)
                             for suffix in front.get(key,()):
@@ -1234,19 +1365,22 @@ def recognition_conflicts(base, early, *, start=0, windows=((1,),), parity=False
         # Above the last free cut, eight states and a neutral loop at the
         # required exit suffice even for unboundedly many additional places.
         width = max(0,1+max((k for w in components for k in w),default=-1))
-        upper = {(i,j,0):{frozenset()}}
+        if upper is not None:
+            width = early
+        suffixes = {(i,j,0):{frozenset()}}
         # A custom bound can change at every place. Never shorten that path.
         stop = width if bound is not None else max(width,early-7)
         for k in reversed(range(stop,early)):
-            more = extend(upper,0,1 if bound is None else bound[k])
-            if bound is None and more == upper:
+            more = extend(suffixes,0,1 if bound is None else bound[k])
+            if bound is None and more == suffixes:
                 break
-            upper = more
+            suffixes = more
         for offsets in itertools.product(digits,repeat=len(components)):
             gaps = {k:a for group,a in zip(components,offsets) for k in group}
+            gaps.update(boundary)
             def delta(k):
                 return (gaps.get(k,0)-2*gaps.get(k+1,0)+gaps.get(k+2,0))%base
-            front = upper
+            front = suffixes
             for k in reversed(range(width)):
                 front = extend(front,delta(k),1 if bound is None else bound[k])
             needs = front.get(zero,())
@@ -1263,7 +1397,7 @@ def recognition_conflicts(base, early, *, start=0, windows=((1,),), parity=False
                     for s in needs:
                         for u in digits:
                             v = (u+diff)%base
-                            if not parity or (u-v)%2 == 0:
+                            if (not parity or (u-v)%2 == 0) and (labels is None or labels[u]==labels[v]):
                                 _include_minimal(joined,s | {u,v})
                     needs = joined
             for s in needs:

@@ -847,6 +847,105 @@ class Recovery(unittest.TestCase):
                 self.assertTrue(any(record(b,w,c,q)==record(b,w,c+1,q)
                                     for w in product(range(b),repeat=r) for c in range(b-2)))
 
+    def test_upper_access(self):
+        from itertools import product
+        for b in range(3,33):
+            actual = {}
+            n = b+3
+            for c,p in product(range(b),range(2)):
+                value = c*((b**n-1)//(b-1))+(b**(b-1)-1)//(b-1)**2-p
+                tail = value//b**(n-1)%b
+                w = [(value//b**i-tail)%b for i in range(n)]
+                actual.setdefault(((-sum(w))%b,(-sum(w[1:]))%b),[]).append((c,p))
+            self.assertEqual(continuum.upper_patterns(b),actual,"upper incidence including repeats")
+            for index,minimum in enumerate((2,3)):
+                encoder = "second" if index else "first"
+                keys = ("first","second")
+                maximum = max(Counter(k[index] for k in actual).values())
+                self.assertEqual(maximum,minimum)
+                marks = set()
+                for k,values in actual.items():
+                    bit = continuum.upper_mark(b,k[1-index],retained=encoder)
+                    marks.add(bit)
+                    self.assertEqual(continuum.upper_patterns(b,mark=bit,**{keys[index]:k[index]}),
+                                     {k:values},"independent upper mark lost a pattern")
+                self.assertEqual(len(marks),minimum)
+            self.assertEqual(len({frozenset(x for x,y in actual if y==v) for v in range(b)}),b)
+            if b%2==0:
+                restricted = continuum.upper_patterns(b,maximal_borrow=False)
+                for i in (0,1):
+                    self.assertEqual(len({(a[i],a[1-i]%2) for a in restricted}),len(restricted))
+                    self.assertLess(len({(a[i],a[1-i]%2) for a in actual}),len(actual))
+        self.assertEqual(continuum.upper_mark(10,5),continuum.upper_mark(10,2))
+        self.assertEqual(continuum.upper_patterns(10,first=5,second=5),{})
+        self.assertEqual(continuum.upper_patterns(10,second=2),
+                         {(3,2):[(0,0)],(4,2):[(0,1),(1,1),(9,0)],(5,2):[(9,1)]})
+
+    def test_deficit_placements(self):
+        from itertools import product
+        def cases(words):
+            return list(continuum.deficit_witnesses(10,words,readings={0:6},
+                        windows=({1:0,2:1},{2:7,3:5})))
+        def rises(h):
+            return ((h[5]-h[4])%10,(h[6]-h[5])%10)
+        digits = (2,5,8)
+        rows = cases(product(digits,repeat=4))
+        self.assertEqual((len(rows),len({(w,c) for w,c,d,h in rows}),len({d for w,c,d,h in rows})),
+                         (975,792,499),"shared lower and upper deficit")
+        self.assertEqual(Counter(rises(h) for w,c,d,h in rows),
+                         {(0,9):102,(1,0):63,(2,0):27,(2,1):93,(3,2):107,(4,2):81,
+                          (5,4):78,(6,4):27,(6,5):96,(7,6):108,(8,7):95,(9,7):15,(9,8):83})
+        for i in range(4):
+            extra = cases(product(*[(1,) if i==j else digits for j in range(4)]))
+            regained = [(w,c,d) for w,c,d,h in extra if rises(h)==(5,2)]
+            self.assertCountEqual(regained,[(w+(1,),9,127+sum((v-1)*10**j for j,v in enumerate(w)))
+                                            for w in product(digits,repeat=3)] if i==3 else [],
+                                  "wrong position of restored borrow")
+            rows.extend(extra)
+        for w,c,d,h in rows:
+            total = sum((v+c)%10*10**j for j,v in enumerate(w))+10000*(c*111111111111+12345679)-d
+            u = [(total//10**i-total//10**15)%10 for i in range(16)]
+            self.assertEqual(h[:7],tuple(sum((i-j+1)*u[i] for i in range(j,16))%10 for j in range(7)))
+        self.assertTrue({(0,345,3,2),(9,41,4,2),(9,838,5,2),(8,147,5,4)} <=
+                        {(c,d,*rises(h)) for w,c,d,h in rows if w==(2,2,8,1)})
+        for b,s in ((2,0),(3,1),(4,0),(5,1)):
+            words = list(product(range(b),repeat=s+2))
+            options = dict(readings={0:0},windows=({1:0,2:1},{2:0,3:0}))
+            self.assertCountEqual([(w,c,d) for w,c,d,h in continuum.deficit_witnesses(b,words,start=s,**options)],
+                [(w,c,d) for d in range(b+2) for c,w in continuum.tail_witnesses(
+                    b,s+2,b**s*(b*b*continuum.tail_addend(b)-d),**options)])
+
+    def test_window_labels(self):
+        from itertools import combinations
+        conflicts = continuum.recognition_conflicts
+        overlap = ((1,2),(2,3))
+        five = tuple(v%5 for v in range(10))
+        for n in (4,5):
+            for windows,labels in ((overlap,five),(((1,),(2,3)),(0,1,2,3,4,1,2,3,4,5)),
+                                   (((1,2),(3,)),tuple(range(10)))):
+                self.assertFalse(conflicts(10,n,windows=windows,labels=labels))
+                forbidden = conflicts(10,n,windows=windows)
+                safe = {p for p in combinations(range(10),2) if frozenset(p) not in forbidden}
+                if len(set(labels))==6:
+                    self.assertEqual(safe,{(1,5),(2,6),(3,7),(4,8)} |
+                                     ({(0,4),(1,7),(2,8),(3,9)} if n==4 else set()))
+                if len(set(labels))==10:
+                    self.assertEqual(safe,set())
+        for code in ((0,1,2,3,0,5,6,7,8,9),(0,1,2,3,4,5,1,7,8,9)):
+            self.assertFalse(conflicts(10,4,windows=overlap,labels=code))
+        self.assertEqual(conflicts(10,4,windows=overlap,labels=(0,1,2,3,0,5,1,7,8,9),fixed_deficit=1109),
+                         {frozenset((0,1,4,6))},"joint merger lost at 1109")
+        for upper,count in [((0,1),45),((0,2),45),((1,2),32),((0,1,2),22)]:
+            bad = conflicts(10,4,windows=overlap,upper=upper)
+            self.assertNotIn(frozenset(),bad)
+            self.assertEqual(sum(len(s)==2 for s in bad),count,"wrong shared upper cuts")
+            if count<45:
+                self.assertFalse(conflicts(10,4,windows=overlap,upper=upper,labels=five))
+        code = tuple(2 if i in (2,5,8) else i for i in range(10))
+        for d in (1114,1115,1117,1204,1987,2014,2114,2687,2712):
+            self.assertEqual(bool(conflicts(10,5,windows=overlap,labels=code,fixed_deficit=d)),
+                             d in (1114,1117,1987,2114,2687),"fixed deficit confused with ceiling")
+
     def test_upper_windows(self):
         from itertools import product
         self.assertEqual(continuum.upper_explanations(10,5,False), ((9,1),),
@@ -1306,6 +1405,56 @@ class Recovery(unittest.TestCase):
             self.assertEqual(list(continuum.tail_witnesses(b,0,q,readings=later)),
                              [(0,()),(b-1,())])
 
+    def test_port_records(self):
+        import internal_relations_and_registry as laws
+        from itertools import product
+        folder = Path(__file__).resolve().parents[1]/"OPERATORS"
+        star = (folder/"OP_04_STAR_MULT_CONVOLVE_DOSSIER.md").read_text()
+        norm = (folder/"OP_13_DOUBLE_SLASH_SCENE_NORM_DOSSIER.md").read_text()
+        port = laws.law_scene_rows("interaction_constitution:port_dual_transport")
+        groups = {}
+        for e,f,s in product(range(-2,3),range(-2,3),(1,2,3)):
+            groups.setdefault((e*f,F(e,s),s*f),set()).add((e,f,s))
+        self.assertCountEqual(port, [(src,key) for key,inputs in groups.items() for src in inputs])
+        counts = [Counter() for _ in range(3)]
+        for key,inputs in groups.items():
+            self.assertCountEqual(laws.port_explanations(*key),inputs,"missing port explanation")
+            p,a,b = key
+            counts[(a==0)+(b==0)][len(inputs)] += 1
+            self.assertEqual(len({(e,f) for e,f,s in inputs}),len({s%2 for e,f,s in inputs})
+                             if a or b else 1)
+            for src in inputs:
+                if p==0:
+                    k = len(inputs)
+                    self.assertEqual(laws.scene_completion_balance(port,src,(0,1,2),(0,)),(27-k,75-k))
+        self.assertEqual(counts,[{1:40,2:4},{1:16,2:4},{3:1}])
+        for power in {p for p,a,b in groups}:
+            e,f,s = (power,1,1) if abs(power)<=2 else (power//2,2,1)
+            self.assertIn((e,f,s),groups[power,e,f])
+        self.assertIn("$(P/2,2,1)$",star)
+        from math import prod, comb
+        for b in range(2,32):
+            atoms = (b-1,b+1,b*b+b+1,b*b-b+1)
+            masks = [prod(a for i,a in enumerate(atoms) if u>>i&1) for u in range(16)]
+            for n in (1,2,3):
+                distribution = Counter(map(prod,product(masks,repeat=n)))
+                expected = Counter()
+                for ks in product(range(n+1),repeat=4):
+                    expected[prod(a**k for a,k in zip(atoms,ks))] += prod(comb(n,k) for k in ks)
+                self.assertEqual(distribution,expected)
+                self.assertEqual(len(distribution),{2:(2*n+1)*(n+1),3:(3*n+1)*(n+1)**2}.get(b,(n+1)**4))
+        self.assertFalse(laws.port_explanations(F(1,2),F(1,2),1))
+        self.assertFalse(laws.port_explanations(0,1,1))
+        self.assertEqual(laws.scene_completion_balance(((0,(0,0,0)),),0,(0,1,2),(0,)),(0,0))
+        for title,dist in zip(("Both nonzero","Exactly one zero","Both zero"),counts):
+            cells = [sum(k*v for k,v in dist.items()),dist[1],dist[2],dist[3]]
+            self.assertIn(f"| {title} | " + " | ".join(map(str,cells)) + " |",star,
+                          "wrong allocation by zero axis")
+        self.assertIn("Of 27 inputs, 16 stand alone, eight share four records and three have both factors zero.",star,
+                      "wrong scale answer")
+        self.assertIn("| `port_dual_transport` at `(0, 2, 1)` | 75 | 2 | 73 | (25, 48) | (25/73, 48/73) |",norm,
+                      "missing intermediate normalization")
+
     def test_operator_roles(self):
         import re
         from internal_relations_and_registry import syndrome7
@@ -1339,6 +1488,9 @@ class Recovery(unittest.TestCase):
         phases = [{t for t in range(1,13) if step(12,5,t)[i]==11-i} for i in range(1,11)]
         self.assertTrue(all(phases))
         self.assertEqual(set.intersection(*phases),set(),"no simultaneous turn at twelve")
+        expected = {12*i//n:{t for t in range(1,13) if pow(12,t,n)==n-1}
+                    for n in (5,7) for i in range(1,n)}
+        self.assertEqual(dict(enumerate(phases,1)),expected,"misplaced complementary turns")
         self.assertEqual((step(10,4)[2],step(10,6)[2]),(5,4),"quarter has two continuations")
         lo = continuum.digit_cuts(10,(2,5),0)
         hi = continuum.digit_cuts(10,(2,4),9)

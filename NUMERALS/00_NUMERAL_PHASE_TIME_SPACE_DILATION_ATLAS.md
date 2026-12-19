@@ -389,6 +389,61 @@ All other entries are impossible. This follows by subtracting $S$ in the upper t
 
 To reproduce the list, each original place has three choices on each of ten backgrounds. Add the background digitwise modulo ten to recover the low digits, perform the addition with carries, then retain cut 0 and both lower differences. Of the $810$ starts exactly the three rows survive. An increase of two from cut 4 to 5 excludes only the last. A separate reading of cut 6 has no further effect with its own free offset. Include cut 5 in that window too. An increase of zero now requires the second row, one the first, and every other increase excludes all three. **Cut 6 was already observed. Sharing cut 5 makes its difference observable.**
 
+#### Can the other rise speak for itself?
+
+The comparison bit uses **both** rises. Suppose only the omitted rise is available where its message is formed. For $B\ge3$ put $t=[-S-x]_B$ and $r'=[-S-y]_B$. Subtract the rise identity above from $t$ using the listed explanations. The complete possibilities are
+
+| $t$ | $r'$ | Why |
+|---|---|---|
+| $0,\ldots,B-2$ | $t+1$ | No borrow below the maximal background |
+| $1,\ldots,B-3$ | $t+2$ | Borrow on background $t+1$ |
+| $B-2$ | $1$ | Borrow on the maximal background |
+| $B-1$ | $1$ | All three explanations in the last row above |
+
+Each row also works in reverse by substitution. A range with lower limit above its upper limit is empty. The cost depends on where the other rise is available and on what is promised.
+
+* **Retain $x$.** The conflicts for $r'$ are the successive neighbours along $2,3,\ldots,B-1,1$. Each edge requires different marks. Alternating along this path suffices, so send $((r'-2)\bmod(B-1))\bmod2$. In decimal this asks whether $y$ belongs to $\{0,4,6,8\}$.
+* **Retain $y$.** At $r'=1$ the three alternatives $t=0,B-2,B-1$ require three marks. Send parity on $1,\ldots,B-2$, parity opposite to $B-2$ at zero and a third mark at $B-1$. Every other column has at most two consecutive positive alternatives. At decimal $y=2$, three patterns have **five** explanations.
+* **Certify a proposed $y$ with $x$ known.** Every column has different support. Zero has none, only 1 meets row zero, and for $2\le i<j$ row $j-1$ meets $j$ but misses $i$. Thus every one of the $B$ messages is necessary. An unread rise allows all compatible columns. A measured $r'=0$ excludes them all.
+
+These bounds use both borrows on every background. [The code](../methodologies/general_mathematics_continuum.py) keeps the explanations with `upper_patterns`. At deficit zero $x$ alone suffices. Never use the independent mark of an attained pattern to validate an arbitrary proposal.
+
+#### Where can a lower digit exclude an upper pattern?
+
+For even $B\ge4$ the only obstacle to ordinary parity in either direction is the entry $(B-2,1)$. Remove it and competing residues differ by one or $B-1$, both odd. Restore it and its row also contains $B-1$, its column also contains zero as a row index. In either direction the rivals now share parity. Normalization preserves parity differences in even radix.
+
+Allow the same nonempty set of active deviation words on every background and an unknown deficit from a common set containing zero with maximum $D$. Assume no further observations. On the maximal background write
+
+$$L(w)=\sum_{i=0}^{m-1}B^i[w_i-1]_B.$$
+
+**Parity works both ways exactly when every $L(w)\ge D$.** Strict inequality $L(w)<D$ admits the disputed borrow. Deficit zero admits both competing entries. This criterion permits correlations among places, distinct alphabets and gaps in the deficit set. Shifting the addition by $s$ places multiplies the comparison by $B^s$ with the untouched digits the same on both sides. For independently chosen digits from one alphabet and $D=11\ldots1$ in radix $B$, the criterion reduces to excluding deviation 1. Without it every actual digit is at least one. With it the all-ones word has actual value zero.
+
+**Keep the measured lower cuts.** In decimal retain $H_0=6$ and lower rises 1 and 8 from cuts 1 through 3. Allow $d=0,\ldots,1111$. With deviations in $\{2,5,8\}$ the 975 compatible occurrences have 792 distinct starts and 499 deficits. The counts by upper rises are
+
+```text
+xy      09  10  20  21  32  42  54  64  65  76  87  97  98
+count  102  63  27  93 107  81  78  27  96 108  95  15  83
+```
+
+Both directions still need one bit, as seen at $x=2$ and $y=2$. Allow 1 at **one** place. Without the measurements any place could lower the block below 1111. With them, only the thousands place restores $(5,2)$. Why?
+
+That pattern requires background 9, a borrow, resulting background zero and upper cuts $9,4,6$. Write the first seven cuts as $(6,j,j+1,j+9,9,4,6)$ modulo ten. Second differences force the resulting low digits, units first, to be $(7-j,7,2-j,j-5)$ modulo ten. Borrow requires a block at least $10000-1111=8889$. Only $j=3,4$ qualify, at 8974 and 9873. Thus **$d-L$ must be 1026 or 127**. Even the smaller gap requires $L\le984$. A leading 1 in the deviation word leaves actual digits 1,4,7 below a leading zero. Every one of those 27 blocks lies between 111 and 777, so only the gap 127 fits, once each. A 1 anywhere else leaves the leading actual digit positive.
+
+For the single word `1822` the measured cuts admit these witnesses among others.
+
+| Background | Actual low block | Deficit | Cuts 0 through 6 | Rises |
+|---:|---:|---:|---|---|
+| 0 | 1822 | 345 | 6019146 | 3,2 |
+| 9 | 0711 | 41 | 6786046 | 4,2 |
+| 9 | 0711 | 838 | 6453946 | 5,2 |
+| 8 | 9600 | 147 | 6231504 | 5,4 |
+
+Each row has one deficit throughout. The four deficits are distinct. More generally `deficit_witnesses` retains every shared cut, including across windows. For each upper explanation and each consistent assignment of uncalibrated cuts, second differences plus the resulting background recover the output block $Y$. With original block $X$ including untouched digits, width $k=s+m$ and outgoing borrow $p$, the entire operation requires
+
+$$B^s d=X-Y+pB^k.$$
+
+Keep exactly integral deficits in range. Conversely this equality fixes the low output and the prescribed borrow. Two actual upper cuts and all the second differences fix the cuts back down to units. Thus the reconstruction also suffices. The same calculation applies in odd bases and binary without imposing parity.
+
 #### Which exclusions survive overlapping windows?
 
 The same question has a finite calculation for **every** base $B\ge2$, every width and every starting place in this family. At two this tests the full stated deficit interval, including additions above the binary minimum. All cuts from $s+r$ up are known. Below them allow arbitrary missing cuts and windows, each with its own unknown additive offset. For equal reports the cut differences $h_j$ are constant within each window. Shared cuts identify those constants, calibrated cuts fix them to zero, and each unread cut is independently free. Conversely these conditions permit matching reports. The required deviation differences are exactly
@@ -406,6 +461,27 @@ For example the decimal exclusions include the whole triple $\{1,2,3\}$ with no 
 At four decimal places compare windows on cuts $\{1,2\}$ and $\{2,3\}$. With all other cuts known, seven names suffice and fewer fail. Remove 2 from the first window and the minimum becomes eight. Remove it instead from the second and the minimum becomes nine. The same cuts remain represented throughout. Which observations share a reference changes the answer.
 
 **Why can a fifth place with deviation zero upset that answer?** Keep the overlap. At four places there are 22 minimal two-digit exclusions. Avoiding them leaves exactly nine candidate triples that could share one mark and no larger selection. Eight triples are themselves minimal exclusions. Only $\{2,5,8\}$ works. At five places there are 33 minimal exclusions, all of size two. Each of the three choices of two from $\{2,5,8\}$ now fails. Exactly twelve choices of two digits can remain unnamed. The minimum of eight names persists at every larger width by the calculation below, checking through width eleven.
+
+**What if several marks can each name a class?** Require one code on all digits at every place. In the subtraction below discard a transition whenever its two original deviations have different codes. A surviving path with different backgrounds disproves the code. Conversely every collision follows such a path. The [executable checks](../tests/test_recovery.py) use `recognition_conflicts` with `labels`. At widths four and five the minima are
+
+| Lower windows | Symbols | A sufficient partition |
+|---|---:|---|
+| 12 and 23 | 5 | 05, 16, 27, 38, 49 |
+| 1 and 23 | 6 | 0, 15, 26, 37, 48, 9 |
+| 12 and 3 | 10 | Every digit separate |
+
+For the overlap, four classes cover at most nine digits by the triple calculation. For the middle row the only possible mergers at four places are 04, 15, 17, 26, 28, 37, 39, 48. None can form a triple. Five classes would require 04 and 26, leaving no partner for 8. At five places only 15, 26, 37, 48 survive. In the last row every merger fails. These lower bounds concern individual classes. Sufficiency needs **simultaneous** verification. Under the overlap at four places either merger 04 or 16 alone works. Both together lose deviations 1104 and 6600 at deficit 1109 on backgrounds 0 and 9. The lower cuts 0295 and 0740 differ by five throughout the window, with identical upper cuts.
+
+**Move the shared reference.** At width four with the overlap and cut zero calibrated, retain only the indicated upper cuts with one free offset. For each upper explanation compute its actual cuts. Compare all explanations agreeing up to that offset, using their actual upper differences in $D_j$ below. Comparing only the triple with identical upper records would discard the new conflicts.
+
+| Shared upper cuts | Forbidden individual mergers | Minimum symbols |
+|---|---:|---:|
+| 456 | 22 | 5 |
+| 45 | 45 | 10 |
+| 46 | 45 | 10 |
+| 56 | 32 | 5 |
+
+All 45 conflicts leave no merger. In both remaining rows the calibrated lower bound of five still applies and reduction modulo five survives the full calculation. At deficit 102 the blocks 4400 on 5 and 0011 on 6 have deviations 9955 and 4455. Both read 4400 modulo five. Their cuts 7202196 and 7202751 agree below and both rise by eight from 4 to 5. From 5 to 6 one rises by seven and the other by six.
 
 Consider the same infinite inputs at both widths. Their low five digits are 94009 on background 9 and 02110 on background 0. Their original deviations are 05110 and 02110. The leading zero in each belongs to a digit already equal to its own background. Use deficit 3101.
 
@@ -434,6 +510,10 @@ These first deficits persist at all widths $r\ge5$. For $d<10000$, an input that
 **How to verify all widths.** The [calculation](../methodologies/general_mathematics_continuum.py) in `recognition_conflicts` uses the upper table. For each history retain its original background $c$, final background $t$ and required final borrow. The possible triples are $(L,0,0),(0,0,1),(1,1,1)$, taking only comparisons with distinct original backgrounds. At two this follows directly from $Q=1$. At each active digit $x$ with incoming borrow $p$ and common deficit digit $d_i$, the resulting deviation is $x-d_i-p-t$ modulo $B$. Thus $D_j$ and one digit specify the competing digit. Retain both outgoing borrows and the borrow in $R_r-d$. All three start at zero. The last must end at zero. These simultaneous conditions are necessary and sufficient by positional subtraction. For fixed inputs the outcomes change only at the three borrow thresholds. At equal states supersets of an existing exclusion can be discarded because every continuation adds the same further requirements to either history.
 
 Above the highest free cut the rule repeats with $D_j=0$. Any path between the eight borrow states shortens to at most seven steps by deleting loops, losing at most some naming requirements. It can regain any length at its required exit without adding a requirement. For the three comparisons in the order listed above (first with second, first with third, second with third), use deficit digit 1 and input digits $(L,0),(L-1,0),(0,1)$ respectively. Each repeats the exit state with equal original deviations. Thus testing widths 3 through 9 suffices for the entire table with cut 1 missing. Below the addition there is no borrow. Each required difference of original deviations is $D_j$ plus the difference of background changes. Repeated requirements can use the same digits. With only cut $s+1$ free there are at most two such lower conditions, at $s-1$ and everywhere below it. This explains why starts 0, 1 and 2 cover every start here. This reduction preserves the naming requirements. To count actual histories use `tail_witnesses` at the actual width.
+
+**A ceiling and a single addition answer different questions.** In 1114 through 2712 every ceiling includes 1114. With only 258 merged, exactly 240 individual deficits in that interval cause a conflict. They are $100h+10t+u$ for $h=11,\ldots,19$ or $21,\ldots,26$, $1\le t\le8$ and $u=4,7$. Try 1114, 1115, 1117 with `fixed_deficit`.
+
+To reproduce the elimination, use the actual digit of $d$ at each step of the subtraction. Try the three background choices in the common upper pattern two at a time, and each of ten constant differences across cuts 1 to 3. In that interval only backgrounds 1 then 9 with difference 8 survive. From units upward the successive borrow states are 00, 10, 01, 01, 10, 10. The allowed deficit digits are 4 or 7, then 1 through 8, 1 through 9, 1 or 2, then zero. Intersecting with the interval leaves $15\cdot8\cdot2$ possibilities. At higher places the deficit is zero. Continued borrow on both backgrounds 0 and 1 would require two zero digits with incompatible deviations 0 and 9. Against background 9 the borrowing side requires zero and exact agreement of that deviation forces the other digit to be 9 or 8 respectively. Zero cut difference throughout the high region then excludes any incoming borrow on the other side. These same digits extend every survivor. Thus the criterion holds at every width from five up with these windows.
 
 #### Which changes of reference cancel?
 

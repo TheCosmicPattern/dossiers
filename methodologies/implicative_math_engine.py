@@ -1084,7 +1084,7 @@ ROLE_COORDINATE_PROJECTIONS: dict[str, dict[str, str]] = {
         "scene": "interaction_constitution:port_dual_transport",
         "state_tuple": "(e, f, s) in {-2..2} x {-2..2} x {1,2,3}",
         "role_coordinate": "O(V; e, f, s) = e / s (transformed port effort / voltage across turn ratio s)",
-        "role_variation": "Delta(V; (e, s), (de, ds)) = (s * de - e * ds) / (s * (s + ds)) (separating the 3 scale sheets s in {1, 2, 3})",
+        "role_variation": "Delta(V; (e, s), (de, ds)) = (s * de - e * ds) / (s * (s + ds)). The three scales separate at fixed nonzero e. At e=0 all agree. If e varies, (e,s)=(1,1),(2,2) also agree.",
     },
     "LAT-G": {
         "scene": "interaction_constitution:passive_storage_balance",
