@@ -1,6 +1,8 @@
-# The Residual Dossiers
+# Dossiers — experiments in relational mathematics
 
-**On the supplied graph faults, least squares spreads the error; retaining the cycle evidence recovers the healthy potentials with `0` smearing. On the parity-code examples, ordinary AND-Horn closure invents `28` or `36` words; retaining each bit’s complement reduces that count to `0`. On `8,192` synthetic BF16 weights, lossless packing takes `11.36` bits per weight with `0` bit errors.** These are applications of the same question: what did this reading leave out, and what becomes recoverable when it is carried along?
+Runnable applications of relational mathematics, from fault isolation and rule learning to model weights and physical models. Each experiment asks what the original measurement establishes, what may vary independently, and which additional relation enables a stronger conclusion.
+
+**On the supplied graph faults, least squares spreads the error; retaining the cycle evidence recovers the healthy potentials with `0` smearing. On the parity-code examples, ordinary AND-Horn closure invents `28` or `36` words; retaining each bit’s complement reduces that count to `0`. On `8,192` synthetic BF16 weights, lossless packing takes `11.36` bits per weight with `0` bit errors.**
 
 Run `python3 -B -W error benchmarks/run_benchmarks.py`; [the benchmark definitions](benchmarks/README.md) give each baseline and witness. The compression figure belongs to the declared synthetic exponent distribution; graph recovery requires enough redundancy for the fault count; Horn “hallucinations” are extra binary words admitted by a rule closure. Each result keeps its own domain and inverse.
 
@@ -24,8 +26,6 @@ The dossiers connect these calculations to rectangular SVD shrinkage, RoPE bound
 
 
 ---
-
-**Workshop connection.** The [source-arity and fiber theorem](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#source-arity-and-retained-return) extends the parity witness to arbitrarily many native sources and distinguishes a reconstructed relation from a directly witnessed exclusion. The [trajectory-return application](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md) uses the previously omitted modes as inputs to the next certified calculation. [Shared atlas](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
 
 ## 1. Start With Your Problem
 
@@ -171,3 +171,5 @@ Part of [`TheCosmicPattern`](https://github.com/TheCosmicPattern) — applying t
 ```
 
 Released under [Apache-2.0](LICENSE) with Section 3 patent grant and [`NOTICE`](NOTICE) prior-art disclosure. See [`CITATION.cff`](CITATION.cff), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`OUTSIDE_REPORTS.md`](OUTSIDE_REPORTS.md), [`SECURITY.md`](SECURITY.md), [`CHANGELOG.md`](CHANGELOG.md), and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). *(Maintainer provenance & build specs: [`00_PROGRAM_PLAN.md`](00_PROGRAM_PLAN.md), [`ARCHITECTURE_AND_BIDIRECTIONAL_SYNC.md`](ARCHITECTURE_AND_BIDIRECTIONAL_SYNC.md), [`CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md`](CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md).)*
+
+[Explore connected scenes](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#what-can-persist-through-a-change-of-participants) · [Workshop map](https://github.com/TheCosmicPattern/TheCosmicPattern).
