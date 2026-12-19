@@ -1310,7 +1310,7 @@ def render_distinct_boundary_cases_table(
             f"| **Impossible Joint Pair** | Cartesian output pairs $(y_1, y_2)$ forbidden by the shared law ($(I_1 \\times I_2) \\setminus A(R)$) | {nr_cell} |",
             "| **Balanced Zero** | Valid zero value / linear annihilator ($C \\cdot y = 0$), distinct from missing data | Certified by law-derived annihilator $C \\cdot E = 0$ |",
             f"| **Joint agreement** | All occurrences with the same recorded values $H(x; \\Omega)$ | {ker_cell} |",
-            "| **Joint Exclusion / Out-of-Domain** | States ruled out by all observations ($\\bigcap_j (K \\setminus H(x; j))$) or undefined input `(0, unavailable)` | Never coerced into numeric `0` or boolean `False` |",
+            "| **Every-reading exclusion / Out-of-domain** | States ruled out by every reading ($\\bigcap_j (K \\setminus H(x; j))$) differ from joint incompatibility (excluded by at least one: $\\bigcup_j (K \\setminus H(x; j))$). An input outside the domain belongs to neither set. | An unavailable value is not numeric `0` or boolean `False` |",
             f"| **Finite-Domain Scope Guard** | Hypotheses verified on finite carrier $K$ or `4096` lattice specimen | {scope_val} |",
         ]
     )
