@@ -2007,6 +2007,46 @@ class Recovery(unittest.TestCase):
                                         (False, True, -1):6, (False, True, 1):6})
         self.assertEqual((len(laws.ALPHABET_SCENE_REFS),total,distinct), (33,1501,1293))
 
+    def test_shared_thermal_conditions(self):
+        from itertools import combinations, product
+        import internal_relations_and_registry as laws
+
+        solve = laws.thermal_shared_rate_families
+        triangle = (('ab','a','b','G',1,1), ('bc','b','c','G',1,1),
+                    ('ac','a','c','H',1,1))
+        for order in (triangle, triangle[::-1]):
+            out = solve('abcd', order)
+            self.assertTrue(out['compatible'])
+            branch = next(b for b in out['branches'] if b['compatible'])
+            self.assertEqual(branch['group_log_direction'][out['groups'].index('H')],
+                             2*branch['group_log_direction'][out['groups'].index('G')])
+            kg, kh = (branch['witness_conductances'][g] for g in ('G','H'))
+            self.assertEqual(kh, 1/((1/kg)*(1/kg+4)))
+            self.assertEqual([c['entropy_rate'] for c in branch['witness_contacts']], [1]*3)
+            self.assertTrue(all(c['flux'] > 0 for c in branch['witness_contacts']))
+            self.assertEqual(len(out['temperature_directions']),2)  # isolated d
+        same = tuple((e,i,j,'G',rate,None) for e,i,j,g,rate,s in triangle)
+        self.assertFalse(solve('abc',same)['compatible'])
+        self.assertFalse(solve('a',(('aa','a','a','G',1,None),))['compatible'])
+        self.assertFalse(solve('ab',(('ab','a','b','G',1,0),))['compatible'])
+        empty = solve('ab',())
+        self.assertTrue(empty['compatible'])
+        self.assertEqual(len(empty['temperature_directions']),2)
+        with self.assertRaises(ValueError):
+            solve('abc',(triangle[0],('bc','b','c','G',2,1)))
+        # Independent integer-height witness for one group, on every
+        # simple graph of four vertices and every completion of its signs.
+        edges = tuple(combinations(range(4),2))
+        heights = tuple(product(range(4),repeat=4))
+        for mask in range(1<<len(edges)):
+            present = tuple(e for n,e in enumerate(edges) if (mask>>n)&1)
+            expected = {tuple(h[i]-h[j] for i,j in present) for h in heights
+                        if all(abs(h[i]-h[j]) == 1 for i,j in present)}
+            out = solve(range(4),tuple((n,i,j,'G',1,None) for n,(i,j) in enumerate(present)))
+            self.assertEqual({b['signs'] for b in out['branches'] if b['compatible']},expected)
+        parallel = (('first','a','b','G',1,1), ('second','b','a','G',1,1))
+        self.assertFalse(solve('ab',parallel)['compatible'])
+
     def test_thermal_bounds(self):
         from itertools import product
         import internal_relations_and_registry as laws
