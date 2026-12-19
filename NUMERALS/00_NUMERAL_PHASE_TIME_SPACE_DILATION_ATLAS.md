@@ -59,7 +59,7 @@ $$U_k(a,s,j)=\sum_{h<k}\left\lfloor B[B^j x_h]_m/m\right\rfloor.$$
 
 Over a period the place-weighted sum is $(B^L-1)\sum_h x_h/m$. Indeed each digit times $m$ is $B[B^jx_h]_m-[B^{j+1}x_h]_m$. The intermediate terms cancel and the final residue equals the initial one. Keep the integer quotient on division by $B^L-1$ if recovering the full sum. Use nine-filled blocks for positive exact multiples in decimal, retaining the remaining wraps separately.
 
-At seven in ten the unit is $142857$. Width two and stride one have sums $1,3,5,7,9,11,6$. The sums 9 and 11 include a whole wrap each. At start 3, $428571+571428=999999$. The [column carries](NUM_11_REPTEND_CARRY_AND_RADIX_DILATION_DOSSIER.md) keep information the printed blocks alone omit. If the widths are instead produced by spaces in a string of ones, the [sum of the resulting blocks](../OPERATORS/OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md#when-do-different-spacings-first-yield-the-same-sum) determines the unordered widths exactly until length $2B+4$, where the first distinct-width alias occurs. Those are independent block widths, not the periodic windows here.
+At seven in ten the unit is $142857$. Width two and stride one have sums $1,3,5,7,9,11,6$. The sums 9 and 11 include a whole wrap each. At start 3, $428571+571428=999999$. The [column carries](NUM_11_REPTEND_CARRY_AND_RADIX_DILATION_DOSSIER.md) keep information the printed blocks alone omit. If the widths are instead produced by spaces in a string of ones, the [sum of the resulting blocks](../OPERATORS/OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md#when-do-different-spacings-first-yield-the-same-sum) determines the unordered widths exactly until length $2B+4$, where the first distinct-width alias occurs. Retaining successive width counts delays that threshold to the minimum of two explicit affine functions of the count retained. Those are independent block widths, not the periodic windows here.
 
 **Twist a slice.** Multiplying both start and stride by $B$ advances the phase by one, since every residue advances together. For a stride coprime to seven the complementary windows at $(a,k)$ and $(a+ks,7-k)$ tile all seven places. Their corresponding raw columns sum to 27. The minima over starts and phases for stride one and widths zero through seven are $0,0,1,3,7,12,19,27$. The smallest $k$ digits give a lower bound attained at start and phase zero. The successive differences recover the seven occupied digits, including zero.
 
@@ -96,6 +96,26 @@ Indeed $2S_k=ks(2u+k-1)$ and $ks$ is invertible. Each nonzero observation exclud
 For arbitrary linear observations on a vector over a finite field, a zero places it in the kernel of the observed form. A nonzero excludes that kernel. With independent unknown multiplication by any nonzero scalar at each observation, these conditions are sufficient too. On a nonzero value choose the multiplier by division. Consequently a direction is identifiable exactly when all compatible nonzero vectors are scalar multiples of one another. For digit rotations the allowed multipliers are the powers of the radix. The [calculation](../methodologies/general_mathematics_continuum.py) retains that restriction for every reported width.
 
 Primality matters to the table. Modulo nine with stride one, starts 2, 5 and 8 all have zero residues precisely at proper widths 3 and 6. In each case $2S_k=k(2a+k-1)$ has both factors divisible by three exactly there, and both are units elsewhere. A shared pattern of exclusions can still leave several relative starts.
+
+The divisibility of every rotated residue supplies an exact extension beyond primes. For odd $m$ and unit stride $s$ put $t=1-2a/s\bmod m$. A separate radix rotation at each width preserves
+
+$g_k=\gcd(S_k,m)=\gcd(k(k-t),m),\qquad 1\le k<m.$
+
+For each prime power $p^e\mid m$ with $p^e$ the full p-primary factor, write $v=\min(e,v_p(t))$, taking $v_p(0)=\infty$. The complete $g_k$ record distinguishes precisely the following local classes:
+
+- If $2v<e$, it determines $t$ modulo $p^{e-v}$ (and therefore v).
+- All t divisible by $p^{\lceil e/2\rceil}$ constitute one remaining class.
+
+For the first assertion take a proper width $k\equiv t\pmod{p^e}$, which exists because $t\not\equiv0\pmod{p^e}$. The p-part of $g_k$ is $p^e$. Any alternative $t'$ must therefore satisfy $v_p(k-t')\ge e-v$, forcing $t'\equiv t\pmod{p^{e-v}}$. Conversely if that congruence holds, widths with $v_p(k)\ge v$ have the same product modulo $p^e$; at widths of smaller valuation w, both products have valuation $2w$. For the remaining class, widths with $w<\lceil e/2\rceil$ have valuation $2w<e$ and every other width has valuation at least e. These exhaust the alternatives, since any t outside this class has the distinguishing width just exhibited.
+
+Combining the local classes by the Chinese remainder theorem gives exactly
+
+$\prod_{p^e\parallel m}\left(1+\sum_{0\le v<e/2}(p-1)p^{e-2v-1}\right)$
+
+different complete divisibility records. In particular they determine the relative start for every odd squarefree m, and fail to do so uniformly for every odd nonsquarefree m. For m=9 there are seven records: six distinguish individual starts and the remaining one admits starts 2,5,8. For m=27 there are 21 records.
+
+This is exact for the divisibility reading, not necessarily for the independently rotated digit reports themselves. If arbitrary units can multiply each report independently, equality of gcd is also sufficient to match each report; actual powers of the radix can be a smaller subgroup and retain additional distinctions. No such subgroup has been replaced by the entire unit group here.
+
 
 ### What do the same digits say at different cuts?
 
