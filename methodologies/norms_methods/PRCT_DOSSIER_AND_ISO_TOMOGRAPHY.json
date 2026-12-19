@@ -268,8 +268,8 @@
     },
     "manual_jargon_dictionary_families": 81,
     "active_markdown_files_scanned": 165,
-    "at_rest_symmetric_co_incidence_pairs": 1917,
-    "non_coincident_file_pairs": 11613,
+    "at_rest_symmetric_co_incidence_pairs": 1916,
+    "non_coincident_file_pairs": 11614,
     "radial_asymmetry_defects_I_minus_IT": 0,
     "indexed_markdown_paths": [
       "00_PROGRAM_PLAN.md",
@@ -439,7 +439,7 @@
       "WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md"
     ],
     "inline_link_directions": 2653,
-    "mutual_inline_link_pairs": 736,
+    "mutual_inline_link_pairs": 737,
     "one_way_inline_links": [
       [
         "00_PROGRAM_PLAN.md",
@@ -1396,10 +1396,6 @@
       [
         "CONCEPTS/SCENE_DOSSIER.md",
         "FIELDS/08_PHYSICS/LAT_S_DOSSIER.md"
-      ],
-      [
-        "CONCEPTS/SCENE_DOSSIER.md",
-        "NOMINAL/NOMINAL_DOSSIER.md"
       ],
       [
         "CONCEPTS/SCENE_DOSSIER.md",
@@ -4932,10 +4928,6 @@
       [
         "PRESENTATION/PRES_19_FIEFDOM_AS_FRAME_PRESENTATIONS_AND_R_MUTUAL_BLOCKING_TO_ZERO_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
-      ],
-      [
-        "PRESENTATION/PRES_19_FIEFDOM_AS_FRAME_PRESENTATIONS_AND_R_MUTUAL_BLOCKING_TO_ZERO_DOSSIER.md",
-        "CONCEPTS/SCENE_DOSSIER.md"
       ],
       [
         "PRESENTATION/PRES_19_FIEFDOM_AS_FRAME_PRESENTATIONS_AND_R_MUTUAL_BLOCKING_TO_ZERO_DOSSIER.md",
