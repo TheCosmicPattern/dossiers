@@ -32,7 +32,7 @@
 | **Verification Domain ($K$)** | `interaction_constitution:linear_elimination` ($\lvert K \rvert = 25$, $\lvert H(p) \rvert \in [1, 5]$, $\lvert H(\Omega) \rvert \in [1, 1]$; anchor `(-2, 2)`) |
 | **Evaluated Coordinate $O(x)$** | **State**: `(z1, z2) in {-2..2}^2 in linear_elimination (\|K\| = 25, M(x) = 24) & arbitrary scene carrier K` \| **Evaluation**: `O(NORM; x, J) = (U(x; J)/M(x), E(x; J)/M(x)) with U/M + E/M = 1 for M(x) = \|K\| - \|H(Omega; x)\| > 0` \| **Difference**: `Divides raw counts (U, E) by resolvable span M(x), mapping z1 + z2 = 0 (U=4, E=20) to (1/6, 5/6) and corners to (0, 1)` |
 | **Forward Projection ($q : K \twoheadrightarrow I_p$)** | The domain-normalized completion pair $\bigl(\frac{U(x; J)}{M(x)}, \frac{E(x; J)}{M(x)}\bigr)$ where $U(x; J) = \lvert H(x; J)\rvert - \lvert H(\Omega; x)\rvert$, $E(x; J) = \lvert K\rvert - \lvert H(x; J)\rvert$, and $M(x) = \lvert K\rvert - \lvert H(\Omega; x)\rvert = U(x; J) + E(x; J)$. |
-| **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Complete observation family $J = J_{\text{avail}}$, where $U(x; J) = 0$, $E(x; J) = M(x)$, and $(U(x; J)/M(x), E(x; J)/M(x)) = (0, 1)$. |
+| **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Fix the finite observation family and reference at positive span. For each attained fraction choose any retained subset with that fraction. This selects a representative, leaving other compatible subsets possible. The complete family realizes $(0,1)$. At zero span the quotient is undefined. |
 | **Kernel Residual ($\ker(q; s)$)** | The un-normalized ambient cardinality $\lvert K\rvert$, the intrinsic symmetry multiplicity $\lvert H(\Omega; x)\rvert = \lvert K\rvert - M(x)$, and the disagreement-signature fiber partition across $J_{\text{avail}}$. |
 | **Annihilator ($C \cdot E = 0$) & Closure** | Domain normalization subtracts the irreducible joint horizon $\lvert H(\Omega; x)\rvert$ from both $\lvert H(x; J)\rvert$ ($U(x; J) = \lvert H(x; J)\rvert - \lvert H(\Omega; x)\rvert$) and $\lvert K\rvert$ ($M(x) = \lvert K\rvert - \lvert H(\Omega; x)\rvert$). Thus `//s` measures ambiguity **strictly relative to what the full observation set $J_{\text{avail}}$ can distinguish**, never manufacturing a false singleton when $\lvert H(\Omega; x)\rvert > 1$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=4$, excluded $E=20$, $U+E=24$, forbidden joint pairs $\lvert N(R) \rvert = 200$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Signed contrast profile $D(J; x) = 2\lvert H(x; J)\rvert - \lvert K\rvert$, slice index $s = N + m - 1$, and Euclidean floor quotient $\lfloor n/k \rfloor$ \| **Complementary**: Modular remainder $n \bmod M(x)$ and observation-subset binomial counts $\binom{\lvert J_{\text{avail}}\rvert}{k}$ \| `python3 methodologies/implicative_math_engine.py --lookup "OP-NORM-SCENE"` |
@@ -45,33 +45,37 @@ $$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{
 
 ### How This Arises Within the Joint System
 
-Domain-indexed normalization `//s` measures how much of a domain's distinguishable state space a subset $J$ resolves without conflating intrinsic symmetry with observation failure:
+For positive span, `//s` compares the unresolved occurrences with all occurrences distinguishable from the reference by the full observations.
 1. **Normalized Discrimination vs. Ambiguity**: At anchor $x \in K$, the excluded fraction $E(x; J) / M(x) = |K \setminus H(x; J)| / (|K| - |H(\Omega; x)|)$ records the share of distinguishable non-equivalent peers already ruled out, while the surviving compatible horizon $H(x; J) = K \setminus (K \setminus H(x; J))$ keeps all candidate alternatives still consistent with $J$.
-2. **Exact Affine Bridge to Signed Contrast**: Signed contrast $D(J; x) = 2|H(x; J)| - |K|$ and normalized unresolved alias ratio $U(x; J) / M(x)$ satisfy the exact linear identity across every domain:
+2. **Signed contrast.** Put $D(J; x) = 2|H(x; J)| - |K|$. The count identity remains valid even at zero span.
 
 $$(D_{\text{empty}} - D_{\text{full}})\,U(x; J) = (D(J; x) - D_{\text{full}}(x))\,M(x).$$
 
 ### Co-Present Coordinates Across the Shared Scene
 
-Every Latin, Greek, Numeral, Operator, and Concept dossier uses this same normalization identity: $(D_{\text{empty}} - D_{\text{full}})\,U = (D_{\text{retained}} - D_{\text{full}})\,M$ ensures that signed contrast $D$ and normalized ambiguity $U/M$ determine each other linearly across arbitrary domain sizes $|K|$.
+At fixed positive span and known full contrast, $D-D_{\text{full}}=2U$ converts either observation into the other. At zero span the identity reduces to zero on both sides.
 
 ### Involutions, Complements & Annihilators
 
-Across every domain $K$ and every observation subset $J \subseteq J_{\text{avail}}$, the normalized alias fraction $C_s = U(x; J) / M(x)$ and the normalized exclusion fraction $1 - C_s = E(x; J) / M(x)$ sum identically to `1`:
+For every observation subset $J$ at a reference with $M(x)>0$, the normalized fractions sum to one. The unnormalized difference remains valid at zero span.
 
 $$\frac{U(x; J)}{M(x)} + \frac{E(x; J)}{M(x)} = 1, \qquad D(J; x) - D_{\text{full}}(x) = 2\,U(x; J).$$
 
-## 4. Unit-Simplex Balance (`U/M + E/M = 1`) vs. Singleton-Carrier Boundary Guard (`M(x) = 0`)
+## 4. Which occurrences are removed from both counts?
 
-Scene normalization `//s` divides raw alias and exclusion counts $(U(x; J),\, E(x; J))$ by the **distinguishable resolving span** $M(x) = \lvert K\rvert - \lvert H(\Omega; x)\rvert$ rather than $\lvert K\rvert$, pairing universal unit-simplex conservation when $M(x) > 0$ with an exact zero-span boundary guard when $M(x) = 0$:
+Which other occurrences can the full record distinguish from the reference? Their number is $M(x) = \lvert K\rvert - \lvert H(\Omega; x)\rvert$. Of these, $U$ remain unresolved at the retained observations and $E$ are excluded. When $M>0$, `//s` expresses each count as a fraction of this same population.
 
 | Domain / Boundary Specimen | $\lvert K\rvert$ | $\lvert H(\Omega; x)\rvert$ | Span $M(x) = \lvert K\rvert - \lvert H(\Omega)\rvert$ | Anchor $(U,\, E)$ | Normalized Completion Pair |
 |---|---:|---:|---:|---|---|
 | `admission_joint_parameters` | `4` | `1` | `3` | `(1, 2)` | `(1/3, 2/3)` (`1/3 + 2/3 = 1`) |
 | `holonomy_not_emission` (`E = 0`) | `4` | `1` | `3` | `(3, 0)` | `(1, 0)` (`3/3 + 0/3 = 1` at null boundary exclusion) |
 | `linear_elimination` | `25` | `1` | `24` | `(4, 20)` | `(4/24, 20/24)` (`1/6 + 5/6 = 1`) |
-| `port_dual_transport` (anchor `(-2,0,1)` / origin `(0,0,s)`) | `75` | `1` / `3` | `74` / `72` | `(26, 48)` / `(24, 48)` | `(13/37, 24/37)` at anchor; `(1/3, 2/3)` at origin ($\lvert H(\Omega)\rvert = 3$) |
+| `port_dual_transport` at `(-2, 0, 1)` | 75 | 1 | 74 | (26, 48) | (26/74, 48/74) |
+| `port_dual_transport` at `(0, 2, 1)` | 75 | 2 | 73 | (25, 48) | (25/73, 48/73) |
+| `port_dual_transport` at `(0, 0, 1)` | 75 | 3 | 72 | (24, 48) | (24/72, 48/72) |
 | **Singleton / Pure-Gauge Limit** | `1` | `1` | **`0`** | `(0, 0)` | **`(U, M) = (0, 0)` guard** — no `0/0` ratio is manufactured when $\lvert H(\Omega)\rvert = \lvert K\rvert$ |
+
+All three port references have zero power. Of the 27 matching inputs, [the full record](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_04_STAR_MULT_CONVOLVE_DOSSIER.md#4-which-scales-fit-the-same-report) still identifies a class of size $k=1,2,3$. Remove that same class from both counts. The unresolved fraction is $(27-k)/(75-k)$ and the other 48 inputs remain excluded throughout.
 
 ## 5. Ambiguity Resolution, Null-Place Structure & Boundary Limits
 
@@ -124,7 +128,7 @@ $$U(x; a) + E(x; a) = 4 + 20 = 24 = M(x), \qquad \frac{4}{24} + \frac{20}{24} = 
 - **Answer 1**: $U(x; a) = |H(p)| - |H(\Omega)| = 5 - 1 = 4$ and $E(x; a) = |K| - |H(p)| = 25 - 5 = 20$, with $4 + 20 = 24 = M(x)$ (`4/24 + 20/24 = 1`).
 - **Answer 2**: The global regime is **Strict Refinement (Obs 2 -> Obs 1, forward fails)** (`Obs 1 => Obs 2: False`, `Obs 2 => Obs 1: True`). Out of $|U(R)| = 225$ marginal grid combinations, $|A(R)| = 25$ occur, leaving **$|N(R)| = 200$** impossible joint output pairs.
 - **Answer 3**: `OP-NORM-SCENE` evaluates `O(NORM; x, J) = (U(x; J)/M(x), E(x; J)/M(x)) with U/M + E/M = 1 for M(x) = |K| - |H(Omega; x)| > 0` with variation law `Divides raw counts (U, E) by resolvable span M(x), mapping z1 + z2 = 0 (U=4, E=20) to (1/6, 5/6) and corners to (0, 1)`. Its 7-bit ASCII mirror is `0x7F ^ 0x2F = 0x50` (`80` = `'P'`, `47 + 80 = 127`, bit weight `5 + 2 = 7`), acting inside the fixed 128-code register $\mathbb{F}_2^7$, whereas carrier exclusion $K \setminus H(x; a)$ (`E = 20`) depends strictly on the declared domain $K$.
-- **Answer 4**: Subtracting $\lvert H(\Omega; x)\rvert$ ensures intrinsic gauge peers (such as $\lvert H(\Omega)\rvert = 3$ at `(0,0,s)` in `port_dual_transport`, leaving $M = 75 - 3 = 72$) are not miscounted as unresolved observation aliases, so $U/M + E/M = 1$ holds for all $M(x) > 0$. When $\lvert H(\Omega; x)\rvert = \lvert K\rvert$ ($M(x) = 0$), both $U = 0$ and $E = 0$, and `scene_completion_balance` records `(0, 0)` without manufacturing a `0/0` quotient.
+- **Answer 4**: At zero power the full record excludes one, two or three inputs from the comparison with the reference. The three unresolved fractions are 26/74, 25/73 and 24/72. At zero span `scene_completion_balance` returns counts (0, 0). Their quotient is undefined.
 
 </details>
 

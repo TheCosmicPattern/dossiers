@@ -1183,18 +1183,32 @@ def _bespoke_op_star_zero_absorber(
     origin_double_zero = [r for r in rows if r[0][0] == 0 and r[0][1] == 0]
     assert (len(nonzero_power), len(single_axis_zero), len(origin_double_zero)) == (48, 24, 3)
 
+    def distribution(group):
+        records = {(p,a,b) for _,p,(a,b) in group}
+        sizes = [len(ax_mod.port_explanations(*record)) for record in records]
+        assert sum(sizes) == len(group)
+        return " | ".join(str(sizes.count(n)) for n in (1,2,3))
+
     body = "\n".join(
         [
-            "Multiplication `*` exhibits an **Archetype V zero-absorber singularity** ($0 \\cdot f = 0$) on `interaction_constitution:port_dual_transport` ($\\lvert K\\rvert = 75$ triples $(e, f, s) \\in \\{-2..2\\}^2 \\times \\{1, 2, 3\\}$), partitioning the carrier into three exact algebraic strata (`48 + 24 + 3 = 75`):",
+            "Can the scale be read from power and both scaled coordinates? Write $(P,a,b)=(ef,e/s,sf)$ for integer effort and flow between −2 and 2 and scale 1, 2 or 3. At $(2,1,2)$ the inputs $(1,2,1)$ and $(2,1,2)$ both fit. At $(0,0,2)$ the alternatives are $(0,2,1)$ and $(0,1,2)$.",
             "",
-            "| Port Stratum on `port_dual_transport` | State Count | Primary Power $e \\cdot f$ | Scaled Pair $(e/s,\\, s f)$ | Joint Horizon $\\lvert H(\\Omega)\\rvert$ | Null-Place / Gauge Mechanism |",
-            "|---|---:|---|---|---|---|",
-            f"| **1. Active Nonzero Power ($e \\ne 0,\\, f \\ne 0$)** | `{len(nonzero_power)}` | Nonzero ($\\lvert H(p)\\rvert \\in [6, 12]$) | Nonzero in both slots | **`1`** (singleton) | Ratio $(s f)/(e f) = s/e$ and $e$ pin transformer scale $s \\in \\{{1, 2, 3\\}}$ uniquely |",
-            f"| **2. Single-Axis Open/Short ($e = 0 \\oplus f = 0$)** | `{len(single_axis_zero)}` | `0` (pooled in $\\lvert H(p)\\rvert = 27$) | One slot nonzero ($e/s \\ne 0$ or $s f \\ne 0$) | **`1`** (singleton) | Zero-absorber $0 \\cdot x = 0$ hides the nonzero partner in Obs 1, resolved by Obs 2 |",
-            f"| **3. Double-Zero Origin ($(0, 0, s)$, $s \\in \\{{1,2,3\\}}$)** | **`{len(origin_double_zero)}`** | `0` (pooled in $\\lvert H(p)\\rvert = 27$) | `(0, 0)` on all 3 scales | **`3`** (scale gauge) | Both $0 \\cdot 0 = 0$ and $(0/s, s \\cdot 0) = (0, 0)$ absorb $s$, leaving a 3-state scale gauge |",
+            "For each allowed scale $k$, the only candidate is $(ka,b/k,k)$. Keep it exactly when $P=ab$ and both factors are admitted integers. Substitution proves sufficiency. At $(1/2,1/2,1)$ the product agrees but no common scale exists. Integral effort requires 2 while integral flow requires 1.",
+            "",
+            "| Factors | Inputs | Records with one input | Two | Three |",
+            "|---|---:|---:|---:|---:|",
+            f"| Both nonzero | 48 | {distribution(nonzero_power)} |",
+            f"| Exactly one zero | 24 | {distribution(single_axis_zero)} |",
+            f"| Both zero | 3 | {distribution(origin_double_zero)} |",
+            "",
+            "At scales 1 and 2 the factors must be $(u,2v)$ and $(2u,v)$ with $u,v$ in $\\{-1,0,1\\}$. Four choices have both nonzero, four have one zero. A common record with scale 3 requires a multiple of three in each bounded factor family, hence both zero. Thus 75 inputs occupy 65 records.",
+            "",
+            "Given a nonzero effort, $s=e/a$. Given a nonzero flow, $s=b/f$. Either extra measurement fails along its own zero axis. Scale parity separates every doublet, so one extra bit is necessary and sufficient for the original factors. At zero effort and flow the factors already agree but the complete input requires three scale labels.",
+            "",
+            "If several reports share one scale, intersect their allowed scales. Reports $(1,1,1)$ and $(1,1/3,3)$ each fix a different odd scale. Identifying odd scales here would invent a common setting. Conversely $(2,1,2)$ and $(2,1/2,4)$ together admit only scale 2. See [normalization at power zero](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_13_DOUBLE_SLASH_SCENE_NORM_DOSSIER.md), [the inverse](../methodologies/internal_relations_and_registry.py) and [the cost of sharing only parity](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/RESEARCH.md#which-reports-can-share-a-scale).",
         ]
     )
-    return [("Zero-Absorber Nullspace (`0 * f = 0`) & 3-State Transformer Scale Gauge (`|H(Omega)| = 3`)", body)]
+    return [("Which scales fit the same report?", body)]
 
 
 def _bespoke_op_slash_singular_divisor(
@@ -1245,23 +1259,33 @@ def _bespoke_op_norm_scene_boundary_guard(
 
     sc_adm = scene_cache["interaction_constitution:admission_joint_parameters"]
     sc_lin = scene_cache["interaction_constitution:linear_elimination"]
-    sc_pdt = scene_cache["interaction_constitution:port_dual_transport"]
+    port = ax_mod.law_scene_rows("interaction_constitution:port_dual_transport")
+    def port_row(source):
+        u, m = ax_mod.scene_completion_balance(port, source, (0,1,2), (0,))
+        return (f"| `port_dual_transport` at `{source}` | {len(port)} | {len(port)-m} | {m} "
+                f"| ({u}, {m-u}) | ({u}/{m}, {m-u}/{m}) |")
     sc_hol = scene_cache["interaction_constitution:holonomy_not_emission"]
 
     body = "\n".join(
         [
-            "Scene normalization `//s` divides raw alias and exclusion counts $(U(x; J),\\, E(x; J))$ by the **distinguishable resolving span** $M(x) = \\lvert K\\rvert - \\lvert H(\\Omega; x)\\rvert$ rather than $\\lvert K\\rvert$, pairing universal unit-simplex conservation when $M(x) > 0$ with an exact zero-span boundary guard when $M(x) = 0$:",
+            "Which other occurrences can the full record distinguish from the reference? Their number is $M(x) = \\lvert K\\rvert - \\lvert H(\\Omega; x)\\rvert$. Of these, $U$ remain unresolved at the retained observations and $E$ are excluded. When $M>0$, `//s` expresses each count as a fraction of this same population.",
             "",
             "| Domain / Boundary Specimen | $\\lvert K\\rvert$ | $\\lvert H(\\Omega; x)\\rvert$ | Span $M(x) = \\lvert K\\rvert - \\lvert H(\\Omega)\\rvert$ | Anchor $(U,\\, E)$ | Normalized Completion Pair |",
             "|---|---:|---:|---:|---|---|",
             f"| `admission_joint_parameters` | `{sc_adm['carrier_size']}` | `{sc_adm['sample_H_joint']}` | `{sc_adm['sample_M']}` | `({sc_adm['sample_U_primary']}, {sc_adm['sample_not_H_primary']})` | `({sc_adm['sample_U_primary']}/{sc_adm['sample_M']}, {sc_adm['sample_not_H_primary']}/{sc_adm['sample_M']})` (`1/3 + 2/3 = 1`) |",
             f"| `holonomy_not_emission` (`E = 0`) | `{sc_hol['carrier_size']}` | `{sc_hol['sample_H_joint']}` | `{sc_hol['sample_M']}` | `({sc_hol['sample_U_primary']}, {sc_hol['sample_not_H_primary']})` | `(1, 0)` (`3/3 + 0/3 = 1` at null boundary exclusion) |",
             f"| `linear_elimination` | `{sc_lin['carrier_size']}` | `{sc_lin['sample_H_joint']}` | `{sc_lin['sample_M']}` | `({sc_lin['sample_U_primary']}, {sc_lin['sample_not_H_primary']})` | `({sc_lin['sample_U_primary']}/{sc_lin['sample_M']}, {sc_lin['sample_not_H_primary']}/{sc_lin['sample_M']})` (`1/6 + 5/6 = 1`) |",
-            f"| `port_dual_transport` (origin gauge) | `{sc_pdt['carrier_size']}` | `{sc_pdt['sample_H_joint']}` | `{sc_pdt['sample_M']}` | `({sc_pdt['sample_U_primary']}, {sc_pdt['sample_not_H_primary']})` | `({sc_pdt['sample_U_primary']}/{sc_pdt['sample_M']}, {sc_pdt['sample_not_H_primary']}/{sc_pdt['sample_M']})` (`1/3 + 2/3 = 1` after subtracting $\\lvert H(\\Omega)\\rvert = 3$) |",
+            port_row((-2,0,1)),
+            port_row((0,2,1)),
+            port_row((0,0,1)),
             f"| **Singleton / Pure-Gauge Limit** | `1` | `1` | **`{m_zero}`** | `({u_zero}, 0)` | **`(U, M) = (0, 0)` guard** — no `0/0` ratio is manufactured when $\\lvert H(\\Omega)\\rvert = \\lvert K\\rvert$ |",
         ]
     )
-    return [("Unit-Simplex Balance (`U/M + E/M = 1`) vs. Singleton-Carrier Boundary Guard (`M(x) = 0`)", body)]
+    body += ("\n\nAll three port references have zero power. Of the 27 matching inputs, "
+             "[the full record](https://github.com/TheCosmicPattern/dossiers/blob/main/OPERATORS/OP_04_STAR_MULT_CONVOLVE_DOSSIER.md#4-which-scales-fit-the-same-report) still identifies a class of size "
+             "$k=1,2,3$. Remove that same class from both counts. The unresolved fraction is "
+             "$(27-k)/(75-k)$ and the other 48 inputs remain excluded throughout.")
+    return [("Which occurrences are removed from both counts?", body)]
 
 
 def _bespoke_op_paren_all_splits_seam_carry(
@@ -1557,7 +1581,19 @@ def _make_operator_transport_bespoke(op_kind: str):
                 "",
                 f"- **Uncentered / Unscaled Product Defect (`{facts['unscaled_prod_failures']} / {facts['total_pairs_1023']}` Nonzero Pairs)**: Under any affine coding $R(x) = \\alpha x + \\beta$ ($\\alpha \\ne 1$ or $\\beta \\ne 0$, such as $R(x) = b x$ with $b \\ge 2$), multiplying encoded records directly gives $R(x)R(y) - R(xy) = \\alpha(\\alpha - 1)xy + \\alpha\\beta(x + y) + \\beta(\\beta - 1)$, failing on all $\\sum (p - 1)^2 = \\mathbf{{{facts['unscaled_prod_failures']} / {facts['total_pairs_1023']}}}$ nonzero pairs (`0` failures only on the `143` zero-absorber pairs where $x = 0$ or $y = 0$ at $\\beta = 0$).",
                 f"- **`{facts['cyclotomic_pairs']:,}`-Pair Cyclotomic Bitmask Overlap (`b = 2..31`)**: Over the 4-atom cyclotomic tuple $A(b) = (b - 1,\\, b + 1,\\, b^2 + b + 1,\\, b^2 - b + 1)$, additive subset sums collide in **every** base ($A_0 + A_1 + A_3 = A_2$, corresponding to mask `11 = 0b1011` colliding with `4 = 0b0100`, while $A_1 A_3 - A_0 A_2 = 2$), whereas subset products satisfy $P(u)P(v) = P(u \\oplus v)P(u \\mathbin{{\\&}} v)^2$ across all `30 x 256 = 7,680` pairs—separating `P(11) = 9009 != 111 = P(4)` at $b = 10$ while collapsing to `{facts['distinct_prods_b2']}` distinct values at $b = 2$ where $A_0(2) = 1$ is a multiplicative unit.",
-                "- **Evaluation Precedence (`evaluation order`) & Minimal Interface (`minimal interface`)**: Center by subtracting $\\beta$ and rescaling by $\\alpha^{-1}$ **first** before multiplying ($\\alpha^{-1}(R(x)-\\beta)(R(y)-\\beta) + \\beta$), or carry the exact bilinear quotient-remainder cross-terms $q_x r_y + q_y r_x + \\lfloor r_x r_y / p \\rfloor$; multiplying before uncentering corrupts `880 / 1,023` pairs. For subset products, the minimal lossless pair interface is `(u ^ v, u & v)`.",
+                "- **Which products need separate names?** The encoded product is $\\alpha^{-1}(R(x)-\\beta)(R(y)-\\beta)+\\beta$ for invertible $\\alpha$. The quotient calculation instead retains $q_x r_y + q_y r_x + \\lfloor r_x r_y / p \\rfloor$. For masks the minimum depends on the radix and the information requested.",
+                "",
+                "Allow any $n\\ge1$ labelled masks with all four positions independently available. Write $k_i$ for the number containing position $i$. The product is $\\prod_i A_i^{k_i}$. All count vectors in $0,\\ldots,n$ per position occur. For two masks, XOR marks count one and intersection marks count two. Across all masks, the number of distinct products, hence the smallest alphabet for the product alone, is",
+                "",
+                "| Radix | Independent exponents | Products | At two masks |",
+                "|---|---|---:|---:|",
+                "| 2 | $k_1+k_3,k_2$ | $(2n+1)(n+1)$ | 15 |",
+                "| 3 | $k_0+2k_1,k_2,k_3$ | $(3n+1)(n+1)^2$ | 63 |",
+                "| Every integer $b\\ge4$ | All four counts | $(n+1)^4$ | 81 |",
+                "",
+                "At two the factors are 1,3,7,3. At three they are 2,4,13,7. The combined exponents fill their indicated ranges without gaps. For $b\\ge4$ the quadratic factors are odd and coprime since their difference is $2b$ and each is prime to $b$. Substitution at $b=1,-1$ shows that each shares with either linear factor at most a divisor of 3. When divisible by 3 it equals 3 modulo 9 by expansion at the corresponding sign. Each exceeds 3, so it has a prime absent from all other factors. Its exponent is forced. The remaining factors differ by two. Equality of positive powers would require identical prime supports contained in $\\{2\\}$, and the only powers of two differing by two are 2 and 4. Thus all four counts are necessary.",
+                "",
+                "Even when the counts are unique, $\\prod_i\\binom{n}{k_i}$ assignments of positions to labelled masks remain. At two masks, moving a singly present bit to the other mask preserves every product in every radix. Requiring those same masks again in another operation can distinguish the assignments.",
             ]
         )
         return [(heading, body)]
@@ -1877,20 +1913,20 @@ OPERATOR_DOSSIER_SPECS: tuple[dict[str, Any], ...] = (
         "latin_counterparts": "`LAT-F` & `LAT-P` (port power product $e \\cdot f$), `LAT-M` (coupled mass & matrix product), `LAT-X` (Poynting cross product $E \\times B$)",
         "bound_carrier": "Triples `(effort, flow, scale)` in `port_dual_transport` ($|K|=75$), prime-subset masks in `Pi_prod` ($|K(op)|=16$), and residue triples `(b, m, r)` in `rho` ($|K(op)|=112$).",
         "bound_quotient": "Product value $q_*(e, f, s) = e \\cdot f$ (or subset product $\\prod_{j \\in \\mathrm{mask}} p_j$).",
-        "bound_section": "Unit-scale section $s(P) = (P, 1, 1)$ (or squarefree prime-factorization section).",
+        "bound_section": "Choose $(P,1,1)$ for $-2\\le P\\le2$ and $(P/2,2,1)$ for $P=\\pm4$. These exhaust the attained powers. The former choice alone exceeds the effort bound at both extremes. A squarefree subset product of distinct primes has its own section by factorization.",
         "bound_void": "The hyperbolic transformer gauge $(e/s, s f)$ (Observation 2 in `port_dual_transport`), the zero-absorber fiber whenever $e=0$ or $f=0$, and the squared overlap factor $P(x \\mathbin{\\&} y)^2$ in $P(x) P(y) = P(x \\oplus y) P(x \\mathbin{\\&} y)^2$.",
         "exaptation_from_whole": (
             "In the finite joint difference law, when both an operator $R$ and a state $z$ vary simultaneously across a transition,\n"
             "$$\\Delta(R z) = R\\,\\Delta z + (\\Delta R)\\,z + (\\Delta R) * (\\Delta z).$$\n"
             "1. **Bilinear Cross-Term & Affine Record Transport (`880 / 1,023` Uncentered Failures)**: Multiplication `*` in $(\\Delta R) * (\\Delta z)$ gives the exact finite bilinear term where linear approximations break down. Across the `1,023` pairs of the first `7` prime-base reptend blocks `(3,2)..(19,21)`, `divmod((b x)(b y), p) = (p q_x q_y + q_x r_y + q_y r_x + (r_x r_y)//p, (r_x r_y)%p)` transports `*` exactly, whereas multiplying affine/scaled records $R(x) = \\alpha x + \\beta$ **before** centering/rescaling (`evaluation order`) fails on all **`880 / 1,023`** nonzero pairs.\n"
-            "2. **`7,680`-Pair Cyclotomic Bitmask Overlap (`minimal interface`)**: Across $b = 2..31$ (`30 x 256 = 7,680` pairs) on $A(b) = (b-1, b+1, b^2+b+1, b^2-b+1)$ ($A_1 A_3 - A_0 A_2 = 2$), subset products satisfy $P(u) P(v) = P(u \\oplus v)\\,P(u \\mathbin{\\&} v)^2$ with minimal pair interface `(u ^ v, u & v)`, separating additive collision $A_0 + A_1 + A_3 = A_2$ at $b = 10$ (`9009 != 111`) while losing injectivity at $b = 2$ where $A_0(2) = 1$."
+            "2. **Mask overlap.** On $A(b) = (b-1, b+1, b^2+b+1, b^2-b+1)$ the product $P(u) P(v) = P(u \\oplus v)\\,P(u \\mathbin{\\&} v)^2$ separates the additive collision $A_0+A_1+A_3=A_2$ at ten (`9009 != 111`). The number of distinguishable products changes at two and three."
         ),
         "exaptation_to_siblings": (
-            "In `port_dual_transport` ($|K|=75$), the power product $e * f$ (Observation 1) is invariant under reciprocal scaling $(e/s) * (s f) = e * f$, paired on the same port state with the impedance ratio `(e/s, s*f)` in `/` (`OP-SLASH`). "
-            "At $e * f = 0$, `*` collapses all 27 zero-effort or zero-flow triples into a single 27-element zero fiber ($|H(p)| = 27, U \\in \\{24, 26\\}$), requiring `(e/s, s*f)` and the scale $s$ to resolve."
+            "In `port_dual_transport` power is invariant under reciprocal scaling $(e/s)(s f) = e f$. Division and multiplication share the scale. "
+            "At zero power 27 triples agree. Including both scaled coordinates leaves one, two or three triples, so $U$ is 26, 25 or 24 respectively."
         ),
         "selective_null": (
-            "On non-zero factors, $q_*(e, f, s) = e * f$ annihilates the hyperbolic scale-gauge tangent $B_{\\mathrm{scale}} = (e, -f, s)^T$ ($\\delta(e f) = f\\,\\delta e + e\\,\\delta f = 0$ along $\\delta e / e = -\\delta f / f$), "
+            "In the real extension the differential of the product vanishes along $(e,-f,s)$ since $fe-ef=0$, "
             "and at $e = 0$ it annihilates $\\delta f$ and $\\delta s$ completely. "
             "In `port_dual_transport` ($|K|=75$), $|H(p)| \\in [6, 27], |H(\\Omega)| \\in [1, 3], U \\in [5, 26], M \\in [72, 74]$."
         ),
@@ -1908,8 +1944,8 @@ OPERATOR_DOSSIER_SPECS: tuple[dict[str, Any], ...] = (
         ),
         "extra_questions": (
             (
-                "**Zero-Absorber Scale Gauge (`0 * f = 0`)**: On `port_dual_transport` ($\\lvert K\\rvert = 75$), why do `24` of the `27` zero-power states resolve to singletons under Observation 2 while `3` states retain $\\lvert H(\\Omega)\\rvert = 3$?",
-                "When only one of $(e, f)$ is `0` (`24` single-axis states), $(e/s, s f)$ has one nonzero coordinate that determines $s \\in \\{1, 2, 3\\}$ uniquely (`|H(Omega)| = 1`). At $(e, f) = (0, 0)$, all `3` triples `(0, 0, 1), (0, 0, 2), (0, 0, 3)` yield `e * f = 0` and `(e/s, s*f) = (0, 0)`, forming an Archetype V scale gauge fiber `|H(Omega)| = 3`.",
+                "**Power zero.** Which scales fit scaled coordinates $(0,2)$? How many zero-power inputs become individually identifiable?",
+                "Scales 1 and 2 admit flows 2 and 1. Scale 3 would require flow 2/3. Of 27 inputs, 16 stand alone, eight share four records and three have both factors zero.",
             ),
         ),
     },
@@ -2307,24 +2343,23 @@ OPERATOR_DOSSIER_SPECS: tuple[dict[str, Any], ...] = (
         "latin_counterparts": "`LAT-S` (domain normalization index $s$), `LAT-A` (compatible horizon), `LAT-N` (excluded complement), `LAT-Q`, `MOD`",
         "bound_carrier": "Any observation domain $K$ with available observation indices $J_{\\text{avail}}$, retained subset $J \\subseteq J_{\\text{avail}}$, and anchor state $x \\in K$.",
         "bound_quotient": "The domain-normalized completion pair $\\bigl(\\frac{U(x; J)}{M(x)}, \\frac{E(x; J)}{M(x)}\\bigr)$ where $U(x; J) = |H(x; J)| - |H(\\Omega; x)|$, $E(x; J) = |K| - |H(x; J)|$, and $M(x) = |K| - |H(\\Omega; x)| = U(x; J) + E(x; J)$.",
-        "bound_section": "Complete observation family $J = J_{\\text{avail}}$, where $U(x; J) = 0$, $E(x; J) = M(x)$, and $(U(x; J)/M(x), E(x; J)/M(x)) = (0, 1)$.",
+        "bound_section": "Fix the finite observation family and reference at positive span. For each attained fraction choose any retained subset with that fraction. This selects a representative, leaving other compatible subsets possible. The complete family realizes $(0,1)$. At zero span the quotient is undefined.",
         "bound_void": "The un-normalized ambient cardinality $|K|$, the intrinsic symmetry multiplicity $|H(\\Omega; x)| = |K| - M(x)$, and the disagreement-signature fiber partition across $J_{\\text{avail}}$.",
         "exaptation_from_whole": (
-            "Domain-indexed normalization `//s` measures how much of a domain's distinguishable state space a subset $J$ resolves without conflating intrinsic symmetry with observation failure:\n"
+            "For positive span, `//s` compares the unresolved occurrences with all occurrences distinguishable from the reference by the full observations.\n"
             "1. **Normalized Discrimination vs. Ambiguity**: At anchor $x \\in K$, the excluded fraction $E(x; J) / M(x) = |K \\setminus H(x; J)| / (|K| - |H(\\Omega; x)|)$ records the share of distinguishable non-equivalent peers already ruled out, while the surviving compatible horizon $H(x; J) = K \\setminus (K \\setminus H(x; J))$ keeps all candidate alternatives still consistent with $J$.\n"
-            "2. **Exact Affine Bridge to Signed Contrast**: Signed contrast $D(J; x) = 2|H(x; J)| - |K|$ and normalized unresolved alias ratio $U(x; J) / M(x)$ satisfy the exact linear identity across every domain:\n"
+            "2. **Signed contrast.** Put $D(J; x) = 2|H(x; J)| - |K|$. The count identity remains valid even at zero span.\n"
             "$$(D_{\\text{empty}} - D_{\\text{full}})\\,U(x; J) = (D(J; x) - D_{\\text{full}}(x))\\,M(x).$$"
         ),
         "exaptation_to_siblings": (
-            "Every Latin, Greek, Numeral, Operator, and Concept dossier uses this same normalization identity: "
-            "$(D_{\\text{empty}} - D_{\\text{full}})\\,U = (D_{\\text{retained}} - D_{\\text{full}})\\,M$ ensures that signed contrast $D$ and normalized ambiguity $U/M$ determine each other linearly across arbitrary domain sizes $|K|$."
+            "At fixed positive span and known full contrast, $D-D_{\\text{full}}=2U$ converts either observation into the other. At zero span the identity reduces to zero on both sides."
         ),
         "selective_null": (
             "Domain normalization subtracts the irreducible joint horizon $|H(\\Omega; x)|$ from both $|H(x; J)|$ ($U(x; J) = |H(x; J)| - |H(\\Omega; x)|$) and $|K|$ ($M(x) = |K| - |H(\\Omega; x)|$). "
             "Thus `//s` measures ambiguity **strictly relative to what the full observation set $J_{\\text{avail}}$ can distinguish**, never manufacturing a false singleton when $|H(\\Omega; x)| > 1$."
         ),
         "countercorollary_law": (
-            "Across every domain $K$ and every observation subset $J \\subseteq J_{\\text{avail}}$, the normalized alias fraction $C_s = U(x; J) / M(x)$ and the normalized exclusion fraction $1 - C_s = E(x; J) / M(x)$ sum identically to `1`:\n"
+            "For every observation subset $J$ at a reference with $M(x)>0$, the normalized fractions sum to one. The unnormalized difference remains valid at zero span.\n"
             "$$\\frac{U(x; J)}{M(x)} + \\frac{E(x; J)}{M(x)} = 1, \\qquad D(J; x) - D_{\\text{full}}(x) = 2\\,U(x; J).$$"
         ),
         "are_oeis": "Signed contrast profile $D(J; x) = 2\\lvert H(x; J)\\rvert - \\lvert K\\rvert$, slice index $s = N + m - 1$, and Euclidean floor quotient $\\lfloor n/k \\rfloor$",
@@ -2337,7 +2372,7 @@ OPERATOR_DOSSIER_SPECS: tuple[dict[str, Any], ...] = (
         "extra_questions": (
             (
                 "**Singleton-Carrier Boundary Guard (`M(x) = 0`) vs. Unit-Simplex Balance (`U/M + E/M = 1`)**: Why does `//s` divide by $M(x) = \\lvert K\\rvert - \\lvert H(\\Omega; x)\\rvert$ rather than $\\lvert K\\rvert$, and what happens when $\\lvert H(\\Omega; x)\\rvert = \\lvert K\\rvert$?",
-                "Subtracting $\\lvert H(\\Omega; x)\\rvert$ ensures intrinsic gauge peers (such as $\\lvert H(\\Omega)\\rvert = 3$ at `(0,0,s)` in `port_dual_transport`, leaving $M = 75 - 3 = 72$) are not miscounted as unresolved observation aliases, so $U/M + E/M = 1$ holds for all $M(x) > 0$. When $\\lvert H(\\Omega; x)\\rvert = \\lvert K\\rvert$ ($M(x) = 0$), both $U = 0$ and $E = 0$, and `scene_completion_balance` records `(0, 0)` without manufacturing a `0/0` quotient.",
+                "At zero power the full record excludes one, two or three inputs from the comparison with the reference. The three unresolved fractions are 26/74, 25/73 and 24/72. At zero span `scene_completion_balance` returns counts (0, 0). Their quotient is undefined.",
             ),
         ),
     },
@@ -2720,6 +2755,14 @@ def render_operator_or_concept_dossier(
         sec1_title=sec1_title,
         concrete_picture_override=spec.get("concrete_picture"),
     )
+
+    if role_id == "OP-STAR":
+        sec1_lines.extend([
+            "",
+            "At zero power 27 inputs remain. Recording both scaled coordinates leaves one, two or three, depending on the reference. Even nonzero power can leave the scale ambiguous.",
+            "",
+            "Compare the affine and mask examples. Subtract the affine offset and rescale by `alpha^-1` to recover the stated `divmod` transport in all 1,023 cases. Multiplying the encoded values directly fails in the 880 nonzero cases. The masks `u ^ v` and `u & v` recover the product by the displayed identity, while a bit present in just one mask input can still belong to either input.",
+        ])
 
     # Section 2: Mathematical Specification, Identity Bullets & Full Domain/Projection Structure
     sec2_title = spec.get(

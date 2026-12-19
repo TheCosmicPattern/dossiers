@@ -4338,6 +4338,24 @@ def multiplex_not_horizon(rows, source, reading_indices):
     return tuple(row[0] for row in rows if row[0] not in horizon)
 
 
+def port_explanations(power, a, b):
+    """All (effort, flow, scale) at the recorded power and scaled coordinates.
+
+    The 75 admitted inputs have integral factors of absolute value at most
+    two. Keep the supplied power as a consistency check, even at zero.
+    """
+    if any(type(x) not in (int, Fraction) for x in (power, a, b)):
+        raise TypeError("port observations require exact integers or fractions")
+    if power != a*b:
+        return ()
+    answers = []
+    for scale in (1, 2, 3):
+        e, f = scale*a, Q(b, scale)
+        if all(x.denominator == 1 and abs(x) <= 2 for x in (e,f)):
+            answers.append((int(e),int(f),scale))
+    return tuple(answers)
+
+
 def scene_completion_balance(rows, source, available_indices, retained_indices):
     """Optional cardinal reading ``M*C=U`` of a supplied relation family.
 

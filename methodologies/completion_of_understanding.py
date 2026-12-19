@@ -724,7 +724,7 @@ _SCENE_PLAIN_INTUITION: Dict[str, str] = {
         "Measuring zero closed-loop line integral (circulation `= 0`) around an electromagnetic boundary does not mean interior fields are zero—non-zero Poynting radiation `E x B` can still traverse the region."
     ),
     "interaction_constitution:port_dual_transport": (
-        "In a mechanical gearbox or ideal electrical transformer, power (`effort x flow`) stays unchanged when you scale voltage by `s` and current by `1/s`. Observing power alone cannot determine the transformation ratio `s` without measuring scaled port coordinates."
+        "In this ideal transformer model, scaled effort e/s and flow sf have product ef. Even the complete report (2,1,2) admits (e,f,s)=(1,2,1) and (2,1,2). An independently known nonzero effort distinguishes their scales."
     ),
     "interaction_constitution:rlc_mechanical_return": (
         "Measuring stored energy `(C*v^2 + L*i^2)/2` and capacitor voltage narrows an RLC circuit, while current direction, rate of change, and resistive dissipation pin down the exact trajectory."
