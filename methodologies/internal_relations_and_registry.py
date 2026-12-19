@@ -1185,6 +1185,83 @@ def thermal_exchange_relation(temperatures, contacts):
         equilibrium_domain='all T_i>0 and B_active*T=0 at the supplied conductances')
 
 
+def thermal_shared_rate_families(labels, readings):
+    """Positive entropy rates with actual shared unknown conductance groups.
+
+    Each row is (address, left, right, group, positive_rate, sign).
+    Every member of a group has the same positive rate and the SAME
+    unknown positive conductance. None means unread sign; zero means a
+    reported zero contrast and contradicts positive rate. Distinct groups
+    need not have different conductances. Unequal rates within a group
+    require a different, nonlinear system and are not accepted here.
+
+    For every sign completion, B*z=C*a, a>0 in logarithmic temperatures.
+    The returned group equations N*C*a=0 and temperature directions
+    describe all realizations, while each admitted branch also provides
+    one rational witness. No root, temperature unit or sign is prescribed.
+    """
+    labels, readings = tuple(labels), tuple(readings)
+    if len(set(labels)) != len(labels):
+        raise ValueError("distinct material labels required")
+    addresses, rates, rows, signs = set(), {}, [], []
+    B = []
+    for address, left, right, group, rate, sign in readings:
+        rate = Fraction(rate)
+        if (address in addresses or left not in labels or right not in labels
+                or rate <= 0 or sign not in (None, -1, 0, 1)):
+            raise ValueError("distinct addressed contacts, positive rate and valid sign required")
+        if group in rates and rates[group] != rate:
+            raise ValueError("one common rate per conductance group required")
+        rates[group] = rate
+        addresses.add(address)
+        rows.append((address, left, right, group, rate, sign))
+        signs.append((-1, 1) if sign is None else (() if sign == 0 else (sign,)))
+        B.append(tuple(int(v == left) - int(v == right) for v in labels))
+    B, groups = tuple(B), tuple(rates)
+    incidence = exact_evaluation(B, len(labels))
+    N = incidence['annihilator']
+    branches, m = [], len(groups)
+    for completion in product(*signs):
+        C = tuple(tuple(s if row[3] == g else 0 for g in groups)
+                  for row, s in zip(rows, completion))
+        A = tuple(tuple(sum(n[e]*C[e][j] for e in range(len(rows)))
+                        for j in range(m)) for n in N)
+        rank = exact_evaluation(A, m)['rank']
+        ell = None
+        # Homogeneity permits a>=1. A nonempty such polyhedron has an
+        # extreme point (minimize sum(a)); full-rank active rows suffice.
+        for fixed in combinations(range(m), m-rank):
+            extra = tuple(tuple(int(j == i) for j in range(m)) for i in fixed)
+            solved = exact_evaluation(A+extra, m,
+                                      reading=(0,)*len(A)+(1,)*len(extra))
+            if (solved['rank'] == m and solved['compatible']
+                    and all(v >= 1 for v in solved['particular'])):
+                ell = solved['particular']
+                break
+        entry = dict(signs=completion, group_incidence=C, group_equations=A,
+                     compatible=ell is not None)
+        if ell is not None:
+            delta = tuple(sum(c*v for c,v in zip(row,ell)) for row in C)
+            z = exact_evaluation(B, len(labels), reading=delta)['particular']
+            D = lcm(*(v.denominator for v in ell+z))
+            # Base 2 provides a rational physical witness only: all real
+            # solutions of B*z=C*a with a>0 remain in the returned family.
+            T = {v: Fraction(2)**int(D*w) for v,w in zip(labels,z)}
+            ratios = {g: Fraction(2)**int(D*w) for g,w in zip(groups,ell)}
+            k = {g: rates[g]/(q+1/q-2) for g,q in ratios.items()}
+            native = thermal_exchange_relation(T, (
+                (address,left,right,k[group]) for address,left,right,group,_,_ in rows))
+            entry.update(group_log_direction=ell, temperature_log_particular=z,
+                         witness_temperatures=T, witness_conductances=k,
+                         witness_contacts=native['contacts'])
+        branches.append(entry)
+    return dict(labels=labels, readings=tuple(rows), groups=groups,
+                group_rates=rates, incidence=B, annihilator=N,
+                temperature_directions=incidence['nullspace'],
+                branches=tuple(branches), compatible=any(b['compatible'] for b in branches))
+
+
+
 def thermal_family(labels, readings, *, conducting=(), known=None):
     """All positive temperatures and nonnegative conductances for J and S.
 
