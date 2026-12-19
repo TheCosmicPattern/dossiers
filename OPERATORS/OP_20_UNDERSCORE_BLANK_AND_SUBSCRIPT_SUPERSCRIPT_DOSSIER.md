@@ -1,10 +1,10 @@
-# `OP-UNDERSCORE-SCRIPT` (`_`) — Covariant Subscript x(1), Unfilled Template Slot ____, Identifier Binder & '_' ^ ' ' = 0x7F
+# `OP-UNDERSCORE-SCRIPT` (`_`) — Subscript x(1), Unfilled Template Slot ____, Identifier Binder & '_' ^ ' ' = 0x7F
 
 <!-- COSMIC-NAV-TOP -->
 > **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Operators & Punctuation](README.md)** · ← [OP-19 ;](OP_19_SEMICOLON_SCENE_HEADER_AND_STRATUM_SEAM_DOSSIER.md) \| [Operators Atlas](00_OPERATOR_SYMBOLOGY_ATLAS.md) →
 <!-- COSMIC-NAV-TOP -->
 
-> **Full Scope**: Underscore `_` — Covariant Subscript Coordinate $x(1)$, Unfilled Template Slot `____` vs. Numeric Zero `0`, Identifier Connector & Complement `'_' ^ ' ' == 0x7F`
+> **Full Scope**: Underscore `_` — Subscript Coordinate $x(1)$, Unfilled Template Slot `____` vs. Numeric Zero `0`, Identifier Connector & Complement `'_' ^ ' ' == 0x7F`
 
 ## 1. Overview, Intuition & Concrete Witness
 
@@ -29,7 +29,7 @@
 
 | Mathematical Dimension | Exact Specification (`OP-UNDERSCORE-SCRIPT`) |
 |---|---|
-| **Identifier & Notation** | `OP-UNDERSCORE-SCRIPT` (`_`) — **Covariant Subscript Coordinate $x(1)$, Unfilled Template Slot `____` vs. Numeric Zero `0`** |
+| **Identifier & Notation** | `OP-UNDERSCORE-SCRIPT` (`_`) — **Subscript Coordinate $x(1)$, Unfilled Template Slot `____` vs. Numeric Zero `0`** |
 | **7-Bit Code & XOR Mirror** | `low7 = 0x5F` (`95`, `0b1011111`, 4-bit codeword `1100`) $\leftrightarrow$ `0x20` (`32` = `' '`; `95 + 32 = 127`, bit weight `6 + 1 = 7`) |
 | **Verification Domain ($K$)** | `interaction_constitution:alphabet_encoding_return` ($\lvert K \rvert = 117$, $\lvert H(p) \rvert \in [1, 2]$, $\lvert H(\Omega) \rvert \in [1, 1]$; anchor `('A', 65)`) |
 | **Evaluated Coordinate $O(x)$** | **State**: `('_', 95) & subscript/superscript address pair x_i^k across glyph_multiplex_rows (\|K\| = 117)` \| **Evaluation**: `O(SUB_SUPER; base, i) = base_i (downward locus/index binding vs upward power x^k)` \| **Difference**: `'_' (0x5F) ^ ' ' (0x20) == 0x7F (visible binding floor '_' mirrors blank ASCII space ' ')` |
@@ -98,6 +98,21 @@ To prove this, equal retained counts force $q_i=0$ for i<r. Orient Q as above; l
 Both are attained at k=r: prepend r common counts of 2b+2 to the tails $(2b+2,1,1)$ and $(b+2,b+2)$, or r common counts of 2b+1 to the tails $(2b+1,b,1,1)$ and $(b+1,b+1,b+1)$. The respective differences arise from $Q=X^r(1-X)$ and $Q=X^r(1-X^2)$, so each pair agrees on n, the sum and every retained count.
 
 The mechanisms exchange precedence at r=b−1. At radix ten, retaining the block count delays the first collision from 24 to 46 ones; the two mechanisms meet at nine retained counts (222 ones). The effect of an additional observation is therefore not a fixed increment: the first r width counts change which rival construction can emerge earliest. This is an exact recovery threshold for unordered widths, not for the order of the blocks.
+
+
+**What can the spaces do together?** Retain the actual gaps, not just the block count or widths. Index the $n-1$ internal gaps by $1,\ldots,n-1$ and let $g_i=1$ mean the adjoining marks are unspaced, $g_i=0$ mean a space. With $R_k=1+b+\cdots+b^{k-1}$ for $k\ge1$, the actual sum is the multilinear expression
+
+$S(g)=n+(b-1)\sum_{1\le i\le j<n} b^{j-i}\prod_{h=i}^{j}g_h.$
+
+Indeed, a mark with $t$ further marks in its block contributes $b^t=1+(b-1)\sum_{k=0}^{t-1}b^k$. Each term beyond 1 occurs precisely when the intervening gaps are all unspaced. This proves the identity and retains the placement of every gap.
+
+For any nonempty subset $A$ of gaps, vary *all* its marks and fix the rest. Let $a=\min A$, $z=\max A$, and let $L,M$ count the consecutive fixed unspaced gaps immediately before $a$ and after $z$. Define $D_A S$ as the alternating sum over the $2^{|A|}$ assignments of those gaps, with sign $(-1)^{|A|-\sum_{i\in A}g_i}$. Then
+
+$D_A S=\begin{cases}(b-1)b^{z-a}R_{L+1}R_{M+1},&\text{every fixed gap strictly between }a,z\text{ is unspaced};\\0,&\text{otherwise}.\end{cases}$
+
+Only monomials containing every selected gap survive. Their intervals must contain $[a,z]$, and a fixed space within that interval kills them all. Otherwise their endpoints extend independently over the two adjoining unspaced runs. Summing their weights proves the formula. Even when the selected gaps are separated or have arbitrary cardinality, a gap not being varied can therefore determine the entire joint effect.
+
+For example, with five marks, vary gaps 1, 3 and 4. If gap 2 is unspaced, the joint effect is $(b-1)b^3$; if it is spaced, the effect vanishes. Every individual gap affects the sum when the other gaps are fixed, yet moving a space in `1 111` to obtain `111 1` leaves the sum unchanged. The arithmetic reader distinguishes every one-gap toggle without distinguishing every arrangement. This is a result about this block-reading scene, not a claim that all whitespace obeys the same rule. The [presentation review skill](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/plugins/presentation-accountability/skills/presentation-accountability/SKILL.md) uses it to investigate rather than presume the role of apparently unchanged surroundings.
 
 ## 4. Ambiguity Resolution, Null-Place Structure & Boundary Limits
 
