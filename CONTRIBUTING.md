@@ -1,6 +1,14 @@
-# Contributing to `the-cosmic-pattern`
+# Contributing to Dossiers
 
-Contributions that improve mathematical clarity, add exact benchmarks, expand test coverage, or integrate these algorithms with scientific open-source libraries are welcome.
+[Find open work](https://github.com/users/TheCosmicPattern/projects/2/views/2) · [Report a discrepancy](https://github.com/TheCosmicPattern/dossiers/issues/new) · [Check a revision](https://github.com/TheCosmicPattern/dossiers/actions/workflows/verify.yml)
+
+An example is enough to start. Link the passage and show which input, assumption or placement changes the conclusion. For a fix, link the issue in your pull request and include a case that would fail without the change.
+
+## Changing a generated argument
+
+Find the heading in [the generators](methodologies/). Numeral proofs live in `numeral_and_duel3_data.py`, presentation proofs in `presentation_and_tenet_data.py` and operator proofs in `operator_and_scene_data.py` or `ten_level_and_construct_data.py`. Rebuild in a disposable copy and compare each affected page with the published text. Preserve any independent edits. Include the source and reviewed pages together.
+
+Run `python3 -B methodologies/verify_and_build_dossiers.py --check-inventory`. If links changed, use `--refresh-inventory`, inspect the diff and check again. Run `make verify`. The inventory checks links. The clean-room check withholds selected pages and requires their exact reconstruction. [See a case where these checks diverged](https://github.com/TheCosmicPattern/dossiers/issues/3).
 
 ## Design Requirements
 

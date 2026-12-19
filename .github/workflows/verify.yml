@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -13,6 +14,38 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check links against the shipped inventory
+        run: python3 -B methodologies/verify_and_build_dossiers.py --check-inventory
+      - name: Rebuild with expected pages withheld
+        if: always() && !cancelled()
+        run: |
+          python3 -B - <<'PY'
+          import os
+          from pathlib import Path
+          from methodologies.cleanroom_and_sync_gate import check_reconstruction
+          result = check_reconstruction(Path.cwd(), os.environ.copy())
+          print(*result["pages"], sep="\n")
+          print(result["comparisons"], "comparison passages")
+          if result["returncode"]:
+              raise SystemExit(result["error_tail"] or "Page reconstruction failed")
+          PY
+      - name: Check wording independently of link or build failures
+        if: always() && !cancelled()
+        run: python3 -B methodologies/word_implication_scene_immune.py --self-test --audit-all
+      - name: Check mathematical notation and page structure
+        if: always() && !cancelled()
+        run: python3 -B methodologies/completion_of_understanding.py --self-test --audit-all
+
   verify:
     runs-on: ${{ matrix.os }}
     strategy:

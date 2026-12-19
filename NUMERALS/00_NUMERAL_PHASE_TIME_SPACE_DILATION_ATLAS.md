@@ -97,7 +97,7 @@ For arbitrary linear observations on a vector over a finite field, a zero places
 
 Primality matters to the table. Modulo nine with stride one, starts 2, 5 and 8 all have zero residues precisely at proper widths 3 and 6. In each case $2S_k=k(2a+k-1)$ has both factors divisible by three exactly there, and both are units elsewhere. A shared pattern of exclusions can still leave several relative starts.
 
-The divisibility of every rotated residue supplies an exact extension beyond primes. For odd $m$ and unit stride $s$ put $t=1-2a/s\bmod m$. A separate radix rotation at each width preserves
+Divisibility still distinguishes starts at composite moduli. For odd $m$ and unit stride $s$ put $t=1-2a/s\bmod m$. A separate radix rotation at each width preserves
 
 $g_k=\gcd(S_k,m)=\gcd(k(k-t),m),\qquad 1\le k<m.$
 
@@ -214,8 +214,9 @@ Write $B=2^s u$, with $u$ odd. For $y\bmod B$, the number $F_B(y)$ of lengths $0
 
 For each $p^e\parallel u$, put $d=\min(e,v_p(8y+1))$. Its contribution to $F_B(y)$ is $p^{\lfloor e/2\rfloor}$ if $d=e$, zero if $d<e$ is odd or the unit part is a nonsquare modulo p, and $2p^{d/2}$ otherwise. In the last case divide a root by $p^{d/2}$; each of the two simple unit roots modulo p lifts uniquely, with $p^{d/2}$ choices in the unconstrained high places. Multiply these contributions across primes. Since $8y+1$ ranges uniformly modulo u, the number of attained readings and the largest fibre are respectively
 
-$$2^s\prod_{p^e\parallel u}\left(1+\frac12\sum_{0\le h<e/2}(p-1)p^{e-2h-1}\right),\qquad
-\prod_{p^e\parallel u}\left(p^{\lfloor e/2\rfloor}(1+[e\text{ odd}])\right).$$
+$$|\{y:F_B(y)>0\}|=2^s\prod_{p^e\parallel u}\left(1+\frac12\sum_{0\le h<e/2}(p-1)p^{e-2h-1}\right),$$
+
+$$\max_y F_B(y)=\prod_{p^e\parallel u}p^{\lfloor e/2\rfloor}(1+[e\text{ odd}]).$$
 
 Thus at ten six readings remain, four of them ambiguous in pairs; at nine four readings remain and one fibre has three lengths; at 27 one reading admits six. Cut zero is injective precisely when u=1 (the empty product). Unlike the independent rotation experiment above, even squarefree odd factors cause ambiguity here: the quadratic reading identifies opposite roots, whereas the width-divisibility record in that experiment can distinguish the relative start.
 
