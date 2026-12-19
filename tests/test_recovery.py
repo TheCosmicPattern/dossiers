@@ -1538,6 +1538,47 @@ class Recovery(unittest.TestCase):
         self.assertIn("| `port_dual_transport` at `(0, 2, 1)` | 75 | 2 | 73 | (25, 48) | (25/73, 48/73) |",norm,
                       "missing intermediate normalization")
 
+    def test_symbol_placements(self):
+        import json
+        import implicative_math_engine as engine
+        path = Path(engine.__file__).parent/"norms_methods"/"IMPLICATIVE_DOSSIER_ATLAS.json"
+        import re
+        shipped = json.loads(path.read_text(encoding="utf-8"))
+        links = {}
+        for page in path.parents[2].rglob("*.md"):
+            for key in re.findall(r'--lookup "((?:ATLAS|SPEC)-[^"]+)"',page.read_text(encoding="utf-8")):
+                links.setdefault(key,set()).add(page.relative_to(path.parents[2]).as_posix())
+        self.assertEqual(len(links),13)
+        for key,paths in links.items():
+            found = engine.lookup_all_ways(key,shipped)["pages"]
+            self.assertCountEqual([p["path"] for p in found],paths)
+            self.assertTrue(all(any(key in line for line in p["specification"]) for p in found))
+        # The build loader registers fresh module objects. Restore the originals
+        # so the next consumer and its deliberate fault see the same registry.
+        with patch.dict(sys.modules):
+            rebuilt = engine.build_complete_implicative_atlas()
+        for atlas in (shipped,rebuilt):
+            def lookup(q):
+                return engine.lookup_all_ways(q,atlas)
+            self.assertEqual(lookup("")["match_type"],"empty_query")
+            self.assertEqual(lookup(" ")["matching_roles"],["PRES-04-SUBSCRIPT-ONE"])
+            self.assertIn("OP-UNDERSCORE-SCRIPT",lookup("_")["matching_roles"])
+            self.assertEqual(lookup("//s")["matching_roles"],["OP-NORM-SCENE"])
+            self.assertEqual(lookup("/")["positions"]["OP-NORM-SCENE"],[0,1],
+                             "second slash lost inside one role")
+            expected = {}
+            for rid,record in atlas["roles"].items():
+                for i,g in enumerate(record["glyphs"]):
+                    expected.setdefault(g,{}).setdefault(rid,[]).append(i)
+            self.assertEqual(set(expected),set(atlas["inverted_indices"]["by_glyph"]))
+            for g,roles in expected.items():
+                self.assertCountEqual(atlas["inverted_indices"]["by_glyph"][g],list(roles))
+                self.assertEqual(lookup(g)["positions"],roles)
+            self.assertEqual(lookup("linear_elimination")["match_type"],"equation_scene")
+            self.assertEqual(lookup("return")["matching_scenes"],
+                             sorted(s for s in atlas["scenes"] if "return" in s))
+            self.assertEqual(engine._scene_matches("",atlas["scenes"]),[])
+
     def test_operator_roles(self):
         import re
         from internal_relations_and_registry import syndrome7
@@ -1555,6 +1596,8 @@ class Recovery(unittest.TestCase):
         self.assertEqual({k for k,v in codes.items() if v==47},{"OP-SLASH","OP-NORM-SCENE"})
         self.assertEqual({chr(v) for v in codes.values() if not 65<=127-v<=90},set("^!?|_"))
         self.assertIn("Fifteen rows",page)
+        self.assertNotIn("ETX`, satisfying De Morgan",page)
+        self.assertIn(r"$1-\max_i x_i=\min_i(1-x_i)$",page)
         for codes in ("9:;<=>","FEDCBA"):
             checks = [syndrome7(ord(c)) for c in codes]
             self.assertEqual(checks,[6,5,4,4,5,6])

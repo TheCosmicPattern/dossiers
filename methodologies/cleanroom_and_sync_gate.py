@@ -599,6 +599,14 @@ def require_rejected_results() -> bool:
 
     import implicative_math_engine as incidence
     cells = incidence.mixed_defect_cells
+    lookup = incidence.lookup_all_ways
+    def lose_second_slash(q,atlas):
+        result = lookup(q,atlas)
+        if q=="/":
+            observed.append("second slash")
+            result["positions"]["OP-NORM-SCENE"] = [0]
+        return result
+
     def erase_measured_zero(m,reports):
         if m==10 and reports=={4:0,5:1,6:1}:
             observed.append("measured zero")
@@ -834,6 +842,8 @@ def require_rejected_results() -> bool:
          "decimal parity at eight", "base eight must separate zero and four"),
         ("test_shift_placements", incidence, "mixed_defect_cells", erase_measured_zero,
          "measured zero", "zero at shift four excludes the translated assignment"),
+        ("test_symbol_placements", incidence, "lookup_all_ways", lose_second_slash,
+         "second slash", "second slash lost inside one role"),
         ("test_port_records", laws, "port_explanations", unique_scale,
          "false uniqueness", "missing port explanation"),
         ("test_port_records", Path, "read_text",
@@ -1013,6 +1023,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_sparse_windows",
         "test_recovery.Recovery.test_continuation_agreement",
         "test_recovery.Recovery.test_operator_roles",
+        "test_recovery.Recovery.test_symbol_placements",
         "test_recovery.Recovery.test_port_records",
         "test_recovery.Recovery.test_shift_placements",
         "test_recovery.Recovery.test_upper_access",
@@ -1115,6 +1126,7 @@ def run_standalone_per_file_gate(demos_dir: Path, clean_env: Optional[Dict[str, 
 
 
 REBUILT_PAGES = (
+    "OPERATORS/00_OPERATOR_SYMBOLOGY_ATLAS.md",
     "CONCEPTS/H_INCIDENCE_PAIR_RECONSTRUCTION_MIXED_DEFECT_AND_AMBIGUITY_BOUNDARY_DOSSIER.md",
     "OPERATORS/OP_04_STAR_MULT_CONVOLVE_DOSSIER.md",
     "OPERATORS/OP_13_DOUBLE_SLASH_SCENE_NORM_DOSSIER.md",
