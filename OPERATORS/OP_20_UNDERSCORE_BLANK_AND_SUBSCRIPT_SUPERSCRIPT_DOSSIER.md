@@ -8,13 +8,13 @@
 
 ## 1. Overview, Intuition & Concrete Witness
 
-- **Mathematical Insight (`OP-UNDERSCORE-SCRIPT`)**: `'_'` (`95`, weight 6, decoding to `0x7F`) complements `' '` (`32`, weight 1, decoding to `0x00`), anchoring downward subscript indexing `x(1)` (Spatial Displacement `4`, covariant occurrence pinning) as the vertical dual to upward superscript `'^'` (`'^' ^ '!' = 0x7F`, `alphabet_encoding_return`).
+- **Mathematical Insight (`OP-UNDERSCORE-SCRIPT`)**: `'_'` (`95`, weight 6, decoding to `0x7F`) complements `' '` (`32`, weight 1, decoding to `0x00`), a code-level complement. Indexing, exponentiation, a placeholder and a token boundary are distinct grammatical roles; covariance or contravariance requires a transformation law, not simply placement above or below.
 - **7-Bit Complement & Parity Geometry**: `0x5F` ('_') $\oplus \mathtt{0x7F} = \mathtt{0x20}$ (SPACE; `95 + 32 = 127`, bit-weights `6 + 1 = 7`) — distinct from carrier exclusion ($E = 115$).
 - **Concrete Picture (`OP-UNDERSCORE-SCRIPT` on `alphabet encoding return`)**: Flattening `x_2` and `x^2` into plain text `x2` turns subscript address `x_2` (2nd coordinate) and square `x^2` (`x * x`) into the exact same characters; `'_'` (`0x5F`, complementing space `' '` `0x20`) preserves downward index binding in 1D ASCII.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Description · Logic · Arithmetic) |
 |---|---|---|
-| **`OP-UNDERSCORE-SCRIPT`** | Conflates unfilled template slot `____` with numeric `0` and strips upright-vs.-italic subscript posture; folds case or compatibility glyphs together without recording the omitted case bit or codepoint branch. | Adjoins discrete codepoint and case-posture metadata to glyph family (`U -> 0`); separates covariant occurrence indices (`x_i`, tensor axes) from contravariant exponents (`x^n`) in typed tensor algebra compilers. |
+| **`OP-UNDERSCORE-SCRIPT`** | Conflates unfilled template slot `____` with numeric `0` and strips upright-vs.-italic subscript posture; folds case or compatibility glyphs together without recording the omitted case bit or codepoint branch. | Adjoins discrete codepoint and case-posture metadata to glyph family (`U -> 0`); separates index roles (`x_i`), exponents (`x^n`), and placeholders in the declared grammar. |
 
 - **Minimal Executable Witness (`interaction_constitution:alphabet_encoding_return`, $|K| = 117$)**: **Strict Refinement (Obs 2 -> Obs 1, forward fails)** — checking Observation 1 at `('A', 65)` retains $|H(p)| = 2$ compatible candidates (`1` reference state + **$U = 1$ unresolved aliases**) and leaves **$E = 115$ excluded states** ($U + E = 1 + 115 = 116 = M(x)$), with **$|N(R)| = 7722$** impossible `(Obs 1, Obs 2)` pairs; adjoining Observation 2 drops unresolved aliases from $U = 1$ down to `0` (`python3 methodologies/implicative_math_engine.py --lookup "OP-UNDERSCORE-SCRIPT"`).
 
@@ -45,18 +45,14 @@ $$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{
 
 ### Domain & Projection Structure
 
-- **Full Domain ($K$)**: Unites the **six primary realizations of `_` (`0x5F = 95`)** (cross-linked with [`UNDERSCORE/UNDERSCORE_DOSSIER.md`](../UNDERSCORE/UNDERSCORE_DOSSIER.md)): 
-  1. **Spatial Syntax Displacement 4 — Subscript Index `x(1)` as Covariant Occurrence Coordinate**: In 2D mathematical notation, vertical subscripts (`_`) are pushed downward from the horizontal baseline by three `[8,4,4]` syntactic constraints: `1100` (indexing does not alter the entity's identity), `1101` (preserves exact discrete step precision), and `1110` (acts as a coordinate/witness slot rather than a truth assertion), pairing orthogonally with upward superscripts `^` (`1000..1011`, order/scale/exponent); 
-  2. **Unfilled Template Slot `____` vs. Numeric Zero `0`**: At equilibrium $Q^* = (1, 5, \text{'\_\_\_\_'}, 4, 1/2, 0, (4, 8), 0.5)$, the 4-underscore token `'____'` explicitly marks an **unfilled template slot** (holding centered zero discrepancy $E(h) = m y(h) - d = 0$) rather than an unrecorded whitespace `' '` or the scalar number `0`, mirroring the 4 open extension bits in higher-width code lift ($A(r) \to A(r+1)$); 
-  3. **Relational Description Slot `____` in Numeral Typing**: In `(Cardinal Quantity, Ordinal Position, Relational Description Slot ____)`, `'____'` holds the open argument slot where a numeral's descriptive target is explicitly supplied; 
-  4. **Mathematical Subscript / Index Binder (`x_i`, `H(x; J)`, `U(x; J)`, `nu_p`, `K_cd`, `G_F`, `Delta_nu_Cs`, `R_inf`, `mu_0`)**: Binds a symbol stem on the left of `_` to its scene index, prime modulus, or descriptive qualifier on the right (`<msub>` in MathML); 
-  5. **ISO 80000-2 Upright Descriptive Subscripts vs. Italic Index Subscripts**: Separates upright descriptive qualifiers ($k_{\mathrm{B}}, N_{\mathrm{A}}, K_{\mathrm{cd}}, G_{\mathrm{F}}, \Delta\nu_{\mathrm{Cs}}, m_{\mathrm{e}}, m_{\mathrm{p}}$) from italic running indices ($x_i, y(h), c_j, \nu_k$), preventing `K_cd` from being read as $K \cdot c \cdot d$; 
-  6. **Identifier & File-Substrate Connector**: Joins multi-word operational identifiers (`passive_storage_balance`, `UNDERSCORE_DOSSIER.md`) across token boundaries without breaking at ASCII space `' '` (`0x20`).
-- **Forward Projection ($q : K \twoheadrightarrow I_p$)**: 1. **For Subscript Binding `stem_sub` (`<msub>`)**: Projects `(stem, sub)` onto the indexed coordinate $q_{\text{sub}}(\text{stem})$ at seat `sub`. 2. **For Unfilled Template Slot `____` at $Q^*$**: Evaluates to the centered zero-discrepancy balance $E(h) = m y(h) - d = 0$ without collapsing the open slot to scalar `0`.
-- **Right-Inverse Section ($s : I_p \hookrightarrow K$)**: 1. **For Subscript Binding `stem_sub`**: Principal/ground-index section (`sub = 0` or `s(0)` in `section_independent_calibration`). 2. **For Unfilled Template Slot `____`**: Balanced midpoint section $Q^* = (1, 5, \text{'\_\_\_\_'}, 4, 1/2, 0, (4, 8), 0.5)$.
-- **Kernel Residual ($\ker(q; s)$)**:
-  1. **When Subscripts Are Stripped or Flattened (`stem_sub -> stem + sub`)**: Collapsing `x_i` to `xi` or `K_cd` to `Kcd` destroys the two-level AST depth (`<msub>`), causing homograph collisions (`nu_p` $p$-adic valuation vs. $\nu \cdot p$; `m_e` electron mass vs. $m \cdot e$). 
-  2. **For Unfilled Template Slot `____` at $Q^*$**: The internal balanced circulation modes (`cycle_flux_return`: $(1,1,1)$ loop flux whose vertex boundary sums to zero) that remain unseparated until `further_reading` is queried.
+The codeword assignment supplies addresses for the six roles below; it does not establish their semantics.
+
+- Subscripts locate elements or qualify a symbol; superscripts can indicate indices, exponents or other roles. In tensor notation the transformation law determines covariance and contravariance.
+- The template `____` marks an available argument slot. In the displayed equilibrium record $Q^*=(1,5,\text{\_\_\_\_},4,1/2,0,(4,8),0.5)$ the separate balance $E(h)=my(h)-d=0$ does not make the slot the number zero. In a numeral record it can name an as-yet-unsupplied relational description.
+- A MathML `<msub>` tree retains scope and the index. Removing it can identify different parses. Upright descriptive qualifiers and italic indices are distinct conventions; see [Presentation](../PRESENTATION/PRESENTATION_DOSSIER.md).
+- In a declared programming grammar `passive_storage_balance` can be one identifier, while spaces can separate tokens. This role is not derived from the two ASCII codes being complements. The [notation linter](https://github.com/TheCosmicPattern/mathlint) keeps code points, source positions and normalized identifiers separately.
+
+The actual 117-state alphabet table tests case-family versus inscription. Its refinement is not a test of all the subscript or tensor roles above. The passive-storage and calibration scenes illustrate genuine balance and reference differences.
 
 ## 3. Scene Relations, Co-Present Coordinates & Involutions
 
@@ -66,8 +62,8 @@ $$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{
 
    $$\mathtt{'\_'} \;(95 = \mathtt{0b1011111}) \;\oplus\; \mathtt{'\ '} \;(32 = \mathtt{0b0100000}) = \mathtt{0x7F} \;(127 = \mathtt{0b1111111}), \qquad \mathrm{popcount}(95) + \mathrm{popcount}(32) = 6 + 1 = 7.$$
 
-   Where Space `' '` splits tokens, its complement `'_'` binds tokens or marks an explicit visible slot `____` so the parser cannot silently drop the seat.
-  2. **Orthogonal Vertical Units (Superscript `x^1` vs. Subscript `x_1`)**: Under the `[8,4,4]` syntactic partition, horizontal adjacency (`0001..0011`) and the fraction bar (`0100..0111`) occupy the baseline and its horizontal split, leaving vertical displacements (`+1` superscript `1000..1011`; `-1` subscript `1100..1110`) to carry order/exponent and covariant occurrence identity.
+   Under some grammars a space separates tokens, while an underscore binds them or marks a slot. An exact complement of the character codes does not prove a corresponding operation on parsed values.
+  2. **Orthogonal Vertical Units (Superscript `x^1` vs. Subscript `x_1`)**: Under the `[8,4,4]` syntactic partition, horizontal adjacency (`0001..0011`) and the fraction bar (`0100..0111`) occupy the baseline and its horizontal split, leaving vertical displacements (`+1` superscript `1000..1011`; `-1` subscript `1100..1110`) to mark distinct syntactic roles in the declared chart; the chart itself does not prove a tensor transformation law.
 
 ### Co-Present Coordinates Across the Shared Scene
 
@@ -78,6 +74,20 @@ Works in tandem with [`UNDERSCORE/UNDERSCORE_DOSSIER.md`](../UNDERSCORE/UNDERSCO
 $$\mathtt{'\_'} \;(\mathtt{0x5F} = 95) \;\oplus\; \mathtt{'\ '} \;(\mathtt{0x20} = 32) = \mathtt{0x7F} \;(127), \qquad \mathrm{hamming7\_return}(95) = (\mathtt{0x7F} = 127,\, \mathrm{syn}=6,\, \mathrm{lead}=32), \qquad \mathrm{hamming7\_return}(32) = (\mathtt{0x00} = 0,\, \mathrm{syn}=6,\, \mathrm{lead}=32).$$
 
 `'_'` (`95`) decodes to the all-ones `[7,4,3]` codeword `0x7F = 127`, while `' '` (`32`) decodes to the all-zeros `[7,4,3]` codeword `0x00 = 0`, sharing the single-bit error leader `32 = 0x20`.
+
+### When do different spacings first yield the same sum?
+
+In radix b≥2 take n copies of the digit 1. At each internal gap choose whether to put a space. Read each maximal block as a base-b integer, then add the block values. There are $2^{n-1}$ ordered ways to place spaces for n≥1. For example `1 111` and `111 1` have equal sums, while `11 11` has a different sum. Does the sum determine at least the unordered multiset of block lengths?
+
+Let $c_i$ be the number of blocks longer than i, i≥0. Then c is a finite nonincreasing sequence of nonnegative integers, $\sum c_i=n$, and the sum is $\sum c_i b^i$. Every such sequence corresponds to one multiset: the number of blocks of length j is $c_{j-1}-c_j$.
+
+For two multisets with equal n, put $e_i=c_i-d_i$. Their sums agree iff the integer polynomial $E(X)=\sum e_i X^i$ has the factor $b-X$. Writing $E(X)=(b-X)Q(X)$ gives $e_i=bq_i-q_{i-1}$ with $q_{-1}=0$ and finitely many nonzero integer q's; equal n is exactly $\sum q_i=0$. This describes every rival, subject to the actual nonincreasing count sequences.
+
+**The first collision between different multisets occurs at n=2b+4, and is unique there up to exchanging the two multisets.** For the lower bound, orient a nonzero Q so its first nonzero coefficient is positive. Let j be its first negative coefficient. Since q eventually ceases to be negative, there is a later k with $e_k\ge1$; hence $c_j\ge c_k\ge1$. As $q_{j-1}\ge0$, $d_j=c_j-bq_j+q_{j-1}\ge b+1$. If j≥2, then n≥3(b+1)>2b+4. If j=1, $q_0\ge1$ gives $d_1\ge b+2$, so n≥2(b+2).
+
+At equality we must have $d_0=d_1=b+2$ and all later d's zero. The bound then forces $q_0=1, q_1=-1, c_1=1$; $c_0=2b+2$ and the remaining digit requires $c_2=1$ and all later c's zero. Thus the two multisets are b+2 blocks of length 2, or one length-3 block and 2b+1 length-1 blocks. Their sums agree at $(b+1)(b+2)$, proving existence and uniqueness.
+
+Before this threshold the partition number p(n) counts distinct sums; at the threshold the count is p(n)−1. At radix ten, 24 ones are needed for the first multiset collision: twelve `11` blocks versus one `111` and twenty-one single ones, each summing to 132. Moving the same blocks had already lost spatial order at smaller n. Thus exact recovery of the **sum**, of the lengths, and of actual space positions are three different tasks. Changing reader, alphabet or block constraints changes the question.
 
 ## 4. Ambiguity Resolution, Null-Place Structure & Boundary Limits
 
