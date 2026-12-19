@@ -910,6 +910,19 @@ NUMERAL_SPECS: tuple[dict[str, Any], ...] = (
     {
         "id": "NUM-REPTEND-RADIX",
         "filename": "NUM_11_REPTEND_CARRY_AND_RADIX_DILATION_DOSSIER.md",
+        "introduction": r"""## 1. Misunderstanding Addressed, Intuition & Concrete Witness
+
+- **Misunderstanding Addressed:** Treating a repeating decimal like `142857` as a base-10 curiosity rather than a cyclic carry coboundary $u_j = a_j + 10 c_j - c_{j+1}$ inside an infinite prime-radix family $a(n)$, or discarding interior carries $(c_1, \dots, c_5)$ when the wrap carry $c_0 = 0$.
+- **Space Bridged:** Between raw base-10 digit multiplication $u_j$ and carried display digits $a_j$ (`999,999 = 7 * 142857`), and between `(7, 10)` and arbitrary coprime pairs `(m, b)` + $\log_2 3$ Stern–Brocot convergents.
+- **Concrete Picture (`1/7 Long-Division Automaton` & `6-Digit Carry Inverse`):** Long division of `1/7` in base `10` runs a 6-state remainder loop `r -> (10*r) mod 7` (`1 -> 3 -> 2 -> 6 -> 4 -> 5 -> 1`), emitting digits `floor(10*r/7) = (1, 4, 2, 8, 5, 7)` and skipping `{3, 6, 9}`. Adding the digits of `142857` and `285714` placewise gives `u = (3, 12, 7, 15, 6, 11)`, which reduces via interior carries `c = (0, 1, 0, 1, 0, 1)` to `a = (4, 2, 8, 5, 7, 1)`: extracting `c_0 = 0` **first** inverts all `5` interior carries `(1, 0, 1, 0, 1)` over $\mathbb{Z}$ by recurrence without further division.
+- **Reason:** Summing $10^{5-j}(u_j - a_j)$ telescopes interior carries $c_1..c_5$ to $0$ and isolates $c_0(10^6 - 1)$, so $c_0$ alone controls wrap while $c_1..c_5$ store the digit-by-digit overflow.
+- **Failing Twin:** Permuting `142857` to `142875` while keeping the same raw data and carries violates the displayed relation. Dropping $c_1..c_5$ merely because $c_0=0$ loses the actual normalization.
+- **7-Bit Complement & Parity Geometry:** `0x31` (`'1'`) $\oplus \mathtt{0x7F} = \mathtt{0x4E}$ (`'N'`; `49 + 78 = 127`, bit-weights `3 + 4 = 7`) — fixed-width bitwise duality, distinct from carrier exclusion ($E = 116$).""",
+        "scene_rows": {
+            "| **Evaluated Coordinate ": r"""| **Evaluated Coordinate $O(x)$** | **State**: `(m, b, x) with b*r_k = m*d_k + r_{k+1} & Fermat quotient W = (b^(p-1) - 1) / p` \| **Evaluation**: `O(REPTEND; m, b, r) = (floor(b*r/m), (b*r) mod m) generating cyclic reptend digits d_k` \| **Difference**: `Midy complement d_k + d_{k+L/2} = b - 1 when p \| (b^(L/2) + 1); prime-power solvability follows the seam congruence in §4` |""",
+            "| **Kernel Residual ": r"""| **Kernel Residual ($\ker(q; s)$)** | Interior carry differences with $c_0=0$ are exactly the kernel of integer place evaluation on the raw differences; the entire cyclic carry map itself has zero integer kernel. |""",
+            "- **Answer 3**": r"""- **Answer 3**: `NUM-REPTEND-RADIX` evaluates `O(REPTEND; m, b, r) = (floor(b*r/m), (b*r) mod m) generating cyclic reptend digits d_k` with variation law `Midy complement d_k + d_{k+L/2} = b - 1 when p | (b^(L/2) + 1); prime-power solvability follows the seam congruence in §4`. Its 7-bit ASCII mirror is `0x7F ^ 0x31 = 0x4E` (`78` = `'N'`, `49 + 78 = 127`, bit weight `3 + 4 = 7`), acting inside the fixed 128-code register $\mathbb{F}_2^7$, whereas carrier exclusion $K \setminus H(x; a)$ (`E = 116`) depends strictly on the declared domain $K$.""",
+        },
         "digit_int": 11,
         "symbol_display": "`142857 / 999999 / 369` (`[10,6,4]` $\\leftrightarrow$ `[8,4,4]` $\\leftrightarrow$ `[7,4,3]`, `{3,6,9}` gaps, $u_j = a_j + 10c_j - c_{j+1}$, $a(n)$)",
         "glyphs": ("1", "4", "2", "8", "5", "7", "3", "6", "9"),
@@ -959,12 +972,18 @@ NUMERAL_SPECS: tuple[dict[str, Any], ...] = (
         ),
         "bespoke_sections": (
             (
-                "Lifted 5-Tuple `999999 = 7 x 142857` Carry Coboundary Inverse (`evaluation order` Seam Pin)",
-                (
-                    "In the 6-place cyclic carry equation $u_j - a_j = 10 c_j - c_{j+1}$ ($j \\in \\{0, \\dots, 5\\}$ modulo `6`), the $6 \\times 6$ operator $10 I_6 - S_6$ has determinant $10^6 - 1 = 999999 = 7 \\times 142857$. Extracting the wrap-around seam carry $c_0$ FIRST (`minimal interface`: 1 scalar seam pin) makes the remaining **lifted 5-tuple interior coboundary $(c_1, c_2, c_3, c_4, c_5)$** unimodularly invertible over $\\mathbb{Z}$:\n\n"
-                    "$$c_0 \\;=\\; \\frac{\\mathrm{val}_{10}(u) - \\mathrm{val}_{10}(a)}{999999} \\quad (999999 = 7 \\times 142857), \\qquad c_k \\;=\\; 10^k c_0 - \\sum_{j=0}^{k-1} 10^{k - 1 - j}(u_j - a_j) \\quad (1 \\le k \\le 5).$$\n\n"
-                    "- **Worked Witness (`r = 1`: `u = (3,12,7,15,6,11)`, `a = (4,2,8,5,7,1)`)**: Here $u - a = (-1, 10, -1, 10, -1, 10)$ has $\\mathrm{val}_{10}(u) - \\mathrm{val}_{10}(a) = 0$, pinning $c_0 = 0$ FIRST and inverting $(c_1, c_2, c_3, c_4, c_5) = (1, 0, 1, 0, 1)$ NEXT with zero division."
-                ),
+                "Which carries can be recovered from a closed sequence?",
+                r"""For a cyclic carry record write $d_j=u_j-a_j$. Allow the actual place multipliers $b_j$ to vary instead of assuming decimal throughout. The simultaneous equations $d_j=b_jc_j-c_{j+1}$ are indexed cyclically. Choose any place as zero for elimination; substitution gives
+
+$$c_L=P c_0-R,\quad P=\prod_{j=0}^{L-1}b_j,\quad R=\sum_{j=0}^{L-1}d_j\prod_{i=j+1}^{L-1}b_i.$$
+
+Closing the sequence ($c_L=c_0$) requires $(P-1)c_0=R$. For integer carries and $P\ne1$, there is exactly one solution iff $P-1$ divides R. For $P=1$, closure requires $R=0$ and every initial carry works. Once that coordinate is fixed, the remaining equations determine all others without division; no place is intrinsically an initial state. In radix B this recovers the familiar seam $P-1=B^L-1$; the integer cokernel is cyclic of that order, because R modulo $P-1$ is onto (the coefficient of the last d is one) and its kernel is exactly the set of attainable differences.
+
+**Over residues modulo M**, set $g=\gcd(M,P-1)$. There are precisely g carry records if $g\mid R$, and none otherwise. The solutions of the one-variable congruence form a coset of the kernel of multiplication by $P-1$. Each solution extends uniquely around the cycle. This count is independent of the place chosen for elimination and allows nonunit place multipliers. Positivity and digit bounds, when required, further restrict integer carries.
+
+For the adjacent rotations $142857+285714$, the raw digits $(3,12,7,15,6,11)$ and normalized digits $(4,2,8,5,7,1)$ give $d=(-1,10,-1,10,-1,10)$ and $R=0$. The unique integer carries are $(0,1,0,1,0,1)$, even though the seam carry vanishes. Modulo seven the product $10^6$ is one, so all seven initial carries satisfy closure; modulo five the same record has just one solution. A one-unit change to the final difference defeats closure modulo seven.
+
+These simultaneous coefficient relations are a special case of the [general modular equation theorem](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#which-joint-relations-determine-a-target). Elimination can begin anywhere on the cycle. Compare the [pose problem](https://github.com/TheCosmicPattern/notes/blob/main/notes/E3_SLAM_HOLONOMY_BRIEF.md), where freely acting group relations have a different compatibility test.""",
             ),
             (
                 "Prime-Radix Reptend Ladder $a(n)$ & Exact Integer Convergents/Mediants of $\\log_2 3$",
@@ -991,7 +1010,7 @@ NUMERAL_SPECS: tuple[dict[str, Any], ...] = (
                     "Factoring $10^6 - 1 = 999{,}999 = \\Phi_1(10)\\Phi_2(10)\\Phi_3(10)\\Phi_6(10) = 9 \\times 11 \\times 111 \\times 91 = 3^3 \\cdot 7 \\cdot 11 \\cdot 13 \\cdot 37$ (`9 + 11 + 91 = 111 = 3 x 37`) connects four exact multi-radix invariants ([`prime_constants_lenses_and_ideal_splitting.py`](dossier://demonstrators/prime_constants_lenses_and_ideal_splitting.py)):\n\n"
                     "1. **Ordered 5-Prime Smooth Monoid Positions (`278` & `477`)**: In the ascending free commutative monoid $M_S = \\{3^a 7^b 11^c 13^d 37^e\\}$, 1-indexed position **`278`** equals **`142,857`** and position **`477`** equals **`999,999`**.\n"
                     "2. **Non-Isomorphic 64-Element Lattices & Klein-$V_4$ `16 x 4` Cosets**: While the 6-cell Boolean subset lattice $B_6$ has $\\mu_{B_6}(0,1) = +1$, the 64-divisor lattice $D_{999999} \\cong [0,3] \\times \\{0,1\\}^4$ has $\\mu(999{,}999) = 0$ ($3^3 \\mid 999{,}999$); parity map $d \\mapsto ((v_7(d) \\oplus v_{13}(d)) \\bmod 2,\\, (v_3(d) \\oplus v_{37}(d)) \\bmod 2) \\in V_4$ partitions all `64` divisors into **`16 + 16 + 16 + 16`**, with `(0, 0)` equal to the `16` subset products of $(9, 11, 111, 91)$.\n"
-                    "3. **Top-Prime Peeling Inverse of Euler's Reciprocal Mass & Wieferich Lift Obstruction**: $M(S) = \\prod_{p \\in S}\\frac{p}{p-1} = \\frac{37{,}037}{17{,}280}$ uniquely determines $S$ via iterative top-prime peeling $p_{\\max}(S) = p_{\\max}(\\mathrm{num}(M))$, while $p$-adic carry decoupling $(bI - P)t \\equiv -g \\pmod{p^k}$ holds iff $k \\le v_p((b^L - 1)/p)$ (with $\\Phi_7(3) = 1093$ the smallest base-2 Wieferich prime, $2^{1092} \\equiv 1 \\pmod{1093^2}$).\n"
+                    r"""3. **Top-Prime Peeling Inverse of Euler's Reciprocal Mass & Wieferich Lift Obstruction**: $M(S) = \prod_{p \in S}\frac{p}{p-1} = \frac{37{,}037}{17{,}280}$ uniquely determines $S$ via iterative top-prime peeling $p_{\max}(S) = p_{\max}(\mathrm{num}(M))$, while prime-power carry solvability is determined by the weighted seam congruence in §4 (with $\Phi_7(3) = 1093$ the smallest base-2 Wieferich prime, $2^{1092} \equiv 1 \pmod{1093^2}$).""" "\n"
                     "4. **Base-`13` Terminal-Digit Prime Democracy**: Primes $> b$ occupy all $b - 1$ nonzero last digits if and only if $b$ is prime (`12/12` in Base `13`, where $3/13 = 0.3_{13},\\, 10/13 = 0.\\mathrm{A}_{13},\\, 39 = 30_{13},\\, 137 = \\mathrm{A7}_{13}$, vs. `4/9` `{1,3,7,9}` in composite Base `10`)."
                 ),
             ),
@@ -2625,6 +2644,28 @@ def _numeral_nonclosure_note(spec: dict[str, Any], primary_sc: dict[str, Any]) -
     )
 
 
+def render_scene_sections(lines, spec):
+    """Keep computed tables while allowing the subject's own definitions."""
+    if not (spec.get("scene_rows") or spec.get("introduction")):
+        return "\n".join(lines)
+    rows = "\n".join(lines).split("\n")
+
+    def locate(prefix):
+        matches = [i for i, row in enumerate(rows) if row.startswith(prefix)]
+        if len(matches) != 1:
+            raise ValueError(f"{spec['id']}: expected one {prefix!r}, found {len(matches)}")
+        return matches[0]
+
+    if spec.get("introduction"):
+        start, end = locate("## 1. "), locate("| Role |")
+        if end <= start:
+            raise ValueError(f"{spec['id']}: missing introduction before role table")
+        rows[start:end] = [spec["introduction"], ""]
+    for label, row in spec.get("scene_rows", {}).items():
+        rows[locate(label)] = row
+    return "\n".join(rows)
+
+
 def render_numeral_dossier(
     spec: dict[str, Any],
     ax_mod,
@@ -2859,7 +2900,7 @@ def render_numeral_dossier(
         *sec4_lines,
         *sec5_lines,
     ]
-    return "\n".join(lines)
+    return render_scene_sections(lines, spec)
 
 
 def build_numeral_dossiers(

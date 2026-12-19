@@ -427,6 +427,20 @@ ADDITIONAL_OPERATOR_SPECS: tuple[dict[str, Any], ...] = (
     {
         "id": "OP-UNDERSCORE-SCRIPT",
         "filename": "OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md",
+        "scene_rows": {
+            r"$$0 \longrightarrow \ker(q; s)": "Distinct strings can share a case label. A section selects a spelling for each attained label. That choice leaves the other spellings in its fibre, just as decoding a codeword leaves the role of the underscore unresolved.",
+            "- **Mathematical Insight (": r"""- **Mathematical Insight (`OP-UNDERSCORE-SCRIPT`)**: `'_'` (`95`, weight 6, decoding to `0x7F`) complements `' '` (`32`, weight 1, decoding to `0x00`), a code-level complement. Indexing, exponentiation, a placeholder and a token boundary are distinct grammatical roles; covariance or contravariance requires a transformation law, not simply placement above or below.""",
+            "| **`OP-UNDERSCORE-SCRIPT`": r"""| **`OP-UNDERSCORE-SCRIPT`** | Conflates unfilled template slot `____` with numeric `0` and strips upright-vs.-italic subscript posture; folds case or compatibility glyphs together without recording the omitted case bit or codepoint branch. | Adjoins discrete codepoint and case-posture metadata to glyph family (`U -> 0`); separates index roles (`x_i`), exponents (`x^n`), and placeholders in the declared grammar. |""",
+        },
+        "domain_description": r"""The codeword identifies a row. The use of the mark in each expression distinguishes the six roles below.
+
+- Subscripts locate elements or qualify a symbol; superscripts can indicate indices, exponents or other roles. In tensor notation the transformation law determines covariance and contravariance.
+- The template `____` marks an available argument slot. In the displayed equilibrium record $Q^*=(1,5,\text{\_\_\_\_},4,1/2,0,(4,8),0.5)$ the separate balance $E(h)=my(h)-d=0$ does not make the slot the number zero. In a numeral record it can name an as-yet-unsupplied relational description.
+- A MathML `<msub>` tree retains scope and the index. Removing it can identify different parses. Upright descriptive qualifiers and italic indices are distinct conventions; see [Presentation](../PRESENTATION/PRESENTATION_DOSSIER.md).
+- In a declared programming grammar `passive_storage_balance` can be one identifier, while spaces can separate tokens. This role is not derived from the two ASCII codes being complements. The [notation linter](https://github.com/TheCosmicPattern/mathlint) keeps code points, source positions and normalized identifiers separately.
+
+The actual 117-state alphabet table tests case-family versus inscription. Its refinement is not a test of all the subscript or tensor roles above. The passive-storage and calibration scenes illustrate genuine balance and reference differences.
+""",
         "symbol_display": "`_` (`U+005F`, Subscript $x(1)$, Template Slot `____`, `'_' ^ ' ' == 0x7F`)",
         "glyphs": ("_",),
         "name": "Underscore `_` — Covariant Subscript Coordinate $x(1)$, Unfilled Template Slot `____` vs. Numeric Zero `0`, Identifier Connector & Complement `'_' ^ ' ' == 0x7F`",
@@ -471,9 +485,8 @@ ADDITIONAL_OPERATOR_SPECS: tuple[dict[str, Any], ...] = (
             "1. **7-Bit Hardware All-Ones vs. All-Zeros Involution (`'_' ^ ' ' == 0x7F`)**: "
             "In 7-bit ASCII, `' '` (Space, `0x20 = 32 = 0b0100000`, Hamming weight 1) and `'_'` (Underscore, `0x5F = 95 = 0b1011111`, Hamming weight 6) are exact bitwise complements under `0x7F`: "
             "$$\\mathtt{'\\_'} \\;(95 = \\mathtt{0b1011111}) \\;\\oplus\\; \\mathtt{'\\ '} \\;(32 = \\mathtt{0b0100000}) = \\mathtt{0x7F} \\;(127 = \\mathtt{0b1111111}), \\qquad \\mathrm{popcount}(95) + \\mathrm{popcount}(32) = 6 + 1 = 7.$$ "
-            "Where Space `' '` splits tokens, its complement `'_'` binds tokens or marks an explicit visible slot `____` so the parser cannot silently drop the seat. "
-            "\n  2. **Orthogonal Vertical Units (Superscript `x^1` vs. Subscript `x_1`)**: "
-            "Under the `[8,4,4]` syntactic partition, horizontal adjacency (`0001..0011`) and the fraction bar (`0100..0111`) occupy the baseline and its horizontal split, leaving vertical displacements (`+1` superscript `1000..1011`; `-1` subscript `1100..1110`) to carry order/exponent and covariant occurrence identity."
+            r"""   Under some grammars a space separates tokens, while an underscore binds them or marks a slot. An exact complement of the character codes does not prove a corresponding operation on parsed values.
+  2. **Orthogonal Vertical Units (Superscript `x^1` vs. Subscript `x_1`)**: Under the `[8,4,4]` syntactic partition, horizontal adjacency (`0001..0011`) and the fraction bar (`0100..0111`) occupy the baseline and its horizontal split, leaving vertical displacements (`+1` superscript `1000..1011`; `-1` subscript `1100..1110`) to mark distinct syntactic roles in the declared chart; the chart itself does not prove a tensor transformation law."""
         ),
         "exaptation_to_siblings": (
             "Works in tandem with [`UNDERSCORE/UNDERSCORE_DOSSIER.md`](dossier://UNDERSCORE/UNDERSCORE_DOSSIER.md) (`FOUNDATIONAL-UNDERSCORE`), `^` (`OP-CARET`, superscript `<msup>` and XOR) to form `<msubsup>` ($x_i^k$, $H(x; J)$, $V(m; d, x, h)$), and `CONCEPT-INDEX` (`[]` indexing) to distinguish subscripted family parameters $H(x)$ from bracketed reading arguments $[J]$."
@@ -486,6 +499,30 @@ ADDITIONAL_OPERATOR_SPECS: tuple[dict[str, Any], ...] = (
             "\\mathrm{hamming7\\_return}(95) = (\\mathtt{0x7F} = 127,\\, \\mathrm{syn}=6,\\, \\mathrm{lead}=32), \\qquad "
             "\\mathrm{hamming7\\_return}(32) = (\\mathtt{0x00} = 0,\\, \\mathrm{syn}=6,\\, \\mathrm{lead}=32).$$ "
             "`'_'` (`95`) decodes to the all-ones `[7,4,3]` codeword `0x7F = 127`, while `' '` (`32`) decodes to the all-zeros `[7,4,3]` codeword `0x00 = 0`, sharing the single-bit error leader `32 = 0x20`."
+            "\n\n"
+            r"""### When do different spacings first yield the same sum?
+
+In radix b≥2 take n copies of the digit 1. At each internal gap choose whether to put a space. Read each maximal block as a base-b integer, then add the block values. There are $2^{n-1}$ ordered ways to place spaces for n≥1. For example `1 111` and `111 1` have equal sums, while `11 11` has a different sum. Does the sum determine at least the unordered multiset of block lengths?
+
+Let $c_i$ be the number of blocks longer than i, i≥0. Then c is a finite nonincreasing sequence of nonnegative integers, $\sum c_i=n$, and the sum is $\sum c_i b^i$. Every such sequence corresponds to one multiset: the number of blocks of length j is $c_{j-1}-c_j$.
+
+For two multisets with equal n, put $e_i=c_i-d_i$. Their sums agree iff the integer polynomial $E(X)=\sum e_i X^i$ has the factor $b-X$. Writing $E(X)=(b-X)Q(X)$ gives $e_i=bq_i-q_{i-1}$ with $q_{-1}=0$ and finitely many nonzero integer q's; equal n is exactly $\sum q_i=0$. This describes every rival, subject to the actual nonincreasing count sequences.
+
+**The first collision between different multisets occurs at n=2b+4, and is unique there up to exchanging the two multisets.** For the lower bound, orient a nonzero Q so its first nonzero coefficient is positive. Let j be its first negative coefficient. Since q eventually ceases to be negative, there is a later k with $e_k\ge1$; hence $c_j\ge c_k\ge1$. As $q_{j-1}\ge0$, $d_j=c_j-bq_j+q_{j-1}\ge b+1$. If j≥2, then n≥3(b+1)>2b+4. If j=1, $q_0\ge1$ gives $d_1\ge b+2$, so n≥2(b+2).
+
+At equality we must have $d_0=d_1=b+2$ and all later d's zero. The bound then forces $q_0=1, q_1=-1, c_1=1$; $c_0=2b+2$ and the remaining digit requires $c_2=1$ and all later c's zero. Thus the two multisets are b+2 blocks of length 2, or one length-3 block and 2b+1 length-1 blocks. Their sums agree at $(b+1)(b+2)$, proving existence and uniqueness.
+
+Before this threshold the partition number p(n) counts distinct sums; at the threshold the count is p(n)−1. At radix ten, 24 ones are needed for the first multiset collision: twelve `11` blocks versus one `111` and twenty-one single ones, each summing to 132. Moving the same blocks had already lost spatial order at smaller n. Thus exact recovery of the **sum**, of the lengths, and of actual space positions are three different tasks. Changing reader, alphabet or block constraints changes the question.
+
+**What if the reader retains the first r width counts as well as the sum?** For r≥0 let the reading be $(n,\sum c_i b^i,c_0,\ldots,c_{r-1})$. Its first multiset collision is exactly
+
+$N_b(r)=\min\{r(2b+2)+2b+4,\ r(2b+1)+3(b+1)\}.$
+
+To prove this, equal retained counts force $q_i=0$ for i<r. Orient Q as above; let k≥r be its first nonzero index and j>k its first negative index. Again $c_j\ge1$ and $d_j\ge b+1$. If j=k+1 then $d_j\ge b+2$, $d_k\ge b+2$ and $c_k=d_k+bq_k\ge2b+2$. Thus each of the k common prefix counts is at least 2b+2 and the remaining d-counts sum to at least 2b+4. If j≥k+2 the first three d-counts from k onwards are at least b+1, and $c_k\ge2b+1$; the lower bound is then $k(2b+1)+3(b+1)$. Both bounds increase with k.
+
+Both are attained at k=r: prepend r common counts of 2b+2 to the tails $(2b+2,1,1)$ and $(b+2,b+2)$, or r common counts of 2b+1 to the tails $(2b+1,b,1,1)$ and $(b+1,b+1,b+1)$. The respective differences arise from $Q=X^r(1-X)$ and $Q=X^r(1-X^2)$, so each pair agrees on n, the sum and every retained count.
+
+The mechanisms exchange precedence at r=b−1. At radix ten, retaining the block count delays the first collision from 24 to 46 ones; the two mechanisms meet at nine retained counts (222 ones). The effect of an additional observation is therefore not a fixed increment: the first r width counts change which rival construction can emerge earliest. This is an exact recovery threshold for unordered widths, not for the order of the blocks."""
         ),
         "are_oeis": "Positive integer subscript indices $n \\in \\mathbb{Z}_{>0} = \\{1, 2, 3, \\dots\\}$, non-negative subscript indices $n \\in \\mathbb{N} = \\{0, 1, 2, \\dots\\}$ including ground index $0$",
         "not_oeis": "Constant zero sequence $0, 0, 0, \\dots$ (distinct from the unfilled template slot `____`)",
