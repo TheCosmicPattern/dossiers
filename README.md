@@ -25,6 +25,8 @@ The dossiers connect these calculations to rectangular SVD shrinkage, RoPE bound
 
 ---
 
+**Workshop connection.** The [source-arity and fiber theorem](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#source-arity-and-retained-return) extends the parity witness to arbitrarily many native sources and distinguishes a reconstructed relation from a directly witnessed exclusion. The [trajectory-return application](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md) uses the previously omitted modes as inputs to the next certified calculation. [Shared atlas](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
+
 ## 1. Start With Your Problem
 
 | If you are fighting… | Run / Drop In | Open the Hub |
