@@ -45,7 +45,7 @@ $$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{
 
 ### Domain & Projection Structure
 
-The codeword assignment supplies addresses for the six roles below; it does not establish their semantics.
+The codeword identifies a row. The use of the mark in each expression distinguishes the six roles below.
 
 - Subscripts locate elements or qualify a symbol; superscripts can indicate indices, exponents or other roles. In tensor notation the transformation law determines covariance and contravariance.
 - The template `____` marks an available argument slot. In the displayed equilibrium record $Q^*=(1,5,\text{\_\_\_\_},4,1/2,0,(4,8),0.5)$ the separate balance $E(h)=my(h)-d=0$ does not make the slot the number zero. In a numeral record it can name an as-yet-unsupplied relational description.
