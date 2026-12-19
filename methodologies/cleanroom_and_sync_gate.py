@@ -597,6 +597,14 @@ def require_rejected_results() -> bool:
             return rows[:1]
         return rows
 
+    import implicative_math_engine as incidence
+    cells = incidence.mixed_defect_cells
+    def erase_measured_zero(m,reports):
+        if m==10 and reports=={4:0,5:1,6:1}:
+            observed.append("measured zero")
+            reports = {5:1,6:1}
+        return cells(m,reports)
+
     upper_patterns = tests.continuum.upper_patterns
     def omit_upper_repeat(b,**kwargs):
         result = upper_patterns(b,**kwargs)
@@ -824,6 +832,8 @@ def require_rejected_results() -> bool:
          "lost window", "shared occurrence at cut one"),
         ("test_sparse_windows", tests.continuum, "sparse_tail_bit", impose_parity,
          "decimal parity at eight", "base eight must separate zero and four"),
+        ("test_shift_placements", incidence, "mixed_defect_cells", erase_measured_zero,
+         "measured zero", "zero at shift four excludes the translated assignment"),
         ("test_port_records", laws, "port_explanations", unique_scale,
          "false uniqueness", "missing port explanation"),
         ("test_port_records", Path, "read_text",
@@ -839,6 +849,9 @@ def require_rejected_results() -> bool:
          "lost explanation", "upper incidence including repeats"),
         ("test_deficit_placements", tests.continuum, "deficit_witnesses", lose_leading,
          "leading one", "wrong position of restored borrow"),
+        ("test_deficit_placements", Path, "read_text",
+         alter_page("00_NUMERAL_PHASE","| 8558 | 2252 |","| 2252 | 8558 |"),
+         "00_NUMERAL_PHASE", "wrong word placement in published table"),
         ("test_window_labels", tests.continuum, "recognition_conflicts", relax_deficit,
          "ceiling","fixed deficit confused with ceiling"),
         ("test_continuation_agreement", tests.continuum, "digit_continuation", swap_late_turns,
@@ -1001,6 +1014,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_continuation_agreement",
         "test_recovery.Recovery.test_operator_roles",
         "test_recovery.Recovery.test_port_records",
+        "test_recovery.Recovery.test_shift_placements",
         "test_recovery.Recovery.test_upper_access",
         "test_recovery.Recovery.test_deficit_placements",
         "test_recovery.Recovery.test_window_labels",
@@ -1101,6 +1115,10 @@ def run_standalone_per_file_gate(demos_dir: Path, clean_env: Optional[Dict[str, 
 
 
 REBUILT_PAGES = (
+    "CONCEPTS/H_INCIDENCE_PAIR_RECONSTRUCTION_MIXED_DEFECT_AND_AMBIGUITY_BOUNDARY_DOSSIER.md",
+    "OPERATORS/OP_04_STAR_MULT_CONVOLVE_DOSSIER.md",
+    "OPERATORS/OP_13_DOUBLE_SLASH_SCENE_NORM_DOSSIER.md",
+    "NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md",
     "PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md",
     "PRESENTATION/PRES_15_RELATION_AND_COINCIDENCE_WITH_AND_DOSSIER.md",
     "PRESENTATION/PRES_19_FIEFDOM_AS_FRAME_PRESENTATIONS_AND_R_MUTUAL_BLOCKING_TO_ZERO_DOSSIER.md",

@@ -2869,6 +2869,30 @@ def render_operator_or_concept_dossier(
     )
     next_sec_num += 1
 
+    if role_id == "CONCEPT-H-RECONSTRUCTION-MIXED-DEFECT-AND-BOUNDARY":
+        sec4_lines = [*sec4_lines, *r"""### An actual ordered-pair return, not just the two-column tally
+
+For $0\le u,v<M$ and $2^w\ge M$, let $t_j=H(j,u)+H(j,v)$. The integer sum $S=\sum_j2^jt_j$ leaves the positions with tally one unassigned. At offset zero the signed difference is $D=-\sum_{j=1}^{M-1}\Xi(u,v,v+j)$. Hence $u=(S+D)/2$ and $v=(S-D)/2$. Check parity, range and every original tally. For example, at width two the tallies $(2,0)$ and $(0,1)$ both weigh two. With $D=0$ only the first admits $(1,1)$. For signed inputs in $[-2,2]$ shift both by two and take $M\ge5$, then undo the shift. A shorter tally or an unknown wrap requires separate evidence.
+
+On the ten-digit circle $(0,0)$ and $(5,5)$ both have sum zero modulo ten and signed difference zero. On a connected network of $n$ unrestricted residues, compatible edge differences and a compatible modular sum with unit weights leave $\gcd(M,n)$ assignments. The [anchored-difference theorem](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#retaining-differences-and-anchors-the-common-shift-residual) handles arbitrary weights and disconnected components.
+
+### Where does the difference occur?
+
+Keep the actual shifts, including their zeros. Write $a=\rho(u,h)$ and $b=\rho(v,h)$. Subtracting the two floor increments yields
+
+$$\Xi(u,v,v+j)=[b\ge M-j]-[a\ge M-j].$$
+
+At ten with offset zero, $(2,5)$ and $(3,6)$ both have sum of defects three. The first has ones at shifts 5,6,7 and the second at 4,5,6. **Their common nonzero readings at 5 and 6 leave both possibilities. The zero at 4 excludes the second.**
+
+The second pattern also occurs for $(2,5)$ at offset one. All shifts together still allow a common translation of the inputs compensated by an opposite change in offset. Which input has remainder zero? At offset one, comparison of 2 with 0 measures $3-1=2$. Comparison with $-1$ measures $3-0=3$. In general $v=-h$ places the reference at remainder zero.
+
+Each observed shift partitions the residue interval at $M-j$. Draw all those boundaries together. A zero requires both residues on the same side there. A positive value places $b$ above the boundary and $a$ below it, with equality on the upper side. A negative value reverses their roles. Therefore in boundary order the nonzeros must occupy one consecutive run of a single sign. Conversely the cells immediately below and above this run admit every combination in the indicated order. A gap of measured zeros inside the run or conflicting signs excludes every assignment. Unmeasured shifts impose no boundary.
+
+If the two selected cells have lengths $r,s$, exactly $rs$ assignments remain. For all zeros the residues may share any cell, leaving the sum of squared cell lengths. No measurements leave $M^2$. Every shift measured leaves $M$ at zero and exactly one assignment otherwise. In a connected network with complete shift records a single unequal edge thus fixes its two residues, and equality edges propagate the same value. Check every other incidence for agreement. A component of equal edges alone still permits every common residue. These conclusions concern residues at the stated offset.
+
+[Recover from tallies or from any measured shifts](../methodologies/implicative_math_engine.py) with `h_from_tallies` and `mixed_defect_cells`. The original `h_incidence_pair_reconstruction` keeps both individual columns. The new inverses receive only the stated reports.
+""".splitlines(), ""]
+
     # Terminal Section: Related Dossiers, Sequence Bridges & Quick Verification
     if role_id.startswith("OP-"):
         atlas_val = "[`OPERATORS/00_OPERATOR_SYMBOLOGY_ATLAS.md`](dossier://OPERATORS/00_OPERATOR_SYMBOLOGY_ATLAS.md) · [`ALPHABET_DOSSIER_INDEX.md`](dossier://ALPHABET_DOSSIER_INDEX.md)"

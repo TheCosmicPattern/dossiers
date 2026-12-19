@@ -6554,7 +6554,7 @@
       "seat_844_p_word": "presently",
       "selective_null": "1. **Linear Slope Cancellation in $\\Xi(u, v, w)$**: $F(u) - F(v) + F(w) - F(u - v + w)$ cancels $x / M$ (`u - v + w - (u - v + w) = 0`), leaving only the remainder coboundary. 2. **Retained-Row Annihilator Nullity**: On $y \\in \\mathrm{im}(B) = \\ker(C)$, $y \\mapsto (C y, y|_J)$ has kernel dimension $\\mathrm{rank}(B) - \\mathrm{rank}(B|_J)$, vanishing iff $B|_J$ has full column rank.",
       "are_oeis": "Signed suffix-prefix balance sequence $a(n) = D(\\nu; h)$, Euclidean quotient table $Q(n,k) = C(k; n, 0) = \\lfloor n/k \\rfloor$ in $H^T = Q K$, divisibility incidence $D(n,k) = [k \\mid n]$ in $Q = S D$, dyadic slice sum $B(s) = s\\cdot 2^{s-1}$ and slice length $L(s) = (s+2)2^{s-1}$",
-      "not_oeis": "Remainder $\\rho(u, h) = (u + h) \\bmod M$ recovered via $-\\sum_{j \\ne 0} \\Xi(u, 0, j)$ without `mod`, next-level carry $\\kappa(j+1) = C(2; H(w,j), 0)$",
+      "not_oeis": "Remainder $\\rho(u,h)=-\\sum_{j=1}^{M-1}\\Xi(u,-h,j-h)$ since $\\rho(-h,h)=0$. With $v=0$ the same recovery is relative to $\\rho(0,h)$. Next-level carry $\\kappa(j+1) = C(2; H(w,j), 0)$",
       "operator_atlas": "`H^T = Q K = S D K` factorization, `Xi(u,v,w)` 3-point mixed defect, `B(R o p, E)` composed ambiguity boundary, `rank(B) - rank(B|_J)` retained-row nullity, `m p - c e = kappa` detector covariance",
       "script_counterpart": "`CONCEPT-AT-REST-WARDING`, `CONCEPT-DTT-TOPOS-GROUP-MODULE`, `CONCEPT-LIFECYCLE-AND-MUTUAL-NOT`, `CONCEPT-PRCT`, `LAT-H` ($H^T = Q K = S D K$), `LAT-B` ($B(R \\circ p, E)$ & $B^\\pm(J; p, d)$), `MOD`, `FOUNDATIONAL-Q`, `FOUNDATIONAL-R`, `RESIDUAL`",
       "primary_scene_signature": {
