@@ -1606,7 +1606,8 @@ def build_complete_implicative_atlas() -> dict[str, Any]:
     )
 
     for rid, rec in roles_atlas.items():
-        for g in rec["glyphs"]:
+        # The index names roles. The record retains every occurrence.
+        for g in dict.fromkeys(rec["glyphs"]):
             by_glyph.setdefault(g, []).append(rid)
         by_seat844[rec["seat_844_index"]].append(rid)
         for sref in rec["primary_scenes"]:
@@ -1643,6 +1644,17 @@ def build_complete_implicative_atlas() -> dict[str, Any]:
     }
 
 
+def _scene_matches(query, names):
+    """Preserve all candidates at the most specific matching level."""
+    if not query:
+        return []
+    names = tuple(names)
+    if query in names:
+        return [query]
+    short = [s for s in names if s.endswith(":"+query)]
+    return sorted(short or [s for s in names if query.lower() in s.lower()])
+
+
 def lookup_all_ways(query: str, atlas: dict[str, Any] | None = None) -> dict[str, Any]:
     """Query the implicative dossier system by ANY key:
       - Role ID (`'LAT-B'`, `'GR-alpha'`, `'OP-SLASH'`, `'DIGIT-7'`, `'FOUNDATIONAL-Q'`, `'PRES-19...'`)
@@ -1655,7 +1667,10 @@ def lookup_all_ways(query: str, atlas: dict[str, Any] | None = None) -> dict[str
     """
     if atlas is None:
         atlas = build_complete_implicative_atlas()
-    q_trim = query.strip()
+    by_glyph = atlas["inverted_indices"]["by_glyph"]
+    q_trim = query if query in by_glyph else query.strip()
+    if not q_trim:
+        return {"match_type":"empty_query", "query":query, "matching_roles":[], "records":[]}
 
     # 1. Exact Role ID match
     if q_trim in atlas["roles"]:
@@ -1664,37 +1679,38 @@ def lookup_all_ways(query: str, atlas: dict[str, Any] | None = None) -> dict[str
         if rid.lower() == q_trim.lower():
             return {"match_type": "role_id", "query": q_trim, "result": rec}
 
-    # 2. Exact or partial Scene match
-    if q_trim in atlas["scenes"]:
-        s_rec = atlas["scenes"][q_trim]
-        return {
-            "match_type": "equation_scene",
-            "query": q_trim,
-            "scene": s_rec,
-            "incident_roles": atlas["inverted_indices"]["by_scene"].get(q_trim, []),
-        }
-    for sref, s_rec in atlas["scenes"].items():
-        if sref.endswith(":" + q_trim) or q_trim.lower() in sref.lower():
-            return {
-                "match_type": "equation_scene",
-                "query": q_trim,
-                "scene": s_rec,
-                "incident_roles": atlas["inverted_indices"]["by_scene"].get(sref, []),
-            }
+    # Overview identifiers refer to pages, not to additional operator roles.
+    if q_trim.startswith(("ATLAS-","SPEC-")):
+        pages = []
+        for pattern in ("*.md","OPERATORS/00*.md","CONCEPTS/00*.md","FIELDS/*/0[01]*.md"):
+            for path in sorted(DOSSIERS_ROOT.glob(pattern)):
+                lines = path.read_text(encoding="utf-8").splitlines()
+                key = f"| **Identifier & Notation** | `{q_trim}`"
+                for index,line in enumerate(lines):
+                    if line.startswith(key):
+                        end = index+1
+                        while end<len(lines) and lines[end].startswith("|"):
+                            end += 1
+                        pages.append({"path":path.relative_to(DOSSIERS_ROOT).as_posix(),
+                                      "specification":lines[index:end]})
+        return {"match_type":"document" if pages else "unknown_document",
+                "query":q_trim,"pages":pages}
 
-    # 3. Greek operation match
+    # Exact keys precede incidental substrings in scene names.
     if q_trim in atlas["greek_operations"]:
         return {"match_type": "greek_operation", "query": q_trim, "result": atlas["greek_operations"][q_trim]}
 
-    # 4. Glyph match
-    if q_trim in atlas["inverted_indices"]["by_glyph"]:
-        rids = atlas["inverted_indices"]["by_glyph"][q_trim]
-        return {
-            "match_type": "glyph",
-            "query": q_trim,
-            "matching_roles": rids,
-            "records": [atlas["roles"][r] for r in rids],
-        }
+    if q_trim in by_glyph:
+        rids = list(dict.fromkeys(by_glyph[q_trim]))
+        positions = {r:[i for i,g in enumerate(atlas["roles"][r]["glyphs"]) if g==q_trim]
+                     for r in rids}
+        return {"match_type":"glyph", "query":q_trim, "matching_roles":rids,
+                "positions":positions, "records":[atlas["roles"][r] for r in rids]}
+
+    sequences = [r for r,record in atlas["roles"].items() if "".join(record["glyphs"])==q_trim]
+    if sequences:
+        return {"match_type":"glyph_sequence", "query":q_trim, "matching_roles":sequences,
+                "records":[atlas["roles"][r] for r in sequences]}
 
     # 5. Mathematical invariant keyword match
     q_kw = "mobius" if q_trim.lower() == "möbius" else q_trim.lower()
@@ -1706,6 +1722,14 @@ def lookup_all_ways(query: str, atlas: dict[str, Any] | None = None) -> dict[str
             "incident_roles": rids,
             "records": [atlas["roles"][r] for r in rids],
         }
+
+    candidates = _scene_matches(q_trim, atlas["scenes"])
+    if len(candidates)>1:
+        return {"match_type":"ambiguous_scene", "query":q_trim, "matching_scenes":candidates}
+    if candidates:
+        sref = candidates[0]
+        return {"match_type":"equation_scene", "query":q_trim, "scene":atlas["scenes"][sref],
+                "incident_roles":atlas["inverted_indices"]["by_scene"].get(sref,[])}
 
     # 6. [8,4,4] Seat bits or P-prose word match
     for seat_key, rids in atlas["inverted_indices"]["by_seat_844"].items():
@@ -2435,11 +2459,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"[PASS] Exported {out_path} ({out_path.stat().st_size} bytes).")
         return 0
 
-    if args.lookup:
+    if args.lookup is not None:
         print(json.dumps(lookup_all_ways(args.lookup, atlas), indent=2))
         return 0
 
-    if args.imply:
+    if args.imply is not None:
         q_scene = args.imply.strip()
         mods = _load_workspace_modules()
         ax_mod = mods["ax_mod"]
@@ -2447,9 +2471,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             rows = ax_mod.law_output_rows(ax_mod.greek_operation_rows(q_scene))
         else:
             if q_scene not in ax_mod.ALPHABET_SCENE_REFS:
-                matches = [s for s in ax_mod.ALPHABET_SCENE_REFS if q_scene.lower() in s.lower()]
-                if not matches:
-                    raise KeyError(f"Unknown scene {q_scene!r}")
+                matches = _scene_matches(q_scene, ax_mod.ALPHABET_SCENE_REFS)
+                if len(matches)!=1:
+                    parser.error(f"expected one scene for {q_scene!r}, found {matches}")
                 q_scene = matches[0]
             rows = ax_mod.law_output_rows(ax_mod.law_scene_rows(q_scene))
         calc = ImplicativeRelationCalculus.from_scene_rows(q_scene, rows)

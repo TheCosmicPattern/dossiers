@@ -7,6 +7,8 @@
 > **Location**: `OPERATORS/` · **20 Symbolic & Punctuation Dossiers**  
 > Twenty roles use nineteen representative ASCII codes. Fifteen rows have uppercase complements. The other five end at `!`, `^`, `@`, ETX and space. Both slash roles have code 47. Its complement 80 cannot distinguish division from normalization.
 
+**Where does a symbol occur?** Try `python3 methodologies/implicative_math_engine.py --lookup '/'` from the repository root. Each matching role appears once. Within `//s` the slash occupies positions 0 and 1. Query `'//s'` for the whole recorded sequence. A space `' '` occurs in a presentation role. An empty query `''` contains no symbol. The underscore `'_'` belongs to several roles even though it also occurs in scene names. Use the role and its actual arguments to decide what applies.
+
 <details>
 <summary><strong>Mathematical Specification Summary for <code>ATLAS-OPERATORS-20</code> (Click to Expand)</strong></summary>
 
@@ -36,7 +38,8 @@ An identification of inputs respects an operation on the retained descriptions e
    - **Six consecutive codes.** The codes 57 through 62 for `9 : ; < = >` correspond in reverse order to 70 through 65 for `F E D C B A` (Exposure E, Difference D, Container C, Balance B, Admission A). For the seven-bit checks here, 127 has syndrome zero. Linearity therefore preserves the syndrome through complementation. Both lists in the order shown have syndromes **6, 5, 4, 4, 5, 6**. None is a codeword. In contrast, `-` and `R`, `*` and `U` all have syndrome zero.
    - **Radix Point & Quotient (`'.' ^ 'Q' == 0x7F`)**: `'.'` (`0x2E = 46`, separating integer from fractional tail) complements `'Q'` (`0x51 = 81`, integer floor quotient in [`Q/Q_DOSSIER.md`](../Q/Q_DOSSIER.md)), with `46 + 81 = 127` and weight `4 + 3 = 7`.
    - **Underscore & Space (`'_' ^ ' ' == 0x7F`)**: `'_'` (`0x5F = 95`, weight 6, decoding to codeword `0x7F`) complements ASCII Space `' '` (`0x20 = 32`, weight 1, decoding to codeword `0x00`).
-   - **Arithmetic, Bitwise & Relational Mirrors**: `'|'` (`0x7C = 124`) $\leftrightarrow$ `0x03` (`ETX`, satisfying De Morgan duality with `'&'` `0x26 = 38` $\leftrightarrow$ `'Y'` `89`); `'^'` (`0x5E = 94`) $\leftrightarrow$ `'!'` (`0x21 = 33`); `'-'` (`0x2D = 45`) $\leftrightarrow$ `'R'` (`0x52 = 82`, both in the shared `[7,3,3]` code core); `'*'` (`0x2A = 42 = 0b0101010`) $\leftrightarrow$ `'U'` (`0x55 = 85 = 0b1010101`, the two pure alternating `[7,4,3]` codewords); `','` (`44`) $\leftrightarrow$ `'S'` (`83`); `'%'` (`37`) $\leftrightarrow$ `'Z'` (`90`); `'/'` (`47`) $\leftrightarrow$ `'P'` (`80`); `'+'` (`43`) $\leftrightarrow$ `'T'` (`84`); `'?'` (`63`) $\leftrightarrow$ `'@'` (`64`); and `'('` (`40`) / `')'` (`41`) $\leftrightarrow$ `'W'` (`87`) / `'V'` (`86`).
+   - **Where does NOT apply?** The seven-bit complements of `|` (124) and `&` (38) are ETX (3) and `Y` (89). De Morgan's law concerns the operands and result. For any finite family of bits, $1-\max_i x_i=\min_i(1-x_i)$ because the left side is one precisely when every bit is zero. For an empty family use zero for OR and one for AND. The law survives any change of spelling.
+   - The remaining codes appear below. The minus sign (45) and `R` (82) share the `[7,3,3]` code core. The star (42) and `U` (85) are the two alternating `[7,4,3]` codewords. The closing parenthesis (41) complements `V` (86).
 
 2. **Exact Arithmetic–Bitwise–Order Bridge, 16-Op Prefix-Carry Unification & Affine Record Transport**:
 
