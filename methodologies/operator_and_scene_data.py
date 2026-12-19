@@ -2941,6 +2941,14 @@ If the two selected cells have lengths $r,s$, exactly $rs$ assignments remain. F
         *sec4_lines,
         *sec5_lines,
     ]
+    if spec.get("scene_rows"):
+        # Section helpers may supply a complete block as a single string.
+        lines = "\n".join(lines).split("\n")
+        for label, row in spec["scene_rows"].items():
+            matches = [i for i, line in enumerate(lines) if line.startswith(label)]
+            if len(matches) != 1:
+                raise ValueError(f"{role_id}: expected one row for {label!r}, found {len(matches)}")
+            lines[matches[0]] = row
     return "\n".join(lines)
 
 
@@ -3109,7 +3117,7 @@ def build_operators_concepts_and_synthesis(
         "> **Location**: `OPERATORS/` · **20 Symbolic & Punctuation Dossiers**  ",
         "> Twenty roles use nineteen representative ASCII codes. Fifteen rows have uppercase complements. The other five end at `!`, `^`, `@`, ETX and space. Both slash roles have code 47. Its complement 80 cannot distinguish division from normalization.",
         "",
-        "**Where does a symbol occur?** Try `python3 methodologies/implicative_math_engine.py --lookup '/'` from the repository root. Each matching role appears once. Within `//s` the slash occupies positions 0 and 1. Query `'//s'` for the whole recorded sequence. A space `' '` occurs in a presentation role. An empty query `''` contains no symbol. The underscore `'_'` belongs to several roles even though it also occurs in scene names. Use the role and its actual arguments to decide what applies.",
+        "**Where does a symbol occur?** Try `python3 methodologies/implicative_math_engine.py --lookup '/'` from the repository root. Each matching role appears once. Within `//s` the slash occupies positions 0 and 1. Query `'//s'` for the whole recorded sequence. A space `' '` occurs in a presentation role; [actual spaces in a digit string can change the attainable sum](OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md#when-do-different-spacings-first-yield-the-same-sum). An empty query `''` contains no symbol. The underscore `'_'` belongs to several roles even though it also occurs in scene names. Use the role and its actual arguments to decide what applies.",
         "",
         *implicative_math_engine.render_implicative_kernel_card(
             role_id="ATLAS-OPERATORS-20",
@@ -3137,7 +3145,7 @@ def build_operators_concepts_and_synthesis(
         "",
         "For example, at numerator 5 and divisor 2, exact division admits 5/2 and floor division admits 2. They agree at 6 and 2. At divisor zero neither is defined here. In the ambient set of integer inputs and rational answers the complement of either graph contains every answer at divisor zero. None is thereby a quotient. An unread divisor leaves a different question about possible completions.",
         "",
-        "An identification of inputs respects an operation on the retained descriptions exactly when equivalent inputs have the same attainable output classes, including the empty set. For composition, an intermediate occurrence must fit both operations. For example, knowing only that a digit belongs to the repeating seventh hides the difference between three turns and decimal complementation. Digits 0, 3, 6 and 9 expose it. See the numeral atlas under complementary boundaries.",
+        "An identification of inputs respects an operation on retained descriptions exactly when equivalent inputs have the same attainable output classes, including the empty set. Even fixed operands and fixed minus signs can admit [$2^{n-2}$ different evaluated functions as grouping changes](OP_02_MINUS_SUB_DIFF_DOSSIER.md#how-much-information-does-grouping-carry). For composition, an intermediate occurrence must fit both operations. For example, knowing only that a digit belongs to the repeating seventh hides the difference between three turns and decimal complementation. Digits 0, 3, 6 and 9 expose it. See the numeral atlas under complementary boundaries.",
         "",
         "1. **Exact 7-Bit ASCII Bitwise Complements (`0x7F ^ c`)**:",
         "   - **Six consecutive codes.** The codes 57 through 62 for `9 : ; < = >` correspond in reverse order to 70 through 65 for `F E D C B A` (Exposure E, Difference D, Container C, Balance B, Admission A). For the seven-bit checks here, 127 has syndrome zero. Linearity therefore preserves the syndrome through complementation. Both lists in the order shown have syndromes **6, 5, 4, 4, 5, 6**. None is a codeword. In contrast, `-` and `R`, `*` and `U` all have syndrome zero.",

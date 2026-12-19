@@ -116,7 +116,6 @@ different complete divisibility records. In particular they determine the relati
 
 This is exact for the divisibility reading, not necessarily for the independently rotated digit reports themselves. If arbitrary units can multiply each report independently, equality of gcd is also sufficient to match each report; actual powers of the radix can be a smaller subgroup and retain additional distinctions. No such subgroup has been replaced by the entire unit group here.
 
-
 ### What do the same digits say at different cuts?
 
 Consider the decimal strings ending in $00321$ and $99210$, extended to the left by zeros and nines respectively. They represent 321 and $-790$. Read from units toward larger places. Relative to their own eventual digits, both have deviations $1,2,3,0,\ldots$ modulo ten. What can all the cuts together recover?
