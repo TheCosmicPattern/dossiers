@@ -38,7 +38,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | At $x^2 = 0$ vs. $x^2 = 1$ (`Obs 1 = True` in `empty_source_not_zero`), $E = 3$ invalid/empty cases are excluded while $U = 1$ remains until solution tuple `(0,)` vs. `(-1, 1)` is read (`U -> 0`). \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=2$, excluded $E=2$, $U+E=4$, forbidden joint pairs $\lvert N(R) \rvert = 5$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Full-reptend decimal period $(10^6 - 1)/7 = 142857$ (`(1, 4, 2, 8, 5, 7)`), positive multiples of three $3k \in \{3, 6, 9\}$ omitted by $\{\lfloor 10x/7 \rfloor\}_{x=0}^6$ \| **Complementary**: Valid numeric zero singleton `(0,)`, strictly distinct from empty solution tuple `()` and `undefined` \| `python3 methodologies/implicative_math_engine.py --lookup "PRES-16-EXCLUSION-AND-ALIASING-NOT-NT"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+The five records are a set of typed inputs, not an additive group. A section chooses one representative of each attained output; $q(s(v))=v$ for every attained v. The residual is the rest of that representative's fibre, not a subtraction of typed states. Double complementation is a separate set identity and does not construct a section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `P` (`U+0050` = 80 = `0x50`, 7-bit `0b1010000`, `[7,4,3]` codeword `0x52`, syndrome `2`, leader `0x02`, 7-bit complement `0x7F ^ 0x50 = 0x2F` = `'/'`); `N` (`U+004E` = 78 = `0x4E`, 7-bit `0b1001110`, `[7,4,3]` codeword `0x4C`, syndrome `2`, leader `0x02`, 7-bit complement `0x7F ^ 0x4E = 0x31` = `'1'`); `/` (`U+002F` = 47 = `0x2F`, 7-bit `0b0101111`, `[7,4,3]` codeword `0x2D`, syndrome `2`, leader `0x02`, 7-bit complement `0x7F ^ 0x2F = 0x50` = `'P'`); `_` (`U+005F` = 95 = `0x5F`, 7-bit `0b1011111`, `[7,4,3]` codeword `0x7F`, syndrome `6`, leader `0x20`, 7-bit complement `0x7F ^ 0x5F = 0x20` = `' '`)
 
@@ -74,9 +74,9 @@ Loaded live from `norms_methods/TEN_INTERROGATIVE_SELF_RETURN_MATRIX.tsv` (row `
 |---|---|---|
 | `1:` [`Who`](PRES_08_INSTANTIATION_WHO_DOSSIER.md) `(D_9, D_1)` | Which source or identity is excluded | $K \setminus H(x; J) = \{y \in K : O(J; y) \ne O(J; x)\}$ ($E(x; J)$ excluded source identities) |
 | `2:` [`What`](PRES_09_DISTINCTION_WHAT_DOSSIER.md) `(D_9, D_2)` | What relation value or interpretation fails | $(I_1 \times I_2) \setminus A(R) = N(R)$ and typed tags `('solutions', ())`, `('undefined', ...)`, `('outside-domain', ...)` |
-| `3:` [`When`](PRES_10_PRESENCE_AND_ORDER_WHEN_DOSSIER.md) `(D_9, D_3)` | When negation reversal or complement changes | $E(x; J_1) \subseteq E(x; J_2)$ for $J_1 \subseteq J_2$ ($\Delta E = -\Delta U$ monotonic exclusion growth) |
+| `3:` [`When`](PRES_10_PRESENCE_AND_ORDER_WHEN_DOSSIER.md) `(D_9, D_3)` | When negation reversal or complement changes | $E(x; J_1) \le E(x; J_2)$ for $J_1 \subseteq J_2$ ($\Delta E = -\Delta U$ monotonic exclusion growth) |
 | `4:` [`Where`](PRES_11_PRESENTATION_AND_LOCUS_WHERE_DOSSIER.md) `(D_9, D_4)` | Where exclusion or complement is valid | $\mathrm{Compl}_K(H) = K \setminus H$ restricting complementation strictly to the declared carrier $K$ |
-| `5:` [`Why`](PRES_12_CAUSATION_AND_WARRANT_WHY_DOSSIER.md) `(D_9, D_5)` | Why the counterexample blocks the claim | $O_j(y) \ne O_j(x) \implies y \notin H(x; J)$ (explicit counterexample blocking false equivalence) |
+| `5:` [`Why`](PRES_12_CAUSATION_AND_WARRANT_WHY_DOSSIER.md) `(D_9, D_5)` | Why the counterexample blocks the claim | For $j\in J$, $O_j(y) \ne O_j(x) \implies y \notin H(x; J)$ |
 | `6:` [`How`](PRES_13_MEDIATION_AND_OPERATION_HOW_DOSSIER.md) `(D_9, D_6)` | How failure is constructed and returned | $\Sigma(x; y) = \{j \in J : O_j(y) \ne O_j(x)\} \ne \varnothing$ constructing and returning the failure witness |
 | `7:` [`Which way`](PRES_14_OPTION_AND_ORIENTATION_WHICH_WAY_DOSSIER.md) `(D_9, D_7)` | Which exclusions are empty singleton or multiple | $\lvert K \setminus H(x; J)\rvert \in \{0, 1, \dots, \lvert K\rvert - 1\}$ separating $E = 0$, $E = 1$, and bulk exclusion |
 | `8:` [`With / And`](PRES_15_RELATION_AND_COINCIDENCE_WITH_AND_DOSSIER.md) `(D_9, D_8)` | Which opposed path involution or nonidentity applies | $\mathbf{1}_{K \setminus H}(y) = 1 - \mathbf{1}_H(y)$ paired with $\mathtt{0x7F} \oplus c$ without conflating register and carrier |
@@ -106,6 +106,8 @@ $$U(x; a) + E(x; a) = 2 + 2 = 4 = M(x), \qquad \frac{2}{4} + \frac{2}{4} = 1.$$
 
 ### Distinct Negative, Zero & Boundary Conditions
 
+“Not both agree” and “neither agrees” are different questions: with agreement counts (both, 1 alone, 2 alone, neither) = (1,2,0,2), four fail joint agreement, but only two fail both. A single misplaced quantifier discards two real exclusions. The difference is the sum of the two single-agreement cells. See [joint comparisons](00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md#which-differences-can-coexist).
+
 | Condition Kind | Mathematical Definition | Live Value / Witness (`PRES-16-EXCLUSION-AND-ALIASING-NOT-NT`) |
 |---|---|---|
 | **Excluded State** | Elements ruled out by Observation 1 ($K \setminus H(x; a)$) | `E = 2` excluded (distinct from 7-bit complement `0x7F ^ 0x50 = 0x2F` = `'/'`) |
@@ -113,7 +115,9 @@ $$U(x; a) + E(x; a) = 2 + 2 = 4 = M(x), \qquad \frac{2}{4} + \frac{2}{4} = 1.$$
 | **Impossible Joint Pair** | Cartesian output pairs $(y_1, y_2)$ forbidden by the shared law ($(I_1 \times I_2) \setminus A(R)$) | $\lvert N(R)\rvert = 5$ impossible `(Obs 1, Obs 2)` pairs |
 | **Balanced Zero** | Valid zero value / linear annihilator ($C \cdot y = 0$), distinct from missing data | Certified by law-derived annihilator $C \cdot E = 0$ |
 | **Joint agreement** | All occurrences with the same recorded values $H(x; \Omega)$ | Every joint record occurs once. |
-| **Joint Exclusion / Out-of-Domain** | States ruled out by all observations ($\bigcap_j (K \setminus H(x; j))$) or undefined input `(0, unavailable)` | Never coerced into numeric `0` or boolean `False` |
+| **Excluded by the joint reading** | At least one observation disagrees: $K\setminus\bigcap_j H(x;j)=\bigcup_j(K\setminus H(x;j))$ | At the anchor: four states (2 fail only Obs 2, 2 fail both). |
+| **Excluded by every observation** | Every observation disagrees: $\bigcap_j(K\setminus H(x;j))$ | At the same anchor: two states. |
+| **Out of domain** | The predicate or operation is not defined there. | Neither a numerical zero nor a proved negation of that predicate. |
 | **Finite-Domain Scope Guard** | Hypotheses verified on finite carrier $K$ or `4096` lattice specimen | Verify hypotheses when extending $\lvert K\rvert = 5 \hookrightarrow K'$; 12-bit vector `0x55B` (`128/4096` closures, key `A0_SINGLETON_JOINT`, `A1_PRINTABLE_MIRROR`, `A3_INTERIOR_SLOT`, `A6_HAS_FORBIDDEN_JOINT_PAIRS`, `A8_OBS2_DETERMINES_OBS1`, `A10_MULTI_SCENE_ROLE`; attribute `A2_EVEN_PARITY_INDEX` is `0` here and `1` at [`CONCEPT-DESCRIPTION-AS-SUBJECT-16-NOTS`](../CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md)) |
 
 ## 6. Related Dossiers, Sequence Bridges & Quick Verification
