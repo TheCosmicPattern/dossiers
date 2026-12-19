@@ -1060,7 +1060,7 @@ $$U_k(a,s,j)=\sum_{h<k}\left\lfloor B[B^j x_h]_m/m\right\rfloor.$$
 
 Over a period the place-weighted sum is $(B^L-1)\sum_h x_h/m$. Indeed each digit times $m$ is $B[B^jx_h]_m-[B^{j+1}x_h]_m$. The intermediate terms cancel and the final residue equals the initial one. Keep the integer quotient on division by $B^L-1$ if recovering the full sum. Use nine-filled blocks for positive exact multiples in decimal, retaining the remaining wraps separately.
 
-At seven in ten the unit is $142857$. Width two and stride one have sums $1,3,5,7,9,11,6$. The sums 9 and 11 include a whole wrap each. At start 3, $428571+571428=999999$. The [column carries](NUM_11_REPTEND_CARRY_AND_RADIX_DILATION_DOSSIER.md) keep information the printed blocks alone omit.
+At seven in ten the unit is $142857$. Width two and stride one have sums $1,3,5,7,9,11,6$. The sums 9 and 11 include a whole wrap each. At start 3, $428571+571428=999999$. The [column carries](NUM_11_REPTEND_CARRY_AND_RADIX_DILATION_DOSSIER.md) keep information the printed blocks alone omit. If the widths are instead produced by spaces in a string of ones, the [sum of the resulting blocks](../OPERATORS/OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md#when-do-different-spacings-first-yield-the-same-sum) determines the unordered widths exactly until length $2B+4$, where the first distinct-width alias occurs. Retaining successive width counts delays that threshold to the minimum of two explicit affine functions of the count retained. Those are independent block widths, not the periodic windows here.
 
 **Twist a slice.** Multiplying both start and stride by $B$ advances the phase by one, since every residue advances together. For a stride coprime to seven the complementary windows at $(a,k)$ and $(a+ks,7-k)$ tile all seven places. Their corresponding raw columns sum to 27. The minima over starts and phases for stride one and widths zero through seven are $0,0,1,3,7,12,19,27$. The smallest $k$ digits give a lower bound attained at start and phase zero. The successive differences recover the seven occupied digits, including zero.
 
@@ -1097,6 +1097,26 @@ Indeed $2S_k=ks(2u+k-1)$ and $ks$ is invertible. Each nonzero observation exclud
 For arbitrary linear observations on a vector over a finite field, a zero places it in the kernel of the observed form. A nonzero excludes that kernel. With independent unknown multiplication by any nonzero scalar at each observation, these conditions are sufficient too. On a nonzero value choose the multiplier by division. Consequently a direction is identifiable exactly when all compatible nonzero vectors are scalar multiples of one another. For digit rotations the allowed multipliers are the powers of the radix. The [calculation](../methodologies/general_mathematics_continuum.py) retains that restriction for every reported width.
 
 Primality matters to the table. Modulo nine with stride one, starts 2, 5 and 8 all have zero residues precisely at proper widths 3 and 6. In each case $2S_k=k(2a+k-1)$ has both factors divisible by three exactly there, and both are units elsewhere. A shared pattern of exclusions can still leave several relative starts.
+
+The divisibility of every rotated residue supplies an exact extension beyond primes. For odd $m$ and unit stride $s$ put $t=1-2a/s\bmod m$. A separate radix rotation at each width preserves
+
+$g_k=\gcd(S_k,m)=\gcd(k(k-t),m),\qquad 1\le k<m.$
+
+For each prime power $p^e\mid m$ with $p^e$ the full p-primary factor, write $v=\min(e,v_p(t))$, taking $v_p(0)=\infty$. The complete $g_k$ record distinguishes precisely the following local classes:
+
+- If $2v<e$, it determines $t$ modulo $p^{e-v}$ (and therefore v).
+- All t divisible by $p^{\lceil e/2\rceil}$ constitute one remaining class.
+
+For the first assertion take a proper width $k\equiv t\pmod{p^e}$, which exists because $t\not\equiv0\pmod{p^e}$. The p-part of $g_k$ is $p^e$. Any alternative $t'$ must therefore satisfy $v_p(k-t')\ge e-v$, forcing $t'\equiv t\pmod{p^{e-v}}$. Conversely if that congruence holds, widths with $v_p(k)\ge v$ have the same product modulo $p^e$; at widths of smaller valuation w, both products have valuation $2w$. For the remaining class, widths with $w<\lceil e/2\rceil$ have valuation $2w<e$ and every other width has valuation at least e. These exhaust the alternatives, since any t outside this class has the distinguishing width just exhibited.
+
+Combining the local classes by the Chinese remainder theorem gives exactly
+
+$\prod_{p^e\parallel m}\left(1+\sum_{0\le v<e/2}(p-1)p^{e-2v-1}\right)$
+
+different complete divisibility records. In particular they determine the relative start for every odd squarefree m, and fail to do so uniformly for every odd nonsquarefree m. For m=9 there are seven records: six distinguish individual starts and the remaining one admits starts 2,5,8. For m=27 there are 21 records.
+
+This is exact for the divisibility reading, not necessarily for the independently rotated digit reports themselves. If arbitrary units can multiply each report independently, equality of gcd is also sufficient to match each report; actual powers of the radix can be a smaller subgroup and retain additional distinctions. No such subgroup has been replaced by the entire unit group here.
+
 
 ### What do the same digits say at different cuts?
 
@@ -1190,7 +1210,18 @@ In decimal, from the most significant place down, the deviations are **012345678
 
 **Any selection and overlap.** For lengths $a<b$ the difference is one exactly on $[a,b)$. An observation with weights $p_i$ changes by $\sum_{a\le i<b}p_i$ modulo $B$. This includes repeated positions with their multiplicities, reversed inscriptions with their actual weights and cuts translated to a different starting place. Two lengths agree in all reports precisely when those sums vanish on calibrated reports and are constant within each window sharing an unknown offset. Overlapping reports require the same constant throughout their connected component. Necessity follows by subtracting the observations. Conversely those constants are exactly the offset adjustments realizing agreement. The test applies to every nonempty interval, with no ordering imposed on the windows. With independent offsets even all the individual deviations in one uncalibrated window leave lengths 0 and $L$ tied. Including a known tail position in that window breaks the tie.
 
-**One calibrated cut.** Relative to $a=0$, the level-zero report at $j$ changes by $T(\max(a-j,0))$, with $T(v)=v(v+1)/2$. Without cut zero even all later cuts miss the distinction between lengths zero and one. Cut zero alone distinguishes every length exactly in radices that are powers of two. Indeed $2(T(b)-T(a))=(b-a)(b+a+1)$. Only one factor is even and neither reaches $2B$ for distinct lengths. For $B=2^s u$ with odd $u>1$, take $v=0$ modulo $2^{s+1}$ and $v=-1$ modulo $u$, in $[0,2B)$. Both $v$ and $2B-1-v$ have triangular number zero modulo $B$. Neither is 0 or $2B-1$, so the smaller collides with length zero. In every radix the difference of the first two cuts removes a common offset and separates all lengths since $T(a)-T(\max(a-1,0))=a$.
+**One calibrated cut.** Relative to $a=0$, the report at $j$ changes by $T(\max(a-j,0))$, where $T(v)=v(v+1)/2$. Without cut zero even all later cuts miss lengths zero and one. How much does cut zero itself distinguish?
+
+Write $B=2^s u$, with $u$ odd. For $y\bmod B$, the number $F_B(y)$ of lengths $0\le a<B$ with $T(a)\equiv y$ is exactly the number of roots of $z^2=8y+1$ modulo $u$. Indeed $(2a+1)^2=8T(a)+1$. The roots modulo $8B$ of this odd discriminant come in four distinct representatives $z,-z,z+4B,-z+4B$, with exactly one of the four of the form $2a+1$ for $0\le a<B$. There are always four roots modulo $2^{s+3}$: at modulus eight every odd residue is a root, and at each lift the roots pair by addition of half the modulus; precisely one in each pair lifts, with two lifts. The Chinese remainder theorem cancels that factor of four.
+
+For each $p^e\parallel u$, put $d=\min(e,v_p(8y+1))$. Its contribution to $F_B(y)$ is $p^{\lfloor e/2\rfloor}$ if $d=e$, zero if $d<e$ is odd or the unit part is a nonsquare modulo p, and $2p^{d/2}$ otherwise. In the last case divide a root by $p^{d/2}$; each of the two simple unit roots modulo p lifts uniquely, with $p^{d/2}$ choices in the unconstrained high places. Multiply these contributions across primes. Since $8y+1$ ranges uniformly modulo u, the number of attained readings and the largest fibre are respectively
+
+$$2^s\prod_{p^e\parallel u}\left(1+\frac12\sum_{0\le h<e/2}(p-1)p^{e-2h-1}\right),\qquad
+\prod_{p^e\parallel u}\left(p^{\lfloor e/2\rfloor}(1+[e\text{ odd}])\right).$$
+
+Thus at ten six readings remain, four of them ambiguous in pairs; at nine four readings remain and one fibre has three lengths; at 27 one reading admits six. Cut zero is injective precisely when u=1 (the empty product). Unlike the independent rotation experiment above, even squarefree odd factors cause ambiguity here: the quadratic reading identifies opposite roots, whereas the width-divisibility record in that experiment can distinguish the relative start.
+
+In every radix the difference of the first two cuts removes a common offset and separates every length: $T(a)-T(\max(a-1,0))=a$. The number of extra readings needed and the multiplicity of the original readings are different questions.
 
 **Price of forgetting the input.** Write $M=B^r$, $R_r=(M-1)/(B-1)$. With only the resulting cuts, the least fixed addition for $B\ge3$ is $A_r=M Q$. Its excess over $Q_r$ is the repunit $R_r$. Sufficiency follows at cuts $r,r+1$. Anything below $Q_r$ already fails with the original observations. In fact for every $0\le d\le R_r$ the addition $A_r-d$ leaves **exactly $d$ ambiguous complete output records, each admitting two inputs**. All other attained records have one. At two uncertain decimal places the eleven ambiguities disappear one per unit.
 
@@ -1566,7 +1597,7 @@ Use arbitrary finite windows of a possibly infinite inscription. Each has its ow
 
 In general, form the incidence graph of windows and their observed places. On every incidence the required difference from reference to digit is $w_{W,i}$ and the reverse difference is its negative. The observations fit exactly when these differences sum to zero around every finite closed walk. Necessity follows by cancellation. For sufficiency assign any residue at one vertex of each connected component. Add the differences along a finite path to each other vertex. Two such paths agree because following one and reversing the other closes a walk. All solutions differ by a common shift per component. The choice of an initial vertex has no effect on the relative values. This applies even to an infinite graph with ordinary choice of representatives. No infinite digit sum was used.
 
-For a finite consistent graph with $V$ vertices including all named places and references, $E$ incidences and $r$ components there are exactly $B^r$ assignments. A known value anywhere in a component fixes its shift. Any spanning forest has $V-r$ incidences whose differences can vary freely. Each of the remaining $E-V+r$ incidences must agree with the path already present in the forest. These conditions are independent since altering just one such incidence changes only its own discrepancy. Repeated contacts count separately. Isolated places count as components.
+For a finite consistent graph with $V$ vertices including all named places and references, $E$ incidences and $r$ components there are exactly $B^r$ assignments. A known value anywhere in a component fixes its shift. Any spanning forest has $V-r$ incidences whose differences can vary freely. Each of the remaining $E-V+r$ incidences must agree with the path already present in the forest. These conditions are independent since altering just one such incidence changes only its own discrepancy. Repeated contacts count separately. Isolated places count as components. In the [directed-flow scene](../PRESENTATION/PRES_06_FIVE_MASKED_BIASES_DECONVOLUTION_DOSSIER.md#when-is-the-discarded-direction-recoverable), the same forest count is instead the dimension of the invisible circulation after vertex imbalances are known; a constraint on difference records becomes the number of necessary additional flow readings.
 
 In the three windows, the two contacts of CA introduce one new reference and one condition on return. Omitting that window preserves all ten digit assignments when its last reading is 8, yet hides the contradiction when it is 9. Retaining the reference but leaving both its contacts blank also leaves its own offset free. Thus a report redundant for recovering digits can be indispensable for checking compatibility.
 
