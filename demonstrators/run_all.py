@@ -1,24 +1,15 @@
 #!/usr/bin/env python3
-"""Unified Test & Benchmark Runner for Standalone Mathematical Demonstrators.
+"""Run the 19 registered demonstrators with Python 3.9+ and its standard library.
 
-Discovers and executes all standalone `*.py` demonstrators in this directory
-(excluding `run_all.py` and `__init__.py`) using the active Python interpreter,
-forwarding any active `-W` warning filters, verifying exit code 0, and printing
-an aligned execution summary table.
+Use `cosmic-demonstrators` after installation or run this file from a checkout.
+Both check the installed or checked-out script names against the same list.
+Each script runs in a fresh interpreter, from its own directory, with bytecode
+writes disabled and the parent interpreter's warning filters forwarded. Sibling
+files remain accessible. The separate clean-room check tests each script alone.
 
-License: Apache-2.0 (pure Python 3.9+ standard library, zero external dependencies).
-
-Evaluation Order (Subprocess Isolation & Flag Forwarding Precedence):
-  - `discover_demonstrators()` enumerates and lexicographically orders all standalone `*.py`
-    modules FIRST, then spawns each script in an isolated child process inheriting `-B` (zero
-    `.pyc` write pollution) and every active `-W` warning filter (`sys.warnoptions`) BEFORE
-    collecting exit codes and stdout line counts. Importing all 19 scripts in a single shared
-    interpreter process would share module state and mask `-W error` compile-time escape warnings.
-
-Minimal Interface (Zero Intra-Repo Coupling):
-  - Each demonstrator communicates with `run_all.py` solely through `(returncode, stdout, stderr)`
-    and runs with `cwd=DEMONSTRATORS_DIR`. Success here does not establish portability.
-    An independent run outside this tree must also exclude sibling files.
+The table follows filename order even during concurrent execution. A successful
+row requires exit status zero and at least one nonblank line on standard output.
+Use --sequential to run one process at a time. License: Apache-2.0.
 """
 from __future__ import annotations
 
@@ -86,6 +77,8 @@ def required_demonstrators() -> List[str]:
         "spiked_casorati_svd_and_fd_epoch_sieve.py",
         "unicode_math_homograph_sanitizer.py",
     ]
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Run all standalone demonstrators.")
     parser.add_argument(
