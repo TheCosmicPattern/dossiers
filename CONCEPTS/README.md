@@ -4,7 +4,7 @@
 > **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Bit-by-Bit Guide](../BIT_BY_BIT_GUIDE.md)** · **[Methods](../METHODS.md)**
 <!-- COSMIC-NAV-TOP -->
 
-**Comparative Atlas**: **[`CONCEPTS/00_SCENE_AND_INDEX_ATLAS.md`](00_SCENE_AND_INDEX_ATLAS.md)**
+**Start with an attained relation:** [spaces and arbitrary digits can identify an unknown radix](../OPERATORS/OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md#what-can-the-spaces-and-digits-discern-together); [the shared readings distinguish every feasible group-valued fault pattern under the exact cut criterion](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md). The [comparative atlas](00_SCENE_AND_INDEX_ATLAS.md) locates their native companions.
 
 ## Key Identities & Structural Properties
 
