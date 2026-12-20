@@ -443,8 +443,8 @@ The actual 117-state alphabet table tests case-family versus inscription. Its re
 """,
         "symbol_display": "`_` (`U+005F`, Subscript $x(1)$, Template Slot `____`, `'_' ^ ' ' == 0x7F`)",
         "glyphs": ("_",),
-        "name": "Underscore `_` — Covariant Subscript Coordinate $x(1)$, Unfilled Template Slot `____` vs. Numeric Zero `0`, Identifier Connector & Complement `'_' ^ ' ' == 0x7F`",
-        "short_title": "Covariant Subscript x(1), Unfilled Template Slot ____, Identifier Binder & '_' ^ ' ' = 0x7F",
+        "name": "Underscore `_` — Subscript Coordinate $x(1)$, Unfilled Template Slot `____` vs. Numeric Zero `0`, Identifier Connector & Complement `'_' ^ ' ' == 0x7F`",
+        "short_title": "Subscript x(1), Unfilled Template Slot ____, Identifier Binder & '_' ^ ' ' = 0x7F",
         "operator_atlas_ids": "index vs. value distinction (`x_i`), occurrence vs. state distinction, `FOUNDATIONAL-UNDERSCORE`, `[8,4,4]` script constraints (`1100, 1101, 1110`), `ISO/IEC 40314` (`<msub>`, `<msup>`, `<msubsup>`), `ISO 80000-2` (upright descriptive subscripts vs. italic index subscripts)",
         "primary_scenes": (
             "interaction_constitution:alphabet_encoding_return",
@@ -522,7 +522,22 @@ To prove this, equal retained counts force $q_i=0$ for i<r. Orient Q as above; l
 
 Both are attained at k=r: prepend r common counts of 2b+2 to the tails $(2b+2,1,1)$ and $(b+2,b+2)$, or r common counts of 2b+1 to the tails $(2b+1,b,1,1)$ and $(b+1,b+1,b+1)$. The respective differences arise from $Q=X^r(1-X)$ and $Q=X^r(1-X^2)$, so each pair agrees on n, the sum and every retained count.
 
-The mechanisms exchange precedence at r=b−1. At radix ten, retaining the block count delays the first collision from 24 to 46 ones; the two mechanisms meet at nine retained counts (222 ones). The effect of an additional observation is therefore not a fixed increment: the first r width counts change which rival construction can emerge earliest. This is an exact recovery threshold for unordered widths, not for the order of the blocks."""
+The mechanisms exchange precedence at r=b−1. At radix ten, retaining the block count delays the first collision from 24 to 46 ones; the two mechanisms meet at nine retained counts (222 ones). The effect of an additional observation is therefore not a fixed increment: the first r width counts change which rival construction can emerge earliest. This is an exact recovery threshold for unordered widths, not for the order of the blocks.
+
+
+**What can the spaces do together?** Retain the actual gaps, not just the block count or widths. Index the $n-1$ internal gaps by $1,\ldots,n-1$ and let $g_i=1$ mean the adjoining marks are unspaced, $g_i=0$ mean a space. With $R_k=1+b+\cdots+b^{k-1}$ for $k\ge1$, the actual sum is the multilinear expression
+
+$S(g)=n+(b-1)\sum_{1\le i\le j<n} b^{j-i}\prod_{h=i}^{j}g_h.$
+
+Indeed, a mark with $t$ further marks in its block contributes $b^t=1+(b-1)\sum_{k=0}^{t-1}b^k$. Each term beyond 1 occurs precisely when the intervening gaps are all unspaced. This proves the identity and retains the placement of every gap.
+
+For any nonempty subset $A$ of gaps, vary *all* its marks and fix the rest. Let $a=\min A$, $z=\max A$, and let $L,M$ count the consecutive fixed unspaced gaps immediately before $a$ and after $z$. Define $D_A S$ as the alternating sum over the $2^{|A|}$ assignments of those gaps, with sign $(-1)^{|A|-\sum_{i\in A}g_i}$. Then
+
+$D_A S=\begin{cases}(b-1)b^{z-a}R_{L+1}R_{M+1},&\text{every fixed gap strictly between }a,z\text{ is unspaced};\\0,&\text{otherwise}.\end{cases}$
+
+Only monomials containing every selected gap survive. Their intervals must contain $[a,z]$, and a fixed space within that interval kills them all. Otherwise their endpoints extend independently over the two adjoining unspaced runs. Summing their weights proves the formula. Even when the selected gaps are separated or have arbitrary cardinality, a gap not being varied can therefore determine the entire joint effect.
+
+For example, with five marks, vary gaps 1, 3 and 4. If gap 2 is unspaced, the joint effect is $(b-1)b^3$; if it is spaced, the effect vanishes. Every individual gap affects the sum when the other gaps are fixed, yet moving a space in `1 111` to obtain `111 1` leaves the sum unchanged. The arithmetic reader distinguishes every one-gap toggle without distinguishing every arrangement. This is a result about this block-reading scene, not a claim that all whitespace obeys the same rule. The [presentation review skill](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/plugins/presentation-accountability/skills/presentation-accountability/SKILL.md) uses it to investigate rather than presume the role of apparently unchanged surroundings."""
         ),
         "are_oeis": "Positive integer subscript indices $n \\in \\mathbb{Z}_{>0} = \\{1, 2, 3, \\dots\\}$, non-negative subscript indices $n \\in \\mathbb{N} = \\{0, 1, 2, \\dots\\}$ including ground index $0$",
         "not_oeis": "Constant zero sequence $0, 0, 0, \\dots$ (distinct from the unfilled template slot `____`)",
