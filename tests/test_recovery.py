@@ -1516,6 +1516,77 @@ class Recovery(unittest.TestCase):
             self.assertEqual(result['minimal_completing_suppliers'],
                              [tuple(names[i] for i in family) for family in expected])
 
+    def test_actual_joint_interaction(self):
+        from itertools import product
+        from methodologies.norms_methods.interrogative_return import finite_interaction_return
+        cycle = ((0,0),(0,1),(1,1),(1,2),(2,2),(2,0))
+        sources = tuple(range(len(cycle)))
+        readers = {j:dict(zip(sources,values)) for j,values in enumerate(zip(*cycle))}
+        target = {x:int(x==0) for x in sources}
+        ret = finite_interaction_return(sources,readers,target)
+        self.assertEqual(ret['status'],'joint-interaction')
+        self.assertEqual(ret['contrast_dimension'],1)
+        weights = dict(ret['signed_occurrence_witness'])
+        for _,_,members in ret['marginal_fibers']:
+            self.assertEqual(sum(weights.get(x,0) for x in members),0)
+        self.assertEqual(sum(weights.get(x,0)*target[x] for x in sources),
+                         ret['interaction_value'])
+        self.assertNotEqual(ret['interaction_value'],0)
+        additive = {x:sum(cycle[x]) for x in sources}
+        ret = finite_interaction_return(sources,readers,additive)
+        self.assertEqual(ret['status'],'proper-subfamily-sum')
+        for x in sources:
+            self.assertEqual(sum(c for (_,_,members),c in ret['coefficients']
+                                 if x in members),additive[x])
+        # All proper projections of even parity are complete; their actual
+        # fibers are singleton, so every target is already a proper sum.
+        parity = tuple(x for x in product(range(2),repeat=3) if sum(x)%2==0)
+        readers = {j:dict(enumerate(col)) for j,col in enumerate(zip(*parity))}
+        ret = finite_interaction_return(range(4),readers,dict(enumerate((5,2,7,3))))
+        self.assertEqual((ret['status'],ret['contrast_dimension']),('proper-subfamily-sum',0))
+        # Duplicate readings do not become one source occurrence.
+        ret = finite_interaction_return((0,1),{'a':{0:False,1:False},
+            'b':{0:1,1:1}},{0:0,1:1})
+        self.assertEqual(ret['status'],'unresolved-joint-target')
+        for sizes in ((2,3),(1,3,2),(2,2,3),(2,2,2,2)):
+            grid = tuple(product(*(range(n) for n in sizes)))
+            readers = {j:dict(enumerate(col)) for j,col in enumerate(zip(*grid))}
+            ret = finite_interaction_return(range(len(grid)),readers,
+                                           {x:int(x==0) for x in range(len(grid))})
+            dimension = 1
+            for n in sizes:
+                dimension *= n-1
+            self.assertEqual(ret['contrast_dimension'],dimension)
+
+    def test_geometric_occupation(self):
+        from methodologies.norms_methods.readers import geometric_occupation_record
+        from methodologies.norms_methods.interrogative_return import occupation_factorial_role_scene
+        for q in (F(0),F(1,7),F(2,5),F(3,4)):
+            for L in range(1,7):
+                for eta in (F(0),F(1,3),F(1)):
+                    previous = F(1)
+                    for order in range(5):
+                        r = geometric_occupation_record(q,L,eta,order)
+                        self.assertEqual(sum(r['residue_probabilities']),1)
+                        for a in range(4):
+                            for b,p in enumerate(r['residue_probabilities']):
+                                self.assertEqual((1-r['quotient_q'])*r['quotient_q']**a*p,
+                                                 (1-q)*q**(L*a+b))
+                        self.assertEqual(r['no_click_probability']+r['click_probability'],1)
+                        # Sum the actual first nine detector terms plus their
+                        # geometric tail, not a truncated normalization.
+                        rho = q*(1-eta)
+                        self.assertEqual(r['no_click_probability'],
+                            sum((1-q)*rho**n for n in range(9))+(1-q)*rho**9/(1-rho))
+                        if order:
+                            previous *= order*q/(1-q)
+                        self.assertEqual(r['factorial_moment'],previous)
+                        self.assertEqual(r['detected_factorial_moment'],eta**order*previous)
+        scene = occupation_factorial_role_scene()
+        records = dict(scene['records'])
+        self.assertEqual([r['factorial_moment'] for r in records.values()],[0,F(16,9)])
+        self.assertEqual([r['detected_factorial_moment'] for r in records.values()],[0,F(3,4)])
+
     def test_shift_placements(self):
         from itertools import product
         import implicative_math_engine as engine

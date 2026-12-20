@@ -9,10 +9,12 @@ from itertools import combinations
 from fractions import Fraction
 if __package__:
     from .completion import integer_target
-    from .readers import minimal_reading_covers, rational_carry_refinement
+    from .readers import (geometric_occupation_record, linear_target_return,
+                          minimal_reading_covers, rational_carry_refinement)
 else:
     from completion import integer_target
-    from readers import minimal_reading_covers, rational_carry_refinement
+    from readers import (geometric_occupation_record, linear_target_return,
+                          minimal_reading_covers, rational_carry_refinement)
 
 
 def _eight_seat_pin(word, seat_labels, puncture):
@@ -1319,6 +1321,60 @@ def _classes(sources, table):
         keyed[key] = len(classes)
         classes.append([value,[source]])
     return tuple((value,tuple(members)) for value,members in classes)
+
+
+def finite_interaction_return(sources, readers, target):
+    """Discern proper-subfamily additivity on the actual occurrence scene.
+
+    Each row of M indicates a fiber obtained by omitting one reading. All
+    sums of proper-subfamily functions are exactly the row space of M.
+    A signed occurrence record c with M c = 0 but target*c != 0 certifies
+    nonmembership. If there is no such record, the exact dual coefficients
+    reconstruct the target as a sum of functions on those fibers.
+    Distinguish this from a target that the *whole* reading tuple cannot
+    determine; neither implies that any absent joint tuple is attained.
+    """
+    sources,readers = _validated_readers(sources,readers)
+    if not readers:
+        raise ValueError('At least one addressed reader is required')
+    target = _validated_source_mapping(
+        sources,target,'Target must retain the entire source domain')
+    if any(type(target[x]) not in (int,Fraction) for x in sources):
+        raise ValueError('Require exact rational target values')
+    names = tuple(readers)
+    def reading_classes(active):
+        return _classes(sources,{
+            x:tuple(readers[name][x] for name in active) for x in sources})
+    joint_conflicts = []
+    for _,members in reading_classes(names):
+        first = members[0]
+        for x in members:
+            if target[x] != target[first]:
+                joint_conflicts.append((first,x))
+                break
+    fibers = tuple(
+        (omitted,value,members)
+        for omitted in names
+        for value,members in reading_classes(tuple(name for name in names if name != omitted)))
+    member_sets = [set(members) for _,_,members in fibers]
+    matrix = [tuple(int(source in members) for source in sources)
+              for members in member_sets]
+    certificate = linear_target_return(matrix,[0]*len(matrix),
+                                       tuple(target[x] for x in sources))
+    decomposes = certificate['status'] == 'forced'
+    return {
+        'sources':sources, 'marginal_fibers':fibers,
+        'joint_determines_target':not joint_conflicts,
+        'unresolved_joint_witnesses':tuple(joint_conflicts),
+        'status':('proper-subfamily-sum' if decomposes else
+                  'unresolved-joint-target' if joint_conflicts else
+                  'joint-interaction'),
+        'contrast_dimension':len(sources)-certificate['rank'],
+        'coefficients':tuple(zip(fibers,certificate['dual'])) if decomposes else (),
+        'signed_occurrence_witness':(
+            () if decomposes else tuple((source,weight) for source,weight in
+            zip(sources,certificate['rival']) if weight)),
+        'interaction_value':Fraction(0) if decomposes else certificate['target_change']}
 
 
 def _contracted_witnesses(records, pair_at):
@@ -8624,13 +8680,13 @@ def occupation_factorial_role_scene(
         efficiency=Fraction(3,4), moment_order=3):
     """Return the maintained finite Factori-al occupation specialization.
 
-    The reader is the addressed factorial moment of EM14f.1's complete
-    occupation law.  The block length and detector efficiency remain in the
-    source occurrence.  This is the reusable native carrier previously built
-    only inside the checker; it does not identify the occupation ratio with a
-    decimal base or replace the complete population/tail laws by one moment.
+    The shipped specialization is the explicit geometric occupation law
+    with independent detection in readers.geometric_occupation_record.
+    The former EM14f.1 import is not present in this repository; this model
+    does not establish identity with that unavailable implementation.
+    Block length and efficiency remain addressed, rather than pretending the
+    factorial moment alone supplies the whole occupation or detector law.
     """
-    from radiation_return import thermal_count_record
     ratios = tuple(occupation_ratios)
     if len(_typed_unique(ratios)) != len(ratios):
         raise ValueError('Occupation ratios must be distinct')
@@ -8638,7 +8694,7 @@ def occupation_factorial_role_scene(
         ('thermal-occupation-law',q,efficiency,block_length,moment_order)
         for q in ratios)
     records = {
-        source:thermal_count_record(
+        source:geometric_occupation_record(
             source[1],source[3],source[2],source[4])
         for source in sources}
     readers = {
