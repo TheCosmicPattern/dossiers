@@ -83,7 +83,7 @@ jobs:
         run: python3 -B -W error methodologies/cleanroom_and_sync_gate.py --unit
       - name: Run 19 standalone demonstrators & 10-domain reference benchmarks
         run: |
-          python3 -B -W error demonstrators/run_all.py
+          (cd "$RUNNER_TEMP" && PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error cosmic-demonstrators)
           python3 -B -W error benchmarks/run_benchmarks.py --quick > /dev/null
       - name: Run 12 parameter-free continuum pillars, 8 functionality fields & interactive explorer
         run: |
@@ -120,5 +120,5 @@ jobs:
           python3 -m pip install .
           (cd "$RUNNER_TEMP" && python3 -c 'import cosmic_pattern')
           python3 -B -W error -m doctest cosmic_pattern/__init__.py
-          python3 -B -W error demonstrators/run_all.py
+          (cd "$RUNNER_TEMP" && PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error cosmic-demonstrators)
           python3 -B -W error methodologies/cleanroom_and_sync_gate.py --unit
