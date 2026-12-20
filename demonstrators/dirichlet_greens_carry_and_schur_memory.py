@@ -338,37 +338,81 @@ def _product(p,q):
     return _poly(coeffs)
 
 
+def _divide(p, q):
+    """Exact polynomial quotient and residual, in the same occurrence powers."""
+    if q == (0,):
+        raise ZeroDivisionError("zero polynomial divisor")
+    out = (0,)
+    while p != (0,) and len(p) >= len(q):
+        term = (0,)*(len(p)-len(q)) + (p[-1]/q[-1],)
+        out = _add(out, term)
+        p = _add(p, _product(term, q), -1)
+    return out, p
+
+
+def _sturm_chain(p):
+    chain = [p]
+    q = _poly(i*p[i] for i in range(1,len(p))) if len(p)>1 else (0,)
+    while q != (0,):
+        chain.append(q)
+        p, q = q, _scale(_divide(p,q)[1],-1)
+    return chain
+
+
+def _variations(chain,x):
+    signs = [v>0 for v in (_at(h,x) for h in chain) if v]
+    return sum(s!=t for s,t in zip(signs,signs[1:]))
+
+
 def _positive_on(p,a,b):
     """Strict positivity on the closed interval by Sturm's rule."""
-    if min(_at(p,a),_at(p,b)) <= 0:
+    if _at(p,a)<=0 or _at(p,b)<=0:
         return False
-    chain = [p]
-    q = tuple(i*p[i] for i in range(1,len(p)))
-    while q and q != (0,):
-        chain.append(q)
-        while len(p) >= len(q) and p != (0,):
-            p = _add(p,(0,)*(len(p)-len(q))+q,-p[-1]/q[-1])
-        p,q = q,_scale(p,-1)
-    def changes(x):
-        signs = [v>0 for v in (_at(h,x) for h in chain) if v]
-        return sum(s!=t for s,t in zip(signs,signs[1:]))
-    return changes(a)==changes(b)
+    chain = _sturm_chain(p)
+    return _variations(chain,a)==_variations(chain,b)
 
 
-def elapsed_record(rows):
+def _increasing_density(p,a,b):
+    """Nonnegative nonzero density: strict increase, even at isolated stalls."""
+    if p == (0,):
+        return False
+    q = p
+    # Exclude endpoint roots from the interior sign-change count.
+    for x in (a,b):
+        while len(q)>1 and _at(q,x)==0:
+            q = _divide(q,(-x,Fraction(1)))[0]
+    odd, sign = 0, 1
+    while len(q)>1:
+        chain = _sturm_chain(q)
+        odd += sign*(_variations(chain,a)-_variations(chain,b))
+        q, sign = chain[-1], -sign  # the gcd removes one from every multiplicity
+    if odd:
+        return False
+    # No interior root of odd multiplicity: one nonzero interior value
+    # settles the sign. These degree+1 distinct samples cannot all vanish.
+    for j in range(1,len(p)+1):
+        v = _at(p,a+(b-a)*Fraction(j,len(p)+1))
+        if v:
+            return v>0
+    raise ArithmeticError("nonzero polynomial vanished at too many points")
+
+
+def elapsed_record(rows, *, regular=True):
     """Rows (end, reading, seconds per tick) in a unit tick interval.
 
-    Each rate polynomial is a calibrated positive clock density. Return
-    elapsed seconds, the time mean and the within-span integral polynomials.
-    Positivity is checked inside each span. Calibration remains an input.
+    Each polynomial is a calibrated clock density. A regular clock has
+    strictly positive rate; regular=False allows isolated zeros while still
+    requiring a strictly increasing clock. Return elapsed seconds, the time
+    mean and within-span integral polynomials. No velocity division is made.
     """
     time = area = Fraction(0)
     spans = []
     for a,b,(y,rate) in _intervals(rows):
         clock = _primitive(rate,a,time)
         integral = _primitive(_product(y,rate),a,area)
-        if not _positive_on(rate,a,b):
-            raise ValueError("need a strictly positive clock rate throughout")
+        admissible = _positive_on if regular else _increasing_density
+        if not admissible(rate,a,b):
+            raise ValueError("clock rate fails the requested regularity or strict increase")
         time,area = _at(clock,b),_at(integral,b)
         spans.append((b,clock,integral))
     return time, area/time, tuple(spans)
@@ -450,11 +494,7 @@ def incident_from_echo(rows):
                 raise ValueError("nonzero echo at a match")
             out.append((hi,None))
             continue
-        q = (0,)
-        while b != (0,) and len(b) >= len(k):
-            term = (0,)*(len(b)-len(k))+(b[-1]/k[-1],)
-            q = _add(q,term)
-            b = _add(b,_product(k,term),-1)
+        q,b = _divide(b,k)
         if b != (0,):
             raise ValueError("no polynomial incident wave on this interval")
         out.append((hi,q))

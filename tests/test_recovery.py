@@ -464,6 +464,22 @@ class Recovery(unittest.TestCase):
         with self.assertRaises(TypeError):
             string.fixed_return(first,[(1,(0.5,))],**unit)
 
+    def test_stationary_clock(self):
+        # A clock can stop instantaneously without identifying distinct ticks.
+        for rate, duration, mean in (((1,-4,4),F(1,3),F(1,2)),
+                                     ((0,1,-1),F(1,6),F(1,2)),
+                                     ((1,-4,6,-4,1),F(1,5),F(1,6)),
+                                     ((1,-6,13,-12,4),F(2,15),F(1,8))):
+            # The last profile is (1-r)^2(1-2r)^2.
+            result=string.elapsed_record([(1,(0,1),rate)],regular=False)
+            self.assertEqual(result[:2],(duration,mean))
+        for rate in ((0,),(-1,),(2,-12,12),(-1,6,-12,8),(0,-1,1)):
+            with self.assertRaises(ValueError):
+                string.elapsed_record([(1,(0,1),rate)],regular=False)
+        pieces=[(F(1,2),(0,1),(1,-4,4)),(1,(0,1),(1,-4,4))]
+        self.assertEqual(string.elapsed_record(pieces,regular=False)[2][-1],
+                         string.elapsed_record([(1,(0,1),(1,-4,4))],regular=False)[2][-1])
+
     def test_yielding(self):
         # Same overall duration and same signal at every tick. Running
         # faster in the first half changes the actual time integral.
