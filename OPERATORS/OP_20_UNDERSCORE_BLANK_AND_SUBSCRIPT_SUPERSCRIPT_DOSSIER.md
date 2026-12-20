@@ -107,7 +107,7 @@ $$S(g)=\sum_{i=1}^n d_i+(b-1)\sum_{1\le i\le j<n}d_i b^{j-i}\prod_{h=i}^{j}g_h.$
 
 A digit with $t$ further marks in the same block contributes $d_i b^t=d_i[1+(b-1)\sum_{k=0}^{t-1}b^k]$; every term occurs exactly when its intervening gaps are unspaced. Thus the actual digit weights, the contiguous stretches and the evaluation rule determine every coefficient jointly. The earlier equal-one scene is the case $d_i=1$.
 
-For a nonempty set $A$ of varied gaps, keep all other gaps fixed. Write $a=\min A$, $z=\max A$, and let $L,M$ count the consecutive fixed unspaced gaps just before $a$ and after $z$. The alternating difference over all assignments to $A$ is zero if there is a fixed space strictly between $a,z$. Otherwise it equals
+For a nonempty set $A$ of varied gaps, keep all other gaps fixed. Write $a=\min A$, $z=\max A$, and let $L,M$ count the consecutive fixed unspaced gaps just before $a$ and after $z$. The alternating difference $D_A S$ (sign $(-1)^{|A|-\sum_{i\in A}g_i}$ over the $2^{|A|}$ assignments to $A$) is zero if there is a fixed space strictly between $a,z$. Otherwise it equals
 
 $$D_A S=(b-1)b^{z-a}\left(\sum_{i=a-L}^{a}d_i b^{a-i}\right)(1+b+\cdots+b^M).$$
 
