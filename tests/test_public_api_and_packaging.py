@@ -72,6 +72,13 @@ class TestPublicApiAndGitHubStandards(unittest.TestCase):
             self.assertTrue(all(k[omitted] == 0 for _, k, _ in survivors))
             self.assertEqual(moments(repeated)[0][1 + omitted], 1)
         self.assertNotIn(mean_key, basis)
+        # Moving along coordinate 0 leaves both repeat scores unchanged.
+        # Moving along coordinate 1 scales one by four, the other by one,
+        # and the midpoint by two. The original mass is then larger by one.
+        for axis, expected_gap in ((0, 0), (1, 1)):
+            original_mass = sum(w * 2**int(2*k[axis]) for w, k, _ in repeated)
+            joined_mass = sum(w * 2**int(2*k[axis]) for w, k, _ in joined)
+            self.assertEqual(original_mass - joined_mass, expected_gap)
         self.assertAlmostEqual(response(repeated, math.log(4)), 1/11)
         self.assertAlmostEqual(response(joined, math.log(4)), 1/10)
         for invalid in ([], [(0,(1,),(1,))], block+cloud):
