@@ -37,8 +37,8 @@ SCENE_NULL_ARCHETYPES_META: Dict[str, Dict[str, str]] = {
         "title": "Uniform Positive-Alias Fiber Bundle (No Singular Rank Seam)",
         "nucleation_law": (
             "Single-observation unresolved aliasing is strictly positive at every state (`U_min >= 1`), while joint "
-            "observation resolves every point to a singleton (`|H(Omega)| = 1`), forming a regular fiber bundle "
-            "without singular rank-jump strata (e.g., gauge shifts cancelling uniformly or midpoint calibration telescoping)."
+            "observation resolves every point to a singleton (`|H(Omega)| = 1`), giving non-singleton primary agreement classes "
+            "at every sampled occurrence (e.g., gauge shifts cancelling uniformly or midpoint calibration telescoping)."
         ),
     },
     "IV_MIXED_RANK_DROP_STRATUM": {
@@ -56,8 +56,8 @@ SCENE_NULL_ARCHETYPES_META: Dict[str, Dict[str, str]] = {
         "nucleation_law": (
             "Even after adjoining all declared observations (`U(x; Omega) = 0`), a non-singleton symmetry or singular "
             "fiber `|H(Omega)| > 1` survives (transformer zero-power origin `(0,0,s)`, `O(2)` wave phase in `maxwell_flux_bound`, "
-            "sign reflection `q <-> -q`, or `m = 0` pencil degeneracy), forming an internal gauge group that only an "
-            "external datum pin can break."
+            "sign reflection `q <-> -q`, or `m = 0` pencil degeneracy), exhibiting unresolved distinctions in the two supplied "
+            "readings; a further native condition or reading may distinguish them, without requiring an external pin."
         ),
     },
 }
