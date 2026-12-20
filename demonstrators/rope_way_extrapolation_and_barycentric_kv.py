@@ -9,13 +9,14 @@ standard library (zero external packages, zero heuristic magic thresholds):
      - Maps `p = k * L_0 + r` (`L_0 = 2048`, `64` octaves = `131,072` positions) to
        `w_WAY = k & 1`, `p_folded = r` (`w = 0`, `FOR`) or `L_0 - 1 - r` (`w = 1`, `AFT`),
        and sine orientation `sigma_WAY = (-1)^w_WAY`:
-       (i)   `0` out-of-distribution RoPE positions and `0` wall turnaround jump across
+       (i)   `0` local indices outside the window and `0` folded-index jump across
              all `63` octave boundaries (vs `2047`-step modulo sawtooth jump),
        (ii)  exact intra-octave relative RoPE dot-product invariance (`max_err < 1e-14`)
              vs Position Interpolation (`s = 64`) and NTK base-scaling local phase drift,
        (iii) exact Z_2 chirality 1-cocycle `chi(k_1, k_2) = (k_1 ^ k_2) & 1` across all
              `64^3 = 262,144` octave triples, tracking parity reversal across all `63`
-             octave walls with `0.0` rotor tear (vs `> 5.0` tear when `chi` is omitted).
+             walls. Conjugation aligns the local rotors. Adjacent positions still
+             differ by one, recovered with the translation of their windows.
 
   2. Bayes-Reverse Ownership `Q_{h,s}` from Discarded Softmax LSE Residuals, Projective
      Zipper 2-Cocycle & Uniform-Prior Laplace-Smoothed Value Superposition:
@@ -49,9 +50,9 @@ standard library (zero external packages, zero heuristic magic thresholds):
 
 Architectural Guards:
   - Evaluation Order:
-      1. Conjugate sine orientation `sigma_WAY` and cross-wall chirality `chi(k_1, k_2)` MUST
-         accompany `L_0 - 1 - r` folding; omitting `sigma_WAY` flips `AFT` causal order to `-dp`,
-         and omitting `chi` tears odd-wall rotors by `> 5.0`.
+      1. Odd windows reverse the local coordinate. The sine sign restores
+         signed differences inside each window. Across windows also retain
+         the relative translation, including when the orientations agree.
       2. Retain per-head `(m_h, Z_h)` FIRST before cross-head ownership `Q_{h,s}` and add
          uniform prior `H / n_live` FIRST before neighbor Value superposition; discarding
          `(m_h, Z_h)` corrupts `Q_{h,s}` by `> 0.70`, and unsmoothed `w_0 = mm_nb` overwrites
@@ -60,12 +61,12 @@ Architectural Guards:
          dropped `(P_j, V_j)` into `R_l` FIRST before slot deletion; naive token matching
          saturates anchor budgets on ambient verbs, and hard eviction discards diffuse context.
   - Minimal Interface:
-      - `(k_octave, p_folded)` (`1` chirality bit `k & 1`) tracks unbounded WAY-RoPE position.
+      - `(k_octave, p_folded)` tracks position. The low bit of `k` tracks orientation only.
       - `2` scalars `(m_h, Z_h)` per head recover exact cross-head `Q_{h,s}`; `1` vector `w_l`
         drives `contrast_p`; `1` vector `R_l` carries evicted KV flow in `O(1)` memory.
   - SCOPE GUARD:
-      - Exact intra-octave RoPE invariance holds for same-octave pairs `(p_1, p_1 + dp)`, while
-        cross-wall pairs require the `(k_1 ^ k_2) & 1` chirality cocycle reflection law.
+      - The folded coordinate stays bounded. Actual lags can span many windows.
+        No prediction accuracy follows from recovering the lag.
       - Bounded `ResCarry` norm requires `0 < gamma < 1`; rational single-slot inversion
         requires `B - b_j > 0` and `b_j > 0`.
 
@@ -120,6 +121,16 @@ def conjugate_rotary_planes(vec: Sequence[float], chi_bit: int) -> List[float]:
     return out
 
 
+def way_translation(k: int, l0_window: int = 2048) -> int:
+    """Translation from the signed folded coordinate to the absolute position.
+
+    Reflection changes sign every window. The translation jumps by 2L-1
+    entering an odd window and by 1 entering an even window. Window k+2
+    has the same orientation as k but its origin is 2L tokens farther on.
+    """
+    return k * l0_window + (k & 1) * (l0_window - 1)
+
+
 def cross_octave_signed_displacement(
     k1: int,
     pf1: int,
@@ -128,7 +139,7 @@ def cross_octave_signed_displacement(
     l0_window: int = 2048,
 ) -> int:
     """Recover exact global displacement `p2 - p1` from folded `(k1, pf1)` and `(k2, pf2)`
-    using only `w1 = k1 & 1` and the chirality cocycle `chi = (k1 ^ k2) & 1`.
+    retaining the window difference for translation. XOR fixes orientation only.
     """
     w1 = k1 & 1
     w2 = w1 ^ chirality_cocycle(k1, k2)
@@ -157,7 +168,7 @@ def rope_rotate_way(
 
     SCOPE GUARD:
       Direct `<RoPE_WAY(q, p_1), RoPE_WAY(k, p_2)>` invariance holds intra-octave (`k_1 == k_2`);
-      cross-wall queries (`k_1 =/= k_2`) compose through `chi(k_1, k_2) = (k_1 ^ k_2) & 1`.
+      for different windows use cross_octave_signed_displacement for the true lag.
     """
     out = [0.0] * len(vec)
     pf = float(p_folded)
@@ -271,6 +282,34 @@ def verify_way_bit_rope_extrapolation(
                 cocycle_triples += 1
     assert cocycle_triples == 262_144
 
+    # The same XOR bit describes both adjacent jumps. A two-window
+    # translation has XOR zero and still advances 2L positions.
+    assert way_translation(1, l0_window) == 2 * l0_window - 1
+    assert way_translation(2, l0_window) - way_translation(1, l0_window) == 1
+    assert chirality_cocycle(0, 2) == 0 and way_translation(2, l0_window) == 2 * l0_window
+    for k1 in range(scale_octaves):
+        for k2 in range(scale_octaves):
+            delta = way_translation(k2, l0_window) - way_translation(k1, l0_window)
+            for f1, f2 in ((0, 0), (0, l0_window - 1), (17, 23)):
+                direct = way_unfold_position(k2, f2, l0_window) - way_unfold_position(k1, f1, l0_window)
+                signed = (-1)**k2 * f2 - (-1)**k1 * f1 + delta
+                assert direct == signed == cross_octave_signed_displacement(k1, f1, k2, f2, l0_window)
+
+    # Leave the intermediate positions unread. Every retained displacement
+    # must still compose on the original occurrences, in either direction.
+    L = l0_window
+    retained = (0, L-1, L, 2*L, 2*L+3)
+    def lag(i, j):
+        k, _, f, _ = way_fold_position(i, L)
+        h, _, g, _ = way_fold_position(j, L)
+        return cross_octave_signed_displacement(k, f, h, g, L)
+    assert way_fold_position(0, L)[1:] == way_fold_position(2*L, L)[1:]
+    for i in retained:
+        for j in retained:
+            assert lag(i, j) == j-i
+            for h in retained:
+                assert lag(i, h) + lag(h, j) == lag(i, j)
+
     # Cross-wall rotor continuity & multi-octave displacement across all 63 walls:
     max_aligned_wall_tear = 0.0
     max_untracked_chi_wall_tear = 0.0
@@ -325,6 +364,8 @@ def verify_way_bit_rope_extrapolation(
         "max_chirality_aligned_wall_tear": max_aligned_wall_tear,
         "untracked_chirality_odd_wall_tear": round(max_untracked_chi_wall_tear, 6),
         "global_position_invert_errors": invert_errors,
+        "sparse_lag_0_to_2L": lag(0, 2*L),
+        "sparse_lag_2L_to_0": lag(2*L, 0),
     }
 
 
@@ -352,6 +393,44 @@ def lse_knot_merge(knot_a: LseKnot, knot_b: LseKnot) -> LseKnot:
     wb = alpha_b / z
     v_merged = [wa * x + wb * y for x, y in zip(v_a, v_b)]
     return (m, z, v_merged)
+
+
+def local_response_slots(rows):
+    """Exact positive weighted (mass, key, value) slots for a query increment.
+
+    Each input mass already includes the reference query. Match mass, mean
+    key, mean value and the entire first derivative. See BM-03. A rational
+    reference for small blocks, with no numerical rank threshold.
+    """
+    rows = [(Fraction(w), tuple(map(Fraction, k)), tuple(map(Fraction, v)))
+            for w, k, v in rows]
+    if not rows:
+        raise ValueError("empty memory has no normalized response")
+    dk, dv = len(rows[0][1]), len(rows[0][2])
+    if any(w <= 0 or len(k) != dk or len(v) != dv for w, k, v in rows):
+        raise ValueError("positive masses and common key and value dimensions required")
+    mass = sum(w for w, _, _ in rows)
+    key = [sum(w*k[j] for w, k, _ in rows)/mass for j in range(dk)]
+    val = [sum(w*v[i] for w, _, v in rows)/mass for i in range(dv)]
+    cov = [[sum(w*(v[i]-val[i])*(k[j]-key[j]) for w, k, v in rows)/mass
+            for j in range(dk)] for i in range(dv)]
+    factors = []
+    while True:
+        pivot = next(((i, j) for i in range(dv) for j in range(dk) if cov[i][j]), None)
+        if pivot is None:
+            break
+        i, j = pivot
+        left = [row[j] for row in cov]
+        right = [x/cov[i][j] for x in cov[i]]
+        factors.append((left, right))
+        for a in range(dv):
+            for b in range(dk):
+                cov[a][b] -= left[a]*right[b]
+    n = len(factors)+1
+    base = [val[i]-sum(u[i] for u, _ in factors) for i in range(dv)]
+    last = [key[j]-sum(v[j] for _, v in factors) for j in range(dk)]
+    return [(mass/n, [key[j]+v[j] for j in range(dk)],
+             [base[i]+n*u[i] for i in range(dv)]) for u, v in factors] + [(mass/n, last, base)]
 
 
 def proj_leader_r(s: int) -> int:
@@ -445,6 +524,31 @@ def verify_lse_bayes_ownership_zipper_and_superpose() -> Dict[str, object]:
     w_star = [math.exp(s - m_star) for s in logits_lse]
     z_star = sum(w_star)
     v_oracle = [sum(w_star[t] * vals_lse[t][d] for t in range(8)) / z_star for d in range(6)]
+    # An omitted occurrence and a zero value have identical numerator
+    # contributions. Their denominators differ even across a common logit shift.
+    for shift in (0.0, 1000.0, -1000.0):
+        a, b, c = [lse_knot_singleton(shift + math.log(w), [v])
+                   for w, v in ((1, 2), (2, 4), (3, 0))]
+        ab = lse_knot_merge(a, b)
+        assert math.isclose(ab[2][0], 10/3)
+        assert math.isclose(lse_knot_merge(ab, c)[2][0], 10/6)
+        assert math.isclose(lse_knot_merge(a, lse_knot_merge(b, c))[2][0], 10/6)
+
+        # A deletion silent at the current average can change every extension
+        # with a different average. Compare on the same unnormalized scale.
+        same = lse_knot_singleton(shift + math.log(3), [10/3])
+        full = lse_knot_merge(ab, same)
+        assert math.isclose(full[2][0], ab[2][0])
+        for history, mass in ((ab, 3), (full, 6)):
+            zero, one = (lse_knot_merge(history, lse_knot_singleton(shift, [v]))[2][0]
+                         for v in (0, 1))
+            assert math.isclose(1/(one-zero) - 1, mass)
+            assert math.isclose(zero/(one-zero), mass * 10/3)
+        for value in (-4, 0, 1, 10/3, 12):
+            addition = lse_knot_singleton(shift + math.log(2), [value])
+            change = lse_knot_merge(full, addition)[2][0] - lse_knot_merge(ab, addition)[2][0]
+            assert math.isclose(change, 6*(10/3 - value)/(5*8), abs_tol=1e-12)
+
     sk = [lse_knot_singleton(logits_lse[t], vals_lse[t]) for t in range(8)]
     knot_ltr = sk[0]
     for item in sk[1:]:
@@ -1132,7 +1236,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     print("WAY-BIT CHIRALITY ROPE, DISCARDED-LSE BAYES OWNERSHIP & RELATIONAL KV RETURN")
     print("=" * 88)
     print(
-        f"1. WAY-Bit RoPE & Chirality : 131,072 pos OOD=0, wall_jump=0, dot_err={s1['max_relative_rope_dot_error']:.2e} "
+        f"1. RoPE folded index jump=0, lag across two windows={s1['sparse_lag_0_to_2L']}, within-window dot error={s1['max_relative_rope_dot_error']:.2e} "
         f"(PI drift={s1['pi_s64_local_dot_drift']}, NTK={s1['ntk_s64_local_dot_drift']}), "
         f"(k1^k2)&1 tear=0.0 vs {s1['untracked_chirality_odd_wall_tear']}"
     )
