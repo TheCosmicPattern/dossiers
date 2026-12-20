@@ -531,7 +531,9 @@ If $F_t=0$ the equation requires $F_u=0$ and leaves every initial heat possible 
 
 For example $F_t=1$, $F_u=-1/2$, $E_t=0$, $E_u=3/4$ require $x=1/2,y=1$. A linear force over $3/2$ time units has exactly this integral. The [calculation](demonstrators/dirichlet_greens_carry_and_schur_memory.py) `initial_heat_square` encloses $z$ with rational bounds. It checks the sign before squaring. The complete branch equations remain necessary even at the unique candidate.
 
-The function `reference_levels` retains the equations for unobserved branches and complete channels alike. For candidate velocities and ratios it describes the entire family at the specified contacts, or reports incompatibility. The heating integral and the physical round trips are separate conditions on the intervening motion.
+**Which speeds need to be measured?** With known positive damping ratio $d_t$, force balance already requires $V_t=\sum_i Z_i f_{ti}/(d_t\sum_i Z_i)$. Substitute that expression for each unread speed in the return equation $f_{ti}-f_{ui}=V_t+V_u$. Every admissible force assignment supplies its speed by the same formula, so the substitution preserves the whole family. In the four equal branches above the two incoming and two outgoing records cancel the unknown level in the weighted mean at each contact. Both speeds are fixed even before the returns fix the two recording levels.
+
+With one branch the return can supply information missing at the later contact itself. Incoming 5 and outgoing 1 at the first contact give force 2 and, at ratio 2, speed 1. Leave both later channels unread with ratio 3. The return requires $2-f=1+f/3$, hence $f=3/4$ and speed $1/4$. Every later recording level is still possible. Without the return, every later force is possible too. The function `reference_levels` accepts an unread speed or a specified value, including zero. A specified zero conflicts with this return. These statements concern the named contacts in the model. Thermal evolution and propagation between them require their own evidence.
 
 ### When do unequal rates leave the same heat?
 

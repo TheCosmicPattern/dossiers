@@ -729,12 +729,13 @@ def initial_heat_square(force, returned, dose, later_dose, bits=48):
 def reference_levels(contacts, returns, impedances):
     """Affine family of all recording levels and normalized forces at contacts.
 
-    contacts[t] = (X, Y, V, d), with None for any absent channel.
+    contacts[t] = (X, Y, V, d). Wave channels and speed V may be
+    unobserved (None). The damping ratio d must be known and positive.
     Each (t,u,i) in returns asserts A_i(u) = -B_i(t) at a known round trip.
     Keys (t,None) denote M, (t,i) denote f_i. The answer is a particular
     solution and independent changes, or None if jointly incompatible.
-    The supplied velocities and positive ratios are candidates. These
-    finite equalities do not interpolate missing waves or certify heating.
+    In each solution, V equals the impedance-weighted mean of f divided
+    by d. These contact equalities do not interpolate waves or certify heating.
     """
     zs = tuple(map(_exact,impedances))
     if not zs or min(zs)<=0:
@@ -749,19 +750,29 @@ def reference_levels(contacts, returns, impedances):
             row[key] += coefficient
         rows.append([*row.values(),value])
 
+    speeds = {}
+    total_z = sum(zs)
     for t,(x,y,v,d) in contacts.items():
-        v,d = _exact(v),_exact(d)
+        d = _exact(d)
         if len(x)!=len(zs) or len(y)!=len(zs) or d<=0:
             raise ValueError("one slot per branch and a positive damping ratio")
         for sign,waves in ((1,x),(-1,y)):
             for i,a in enumerate(waves):
                 if a is not None:
                     require([((t,None),1),((t,i),sign)],_exact(a))
-        require([((t,i),z) for i,z in enumerate(zs)],sum(zs)*d*v)
+        if v is None:
+            speeds[t] = (0, [((t,i),z/(total_z*d)) for i,z in enumerate(zs)])
+        else:
+            v = _exact(v)
+            speeds[t] = (v, [])
+            require([((t,i),z) for i,z in enumerate(zs)],total_z*d*v)
     for t,u,i in returns:
         if type(i) is not int or i not in branches or t not in contacts or u not in contacts:
             raise ValueError("unknown contact or return branch")
-        require([((t,i),1),((u,i),-1)],_exact(contacts[t][2])+_exact(contacts[u][2]))
+        terms = [((t,i),1),((u,i),-1)]
+        for contact in (t,u):
+            terms.extend((key,-value) for key,value in speeds[contact][1])
+        require(terms,speeds[t][0]+speeds[u][0])
 
     # Elimination is only a choice of coordinates on the simultaneous solutions.
     pivots = {}
