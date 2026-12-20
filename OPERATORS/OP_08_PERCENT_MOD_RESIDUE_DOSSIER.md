@@ -41,7 +41,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | At fixed modulus $m$, $C_\%(x) = x \bmod m$ annihilates the entire period lattice $m\mathbb{Z}$ ($C_\%(x + k m) = C_\%(x)$). In `rho` ($\lvert K(op)\rvert=112$), Observation 1 `(b * r) % m` has $\lvert H(p)\rvert \in [6, 26], \lvert H(f)\rvert \in [1, 62], \lvert H(\Omega)\rvert \in [1, 21], U \in [2, 24], M \in [91, 111]$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Euclidean remainder triangle $n \bmod k = n - k\lfloor n/k \rfloor$, binary parity sequence $n \bmod 2 \in \{0, 1\}$, and fixed-modulus periodic remainder sequences $n \bmod m$ \| **Complementary**: Euclidean floor quotient $\lfloor n/k \rfloor$ (dropped by `%`) and reflected complement remainder $(k - 1) - (n \bmod k)$ \| `python3 methodologies/implicative_math_engine.py --lookup "OP-PERCENT"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `%` (`U+0025` = 37 = `0x25`, 7-bit `0b0100101`, `[7,4,3]` codeword `0x2D`, syndrome `4`, leader `0x08`, 7-bit complement `0x7F ^ 0x25 = 0x5A` = `'Z'`)
 

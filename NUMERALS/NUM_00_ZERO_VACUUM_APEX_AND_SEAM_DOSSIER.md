@@ -42,7 +42,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | Linear annihilator $C b = 0$ certifies $\mathrm{im}(E) = \ker(C)$ while $\ker(E)$ spans indistinguishable shifts. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=2$, excluded $E=2$, $U+E=4$, forbidden joint pairs $\lvert N(R) \rvert = 5$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Constant zero sequence $a(n) = 0$, Pascal left-edge boundary $\binom{s}{0} = 1$, composite zero indicator $[n \notin \mathbb{P}] = 0$ \| **Complementary**: Constant unit sequence $a(n) = 1$, non-negative integer staircase $a(n) = n$ ($n \ge 0$) \| `python3 methodologies/implicative_math_engine.py --lookup "DIGIT-0"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 ### Numeral Identity, Nine's-Complement & Constant Census
 

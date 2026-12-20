@@ -40,7 +40,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | **Bitwise OR Saturation**: For a fixed mask $m$, $x \mapsto x \mathbin{\vert} m$ is an idempotent projection clamping bit positions with $m_i = 1$ to `1`, the exact De Morgan dual of `x & (~m)`. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`False`** (joint agreement has $U = 0$, with 1 to 4 occurrences per joint record; aliases $U=7$, excluded $E=27$, $U+E=34$, forbidden joint pairs $\lvert N(R) \rvert = 48$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Bitwise OR table $n \mathbin{\vert} k = (n \oplus k) + (n \mathbin{\&} k)$, divisibility incidence matrix $D(n, k) = [k \mid n]$, divisor-count function $\tau(n) = \sum_{d \mid n} 1$ \| **Complementary**: Bitwise AND overlap $n \mathbin{\&} k = (n + k) - (n \mathbin{\vert} k)$, non-divisor count $n - \tau(n) = \#\{1 \le d \le n : d \nmid n\}$ \| `python3 methodologies/implicative_math_engine.py --lookup "OP-PIPE"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `|` (`U+007C` = 124 = `0x7C`, 7-bit `0b1111100`, `[7,4,3]` codeword `0x78`, syndrome `3`, leader `0x04`, 7-bit complement `0x7F ^ 0x7C = 0x03` = `0x03 (ETX)`)
 

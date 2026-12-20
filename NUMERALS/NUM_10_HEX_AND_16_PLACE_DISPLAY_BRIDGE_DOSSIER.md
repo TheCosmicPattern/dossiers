@@ -44,7 +44,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | Top $10 \times 16$ submatrix of $H_{16}$ has a 6D integer kernel on `(9, 10, 12, 14, 15, 0)` closed by rows `10..15`. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Hexadecimal nibble cardinality $2^4 = 16$, unimodular divisor-bit determinant $\lvert \det H_{16}\rvert = 1$, binomial subset sum $\sum_k \binom{4}{k} = 16$ \| **Complementary**: Odd-digit-only base-10 integers, non-hexadecimal alphabetic labels (`'G'..'Z'`) \| `python3 methodologies/implicative_math_engine.py --lookup "NUM-HEX-BRIDGE"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 ### Numeral Identity, Nine's-Complement & Constant Census
 

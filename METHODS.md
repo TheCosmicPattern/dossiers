@@ -28,13 +28,15 @@ Symbolic specifications lose information whenever:
 
 ## 2. Core Mathematical Methods (`M1` .. `M7`)
 
-### Method `M1`: Split-Exact Projection & Retained Kernel Residual
-On any carrier $K$, pairing a forward projection $q : K \twoheadrightarrow I$ with a right-inverse section $s : I \hookrightarrow K$ ($q \circ s = \mathrm{id}_I$) defines a split-exact decomposition:
+### Method `M1`: Attained Fibres & Exact Residual Reconstruction
+A reading $q:K\to I$ partitions the actual occurrences by attained output. A section chooses a witness of each attained output; it need not recover the actual occurrence. For an additive quotient $q$ of abelian groups, a section $s$ gives
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \underset{s}{\stackrel{q}{\rightleftarrows}} I \longrightarrow 0, \qquad x \;=\; s(q(x)) \;+\; \underbrace{\bigl(x - s(q(x))\bigr)}_{\text{Retained Kernel Residual}}.$$
+$$x=s(q(x))+\bigl(x-s(q(x))\bigr),\qquad x-s(q(x))\in\ker q.$$
 
-- *Arithmetic prototype*: For arbitrary $(m, b)$ ($m \ge 1$), $bx = m\lfloor bx/m \rfloor + (bx \bmod m)$. Remainder projection [`MOD`](MOD/MOD_DOSSIER.md) retains $m q \in m\mathbb{Z}$ in its kernel; dividing that kernel coordinate by $m$ yields quotient [`Q`](Q/Q_DOSSIER.md), reconstructing $bx$ without loss ([`MOD/MOD_DOSSIER.md`](MOD/MOD_DOSSIER.md), [`Q/Q_DOSSIER.md`](Q/Q_DOSSIER.md)).
-- *Section covariance*: Changing section $s \mapsto s'$ leaves $q(x)$ invariant and shifts the residual by the 1-cocycle $\delta(s, s'; q(x)) = s(q(x)) - s'(q(x))$.
+A split exact sequence of groups additionally requires an additive section. The [residual dossier](RESIDUAL/RESIDUAL_DOSSIER.md) derives both the exact reconstruction and the addition cocycle, including quotients with no additive section.
+
+- *Arithmetic prototype*: For $m\ge1$, writing $y=bx$ gives $y=m\lfloor y/m\rfloor+(y\bmod m)$. The group quotient is $\mathbb Z\to\mathbb Z/m\mathbb Z$, whose kernel is $m\mathbb Z$; neither the floor nor the ordinary integer remainder is generally additive. The representative $r=y\bmod m$ and the quotient $\lfloor y/m\rfloor$ jointly determine $y$ ([MOD](MOD/MOD_DOSSIER.md), [Q](Q/Q_DOSSIER.md)).
+- *Section covariance*: For the same additive quotient, changing $s$ to $s'$ shifts the residual by $s(q(x))-s'(q(x))$ without changing $q(x)$.
 
 ### Method `M2`: Arbitrary Sub-Family Implication Calculus ($J \subseteq \Omega$)
 Given carrier $K$ and observables $\Omega = \{O(j; -) : K \to I(j)\}$, any sub-family $J \subseteq \Omega$ defines the agreement equivalence relation:
@@ -171,7 +173,7 @@ Fixing rank $r = 3$ and the 12-attribute specification vector yields a finite `4
 Checked across all files by `completion_of_understanding.py --audit-all` and `word_implication_scene_immune.py --audit-all`:
 1. Concrete witness distinctness: Role-specific mathematical insight and witness table with distinct Observation 2 values separating reference states from unresolved aliases.
 2. Concept lattice coordinate & extension guard: Exact 12-bit Formal Concept mask, minimal key, and domain-extension counterexample referencing [`CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md`](CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md).
-3. Split-exact sequence & boundary table: Explicit $0 \to \ker(q; s) \to K \rightleftarrows I \to 0$ sequence in Section 2 and distinct boundary regimes in Section 4.
+3. Attained fibres and boundary table: specify the actual reading and the distinctions it retains in Section 2; state an additive reconstruction or splitting only where the scene supplies its hypotheses. Distinguish the boundary regimes in Section 4.
 4. Collapsible verification: Worked verification questions inside `<details>` blocks.
 5. Delimiter balance: Balanced `()`, `[]`, $...$, `$$...$$`, and GFM table columns across every file.
 6. Role uniqueness (`139` roles): Exact `139`-role registration in `IMPLICATIVE_DOSSIER_ATLAS.json` and `139` distinct mathematical insights.

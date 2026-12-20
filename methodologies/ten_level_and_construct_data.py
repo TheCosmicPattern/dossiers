@@ -428,7 +428,7 @@ ADDITIONAL_OPERATOR_SPECS: tuple[dict[str, Any], ...] = (
         "id": "OP-UNDERSCORE-SCRIPT",
         "filename": "OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md",
         "scene_rows": {
-            r"$$0 \longrightarrow \ker(q; s)": "Distinct strings can share a case label. A section selects a spelling for each attained label. That choice leaves the other spellings in its fibre, just as decoding a codeword leaves the role of the underscore unresolved.",
+            "An additive quotient with a section gives": "Distinct strings can share a case label. A section selects a spelling for each attained label. That choice leaves the other spellings in its fibre, just as decoding a codeword leaves the role of the underscore unresolved.",
             "- **Mathematical Insight (": r"""- **Mathematical Insight (`OP-UNDERSCORE-SCRIPT`)**: `'_'` (`95`, weight 6, decoding to `0x7F`) complements `' '` (`32`, weight 1, decoding to `0x00`), a code-level complement. Indexing, exponentiation, a placeholder and a token boundary are distinct grammatical roles; covariance or contravariance requires a transformation law, not simply placement above or below.""",
             "| **`OP-UNDERSCORE-SCRIPT`": r"""| **`OP-UNDERSCORE-SCRIPT`** | Conflates unfilled template slot `____` with numeric `0` and strips upright-vs.-italic subscript posture; folds case or compatibility glyphs together without recording the omitted case bit or codepoint branch. | Adjoins discrete codepoint and case-posture metadata to glyph family (`U -> 0`); separates index roles (`x_i`), exponents (`x^n`), and placeholders in the declared grammar. |""",
         },
@@ -976,6 +976,8 @@ For an additive quotient $q$ and a section $s$, put $P=s\circ q$ and $Q(x)=x-P(x
 $$P+Q=I,\quad P^2=P,\quad Q\circ P=0,\quad P\circ Q=s(0),\quad Q^2(x)=Q(x)-s(0).$$
 
 Here $s(0)$ in a composition denotes a constant map. Normalization $s(0)=0$ suffices for complementary idempotents even when the section is nonlinear. Modulo three choose representatives $(3,1,2)$. At $x=4$ the representative is 1 and the residual is 3. Its own representative is 3 and its residual is zero. Reconstruction holds throughout. Changing the section by $\eta$ shifts the residual by $-\eta(q(x))$. Section 4 exhibits the same change in the addition law. Its cocycle representative varies while its cohomology class persists.
+
+Exact reconstruction does not imply an additive splitting. Let $q:\mathbb Z\to\mathbb Z/m\mathbb Z$ with $m>1$. Any additive section would satisfy $m s([1])=s([0])=0$, hence $s([1])=0$, contradicting $q(s([1]))=[1]$. A set section still gives the bijection $x\leftrightarrow(q(x),x-s(q(x)))$ with its actual kernel. The addition law in these coordinates contains $\kappa_s(u,v)=s(u)+s(v)-s(u+v)$; it is ordinary componentwise addition exactly when $\kappa_s=0$ (the section is additive). For a general set of typed observations the attained fibres require no group operation at all.
 
 In `hamming7_return` the syndrome section selects the leader $\epsilon$ and the residual is the codeword $\kappa=w\oplus\epsilon$. Alternatively, for the set partition by **decoded codeword**, the representative is the codeword itself and the displacement is the leader. Since `0x7F` has zero syndrome, complementing all seven bits preserves the leader and complements the codeword for every word. The parity of the word reverses.
 

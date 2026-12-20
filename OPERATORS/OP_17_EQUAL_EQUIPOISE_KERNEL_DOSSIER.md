@@ -39,7 +39,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | For any observation $C_J : K \to Y_J$, equivalence $x \sim_J y \iff C_J(x) = C_J(y)$ annihilates the kernel fiber $\ker(C_J) = \mathrm{im}(B_J)$ ($C_J B_J = 0$). \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=30$, $U+E=31$, forbidden joint pairs $\lvert N(R) \rvert = 480$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Identity Kronecker diagonal $\delta_{n,k} = [n = k]$, constant reflexive diagonal $1$ per element, Bell numbers $B_n = \sum_{k=0}^n \left\{n \atop k\right\}$ counting equivalence relations $\mathrm{Eq}(q)$ on $n$ elements \| **Complementary**: Off-diagonal unequal pair count $n(n-1)$ ($x \ne y$ where `!=` holds on singletons), Stirling numbers of the second kind $\left\{n \atop k\right\}$ counting $k$-fiber quotients \| `python3 methodologies/implicative_math_engine.py --lookup "OP-EQUAL"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `=` (`U+003D` = 61 = `0x3D`, 7-bit `0b0111101`, `[7,4,3]` codeword `0x2D`, syndrome `5`, leader `0x10`, 7-bit complement `0x7F ^ 0x3D = 0x42` = `'B'`)
 

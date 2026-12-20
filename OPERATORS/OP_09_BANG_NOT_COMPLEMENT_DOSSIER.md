@@ -36,7 +36,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | The coarse inequality check $q_!(y; x) = [q_a(y) \ne q_a(x)]$ merges all mutually distinct excluded elements $y, y' \in K \setminus H(x; a)$ into a single `False` bucket until complementary details are retained. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=2$, excluded $E=2$, $U+E=4$, forbidden joint pairs $\lvert N(R) \rvert = 5$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Subfactorial derangements $!n = n!\sum_{k=0}^n (-1)^k/k!$ (zero fixed points), factorials $n!$, and non-divisor count $n - \tau(n)$ \| **Complementary**: Rencontres numbers $\binom{n}{k}!(n-k)$ (permutations with $k$ fixed points, summing to $n!$) and binary subset count $2^n$ \| `python3 methodologies/implicative_math_engine.py --lookup "OP-BANG"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `!` (`U+0021` = 33 = `0x21`, 7-bit `0b0100001`, `[7,4,3]` codeword `0x61`, syndrome `7`, leader `0x40`, 7-bit complement `0x7F ^ 0x21 = 0x5E` = `'^'`)
 

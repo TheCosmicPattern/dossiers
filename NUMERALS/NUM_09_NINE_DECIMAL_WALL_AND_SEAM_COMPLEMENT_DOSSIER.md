@@ -43,7 +43,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | Digital-root reduction $x \bmod 9$ annihilates all place-value shifts $a_j(10^j - 1)$ since $9 \mid (10^j - 1)$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`False`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=7$, $U+E=8$, forbidden joint pairs $\lvert N(R) \rvert = 6$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Modulo-9 digital root $1 + ((n - 1) \bmod 9)$, nonary powers $9^n$, base-10 Mersenne seams $10^n - 1$ \| **Complementary**: Unreduced base-10 digit sum $\sum_j d_j(n)$, integers not divisible by `9` ($n \bmod 9 \ne 0$) \| `python3 methodologies/implicative_math_engine.py --lookup "DIGIT-9"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 ### Numeral Identity, Nine's-Complement & Constant Census
 

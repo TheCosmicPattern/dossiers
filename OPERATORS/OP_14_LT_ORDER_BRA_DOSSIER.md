@@ -40,7 +40,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | On any ordered pair $(a, b)$, the boolean comparator $q_<(a, b) = [a < b]$ annihilates magnitude differences $\Delta = b - a \in (0, \infty)$ on the `True` branch, and merges the diagonal $a = b$ (`=`) with the opposite half-space $a > b$ (`>`) on the `False` branch. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`False`** (joint agreement has $U = 0$, with 1 to 14 occurrences per joint record; aliases $U=18$, excluded $E=220$, $U+E=238$, forbidden joint pairs $\lvert N(R) \rvert = 5586$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Strict-pair triangular counts $\binom{n}{2} = \frac{n(n-1)}{2}$ ($0 \le i < j < n$), dyadic left-shift powers $1 \ll n = 2^n$, strict lower-bound step indicators $[a < b]$ \| **Complementary**: Weak-pair counts $\binom{n}{2} + 1$ adjoining diagonal $i = j$, cyclic residue table $n \bmod k$ (where `<` requires an explicit section lift $s : \mathbb{Z}/k\mathbb{Z} \hookrightarrow \mathbb{Z}$) \| `python3 methodologies/implicative_math_engine.py --lookup "OP-LT"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `<` (`U+003C` = 60 = `0x3C`, 7-bit `0b0111100`, `[7,4,3]` codeword `0x34`, syndrome `4`, leader `0x08`, 7-bit complement `0x7F ^ 0x3C = 0x43` = `'C'`)
 

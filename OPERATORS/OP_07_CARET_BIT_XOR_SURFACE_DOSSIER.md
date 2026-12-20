@@ -41,7 +41,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | For any pair $(x, y) \in (\mathbb{F}_2^w)^2$, $C_\oplus(x, y) = x \oplus y$ annihilates all common bitwise translations $(x, y) \mapsto (x \oplus c, y \oplus c)$ ($c \oplus c = 0$). \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Bitwise XOR triangle $n \oplus k$, `[7,4,3]` / `[8,4,4]` Hamming weight enumerators ($1 + 7z^3 + 7z^4 + z^7$ and $1 + 14z^4 + z^8$), and width-$w$ ones'-complement $(2^w - 1) \oplus x$ \| **Complementary**: Bitwise AND carry overlap $n \mathbin{\&} k$ (omitted by XOR) and ordinary integer sum $(x \oplus y) + 2(x \mathbin{\&} y)$ \| `python3 methodologies/implicative_math_engine.py --lookup "OP-CARET"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `^` (`U+005E` = 94 = `0x5E`, 7-bit `0b1011110`, `[7,4,3]` codeword `0x1E`, syndrome `7`, leader `0x40`, 7-bit complement `0x7F ^ 0x5E = 0x21` = `'!'`)
 

@@ -42,7 +42,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | Fluctuation projector $B = 3I - A$ (`rank 6`) annihilates the 3D orbit-constant subspace $\mathrm{im}(A)$ ($B A = 0$). \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=2$, excluded $E=3$, $U+E=5$, forbidden joint pairs $\lvert N(R) \rvert = 6$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Even perfect numbers $2^{p-1}(2^p - 1)$ starting with `6`, senary multiples $6n$, senary powers $6^n$ \| **Complementary**: Integers coprime to `6` ($\gcd(n, 6) = 1$: $6k \pm 1 = 1, 5, 7, 11, 13, \dots$) \| `python3 methodologies/implicative_math_engine.py --lookup "DIGIT-6"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 ### Numeral Identity, Nine's-Complement & Constant Census
 

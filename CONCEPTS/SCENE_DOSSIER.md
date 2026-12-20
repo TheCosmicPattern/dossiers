@@ -116,7 +116,7 @@ In an actual cyclic carry scene, an exact seam quotient may fail to exist even w
 | **Annihilator ($C \cdot E = 0$) & Closure** | With disagreement bitsets $\Sigma(x; y) = \{j \in J_{\text{avail}} : q(j; y) \ne q(j; x)\}$, restricting observations to a subset $J \subseteq J_{\text{avail}}$ applies the bitwise projection mask $\Sigma(x; y) \mapsto \Sigma(x; y) \cap J$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Dyadic register powers $2^w$, width-$w$ ones'-complement $(2^w - 1) \oplus x$, signed contrast profile $D(h)$, and `[7,4,3]` / `[8,4,4]` Hamming weight enumerators \| **Complementary**: All-ones Mersenne masks $2^w - 1$ and variable-modulus Euclidean remainder fibers $n \bmod m$ \| `python3 methodologies/implicative_math_engine.py --lookup "CONCEPT-SCENE"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `S` (`U+0053` = 83 = `0x53`, 7-bit `0b1010011`, `[7,4,3]` codeword `0x52`, syndrome `1`, leader `0x01`, 7-bit complement `0x7F ^ 0x53 = 0x2C` = `','`); `K` (`U+004B` = 75 = `0x4B`, 7-bit `0b1001011`, `[7,4,3]` codeword `0x4B`, syndrome `0`, leader `0x00`, 7-bit complement `0x7F ^ 0x4B = 0x34` = `'4'`)
 

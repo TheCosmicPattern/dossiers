@@ -43,7 +43,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | $3 \times 7$ parity-check matrix $H$ maps $\mathbb{F}_2^7 \to \mathbb{F}_2^3$, annihilating the 16-word `[7,4,3]` code $\ker(H)$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`False`** (joint agreement has $U = 0$; aliases $U=4$, excluded $E=2$, $U+E=6$, forbidden joint pairs $\lvert N(R) \rvert = 8$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Heptadic powers $7^n$, 7-adic valuation $\nu_7(n)$, multiples of seven $7n$, Euclidean quotient staircase $\lfloor 10x/7 \rfloor$ \| **Complementary**: Integers coprime to `7` ($n \bmod 7 \ne 0$), base-10 reptend cycle $d_k(1/7) = (1, 4, 2, 8, 5, 7)$ \| `python3 methodologies/implicative_math_engine.py --lookup "DIGIT-7"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 ### Numeral Identity, Nine's-Complement & Constant Census
 

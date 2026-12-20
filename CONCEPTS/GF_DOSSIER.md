@@ -43,7 +43,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | **In $\mathrm{GF}(8)$**: $\mathrm{Tr}(z) = z \oplus z^2 \oplus z^4$ annihilates all Frobenius differences $w \oplus w^2$ ($\mathrm{Tr}(w \oplus w^2) = 0$). \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Irreducible polynomial counts $I_2(n) = \frac{1}{n}\sum_{d \mid n} \mu(n/d) 2^d$ over $\mathrm{GF}(2)$, primitive polynomial counts $\frac{\varphi(2^n - 1)}{n}$ over $\mathrm{GF}(2)$, field cardinalities $2^n$, Hamming coset weight enumerators \| **Complementary**: Reducible monic degree-$n$ polynomials over $\mathrm{GF}(2)$ ($2^n - I_2(n)$, complement of $I_2(n)$ in $2^n$) \| `python3 methodologies/implicative_math_engine.py --lookup "CONCEPT-GF"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `G` (`U+0047` = 71 = `0x47`, 7-bit `0b1000111`, `[7,4,3]` codeword `0x07`, syndrome `7`, leader `0x40`, 7-bit complement `0x7F ^ 0x47 = 0x38` = `'8'`); `F` (`U+0046` = 70 = `0x46`, 7-bit `0b1000110`, `[7,4,3]` codeword `0x66`, syndrome `6`, leader `0x20`, 7-bit complement `0x7F ^ 0x46 = 0x39` = `'9'`)
 

@@ -43,7 +43,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | `hamming8_syndrome(word)` maps $\mathbb{F}_2^8 \to \mathbb{F}_2^4$, annihilating the 16 `[8,4,4]` codewords $\ker = C_8$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=7$, excluded $E=17$, $U+E=24$, forbidden joint pairs $\lvert N(R) \rvert = 125$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Octal powers $8^n = 2^{3n}$, multiples of eight $8n$, cube valuation $\nu_2(8) = 3$, `[8,4,4]` coset sum `7696` \| **Complementary**: Single-bit dyadic powers $2^n$, integers not divisible by `8` ($n \bmod 8 \ne 0$) \| `python3 methodologies/implicative_math_engine.py --lookup "DIGIT-8"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 ### Numeral Identity, Nine's-Complement & Constant Census
 

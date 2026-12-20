@@ -36,7 +36,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | Projecting a comma-joined pair `(a, b)` onto its first slot `a` applies $C_0 = \begin{pmatrix} I & 0 \end{pmatrix}$ (annihilating `b`), while projecting onto `b` applies $C_1 = \begin{pmatrix} 0 & I \end{pmatrix}$ (annihilating `a`). \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`False`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=2$, $U+E=3$, forbidden joint pairs $\lvert N(R) \rvert = 0$ (free direct product)) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Comma-separated alternating signed integers $0, 1, -1, 2, -2, \dots$ and tetrahedral combinadic coordinates $(s, k, h)$ (`s = N + m - 1, k = m - 1, 1 <= h <= m`) \| **Complementary**: Weak-composition divider-bar counts $\binom{N+m-1}{m-1}$ across $(m-1)$ comma-separated bar slots \| `python3 methodologies/implicative_math_engine.py --lookup "OP-COMMA"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `,` (`U+002C` = 44 = `0x2C`, 7-bit `0b0101100`, `[7,4,3]` codeword `0x2D`, syndrome `1`, leader `0x01`, 7-bit complement `0x7F ^ 0x2C = 0x53` = `'S'`)
 

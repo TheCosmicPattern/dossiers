@@ -37,7 +37,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | Querying only a proper subset $S \subset \mathrm{Labels}$ merges all states taking values outside $S$: if neither $x$ nor $y$ assumes a label in $S$, then $q_{?, S}(x) = (0, \dots, 0) = q_{?, S}(y)$, keeping $x$ and $y$ indistinguishable in the `'none-of-the-selected'` bucket until their label in $\mathrm{Labels} \setminus S$ is queried. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Binary query subset powers $2^n$, Gaussian binomial subspace counts $\sum_{k=0}^n \binom{n}{k}_2$ over $\mathbb{F}_2$, and combinadic slice index $s = N + m - 1$ \| **Complementary**: Non-empty Mersenne bitmask counts $2^n - 1$ (where $2^6 - 1 = 63 = \mathrm{ord}('?')$) \| `python3 methodologies/implicative_math_engine.py --lookup "OP-QUESTION"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `?` (`U+003F` = 63 = `0x3F`, 7-bit `0b0111111`, `[7,4,3]` codeword `0x7F`, syndrome `7`, leader `0x40`, 7-bit complement `0x7F ^ 0x3F = 0x40` = `'@'`)
 

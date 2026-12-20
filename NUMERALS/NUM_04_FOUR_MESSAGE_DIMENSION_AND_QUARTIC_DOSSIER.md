@@ -42,7 +42,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | Odd-character matrix $C_{\text{odd}}$ ($4 \times 8$) annihilates the 4D even cube subspace $w_v = w_{-v}$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`False`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=2$, $U+E=3$, forbidden joint pairs $\lvert N(R) \rvert = 0$ (free direct product)) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Quaternary powers $4^n$, multiples of four $4n$, quotient step $\lfloor 10x/7 \rfloor = 4$ at $x=3$, couple torque $n \cdot 4^{n-1}$ \| **Complementary**: Integers not divisible by `4` ($n \bmod 4 \ne 0$), dyadic half-scale $2^n = \sqrt{4^n}$ \| `python3 methodologies/implicative_math_engine.py --lookup "DIGIT-4"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 ### Numeral Identity, Nine's-Complement & Constant Census
 

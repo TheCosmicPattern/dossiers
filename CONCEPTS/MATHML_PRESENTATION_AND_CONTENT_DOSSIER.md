@@ -39,7 +39,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | **Presentation Rendering Functor ($P_{\text{pres}} : \langle \text{pres}, \text{cont} \rangle \mapsto \text{pres}$)**: Drops `definitionURL`, `<cn base="B">`, invisible operators `U+2061..U+2064`, and `<condition>` domains. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Catalan numbers $C_n = \frac{1}{n+1}\binom{2n}{n}$ counting binary `<apply>` / `<mrow>` AST trees, little Schröder numbers counting $n$-ary MathML `<mrow>` trees \| **Complementary**: Ordered Bell (Fubini) numbers counting unbracketed token orderings prior to `<mrow>` / `<apply>` tree grouping \| `python3 methodologies/implicative_math_engine.py --lookup "CONCEPT-MATHML"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `M` (`U+004D` = 77 = `0x4D`, 7-bit `0b1001101`, `[7,4,3]` codeword `0x4C`, syndrome `1`, leader `0x01`, 7-bit complement `0x7F ^ 0x4D = 0x32` = `'2'`); `<` (`U+003C` = 60 = `0x3C`, 7-bit `0b0111100`, `[7,4,3]` codeword `0x34`, syndrome `4`, leader `0x08`, 7-bit complement `0x7F ^ 0x3C = 0x43` = `'C'`); `>` (`U+003E` = 62 = `0x3E`, 7-bit `0b0111110`, `[7,4,3]` codeword `0x1E`, syndrome `6`, leader `0x20`, 7-bit complement `0x7F ^ 0x3E = 0x41` = `'A'`)
 
