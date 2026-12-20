@@ -841,8 +841,8 @@ _FOUNDATIONAL_FOLDER_CARDS: Dict[str, Tuple[str, str, str, str]] = {
     "RESIDUAL": (
         "`RESIDUAL` — Section Fiber `x - s(q(x))` & Non-Commuting Zippers",
         "RESIDUAL_DOSSIER.md",
-        "Whenever a projection $q : K \\twoheadrightarrow I$ factors a state space, choosing a right-inverse section $s$ ($q \\circ s = \\mathrm{id}$) decomposes every element via $x = s(q(x)) + (x - s(q(x)))$, with composite transitions satisfying $R_{u \\gg v} = R_v D_u + S_v R_u$.",
-        "Changing section representatives $s \\mapsto s'$ shifts the residual by an exact coboundary while preserving invariant winding.",
+        "A reading determines its attained fibres. When $q$ is an additive quotient, a section $s$ gives $x=s(q(x))+(x-s(q(x)))$ with residual in $\\ker q$; additive splitting requires an additive section. The dossier also derives the transition relation $R_{u \\gg v}=R_v D_u+S_v R_u$ under its linear hypotheses.",
+        "Changing a section alters residual coordinates without changing the quotient reading; the addition cocycle changes by a coboundary.",
     ),
     "UNDERSCORE": (
         "`UNDERSCORE` (`_`) — Covariant Subscript Seat & Explicit Blank Slot",
