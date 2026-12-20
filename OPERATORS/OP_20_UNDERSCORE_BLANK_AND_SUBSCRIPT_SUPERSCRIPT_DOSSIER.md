@@ -121,6 +121,18 @@ If even one $A_i\ne0$ with $i\le n-2$, its adjacent joint reading identifies $b=
 
 If every $A_i$ with $i\le n-2$ vanishes, the early digits are all zero. The *entire* family of spacings then gives only $T+A_{n-1}g_{n-1}$. All remaining admissible radices are exactly the integers $b\ge2$ such that $d_{n-1}=A_{n-1}/(b-1)$ and $d_n=T-d_{n-1}$ are integers in $[0,b-1]$. When there is only one digit, only its value $T$ is read and every radix $b>T$, $b\ge2$, is admitted. Thus full reading of all spacings sometimes identifies the reader as well as the marks, and sometimes cannot. Leading zeroes are doing mathematical work here. This is an exact contextual grammar calculation, not a law of all natural-language spaces. See [the presentation review skill](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/plugins/presentation-accountability/skills/presentation-accountability/SKILL.md) for its participation in assessing other presentations.
 
+### Can irregular spacing observations discern the radix itself?
+
+Suppose only selected gap configurations are recorded, each on the same unknown digit occurrences. Let $\ell_{ji}$ count the consecutive unspaced gaps immediately after occurrence $i$ in record $j$. Write $S_j=\sum_i b^{\ell_{ji}}d_i$. No all-spaced reading, isolated gap, consecutive record order or known radix is required.
+
+If some recorded sums differ, every admissible radix has $b-1$ dividing the positive greatest common divisor $D$ of the recorded differences: every place weight equals 1 modulo $b-1$. For each divisor $e\mid D$, set $b=e+1$ and retain exactly the simultaneous digit assignments $0\le d_i<b$ satisfying the actual equations for all records. The number at that radix is the coefficient of $\prod_j z_j^{S_j}$ in
+$$\prod_{i=1}^{n}\left(\sum_{d=0}^{b-1}\prod_j z_j^{d b^{\ell_{ji}}}\right).$$
+Expansion chooses one digit for each occurrence across every record, so the coefficient counts precisely the joint realizations, not independent choices in different records.
+
+For three unknown digits, joining the first gap alone gives 9 and joining the last alone gives 7. The difference 2 allows only radices 2 and 3. Radix 2 cannot produce 9 (its largest possible reading here is 4). At radix 3, $3d_1+d_2+d_3=9$ and $d_1+3d_2+d_3=7$ imply $d_1=d_2+1$; the digit bounds give exactly $(2,1,2)$. These two partial readings discern both the radix and every digit.
+
+If every sum equals $T$, the admissible scene is different. For any $b>T$, a digit with a nonzero exponent in even one record must be zero, since a positive such digit contributes at least $b$. Let $f$ count occurrences whose exponents are zero in every record (the final occurrence ensures $f\ge1$). Every sufficiently large radix admits exactly $\binom{T+f-1}{f-1}$ assignments: the remaining digits freely compose $T$. Thus equality of all records cannot discern the radix, even from many spacings. Every smaller radix can still be examined by the same coefficient. The actual distribution of gaps determines which occurrences remain discernible, not just the quantity of observations.
+
 ## 4. Ambiguity Resolution, Null-Place Structure & Boundary Limits
 
 - **Distinguishability Partition (`interaction_constitution:alphabet_encoding_return`, $|K| = 117$)**: Evaluating Observation 1 at anchor `('A', 65)` leaves $U(x; a) = |H(p)| - |H(\Omega)| = 2 - 1 = 1$ unresolved aliases and excludes $E(x; a) = |K| - |H(p)| = 115$ states ($M(x) = 116$, signed contrast $D(x; a) = 2|H(x; a)| - |K| = -113$ across $[-115, -113]$):
