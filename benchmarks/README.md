@@ -73,7 +73,7 @@ python3 -B -W error benchmarks/run_benchmarks.py --json
 
 8. **`BM-08`: `1.000x` Stateless `EpochInverse` Stream & Clockless Jitter Control**
    - *Baseline defect*: Appending `[8,4,4]` parity nibbles bloats byte streams to `2.0x`, stateful prefix journals require full-stream replay from byte `0`, and checking `syn4(W_t ^ P_{t-1}) == 0` alone misses all `15` nonzero `[8,4,4]` codeword arrival slips (`aft == 0` while `un != 0`).
-   - *Split-exact formulation*: Packing `(info4(y), syn4(y))` into 1 byte (`1.000x` size) with stateless predecessor-pin `EpochInverse` enables $O(1)$ random access from any 2 adjacent bytes `(Y_{t-1}, Y_t)` with `0` checkpoints, while `retime = aft ^ un` detects all `15/15` nonzero codeword slips.
+   - *What runs:* The full benchmark stores one relative byte $Y_t$ per input byte. Recover the input by XOR with the previous relative byte, using zero at the first position or when the preceding syndrome vanishes. A separate example packs the information and syndrome fields and decodes a page from its saved state. Both benchmark modes exercise the timing calculation. For all 15 nonzero codewords, the syndrome alone misses the shifted arrivals, while the complete calculation returns each lane's actual arrival plus its period. Only the full run reports the journal result.
 
 9. **`BM-09`: Multi-Radix Odd-Prime Orbit Character Law & Composite $K_N$ Boundary**
    - *Baseline defect*: Evaluating cyclic `[7,4,3]` codes only in dyadic bases $b = 2^k$ hides the reciprocal plane $B = \{3, 5, 6\}$ (`0b1101`), while claiming $W_N(r) + W_N((-r)\bmod m) = b^N - 1$ for all $r \ne 0$ fails on non-coprime/composite moduli whenever $m \mid b^N r$ (terminating radix-$b$ fractions of length $\le N$).

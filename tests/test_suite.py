@@ -79,8 +79,17 @@ class TestCosmicPatternCore(unittest.TestCase):
 
     def test_quick_ten_domain_benchmarks(self) -> None:
         import run_benchmarks as bm
+        import non_von_neumann_epoch_and_untime_control as nvn
+        from unittest.mock import patch
 
-        rep = bm.run_ten_domain_benchmarks(quick=True)
+        with patch.object(nvn, "retime_window8", wraps=nvn.retime_window8) as retime:
+            rep = bm.run_ten_domain_benchmarks(quick=True)
+        # All fifteen nonzero slip patterns must reach the timing operation.
+        masks = set()
+        for call in retime.call_args_list:
+            arrivals, expected = call.args[:2]
+            masks.add(sum(1 << i for i, (a, e) in enumerate(zip(arrivals, expected)) if a != e))
+        self.assertTrue({nvn.rm13_encode_info4(i) for i in range(1, 16)} <= masks)
         self.assertEqual(rep["status"], "PASS")
         self.assertEqual(rep["domains_benchmarked"], 10)
 
