@@ -165,21 +165,28 @@ def run_ten_domain_benchmarks(quick: bool = False) -> Dict[str, object]:
     # 8. Stream Error Detection, Stateless Random Access & Clockless Jitter Control
     t0 = time.perf_counter()
     if quick:
-        # Fast direct check of Stateless 2B EpochInverse & 15/15 Law-4 codeword slips:
-        slips_rescued = sum(1 for i4 in range(1, 16) if nvn_mod.rm13_encode_info4(i4) != 0)
-        assert slips_rescued == 15
-        ms_nvn = round((time.perf_counter() - t0) * 1000.0, 1)
+        words = [nvn_mod.rm13_encode_info4(i) for i in range(16)]
+        timing = nvn_mod.verify_untime_retime_sigma_fold_and_chiral_ring(words)
+        method = "Reconstruct affected lanes and check their next ticks"
+        journal_result = ""
     else:
         nv_rep = nvn_mod.verify_all()
-        slips_rescued = nv_rep["untime_retime_sigma_fold_and_chiral_ring"]["untime_aft_xor_un_slips_rescued"]
-        ms_nvn = round((time.perf_counter() - t0) * 1000.0, 1)
+        timing = nv_rep["untime_retime_sigma_fold_and_chiral_ring"]
+        journal = nv_rep["stateless_2byte_arena4096_and_autotiming"]
+        length = journal["stateless_2byte_random_access_bytes"]
+        method = "One journal byte per input byte; two adjacent frames for random access"
+        journal_result = f"{length} byte positions reconstructed; "
+    rescued = timing["untime_aft_xor_un_slips_rescued"]
+    missed = timing["syndrome_only_slips_missed"]
+    if (rescued, missed) != (15, 15):
+        raise ValueError(f"BM-08 expected all 15 slips, got {rescued} corrected and {missed} syndrome misses")
     rows.append({
         "id": "BM-08",
         "domain": "Stream Journaling & Jitter Control",
-        "baseline_method": "2.0x parity bloat, full-stream replay & syn4==0 (misses 15/15 cw slips)",
-        "residual_method": "1.000x stateless 2B EpochInverse + Law-4 aft^un retime + GF(8) trace ALU",
-        "key_gain": f"1.000x size, O(1) 2-byte random access, {slips_rescued}/15 codeword slips rescued",
-        "ms": ms_nvn,
+        "baseline_method": f"Syndrome alone misses {missed}/15 codeword slips",
+        "residual_method": method,
+        "key_gain": f"{journal_result}{rescued}/15 sets of next ticks recovered",
+        "ms": round((time.perf_counter() - t0) * 1000.0, 1),
     })
 
     # 9. De-Centered Multi-Radix Dual Planes & Sequence-Valued Finite Fields
