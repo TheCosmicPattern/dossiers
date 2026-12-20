@@ -8,7 +8,7 @@
 
 - **Misunderstanding Addressed:** Treating zero-denominator division `u / 0` as one uniform error (collapsing `0/0` into `c/0`), or assuming integer floor division distributes linearly (`b*(x // m) == (b*x) // m`).
 - **Space Bridged:** Between regular division (`m != 0`) and the singular rank-drop locus (`m = 0`), and between exact rational division `/` (cancelling `gcd`) and Euclidean floor `//` (discarding `x % m`).
-- **Concrete Picture (`0/0 Line vs. c/0 Empty Set`):** In `m*x + k*q = u` (`|K| = 54`), every `m != 0` (`36` states) gives one unique rational `(u - k*q)/m`. At `m = 0` (`18` states), solving bifurcates into two opposite extremes: `4` states have `u = k*q` (`0*x = 0` -> `'all-real'`, an entire 1D gauge line), while `14` states have `u != k*q` (`0*x = c != 0` -> `'empty'`, zero solutions).
+- **Concrete Picture (the same equation at zero mass):** In `m*x + k*q = u`, the 36 nonzero-mass configurations give one solution each. At zero mass, 4 configurations satisfy `u=k*q` with x unconstrained; 14 do not satisfy it at any x. This is discerned directly from the equation, without dividing by zero.
 - **Reason:** At `m = 0`, the linear map `x -> m*x` collapses to `0`, so solvability depends entirely on whether `u - k*q` vanishes.
 - **Failing Twin:** Raising one generic `ZeroDivisionError` collapses `('all-real',)` (underdetermined line) into `('empty',)` (inconsistent obstruction).
 - **7-Bit Complement & Parity Geometry:** `0x2F` (`'/'`) $\oplus \mathtt{0x7F} = \mathtt{0x50}$ (`'P'`; `47 + 80 = 127`, bit-weights `5 + 2 = 7`) — fixed-width bitwise duality, distinct from carrier exclusion ($E = 40$).
@@ -34,7 +34,7 @@
 | **Identifier & Notation** | `OP-SLASH` (`/` and `//`) — **Exact Ratio, Integer Floor Quotient & Domain-Normalized Completion Ratio** |
 | **7-Bit Code & XOR Mirror** | `low7 = 0x2F` (`47`, `0b0101111`, 4-bit codeword `1000`) $\leftrightarrow$ `0x50` (`80` = `'P'`; `47 + 80 = 127`, bit weight `5 + 2 = 7`) |
 | **Verification Domain ($K$)** | `interaction_constitution:action_coefficient_return` ($\lvert K \rvert = 54$, $\lvert H(p) \rvert \in [1, 14]$, $\lvert H(\Omega) \rvert \in [1, 3]$; anchor `(0, 1, -1, 0)`) |
-| **Evaluated Coordinate $O(x)$** | **State**: `(m, k, q, u) for m*x + k*q = u (\|K\| = 54) & Euclidean quotient floor(b*x / m)` \| **Evaluation**: `O(SLASH; m, k, q, u) = (u - k*q) / m for m != 0 else ('all-real' if u == k*q else 'empty')` \| **Difference**: `'/' (0x2F) ^ 'P' (0x50) == 0x7F; singular divisor m = 0 drops rank from unique point to empty or full line` |
+| **Evaluated Coordinate $O(x)$** | **State**: `(m, k, q, u) for m*x + k*q = u (\|K\| = 54) & Euclidean quotient floor(b*x / m)` \| **Evaluation**: `O(SLASH; m, k, q, u) = (u - k*q) / m for m != 0 else ('all-real' if u == k*q else 'empty')` \| **Difference**: `'/' (0x2F) ^ 'P' (0x50) == 0x7F; at m = 0 the coefficient has rank zero and feasibility is u = k*q` |
 | **Forward Projection ($q : K \twoheadrightarrow I_p$)** | Exact rational quotient $q_/(u - k q, m) = \frac{u - k q}{m}$ for $m \ne 0$, integer floor quotient $q_{//}(x, m) = x // m = \lfloor x / m \rfloor$, or normalized completion pair $(U(x; J)/M(x), E(x; J)/M(x))$. |
 | **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Unit-denominator section $s(r) = (r, 1)$ for `/`, or zero-remainder block multiple $s(q) = m q$ for `//`. |
 | **Kernel Residual ($\ker(q; s)$)** | For exact `/`: the cancelled scale factor $d = \gcd(\text{num}, \text{den})$ removed by lowest-terms reduction (`(H, hbar, c, omega)` in `cosmological_units`) and the singular zero-denominator fiber at $m = 0$. For floor `//`: the discarded remainder $x \bmod m = x - m(x // m)$ (`%`). |
@@ -65,15 +65,17 @@ ASCII `/` (`0x2F` = `47` = `0b0101111`) has 7-bit bitwise complement `0x7F ^ 0x2
 
 $$\rho = \frac{2\,\mathrm{plus}\cdot\mathrm{minus}}{\mathrm{plus}+\mathrm{minus}}, \qquad B = \frac{\mathrm{minus}-\mathrm{plus}}{\mathrm{plus}+\mathrm{minus}}.$$
 
-## 4. Singular Divisor Rank-Bifurcation (`m = 0`: `'empty'` vs. `'all-real'` on `action_coefficient_return`)
+## 4. The action relation at zero mass (`m = 0`)
 
-In `interaction_constitution:action_coefficient_return` ($\lvert K\rvert = 54$ tuples $(m, k, q, u)$ for $m x + k q = u$), rational division `/` separates the regular invertible stratum $m \ne 0$ from **two distinct singular divisor regimes** at $m = 0$ (`36 + 4 + 14 = 54`):
+In `interaction_constitution:action_coefficient_return` ($\lvert K\rvert = 54$ tuples $(m, k, q, u)$ for $m x + k q = u$), the same equation admits the following solution sets at the stated configurations (`36 + 4 + 14 = 54`):
 
 | Divisor Regime in $m x + k q = u$ | State Count | Divisor & Residual Condition | Solver Output (`Obs 1`) | Joint Horizon $\lvert H(\Omega)\rvert$ | Geometric & Topological Meaning |
 |---|---:|---|---|---|---|
 | **1. Regular Invertible Divisor** | `36` | $m \in \{1, 2\}$ ($m \ne 0$) | Exact rational `(u - k*q) / m` | **`1`** (singleton) | Unique point intersection; `(m, k, q)` + ratio determines $u = m x + k q$ uniquely |
-| **2. Singular Consistent (`0/0` Pencil)** | `4` | $m = 0$ and $u = k q$ (`0 * x = 0`) | `('all-real',)` | **`1`** (`u` pinned to `k*q`) | Rank drops from point to full 1D line $\mathbb{R}$ (underdetermined gauge pencil) |
-| **3. Singular Inconsistent (`c/0` Obstruction)** | **`14`** | $m = 0$ and $u \ne k q$ (`0 * x = c != 0`) | `('empty',)` ($\lvert H(p)\rvert = 14$) | **`[2, 3]`** (unpinned $u \ne k q$) | Empty solution set $\varnothing$; `(0, k, q)` leaves $2$ or $3$ inconsistent $u$-values indistinguishable |
+| **2. Zero mass, consistent** | `4` | $m = 0$ and $u = k q$ (`0 * x = 0`) | `('all-real',)` | **`1`** (`u` pinned to `k*q`) | Coefficient rank is zero; every real x satisfies the equation |
+| **3. Zero mass, inconsistent** | **`14`** | $m = 0$ and $u \ne k q$ (`0 * x = c != 0`) | `('empty',)` ($\lvert H(p)\rvert = 14$) | **`[2, 3]`** (unpinned $u \ne k q$) | Empty solution set $\varnothing$; `(0, k, q)` leaves $2$ or $3$ inconsistent $u$-values indistinguishable |
+
+**How does the whole relation realign near zero mass?** Write $r=u-kq$, so the same incidence is $r=mx$. For any admitted sequence of real configurations with $m\ne0$ approaching zero, $x$ stays bounded iff $r=O(|m|)$, and $x\to\ell$ iff $r-m\ell=o(|m|)$. These follow by division only at the nonzero masses. If the scene admits $u=kq+m\ell$, every finite $\ell$ at $m=0,\ r=0$ is attained by such a realignment. At $m=0,\ r\ne0$ no bounded realizing sequence can converge to that configuration. If $u,k,q,m$ are restricted, retain their actual joint possibilities; the 54-point table by itself provides no limiting process. Neither undefined division nor a prescribed bifurcation accounts for this relation.
 
 ## 5. Ambiguity Resolution, Null-Place Structure & Boundary Limits
 
@@ -86,7 +88,7 @@ $$U(x; a) + E(x; a) = 12 + 40 = 52 = M(x), \qquad \frac{12}{52} + \frac{40}{52} 
 - **Shared record**: At most 8 distinct joint records agree on Observation 1 and at most 3 on Observation 2. With either column available at decoding, one code for the records needs exactly 8 labels (3 fixed-width bits). See SCENE §1.
 - **Law-Derived Annihilator ($C \cdot E = 0$)**: Verified $\ker(C) = \mathrm{im}(E)$ on `interaction_constitution:action_coefficient_return` (explicit operator annihilator in Section 2).
 - **Occurrences**: 54 occurrences share 46 records. Up to 3 agree throughout. Only an encoder with access to the occurrences can distinguish repeats. With either column at decoding, the minimum for occurrences is 14 labels.
-- **Additional Domain Note**: Across the `54` states of `action_coefficient_return` ($m x + k q = u$), the singular divisor $m = 0$ (`18` states) bifurcates sharply into `4` consistent `'all-real'` pencils ($u = k q$) and `14` inconsistent `'empty'` obstructions ($u \ne k q$), where `(0, k, q)` leaves up to `|H(Omega)| = 3` inconsistent $u$-values unpinned.
+- **Additional Domain Note**: Across the `54` states of `action_coefficient_return` ($m x + k q = u$), the $18$ zero-mass states have `4` consistent `'all-real'` pencils ($u = k q$) and `14` inconsistent `'empty'` obstructions ($u \ne k q$), where `(0, k, q)` leaves up to `|H(Omega)| = 3` inconsistent $u$-values unpinned.
 - **Verified Equation Domains**:
   - **`interaction_constitution:action_coefficient_return`** (`|K| = 54`, attained output pairs `|A(R)| = 46`, `unique_occurrence_by_state = False`, marginal grid `|U(R)| = 13 x 18 = 234`, **impossible joint pairs `|N(R)| = 188`**): `|H(p)| in [1, 14]`, `|H(f)| in [3, 3]`, `|H(Omega)| in [1, 3]`, aliases `U in [0, 12]`, span `M in [51, 53]`, contrast `D in [-52, -26]`. Anchor `(0, 1, -1, 0)` -> `Obs 1 = ('empty',)`, `Obs 2 = (0, 1, -1)` (`|H(p)|=14`, `E=40`, `|H(Omega)|=2`, `U=12`, `M=52`, `D=-26`).
   - **`interaction_constitution:cosmological_units`** (`|K| = 48`, attained output pairs `|A(R)| = 48`, `unique_occurrence_by_state = True`, marginal grid `|U(R)| = 14 x 16 = 224`, **impossible joint pairs `|N(R)| = 176`**): `|H(p)| in [1, 5]`, `|H(f)| in [3, 3]`, `|H(Omega)| in [1, 1]`, aliases `U in [0, 4]`, span `M in [47, 47]`, contrast `D in [-46, -38]`. Anchor `(1, 1, 2, 1, 1)` -> `Obs 1 = 12`, `Obs 2 = (1, 1, 2, 1)` (`|H(p)|=5`, `E=43`, `|H(Omega)|=1`, `U=4`, `M=47`, `D=-38`).
@@ -118,15 +120,15 @@ $$U(x; a) + E(x; a) = 12 + 40 = 52 = M(x), \qquad \frac{12}{52} + \frac{40}{52} 
 1. **Ambiguity & Null-Place Partition**: At `(0, 1, -1, 0)` in `interaction_constitution:action_coefficient_return` ($|K| = 54$, $|H(\Omega)| = 2$), Observation 1 matches $|H(p)| = 14$ states. What are $U(x; a)$, $E(x; a)$, and which null places (if any) are active here?
 2. **Joint constraints**: Which agreements force others across `interaction_constitution:action_coefficient_return`? How many combinations of the separate values never occur together?
 3. **Coordinate Law & 7-Bit Mirror Guard (`OP-SLASH`)**: What observable $O(\text{role}; x)$ and variation law does `OP-SLASH` evaluate on `interaction_constitution:action_coefficient_return`, and how does its 7-bit mirror `0x7F ^ 0x2F` differ from carrier exclusion?
-4. **Singular Divisor Bifurcation (`m = 0`)**: How do the `54` states of `action_coefficient_return` ($m x + k q = u$) partition across regular rational division vs. the singular divisor $m = 0$?
+4. **The action relation at zero mass**: How do the `54` states of `action_coefficient_return` ($m x + k q = u$) partition across regular rational division vs. the singular divisor $m = 0$?
 
 <details>
 <summary><strong>Worked Answers (Click to Expand)</strong></summary>
 
 - **Answer 1**: $U(x; a) = |H(p)| - |H(\Omega)| = 14 - 2 = 12$ and $E(x; a) = |K| - |H(p)| = 54 - 14 = 40$, with $12 + 40 = 52 = M(x)$ (`12/52 + 40/52 = 1`). Both readings agree on 2 occurrences.
 - **Answer 2**: The global regime is **Transverse Complementarity (joint intersection needed)** (`Obs 1 => Obs 2: False`, `Obs 2 => Obs 1: False`). Out of $|U(R)| = 234$ marginal grid combinations, $|A(R)| = 46$ occur, leaving **$|N(R)| = 188$** impossible joint output pairs.
-- **Answer 3**: `OP-SLASH` evaluates `O(SLASH; m, k, q, u) = (u - k*q) / m for m != 0 else ('all-real' if u == k*q else 'empty')` with variation law `'/' (0x2F) ^ 'P' (0x50) == 0x7F; singular divisor m = 0 drops rank from unique point to empty or full line`. Its 7-bit ASCII mirror is `0x7F ^ 0x2F = 0x50` (`80` = `'P'`, `47 + 80 = 127`, bit weight `5 + 2 = 7`), acting inside the fixed 128-code register $\mathbb{F}_2^7$, whereas carrier exclusion $K \setminus H(x; a)$ (`E = 40`) depends strictly on the declared domain $K$.
-- **Answer 4**: `36` states have $m \in \{1, 2\}$ and yield unique rational quotients `(u - k*q)/m` (`|H(Omega)| = 1`); the `18` singular states at $m = 0$ split into `4` consistent `'all-real'` lines ($u = k q$, `0/0` pencil) and `14` inconsistent `'empty'` fibers ($u \ne k q$, `c/0` obstruction with `|H(Omega)| in [2, 3]`).
+- **Answer 3**: `OP-SLASH` evaluates `O(SLASH; m, k, q, u) = (u - k*q) / m for m != 0 else ('all-real' if u == k*q else 'empty')` with variation law `'/' (0x2F) ^ 'P' (0x50) == 0x7F; at m = 0 the coefficient has rank zero and feasibility is u = k*q`. Its 7-bit ASCII mirror is `0x7F ^ 0x2F = 0x50` (`80` = `'P'`, `47 + 80 = 127`, bit weight `5 + 2 = 7`), acting inside the fixed 128-code register $\mathbb{F}_2^7$, whereas carrier exclusion $K \setminus H(x; a)$ (`E = 40`) depends strictly on the declared domain $K$.
+- **Answer 4**: `36` states have $m \in \{1, 2\}$ and yield unique rational quotients `(u - k*q)/m` (`|H(Omega)| = 1`); the `18` singular states at $m = 0$ split into `4` consistent `'all-real'` lines ($u = k q$, the equality `0*x=0`) and `14` inconsistent `'empty'` fibers ($u \ne k q$, inconsistent equality `0*x=c` with `|H(Omega)| in [2, 3]`).
 
 </details>
 

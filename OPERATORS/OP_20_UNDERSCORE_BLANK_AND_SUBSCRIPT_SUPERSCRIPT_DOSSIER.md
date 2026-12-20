@@ -29,7 +29,7 @@
 
 | Mathematical Dimension | Exact Specification (`OP-UNDERSCORE-SCRIPT`) |
 |---|---|
-| **Identifier & Notation** | `OP-UNDERSCORE-SCRIPT` (`_`) — **Subscript Coordinate $x(1)$, Unfilled Template Slot `____` vs. Numeric Zero `0`** |
+| **Identifier & Notation** | `OP-UNDERSCORE-SCRIPT` (`_`) — **Subscript Coordinate $x(1)$, Unfilled Template Slot `____` vs. Numeric Zero `0`, Identifier Connector** |
 | **7-Bit Code & XOR Mirror** | `low7 = 0x5F` (`95`, `0b1011111`, 4-bit codeword `1100`) $\leftrightarrow$ `0x20` (`32` = `' '`; `95 + 32 = 127`, bit weight `6 + 1 = 7`) |
 | **Verification Domain ($K$)** | `interaction_constitution:alphabet_encoding_return` ($\lvert K \rvert = 117$, $\lvert H(p) \rvert \in [1, 2]$, $\lvert H(\Omega) \rvert \in [1, 1]$; anchor `('A', 65)`) |
 | **Evaluated Coordinate $O(x)$** | **State**: `('_', 95) & subscript/superscript address pair x_i^k across glyph_multiplex_rows (\|K\| = 117)` \| **Evaluation**: `O(SUB_SUPER; base, i) = base_i (downward locus/index binding vs upward power x^k)` \| **Difference**: `'_' (0x5F) ^ ' ' (0x20) == 0x7F (visible binding floor '_' mirrors blank ASCII space ' ')` |
@@ -98,7 +98,6 @@ To prove this, equal retained counts force $q_i=0$ for i<r. Orient Q as above; l
 Both are attained at k=r: prepend r common counts of 2b+2 to the tails $(2b+2,1,1)$ and $(b+2,b+2)$, or r common counts of 2b+1 to the tails $(2b+1,b,1,1)$ and $(b+1,b+1,b+1)$. The respective differences arise from $Q=X^r(1-X)$ and $Q=X^r(1-X^2)$, so each pair agrees on n, the sum and every retained count.
 
 The mechanisms exchange precedence at r=b−1. At radix ten, retaining the block count delays the first collision from 24 to 46 ones; the two mechanisms meet at nine retained counts (222 ones). The effect of an additional observation is therefore not a fixed increment: the first r width counts change which rival construction can emerge earliest. This is an exact recovery threshold for unordered widths, not for the order of the blocks.
-
 
 **What can the spaces do together?** Retain the actual gaps, not just the block count or widths. Index the $n-1$ internal gaps by $1,\ldots,n-1$ and let $g_i=1$ mean the adjoining marks are unspaced, $g_i=0$ mean a space. With $R_k=1+b+\cdots+b^{k-1}$ for $k\ge1$, the actual sum is the multilinear expression
 
