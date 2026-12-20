@@ -9,15 +9,13 @@
 \begin{document}
 \maketitle
 
-\section*{1. Exact Split Sequence and Quotient-Kernel Law}
-For a carrier $K$, forward quotient map $q : K \twoheadrightarrow I(p)$, and section $s : I(p) \hookrightarrow K$ satisfying $q \circ s = \mathrm{id}$, every state $x \in K$ decomposes uniquely as:
+\section*{1. Attained Fibres and Residual Reconstruction}
+A reading $q:K\to I$ determines its attained fibres. Choosing a section of the attained image identifies a representative of each fibre, not necessarily the actual occurrence.
+When $q$ is an additive quotient of abelian groups and $q\circ s=\mathrm{id}$, reconstruction is exact:
 \[
-0 \longrightarrow \ker(q; s) \longrightarrow K \underset{s}{\stackrel{q}{\rightleftarrows}} I(p) \longrightarrow 0,
-\qquad
-x = s(q(x)) + v(x; s),
-\qquad
-v(x; s) := x - s(q(x)) \in \ker(q; s).
+x=s(q(x))+v(x;s), \qquad v(x;s)=x-s(q(x))\in\ker q.
 \]
+An additive splitting additionally requires $s$ to be additive. General typed observations need not admit subtraction.
 For the Euclidean pair $(m, b)$ on $\mathbb{Z}$,
 \[
 b x = m \cdot q(m, b; x) + r(m, b; x),
