@@ -1456,6 +1456,66 @@ class Recovery(unittest.TestCase):
             self.assertEqual(list(continuum.tail_witnesses(b,0,q,readings=later)),
                              [(0,()),(b-1,())])
 
+    def test_minimal_reading_covers(self):
+        from itertools import combinations, product
+        from methodologies.norms_methods.readers import minimal_reading_covers
+        from methodologies.norms_methods.interrogative_return import minimal_suppliers
+        from methodologies.implicative_math_engine import ImplicativeRelationCalculus
+
+        def subsets(n):
+            return tuple(c for size in range(n+1)
+                         for c in combinations(range(n),size))
+
+        def brute(requirements, n):
+            answers = []
+            for members in subsets(n):
+                chosen = set(members)
+                if (all(chosen.intersection(required) for required in requirements)
+                        and not any(set(old) <= chosen for old in answers)):
+                    answers.append(members)
+            return tuple(answers)
+
+        possible = subsets(3)
+        for which in subsets(len(possible)):
+            requirements = [possible[i] for i in which]
+            self.assertEqual(minimal_reading_covers(requirements),
+                             brute(requirements, 3))
+        self.assertEqual(minimal_reading_covers((i,) for i in range(24)),
+                         (tuple(range(24)),))
+
+        # A target class may retain many distinct sources. Repeated reading
+        # instances are alternatives, not merged. A zero and False differ.
+        sources = (0,1,2,3)
+        probes = {'p':dict(zip(sources,(1,1,0,0))),
+                  'b':dict(zip(sources,(False,False,False,0)))}
+        target = dict(zip(sources,([0],[0],[1],[1])))
+        readings = (('p',1),('p',1),('b',False))
+        result = minimal_suppliers(sources,probes,target,readings)
+        self.assertEqual(result['supplier_sets'],((0,),(1,)))
+        self.assertEqual(result['record']['sources'],(0,1))
+        self.assertEqual(minimal_suppliers(
+            sources,probes,target,(('b',0),))['record']['sources'],(3,))
+        self.assertEqual(minimal_suppliers(
+            sources,probes,target,(('p',1),('p',0)))['supplier_sets'],((0,1),))
+        self.assertEqual(minimal_suppliers(
+            sources,probes,target,())['supplier_sets'],((),))
+
+        # The implication scene has a different obligation: all source
+        # occurrences sharing the selected readings must agree on the target.
+        for cols in product(range(8), repeat=3):
+            names = ('a','b','c')
+            sources = (0,1,2)
+            tables = {name:{x: (mask >> x) & 1 for x in sources}
+                      for name,mask in zip(names,cols)}
+            tables['target'] = {0:0,1:1,2:1}
+            result = ImplicativeRelationCalculus(sources,tables).imply((), 'target')
+            expected = brute(
+                [tuple(i for i,name in enumerate(names)
+                       if tables[name][0] != tables[name][x])
+                 for x in (1,2)],3)
+            self.assertEqual(result['minimal_completing_suppliers'],
+                             [tuple(names[i] for i in family) for family in expected])
+
     def test_shift_placements(self):
         from itertools import product
         import implicative_math_engine as engine

@@ -55,6 +55,11 @@ import re
 import sys
 from typing import Any, Callable, Dict, Iterable, Sequence, Union
 
+if __package__:
+    from .norms_methods.readers import minimal_reading_covers
+else:
+    from norms_methods.readers import minimal_reading_covers
+
 sys.dont_write_bytecode = True
 
 
@@ -640,19 +645,18 @@ class ImplicativeRelationCalculus:
                 "q_of_x_prime": repr(self.tables[target_q][v]),
             })
 
-        # Find all inclusion-minimal completing suppliers from remaining candidate readings
+        # Each unresolved target conflict must be distinguished by at least
+        # one of the candidate readings. Meet all such requirements once.
         candidates = [r for r in self.reading_names if r not in given_tuple and r != target_q and r != "joint"]
-        minimal_suppliers: list[tuple[str, ...]] = []
-        if determines:
-            minimal_suppliers = []
-        else:
-            for r_len in range(1, len(candidates) + 1):
-                for comb_s in combinations(candidates, r_len):
-                    if any(set(prev).issubset(comb_s) for prev in minimal_suppliers):
-                        continue
-                    e_comb = self.equivalence_pairs(given_tuple + comb_s)
-                    if e_comb.issubset(e_q):
-                        minimal_suppliers.append(comb_s)
+        minimal_suppliers = []
+        if not determines:
+            requirements = (
+                tuple(i for i, name in enumerate(candidates)
+                      if self.tuple_on(u, (name,)) != self.tuple_on(v, (name,)))
+                for u, v in defect_pairs)
+            minimal_suppliers = [
+                tuple(candidates[i] for i in cover)
+                for cover in minimal_reading_covers(requirements)]
 
         # Anchor-level ARE/NOT//s metrics
         x0 = self.sources[0] if anchor_x is None else anchor_x

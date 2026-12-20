@@ -20,7 +20,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from fractions import Fraction as Q
 from typing import Hashable, Iterable, Mapping, Sequence
-from readers import linear_fiber_return
+if __package__:
+    from .readers import linear_fiber_return
+else:
+    from readers import linear_fiber_return
 
 
 def _int(value: int) -> int:

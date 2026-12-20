@@ -57,7 +57,7 @@ $$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{
 
 ### How This Arises Within the Joint System
 
-**Residual-Directed Probe Selection Without Guesswork**: Whenever $U(x; J) > 0$, computing disagreement sets $\Delta(x, x') = \{g \in \Omega \setminus J : g(x) \ne g(x')\}$ across surviving pairs $(x, x') \in D(J; q)$ identifies the exact minimal hitting sets (`minimal_suppliers`) guaranteed to split every remaining ambiguity.
+**Residual-Directed Probe Selection Without Guesswork**: For each attained target conflict $(x,x')\in D(J;q)$, list the available readings $g$ that distinguish its occurrences. An additional reading family determines $q$ exactly when it meets every such list. If any list is empty, the offered readings cannot determine $q$; if none are needed, $q$ is already determined. This does not require every source occurrence to become unique. For an attained record, the analogous requirements instead list the reading instances excluding each source whose target value is absent from the full record. The shared minimal-cover calculation preserves the complete target image, including contradiction, rather than forcing uniqueness.
 
 ### Co-Present Coordinates Across the Shared Scene
 

@@ -1027,6 +1027,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_symbol_placements",
         "test_recovery.Recovery.test_port_records",
         "test_recovery.Recovery.test_shift_placements",
+        "test_recovery.Recovery.test_minimal_reading_covers",
         "test_recovery.Recovery.test_upper_access",
         "test_recovery.Recovery.test_deficit_placements",
         "test_recovery.Recovery.test_window_labels",

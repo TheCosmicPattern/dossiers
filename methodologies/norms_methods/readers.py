@@ -17,6 +17,33 @@ from itertools import count, islice, combinations
 from math import ceil, isqrt, gcd
 
 
+def minimal_reading_covers(requirements):
+    """Return all inclusion-minimal sets of reading indices meeting every requirement.
+
+    A requirement lists the readings that exclude an unwanted occurrence (or
+    distinguish an unresolved target conflict). Start with the empty family.
+    For each requirement, a current cover either already meets it or must gain
+    one of its indices. Removing containing covers at every stage is exact:
+    any later extension of a containing cover also extends its contained cover.
+    No requirements therefore give ((),); an empty requirement gives ().
+    Distinct reading indices stay distinct even when their effects coincide.
+    """
+    frontier = (frozenset(),)
+    for required in map(frozenset, requirements):
+        if not required:
+            return ()
+        extended = {cover for cover in frontier if cover & required}
+        extended.update(
+            cover | {index} for cover in frontier if not cover & required
+            for index in required)
+        # Visit smaller sets first; retain every incomparable explanation.
+        frontier = []
+        for cover in sorted(extended, key=lambda x: (len(x), tuple(sorted(x)))):
+            if not any(old <= cover for old in frontier):
+                frontier.append(cover)
+    return tuple(tuple(sorted(cover)) for cover in frontier)
+
+
 def _popcount(value):
     return bin(value).count('1')
 
