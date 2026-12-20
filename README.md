@@ -40,14 +40,17 @@ The dossiers connect these calculations to rectangular SVD shrinkage, RoPE bound
 
 ---
 
-## 2. Try It in Two Seconds (Zero External Dependencies)
+<a id="2-try-it-in-two-seconds-zero-external-dependencies"></a>
+
+## 2. Run the checks
 
 ```bash
 git clone https://github.com/TheCosmicPattern/dossiers.git
 cd dossiers
-make verify        # unit tests, doctests, all 19 demonstrators, and 10 benchmarks (< 5 s)
-make standalone    # proves every demonstrator runs alone in an empty temp directory
+make verify
 ```
+
+`make verify` runs tests, demonstrators, benchmarks, the continuum checks, audits and a clean-room export. The export also runs each of the 19 demonstrators in its own temporary directory. To run just that last check from the checkout, use `make standalone`.
 
 Import directly from [`cosmic_pattern`](cosmic_pattern/README.md) (`python3 -m pip install .`) or copy any single file from [`demonstrators/`](demonstrators/README.md):
 
