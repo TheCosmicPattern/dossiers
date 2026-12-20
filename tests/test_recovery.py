@@ -613,7 +613,13 @@ class Recovery(unittest.TestCase):
 
     def test_diamond_relation(self):
         from itertools import permutations, product, combinations
+        from subprocess import run
         import nonabelian_gauge_holonomy_and_cographic_faults as graph
+        optimized = run([sys.executable, "-B", "-O", graph.__file__, "--json"],
+                        capture_output=True, text=True)
+        self.assertNotEqual(optimized.returncode, 0)
+        self.assertIn("Verification requires Python assertions", optimized.stderr)
+        self.assertEqual(optimized.stdout, "")
         read = graph.diamond_transport
         self.assertEqual(read((8,7,7,3,4), int.__add__, int.__neg__),
                          (4, (-1,4,4)), "rise with moving heights")
