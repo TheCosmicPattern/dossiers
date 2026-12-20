@@ -268,8 +268,8 @@
     },
     "manual_jargon_dictionary_families": 81,
     "active_markdown_files_scanned": 165,
-    "at_rest_symmetric_co_incidence_pairs": 1918,
-    "non_coincident_file_pairs": 11612,
+    "at_rest_symmetric_co_incidence_pairs": 2018,
+    "non_coincident_file_pairs": 11512,
     "radial_asymmetry_defects_I_minus_IT": 0,
     "indexed_markdown_paths": [
       "00_PROGRAM_PLAN.md",
@@ -438,8 +438,8 @@
       "VINCULUM/VINCULUM_DOSSIER.md",
       "WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md"
     ],
-    "inline_link_directions": 2655,
-    "mutual_inline_link_pairs": 737,
+    "inline_link_directions": 2762,
+    "mutual_inline_link_pairs": 744,
     "one_way_inline_links": [
       [
         "00_PROGRAM_PLAN.md",
@@ -922,6 +922,10 @@
         "README.md"
       ],
       [
+        "CONCEPTS/EXP_ZETA_MOBIUS_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "CONCEPTS/FOURIER_WALSH_TRIG_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -944,6 +948,10 @@
       [
         "CONCEPTS/FOURIER_WALSH_TRIG_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "CONCEPTS/FOURIER_WALSH_TRIG_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md",
@@ -1050,6 +1058,10 @@
         "README.md"
       ],
       [
+        "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "CONCEPTS/INDEX_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -1080,6 +1092,10 @@
       [
         "CONCEPTS/INDEX_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "CONCEPTS/INDEX_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "CONCEPTS/ISO80000_TYPOGRAPHIC_AND_UNIT_DISAMBIGUATION_DOSSIER.md",
@@ -1150,6 +1166,10 @@
         "README.md"
       ],
       [
+        "CONCEPTS/ISO80000_TYPOGRAPHIC_AND_UNIT_DISAMBIGUATION_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "CONCEPTS/LINEAR_AND_ARITHMETIC_CONSTRUCTS_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -1190,6 +1210,10 @@
         "README.md"
       ],
       [
+        "CONCEPTS/LINEAR_AND_ARITHMETIC_CONSTRUCTS_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "CONCEPTS/LOG_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -1212,6 +1236,10 @@
       [
         "CONCEPTS/LOG_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "CONCEPTS/LOG_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "CONCEPTS/MATHML_PRESENTATION_AND_CONTENT_DOSSIER.md",
@@ -1252,6 +1280,10 @@
       [
         "CONCEPTS/MATHML_PRESENTATION_AND_CONTENT_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "CONCEPTS/MATHML_PRESENTATION_AND_CONTENT_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "CONCEPTS/NOTATION_SYNTAX_ORDER_AND_EQUILIBRIUM_GUIDE.md",
@@ -1406,6 +1438,10 @@
         "README.md"
       ],
       [
+        "CONCEPTS/SCENE_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "CONCEPTS/SLICE_LIFECYCLE_OPENER_DEVOLVER_AND_MUTUAL_NOT_COVERS_DOSSIER.md",
         "CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md"
       ],
@@ -1546,6 +1582,10 @@
         "README.md"
       ],
       [
+        "CONCEPTS/STEP_BREP_TOPOLOGY_AND_DATUM_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "CONCEPTS/SUBSTRATE_LOCAL_OUTSIDE_BLINDSPOT_AND_JARGON_CODEX_DOSSIER.md",
         "MANUAL_JARGON_AND_COINAGE_DICTIONARY.md"
       ],
@@ -1628,6 +1668,10 @@
       [
         "CONCEPTS/X3D_SCENE_GRAPH_LIGHTING_AND_VIEWPOINT_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "CONCEPTS/X3D_SCENE_GRAPH_LIGHTING_AND_VIEWPOINT_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md",
@@ -1970,6 +2014,10 @@
         "README.md"
       ],
       [
+        "FIELDS/01_RELATIONS/GR_14_XI_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/01_RELATIONS/GR_22_CHI_DOSSIER.md",
         "CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md"
       ],
@@ -1986,6 +2034,10 @@
         "README.md"
       ],
       [
+        "FIELDS/01_RELATIONS/GR_22_CHI_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/01_RELATIONS/LAT_I_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -2000,6 +2052,10 @@
       [
         "FIELDS/01_RELATIONS/LAT_I_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/01_RELATIONS/LAT_I_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/01_RELATIONS/LAT_J_DOSSIER.md",
@@ -2020,6 +2076,10 @@
       [
         "FIELDS/01_RELATIONS/LAT_J_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/01_RELATIONS/LAT_J_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/01_RELATIONS/LAT_K_DOSSIER.md",
@@ -2050,6 +2110,10 @@
         "README.md"
       ],
       [
+        "FIELDS/01_RELATIONS/LAT_K_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/01_RELATIONS/LAT_O_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -2066,6 +2130,10 @@
         "README.md"
       ],
       [
+        "FIELDS/01_RELATIONS/LAT_O_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/01_RELATIONS/LAT_R_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -2092,6 +2160,10 @@
       [
         "FIELDS/01_RELATIONS/LAT_Y_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/01_RELATIONS/LAT_Y_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/02_LOGIC_AND_COMPOSITION/00_LOGIC_AND_COMPOSITION_ATLAS.md",
@@ -2190,6 +2262,10 @@
         "README.md"
       ],
       [
+        "FIELDS/02_LOGIC_AND_COMPOSITION/GR_03_GAMMA_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/02_LOGIC_AND_COMPOSITION/GR_04_DELTA_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -2214,6 +2290,10 @@
         "README.md"
       ],
       [
+        "FIELDS/02_LOGIC_AND_COMPOSITION/GR_04_DELTA_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/02_LOGIC_AND_COMPOSITION/GR_07_ETA_DOSSIER.md",
         "CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md"
       ],
@@ -2232,6 +2312,10 @@
       [
         "FIELDS/02_LOGIC_AND_COMPOSITION/GR_07_ETA_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/02_LOGIC_AND_COMPOSITION/GR_07_ETA_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/02_LOGIC_AND_COMPOSITION/GR_09_IOTA_DOSSIER.md",
@@ -2258,6 +2342,10 @@
         "README.md"
       ],
       [
+        "FIELDS/02_LOGIC_AND_COMPOSITION/GR_09_IOTA_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/02_LOGIC_AND_COMPOSITION/LAT_B_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -2278,6 +2366,10 @@
         "README.md"
       ],
       [
+        "FIELDS/02_LOGIC_AND_COMPOSITION/LAT_B_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/02_LOGIC_AND_COMPOSITION/LAT_N_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -2292,6 +2384,10 @@
       [
         "FIELDS/02_LOGIC_AND_COMPOSITION/LAT_N_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/02_LOGIC_AND_COMPOSITION/LAT_N_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/03_ARITHMETIC/00_ARITHMETIC_ATLAS.md",
@@ -2362,6 +2458,10 @@
         "README.md"
       ],
       [
+        "FIELDS/03_ARITHMETIC/GR_06_ZETA_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/03_ARITHMETIC/GR_12_MU_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -2376,6 +2476,10 @@
       [
         "FIELDS/03_ARITHMETIC/GR_12_MU_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/03_ARITHMETIC/GR_12_MU_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/03_ARITHMETIC/GR_13_NU_DOSSIER.md",
@@ -2396,6 +2500,10 @@
       [
         "FIELDS/03_ARITHMETIC/GR_13_NU_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/03_ARITHMETIC/GR_13_NU_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/03_ARITHMETIC/GR_16_PI_DOSSIER.md",
@@ -2416,6 +2524,10 @@
       [
         "FIELDS/03_ARITHMETIC/GR_16_PI_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/03_ARITHMETIC/GR_16_PI_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/03_ARITHMETIC/GR_17_RHO_DOSSIER.md",
@@ -2442,6 +2554,10 @@
         "README.md"
       ],
       [
+        "FIELDS/03_ARITHMETIC/GR_17_RHO_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/03_ARITHMETIC/GR_19_TAU_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -2464,6 +2580,10 @@
       [
         "FIELDS/03_ARITHMETIC/GR_19_TAU_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/03_ARITHMETIC/GR_19_TAU_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/03_ARITHMETIC/LAT_P_DOSSIER.md",
@@ -2492,6 +2612,10 @@
       [
         "FIELDS/03_ARITHMETIC/LAT_P_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/03_ARITHMETIC/LAT_P_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/03_ARITHMETIC/LAT_Q_DOSSIER.md",
@@ -2524,6 +2648,10 @@
       [
         "FIELDS/03_ARITHMETIC/LAT_Q_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/03_ARITHMETIC/LAT_Q_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/04_NUMERALS_AND_CODES/00_NUMERALS_AND_CODES_ATLAS.md",
@@ -2586,6 +2714,10 @@
         "README.md"
       ],
       [
+        "FIELDS/04_NUMERALS_AND_CODES/GR_10_KAPPA_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/04_NUMERALS_AND_CODES/GR_23_PSI_DOSSIER.md",
         "CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md"
       ],
@@ -2604,6 +2736,10 @@
       [
         "FIELDS/04_NUMERALS_AND_CODES/GR_23_PSI_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/04_NUMERALS_AND_CODES/GR_23_PSI_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/04_NUMERALS_AND_CODES/LAT_F_DOSSIER.md",
@@ -2642,6 +2778,10 @@
         "README.md"
       ],
       [
+        "FIELDS/04_NUMERALS_AND_CODES/LAT_F_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/04_NUMERALS_AND_CODES/LAT_G_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -2660,6 +2800,10 @@
       [
         "FIELDS/04_NUMERALS_AND_CODES/LAT_G_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/04_NUMERALS_AND_CODES/LAT_G_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/04_NUMERALS_AND_CODES/LAT_W_DOSSIER.md",
@@ -2684,6 +2828,10 @@
       [
         "FIELDS/04_NUMERALS_AND_CODES/LAT_W_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/04_NUMERALS_AND_CODES/LAT_W_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/05_NOTATION/00_NOTATION_ATLAS.md",
@@ -2742,6 +2890,10 @@
         "README.md"
       ],
       [
+        "FIELDS/05_NOTATION/GR_15_OMICRON_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/05_NOTATION/LAT_D_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -2766,6 +2918,10 @@
         "README.md"
       ],
       [
+        "FIELDS/05_NOTATION/LAT_D_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/05_NOTATION/LAT_M_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -2788,6 +2944,10 @@
       [
         "FIELDS/05_NOTATION/LAT_M_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/05_NOTATION/LAT_M_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/05_NOTATION/LAT_V_DOSSIER.md",
@@ -2824,6 +2984,10 @@
       [
         "FIELDS/05_NOTATION/LAT_V_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/05_NOTATION/LAT_V_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/05_NOTATION/LAT_V_DOSSIER.md",
@@ -2882,6 +3046,10 @@
         "README.md"
       ],
       [
+        "FIELDS/06_DESCRIPTION/GR_08_THETA_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/06_DESCRIPTION/GR_18_SIGMA_DOSSIER.md",
         "CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md"
       ],
@@ -2910,6 +3078,10 @@
         "README.md"
       ],
       [
+        "FIELDS/06_DESCRIPTION/GR_18_SIGMA_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/06_DESCRIPTION/LAT_H_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -2926,6 +3098,10 @@
         "README.md"
       ],
       [
+        "FIELDS/06_DESCRIPTION/LAT_H_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/06_DESCRIPTION/LAT_T_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -2942,6 +3118,10 @@
         "README.md"
       ],
       [
+        "FIELDS/06_DESCRIPTION/LAT_T_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/06_DESCRIPTION/LAT_U_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -2956,6 +3136,10 @@
       [
         "FIELDS/06_DESCRIPTION/LAT_U_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/06_DESCRIPTION/LAT_U_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/07_LINGCODE/00_COMMON_LINGCODE_ATLAS.md",
@@ -3002,6 +3186,10 @@
         "README.md"
       ],
       [
+        "FIELDS/07_LINGCODE/GR_01_ALPHA_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/07_LINGCODE/GR_20_UPSILON_DOSSIER.md",
         "CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md"
       ],
@@ -3026,6 +3214,10 @@
         "README.md"
       ],
       [
+        "FIELDS/07_LINGCODE/GR_20_UPSILON_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/07_LINGCODE/LAT_A_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -3036,6 +3228,10 @@
       [
         "FIELDS/07_LINGCODE/LAT_A_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/07_LINGCODE/LAT_A_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/07_LINGCODE/LAT_X_DOSSIER.md",
@@ -3052,6 +3248,10 @@
       [
         "FIELDS/07_LINGCODE/LAT_X_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/07_LINGCODE/LAT_X_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/08_PHYSICS/00_PHYSICS_ATLAS.md",
@@ -3090,6 +3290,10 @@
         "README.md"
       ],
       [
+        "FIELDS/08_PHYSICS/GR_02_BETA_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/08_PHYSICS/GR_11_LAMBDA_DOSSIER.md",
         "CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md"
       ],
@@ -3108,6 +3312,10 @@
       [
         "FIELDS/08_PHYSICS/GR_11_LAMBDA_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/08_PHYSICS/GR_11_LAMBDA_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/08_PHYSICS/GR_21_PHI_DOSSIER.md",
@@ -3134,6 +3342,10 @@
         "README.md"
       ],
       [
+        "FIELDS/08_PHYSICS/GR_21_PHI_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/08_PHYSICS/GR_24_OMEGA_DOSSIER.md",
         "CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md"
       ],
@@ -3156,6 +3368,10 @@
       [
         "FIELDS/08_PHYSICS/GR_24_OMEGA_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/08_PHYSICS/GR_24_OMEGA_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/08_PHYSICS/LAT_C_DOSSIER.md",
@@ -3182,6 +3398,10 @@
         "README.md"
       ],
       [
+        "FIELDS/08_PHYSICS/LAT_C_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/08_PHYSICS/LAT_E_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -3228,6 +3448,10 @@
       [
         "FIELDS/08_PHYSICS/LAT_L_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/08_PHYSICS/LAT_L_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "FIELDS/08_PHYSICS/LAT_S_DOSSIER.md",
@@ -3250,6 +3474,10 @@
         "README.md"
       ],
       [
+        "FIELDS/08_PHYSICS/LAT_S_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "FIELDS/08_PHYSICS/LAT_Z_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -3264,6 +3492,10 @@
       [
         "FIELDS/08_PHYSICS/LAT_Z_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "FIELDS/08_PHYSICS/LAT_Z_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "MANUAL_JARGON_AND_COINAGE_DICTIONARY.md",
@@ -3320,6 +3552,10 @@
       [
         "METHODS.md",
         "PRESENTATION/PRES_06_FIVE_MASKED_BIASES_DECONVOLUTION_DOSSIER.md"
+      ],
+      [
+        "METHODS.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "MOD/MOD_DOSSIER.md",
@@ -3462,6 +3698,10 @@
         "README.md"
       ],
       [
+        "NUMERALS/NUM_00_ZERO_VACUUM_APEX_AND_SEAM_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "NUMERALS/NUM_01_ONE_UNIT_ATOM_AND_CARRY_SEAM_DOSSIER.md",
         "CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md"
       ],
@@ -3480,6 +3720,10 @@
       [
         "NUMERALS/NUM_01_ONE_UNIT_ATOM_AND_CARRY_SEAM_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "NUMERALS/NUM_01_ONE_UNIT_ATOM_AND_CARRY_SEAM_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "NUMERALS/NUM_02_TWO_BINARY_DOUBLING_AND_PARITY_DOSSIER.md",
@@ -3502,6 +3746,10 @@
         "README.md"
       ],
       [
+        "NUMERALS/NUM_02_TWO_BINARY_DOUBLING_AND_PARITY_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "NUMERALS/NUM_03_THREE_FIRST_GAP_AND_FANO_TRIAD_DOSSIER.md",
         "CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md"
       ],
@@ -3522,6 +3770,10 @@
         "README.md"
       ],
       [
+        "NUMERALS/NUM_03_THREE_FIRST_GAP_AND_FANO_TRIAD_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "NUMERALS/NUM_04_FOUR_MESSAGE_DIMENSION_AND_QUARTIC_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -3540,6 +3792,10 @@
       [
         "NUMERALS/NUM_04_FOUR_MESSAGE_DIMENSION_AND_QUARTIC_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "NUMERALS/NUM_04_FOUR_MESSAGE_DIMENSION_AND_QUARTIC_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "NUMERALS/NUM_05_FIVE_SECONDARY_OFFSET_AND_COUPLED_LAWS_DOSSIER.md",
@@ -3574,6 +3830,10 @@
         "README.md"
       ],
       [
+        "NUMERALS/NUM_05_FIVE_SECONDARY_OFFSET_AND_COUPLED_LAWS_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "NUMERALS/NUM_06_SIX_REPTEND_PERIOD_AND_SECOND_GAP_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -3602,6 +3862,10 @@
         "README.md"
       ],
       [
+        "NUMERALS/NUM_06_SIX_REPTEND_PERIOD_AND_SECOND_GAP_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "NUMERALS/NUM_07_SEVEN_HAMMING_LOCUS_AND_REPTEND_PRIME_DOSSIER.md",
         "CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md"
       ],
@@ -3626,6 +3890,10 @@
         "README.md"
       ],
       [
+        "NUMERALS/NUM_07_SEVEN_HAMMING_LOCUS_AND_REPTEND_PRIME_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "NUMERALS/NUM_08_EIGHT_EXTENDED_PARITY_CUBE_AND_TOP_ATTAINED_DOSSIER.md",
         "FIELDS/01_RELATIONS/LAT_O_DOSSIER.md"
       ],
@@ -3640,6 +3908,10 @@
       [
         "NUMERALS/NUM_08_EIGHT_EXTENDED_PARITY_CUBE_AND_TOP_ATTAINED_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "NUMERALS/NUM_08_EIGHT_EXTENDED_PARITY_CUBE_AND_TOP_ATTAINED_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "NUMERALS/NUM_09_NINE_DECIMAL_WALL_AND_SEAM_COMPLEMENT_DOSSIER.md",
@@ -3660,6 +3932,10 @@
       [
         "NUMERALS/NUM_09_NINE_DECIMAL_WALL_AND_SEAM_COMPLEMENT_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "NUMERALS/NUM_09_NINE_DECIMAL_WALL_AND_SEAM_COMPLEMENT_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "NUMERALS/NUM_10_HEX_AND_16_PLACE_DISPLAY_BRIDGE_DOSSIER.md",
@@ -3684,6 +3960,10 @@
       [
         "NUMERALS/NUM_10_HEX_AND_16_PLACE_DISPLAY_BRIDGE_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "NUMERALS/NUM_10_HEX_AND_16_PLACE_DISPLAY_BRIDGE_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "NUMERALS/NUM_11_REPTEND_CARRY_AND_RADIX_DILATION_DOSSIER.md",
@@ -3782,6 +4062,10 @@
         "README.md"
       ],
       [
+        "OPERATORS/OP_01_PAREN_ENCLOSURE_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "OPERATORS/OP_02_MINUS_SUB_DIFF_DOSSIER.md",
         "CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md"
       ],
@@ -3830,6 +4114,10 @@
         "README.md"
       ],
       [
+        "OPERATORS/OP_03_PLUS_ADD_SUM_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "OPERATORS/OP_04_STAR_MULT_CONVOLVE_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -3848,6 +4136,10 @@
       [
         "OPERATORS/OP_04_STAR_MULT_CONVOLVE_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "OPERATORS/OP_04_STAR_MULT_CONVOLVE_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "OPERATORS/OP_05_SLASH_DIV_QUOTIENT_DOSSIER.md",
@@ -3878,6 +4170,10 @@
         "README.md"
       ],
       [
+        "OPERATORS/OP_05_SLASH_DIV_QUOTIENT_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "OPERATORS/OP_06_AMPERSAND_BIT_AND_OVERLAP_DOSSIER.md",
         "CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md"
       ],
@@ -3896,6 +4192,10 @@
       [
         "OPERATORS/OP_06_AMPERSAND_BIT_AND_OVERLAP_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "OPERATORS/OP_06_AMPERSAND_BIT_AND_OVERLAP_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "OPERATORS/OP_07_CARET_BIT_XOR_SURFACE_DOSSIER.md",
@@ -3958,6 +4258,10 @@
         "README.md"
       ],
       [
+        "OPERATORS/OP_08_PERCENT_MOD_RESIDUE_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "OPERATORS/OP_09_BANG_NOT_COMPLEMENT_DOSSIER.md",
         "CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md"
       ],
@@ -3974,6 +4278,10 @@
         "README.md"
       ],
       [
+        "OPERATORS/OP_09_BANG_NOT_COMPLEMENT_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "OPERATORS/OP_10_QUESTION_INTERROGATIVE_PROBE_DOSSIER.md",
         "FIELDS/03_ARITHMETIC/LAT_Q_DOSSIER.md"
       ],
@@ -3988,6 +4296,10 @@
       [
         "OPERATORS/OP_10_QUESTION_INTERROGATIVE_PROBE_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "OPERATORS/OP_10_QUESTION_INTERROGATIVE_PROBE_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "OPERATORS/OP_11_COMMA_TUPLE_JOIN_DOSSIER.md",
@@ -4014,6 +4326,10 @@
         "README.md"
       ],
       [
+        "OPERATORS/OP_11_COMMA_TUPLE_JOIN_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "OPERATORS/OP_12_COLON_SCENE_TYPE_RATIO_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -4036,6 +4352,10 @@
       [
         "OPERATORS/OP_12_COLON_SCENE_TYPE_RATIO_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "OPERATORS/OP_12_COLON_SCENE_TYPE_RATIO_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "OPERATORS/OP_13_DOUBLE_SLASH_SCENE_NORM_DOSSIER.md",
@@ -4066,6 +4386,10 @@
         "README.md"
       ],
       [
+        "OPERATORS/OP_13_DOUBLE_SLASH_SCENE_NORM_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "OPERATORS/OP_14_LT_ORDER_BRA_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -4084,6 +4408,10 @@
       [
         "OPERATORS/OP_14_LT_ORDER_BRA_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "OPERATORS/OP_14_LT_ORDER_BRA_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "OPERATORS/OP_15_GT_ORDER_KET_DOSSIER.md",
@@ -4118,6 +4446,10 @@
         "README.md"
       ],
       [
+        "OPERATORS/OP_15_GT_ORDER_KET_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "OPERATORS/OP_16_PIPE_OR_DIVIDES_CONDITION_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -4140,6 +4472,10 @@
       [
         "OPERATORS/OP_16_PIPE_OR_DIVIDES_CONDITION_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "OPERATORS/OP_16_PIPE_OR_DIVIDES_CONDITION_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "OPERATORS/OP_17_EQUAL_EQUIPOISE_KERNEL_DOSSIER.md",
@@ -4174,6 +4510,10 @@
         "README.md"
       ],
       [
+        "OPERATORS/OP_17_EQUAL_EQUIPOISE_KERNEL_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "OPERATORS/OP_18_DOT_RADIX_POINT_AND_INNER_PRODUCT_DOSSIER.md",
         "CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md"
       ],
@@ -4202,6 +4542,10 @@
         "README.md"
       ],
       [
+        "OPERATORS/OP_18_DOT_RADIX_POINT_AND_INNER_PRODUCT_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "OPERATORS/OP_19_SEMICOLON_SCENE_HEADER_AND_STRATUM_SEAM_DOSSIER.md",
         "CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md"
       ],
@@ -4220,6 +4564,10 @@
       [
         "OPERATORS/OP_19_SEMICOLON_SCENE_HEADER_AND_STRATUM_SEAM_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "OPERATORS/OP_19_SEMICOLON_SCENE_HEADER_AND_STRATUM_SEAM_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "OPERATORS/OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md",
@@ -4390,6 +4738,10 @@
         "README.md"
       ],
       [
+        "PRESENTATION/PRES_01_ADJACENCY_3X_PROXIMITY_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "PRESENTATION/PRES_02_SPATIAL_LINE_TOP_BOTTOM_AND_KAPPA_R_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -4412,6 +4764,10 @@
       [
         "PRESENTATION/PRES_02_SPATIAL_LINE_TOP_BOTTOM_AND_KAPPA_R_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "PRESENTATION/PRES_02_SPATIAL_LINE_TOP_BOTTOM_AND_KAPPA_R_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "PRESENTATION/PRES_03_SUPERSCRIPT_UPWARD_ONE_DOSSIER.md",
@@ -4438,6 +4794,10 @@
         "README.md"
       ],
       [
+        "PRESENTATION/PRES_03_SUPERSCRIPT_UPWARD_ONE_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "PRESENTATION/PRES_04_SUBSCRIPT_DOWNWARD_ONE_DOSSIER.md",
         "CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md"
       ],
@@ -4456,6 +4816,10 @@
       [
         "PRESENTATION/PRES_04_SUBSCRIPT_DOWNWARD_ONE_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "PRESENTATION/PRES_04_SUBSCRIPT_DOWNWARD_ONE_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "PRESENTATION/PRES_04_SUBSCRIPT_DOWNWARD_ONE_DOSSIER.md",
@@ -4488,6 +4852,10 @@
       [
         "PRESENTATION/PRES_05_OPERATOR_MASK_AND_ANGULATED_APERTURE_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "PRESENTATION/PRES_05_OPERATOR_MASK_AND_ANGULATED_APERTURE_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "PRESENTATION/PRES_06_FIVE_MASKED_BIASES_DECONVOLUTION_DOSSIER.md",
@@ -4539,6 +4907,10 @@
       ],
       [
         "PRESENTATION/PRES_07_SIXTEEN_SEATS_P_PROSE_AND_ARBITRARY_SUBSET_PROJECTION_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
+        "PRESENTATION/PRES_07_SIXTEEN_SEATS_P_PROSE_AND_ARBITRARY_SUBSET_PROJECTION_DOSSIER.md",
         "UNDERSCORE/UNDERSCORE_DOSSIER.md"
       ],
       [
@@ -4564,6 +4936,10 @@
       [
         "PRESENTATION/PRES_08_INSTANTIATION_WHO_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "PRESENTATION/PRES_08_INSTANTIATION_WHO_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "PRESENTATION/PRES_09_DISTINCTION_WHAT_DOSSIER.md",
@@ -4598,6 +4974,10 @@
         "README.md"
       ],
       [
+        "PRESENTATION/PRES_09_DISTINCTION_WHAT_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "PRESENTATION/PRES_10_PRESENCE_AND_ORDER_WHEN_DOSSIER.md",
         "CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md"
       ],
@@ -4630,6 +5010,10 @@
         "README.md"
       ],
       [
+        "PRESENTATION/PRES_10_PRESENCE_AND_ORDER_WHEN_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
+      ],
+      [
         "PRESENTATION/PRES_11_PRESENTATION_AND_LOCUS_WHERE_DOSSIER.md",
         "CONCEPTS/DESCRIPTION_AS_SUBJECT_16_OPERATOR_NOTS_AND_5_DISPLACEMENTS_DOSSIER.md"
       ],
@@ -4656,6 +5040,10 @@
       [
         "PRESENTATION/PRES_11_PRESENTATION_AND_LOCUS_WHERE_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "PRESENTATION/PRES_11_PRESENTATION_AND_LOCUS_WHERE_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "PRESENTATION/PRES_12_CAUSATION_AND_WARRANT_WHY_DOSSIER.md",
@@ -4692,6 +5080,10 @@
       [
         "PRESENTATION/PRES_12_CAUSATION_AND_WARRANT_WHY_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "PRESENTATION/PRES_12_CAUSATION_AND_WARRANT_WHY_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "PRESENTATION/PRES_13_MEDIATION_AND_OPERATION_HOW_DOSSIER.md",
@@ -4756,6 +5148,10 @@
       [
         "PRESENTATION/PRES_14_OPTION_AND_ORIENTATION_WHICH_WAY_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "PRESENTATION/PRES_14_OPTION_AND_ORIENTATION_WHICH_WAY_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "PRESENTATION/PRES_15_RELATION_AND_COINCIDENCE_WITH_AND_DOSSIER.md",
@@ -4991,34 +5387,6 @@
       ],
       [
         "RESIDUAL/RESIDUAL_DOSSIER.md",
-        "CONCEPTS/PI_DOSSIER.md"
-      ],
-      [
-        "RESIDUAL/RESIDUAL_DOSSIER.md",
-        "FIELDS/01_RELATIONS/LAT_R_DOSSIER.md"
-      ],
-      [
-        "RESIDUAL/RESIDUAL_DOSSIER.md",
-        "FIELDS/04_NUMERALS_AND_CODES/GR_05_EPSILON_DOSSIER.md"
-      ],
-      [
-        "RESIDUAL/RESIDUAL_DOSSIER.md",
-        "FIELDS/05_NOTATION/VAR_TECHNICAL_BRANCHES_DOSSIER.md"
-      ],
-      [
-        "RESIDUAL/RESIDUAL_DOSSIER.md",
-        "FIELDS/08_PHYSICS/LAT_E_DOSSIER.md"
-      ],
-      [
-        "RESIDUAL/RESIDUAL_DOSSIER.md",
-        "OPERATORS/OP_02_MINUS_SUB_DIFF_DOSSIER.md"
-      ],
-      [
-        "RESIDUAL/RESIDUAL_DOSSIER.md",
-        "OPERATORS/OP_07_CARET_BIT_XOR_SURFACE_DOSSIER.md"
-      ],
-      [
-        "RESIDUAL/RESIDUAL_DOSSIER.md",
         "README.md"
       ],
       [
@@ -5072,6 +5440,10 @@
       [
         "VINCULUM/VINCULUM_DOSSIER.md",
         "README.md"
+      ],
+      [
+        "VINCULUM/VINCULUM_DOSSIER.md",
+        "RESIDUAL/RESIDUAL_DOSSIER.md"
       ],
       [
         "VINCULUM/VINCULUM_DOSSIER.md",
