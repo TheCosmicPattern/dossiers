@@ -268,8 +268,8 @@
     },
     "manual_jargon_dictionary_families": 81,
     "active_markdown_files_scanned": 165,
-    "at_rest_symmetric_co_incidence_pairs": 1916,
-    "non_coincident_file_pairs": 11614,
+    "at_rest_symmetric_co_incidence_pairs": 1918,
+    "non_coincident_file_pairs": 11612,
     "radial_asymmetry_defects_I_minus_IT": 0,
     "indexed_markdown_paths": [
       "00_PROGRAM_PLAN.md",
@@ -438,7 +438,7 @@
       "VINCULUM/VINCULUM_DOSSIER.md",
       "WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md"
     ],
-    "inline_link_directions": 2653,
+    "inline_link_directions": 2655,
     "mutual_inline_link_pairs": 737,
     "one_way_inline_links": [
       [
@@ -2204,6 +2204,10 @@
       [
         "FIELDS/02_LOGIC_AND_COMPOSITION/GR_04_DELTA_DOSSIER.md",
         "OPERATORS/OP_02_MINUS_SUB_DIFF_DOSSIER.md"
+      ],
+      [
+        "FIELDS/02_LOGIC_AND_COMPOSITION/GR_04_DELTA_DOSSIER.md",
+        "OPERATORS/OP_05_SLASH_DIV_QUOTIENT_DOSSIER.md"
       ],
       [
         "FIELDS/02_LOGIC_AND_COMPOSITION/GR_04_DELTA_DOSSIER.md",
@@ -4840,6 +4844,10 @@
       [
         "PRESENTATION/PRES_17_ALTERNATIVE_AND_CLOSURE_WHETHER_OR_DOSSIER.md",
         "OFFSET/OFFSET_DOSSIER.md"
+      ],
+      [
+        "PRESENTATION/PRES_17_ALTERNATIVE_AND_CLOSURE_WHETHER_OR_DOSSIER.md",
+        "OPERATORS/OP_05_SLASH_DIV_QUOTIENT_DOSSIER.md"
       ],
       [
         "PRESENTATION/PRES_17_ALTERNATIVE_AND_CLOSURE_WHETHER_OR_DOSSIER.md",
