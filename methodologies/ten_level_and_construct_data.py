@@ -525,19 +525,27 @@ Both are attained at k=r: prepend r common counts of 2b+2 to the tails $(2b+2,1,
 The mechanisms exchange precedence at r=b−1. At radix ten, retaining the block count delays the first collision from 24 to 46 ones; the two mechanisms meet at nine retained counts (222 ones). The effect of an additional observation is therefore not a fixed increment: the first r width counts change which rival construction can emerge earliest. This is an exact recovery threshold for unordered widths, not for the order of the blocks.
 
 
-**What can the spaces do together?** Retain the actual gaps, not just the block count or widths. Index the $n-1$ internal gaps by $1,\ldots,n-1$ and let $g_i=1$ mean the adjoining marks are unspaced, $g_i=0$ mean a space. With $R_k=1+b+\cdots+b^{k-1}$ for $k\ge1$, the actual sum is the multilinear expression
+### What can the spaces and digits discern together?
 
-$S(g)=n+(b-1)\sum_{1\le i\le j<n} b^{j-i}\prod_{h=i}^{j}g_h.$
+Let $d_1,\ldots,d_n$ be **any** digit occurrences in an integer radix $b\ge2$, with $0\le d_i<b$. Reading each maximal unspaced block as an integer and adding, put $g_i=1$ for the unspaced gap between $d_i,d_{i+1}$ and zero for a space. The entire sum is
 
-Indeed, a mark with $t$ further marks in its block contributes $b^t=1+(b-1)\sum_{k=0}^{t-1}b^k$. Each term beyond 1 occurs precisely when the intervening gaps are all unspaced. This proves the identity and retains the placement of every gap.
+$$S(g)=\sum_{i=1}^n d_i+(b-1)\sum_{1\le i\le j<n}d_i b^{j-i}\prod_{h=i}^{j}g_h.$$
 
-For any nonempty subset $A$ of gaps, vary *all* its marks and fix the rest. Let $a=\min A$, $z=\max A$, and let $L,M$ count the consecutive fixed unspaced gaps immediately before $a$ and after $z$. Define $D_A S$ as the alternating sum over the $2^{|A|}$ assignments of those gaps, with sign $(-1)^{|A|-\sum_{i\in A}g_i}$. Then
+A digit with $t$ further marks in the same block contributes $d_i b^t=d_i[1+(b-1)\sum_{k=0}^{t-1}b^k]$; every term occurs exactly when its intervening gaps are unspaced. Thus the actual digit weights, the contiguous stretches and the evaluation rule determine every coefficient jointly. The earlier equal-one scene is the case $d_i=1$.
 
-$D_A S=\begin{cases}(b-1)b^{z-a}R_{L+1}R_{M+1},&\text{every fixed gap strictly between }a,z\text{ is unspaced};\\0,&\text{otherwise}.\end{cases}$
+For a nonempty set $A$ of varied gaps, keep all other gaps fixed. Write $a=\min A$, $z=\max A$, and let $L,M$ count the consecutive fixed unspaced gaps just before $a$ and after $z$. The alternating difference $D_A S$ (sign $(-1)^{|A|-\sum_{i\in A}g_i}$ over the $2^{|A|}$ assignments to $A$) is zero if there is a fixed space strictly between $a,z$. Otherwise it equals
 
-Only monomials containing every selected gap survive. Their intervals must contain $[a,z]$, and a fixed space within that interval kills them all. Otherwise their endpoints extend independently over the two adjoining unspaced runs. Summing their weights proves the formula. Even when the selected gaps are separated or have arbitrary cardinality, a gap not being varied can therefore determine the entire joint effect.
+$$D_A S=(b-1)b^{z-a}\left(\sum_{i=a-L}^{a}d_i b^{a-i}\right)(1+b+\cdots+b^M).$$
 
-For example, with five marks, vary gaps 1, 3 and 4. If gap 2 is unspaced, the joint effect is $(b-1)b^3$; if it is spaced, the effect vanishes. Every individual gap affects the sum when the other gaps are fixed, yet moving a space in `1 111` to obtain `111 1` leaves the sum unchanged. The arithmetic reader distinguishes every one-gap toggle without distinguishing every arrangement. This is a result about this block-reading scene, not a claim that all whitespace obeys the same rule. The [presentation review skill](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/plugins/presentation-accountability/skills/presentation-accountability/SKILL.md) uses it to investigate rather than presume the role of apparently unchanged surroundings."""
+Indeed only monomials containing every varied gap survive, and their contiguous intervals must cover $[a,z]$. Their endpoint extensions are independent exactly within the two indicated unspaced runs. For five ones, varying gaps 1, 3 and 4 gives $(b-1)b^3$ if gap 2 is unspaced and zero if it is spaced. For arbitrary digits, even with every intervening gap unspaced, the left weighted sum can vanish. Thus neither unchanged positions nor a zero joint effect can be interpreted without the actual marks. Moving a space in `1 111` to obtain `111 1` still preserves the sum, even though each individual toggle changes it.
+
+**Can changes of spaces reveal an unknown radix and the hidden digits?** Read the all-spaced sum $T$ and the sums after opening each individual gap. Write $A_i=S(\{i\})-T$. For adjacent gaps $i,i+1$ also read their joint opening and subtract the two separate effects, obtaining $B_i=S(\{i,i+1\})-S(\{i\})-S(\{i+1\})+T$. The polynomial gives
+
+$$A_i=(b-1)d_i,\qquad B_i=b A_i.$$
+
+If even one $A_i\ne0$ with $i\le n-2$, its adjacent joint reading identifies $b=B_i/A_i$. The other single-gap readings recover every $d_i$ except the last by division by $b-1$; the all-spaced sum recovers the last. Check that these are actual admissible digits in the recovered radix. No longer stretches need be observed. For example, three hidden digits give $T=8$, separate gap changes $4,6$, and a combined increase of $22$; the induced joint effect is $12$, giving radix $3$ and digits $(2,3,3)$ **which are not admitted** at radix three. By contrast $T=5$, changes $4,2$ and combined increase $18$ give joint effect $12$, radix three, digits $(2,1,2)$ and a genuine realization.
+
+If every $A_i$ with $i\le n-2$ vanishes, the early digits are all zero. The *entire* family of spacings then gives only $T+A_{n-1}g_{n-1}$. All remaining admissible radices are exactly the integers $b\ge2$ such that $d_{n-1}=A_{n-1}/(b-1)$ and $d_n=T-d_{n-1}$ are integers in $[0,b-1]$. When there is only one digit, only its value $T$ is read and every radix $b>T$, $b\ge2$, is admitted. Thus full reading of all spacings sometimes identifies the reader as well as the marks, and sometimes cannot. Leading zeroes are doing mathematical work here. This is an exact contextual grammar calculation, not a law of all natural-language spaces. See [the presentation review skill](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/plugins/presentation-accountability/skills/presentation-accountability/SKILL.md) for its participation in assessing other presentations."""
         ),
         "are_oeis": "Positive integer subscript indices $n \\in \\mathbb{Z}_{>0} = \\{1, 2, 3, \\dots\\}$, non-negative subscript indices $n \\in \\mathbb{N} = \\{0, 1, 2, \\dots\\}$ including ground index $0$",
         "not_oeis": "Constant zero sequence $0, 0, 0, \\dots$ (distinct from the unfilled template slot `____`)",
