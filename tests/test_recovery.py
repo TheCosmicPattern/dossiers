@@ -2551,6 +2551,18 @@ class Recovery(unittest.TestCase):
         # No reported amplitude on branch 3 at the second contact.
         missing = ([x,None,None,None],*last[1:])
         self.assertEqual(solve({0:first,1:missing},edges,zs),(point,()))
+        without_speeds = {t:(xx,yy,None,d) for t,(xx,yy,v,d) in contacts.items()}
+        self.assertEqual(solve(without_speeds,edges,zs),(point,()))
+        # Neither speed is supplied. The later branch is completely unread.
+        # f0=2, V0=1. Its return requires 2-f1=1+f1/3.
+        unseen = {0:([5],[1],None,2),1:([None],[None],None,3)}
+        self.assertEqual(len(solve(unseen,[],[2])[1]),2)
+        solution,changes = solve(unseen,[(0,1,0)],[2])
+        self.assertEqual((solution[0,0],solution[1,0]),(2,F(3,4)))
+        self.assertEqual(len(changes),1)
+        self.assertEqual((changes[0][1,None],changes[0][1,0]),(1,0))
+        self.assertIsNone(solve({**unseen,1:([None],[None],0,3)},[(0,1,0)],[2]))
+        self.assertIsNone(solve(unseen,[(0,0,0)],[2]))  # self-return would require 2 V0 = 0
 
     def test_heated_contact(self):
         from itertools import product
