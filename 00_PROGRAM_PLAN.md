@@ -42,9 +42,9 @@ For observables $\Omega = \{O(j; -) : K \to I(j)\}_{j \in \Omega}$ and any subse
 At anchor $x \in K$ and reading subset $J \subseteq \Omega$ with $H(x; J) = \{x' \in K : O(J; x') = O(J; x)\}$ and $M(x) := \lvert K\rvert - \lvert H(x; \Omega)\rvert$:
 1. **Complement in the declared scene (`Excluded`)**: $E(x; J) := \lvert K \setminus H(x; J)\rvert$ (depends on $K$).
 2. **Unresolved Aliases (`Look-Alikes`)**: $U(x; J) := \lvert H(x; J) \setminus H(x; \Omega)\rvert$, satisfying $U(x; J) + E(x; J) = M(x)$.
-3. **Forbidden Joint Marginal Pairs**: $N(J) := (\prod_{j \in J} O(j; K)) \setminus O(J; K)$.
+3. **Forbidden Joint Marginal Arrangements**: $N(J) := (\prod_{j \in J} O(j; K)) \setminus O(J; K)$.
 4. **Balanced Zero (`Null Balance`)**: $C \cdot y = 0$ on a realized state $y \in K$.
-5. **Quotient Kernel Residual**: Coordinate $x - s(q(x)) \in \ker(q; s)$.
+5. **Quotient Kernel Residual**: Coordinate $x - s(q(x)) \in \ker q$ for the group map and section in §1.1. The value can vary with $s$; the kernel cannot.
 6. **Joint Exclusion**: Simultaneous exclusion across active readings $\bigcap_{j \in J} (K \setminus H(x; j))$.
 7. **Out-of-Domain / Unavailable**: Explicit tag `(0, unavailable)` ($x \notin D_j$), never cast to numeric `0`.
 8. **Domain-Extension Guard**: Hypothesis verification requirement before lifting any finite-carrier property to $K' \supsetneq K$.
