@@ -207,6 +207,17 @@ def _extract_rational_roots_monic_int_or_q(monic_coeffs: Sequence[Fraction]) -> 
     if deg <= 0:
         return roots
 
+    # Remove all zero roots before using the rational-root divisor test. A zero
+    # constant term alone says nothing about the remaining nonzero numerators.
+    zero_mult = 0
+    while len(cur) > 1 and cur[0] == 0:
+        zero_mult += 1
+        cur = cur[1:]
+    if zero_mult:
+        roots.append((Fraction(0), zero_mult))
+    if len(cur) <= 1:
+        return roots
+
     # Clear denominators M * cur(x) in Z[x] to enumerate exact rational root candidates p/q
     lcm_den = 1
     for c in cur:
@@ -247,7 +258,7 @@ def _extract_rational_roots_monic_int_or_q(monic_coeffs: Sequence[Fraction]) -> 
             mult += 1
         if mult > 0:
             roots.append((r_cand, mult))
-    return roots
+    return sorted(roots)
 
 
 def invert_rational_poles_from_confluent_jet(
@@ -354,6 +365,158 @@ def _blackbox_rational_jet(
         conv = sum((q_shift[s] * jet[k - s] for s in range(1, k + 1)), Fraction(0))
         jet[k] = (pk - conv) / q_shift[0]
     return jet
+
+
+
+def rational_interpolate_bounded_jets(jet_readings, p_bound, q_bound):
+    """Return the reduced QQ numerator and denominator from actual Taylor jets.
+    Degree bounds, not assumed exact degrees. Enough observations for uniqueness
+    are required; no rational fit is returned before validating the reduced pair.
+    """
+    if p_bound < 0 or q_bound < 0:
+        raise ValueError("Nonnegative polynomial degree bounds required")
+    jets = {Fraction(z): tuple(Fraction(y) for y in ys) for z, ys in jet_readings.items()}
+    if not all(jets.values()) or sum(map(len, jets.values())) < p_bound+q_bound+1:
+        raise ValueError("Insufficient consecutive Taylor coefficients for the supplied bounds")
+
+    def monomial_jet(i, j, z):
+        return Fraction(math.comb(i, j))*z**(i-j) if i >= j else Fraction(0)
+
+    rows = []
+    for z, ys in jets.items():
+        for k in range(len(ys)):
+            rows.append([monomial_jet(i,k,z) for i in range(p_bound+1)] +
+                        [-sum((monomial_jet(i,j,z)*ys[k-j] for j in range(k+1)), Fraction(0))
+                         for i in range(q_bound+1)])
+    cols = p_bound+q_bound+2
+    pivots = []
+    for col in range(cols):
+        row = next((i for i in range(len(pivots),len(rows)) if rows[i][col]), None)
+        if row is None:
+            continue
+        j = len(pivots)
+        rows[j], rows[row] = rows[row], rows[j]
+        d = rows[j][col]
+        rows[j] = [v/d for v in rows[j]]
+        for i in range(len(rows)):
+            if i != j and rows[i][col]:
+                d = rows[i][col]
+                rows[i] = [a-d*b for a,b in zip(rows[i],rows[j])]
+        pivots.append(col)
+    free = next((j for j in range(cols) if j not in pivots), None)
+    if free is None:
+        raise ValueError("Incompatible jet readings for the supplied degree bounds")
+    pair = [Fraction(0)]*cols
+    pair[free] = Fraction(1)
+    for i, col in enumerate(pivots):
+        pair[col] = -rows[i][free]
+
+    def trim(v):
+        v = list(v)
+        while len(v)>1 and not v[-1]:
+            v.pop()
+        return v
+
+    def divmod_q(a,b):
+        a,b = trim(a),trim(b)
+        if not any(b):
+            raise ZeroDivisionError("Zero polynomial divisor")
+        quo = [Fraction(0)]*(len(a)-len(b)+1 if len(a)>=len(b) else 1)
+        while any(a) and len(a)>=len(b):
+            j = len(a)-len(b)
+            d = a[-1]/b[-1]
+            quo[j] = d
+            for i, v in enumerate(b):
+                a[i+j] -= d*v
+            a = trim(a)
+        return trim(quo),a
+
+    P,Q = trim(pair[:p_bound+1]),trim(pair[p_bound+1:])
+    if not any(Q):
+        raise ValueError("No nonzero denominator")
+    a,b = P,Q
+    while any(b):
+        a,b = b, divmod_q(a,b)[1]
+    P,pr = divmod_q(P,a)
+    Q,qr = divmod_q(Q,a)
+    if any(pr) or any(qr):
+        raise RuntimeError("Polynomial cancellation failed")
+    d = Q[-1]
+    P,Q = [v/d for v in P],[v/d for v in Q]
+    for z,ys in jets.items():
+        if not eval_poly(Q,z) or tuple(_blackbox_rational_jet(P,Q,z,len(ys))) != ys:
+            raise ValueError("Reduced rational expression does not match the supplied jets")
+    return P,Q
+
+def positive_stieltjes_support(jet_readings):
+    """Discern the occupied support of a positive Stieltjes scene from exact jets.
+
+    Each x>0 supplies consecutive normalized derivatives R^(j)(x)/j!.
+    Deficient positive moment rank forces finite support even against infinite
+    positive competitors. Return an unconditional uniqueness certificate only
+    after positive rational locations/masses reproduce every supplied jet.
+    Otherwise the polynomial or rank bound is conditional on a positive measure.
+    """
+    jets = {Fraction(x): tuple(Fraction(v) for v in ys)
+            for x, ys in jet_readings.items()}
+    if not jets or any(x <= 0 or not ys for x, ys in jets.items()):
+        raise ValueError("Require positive nodes and nonempty consecutive Taylor jets")
+    if any((-1)**k * y < 0 for ys in jets.values() for k, y in enumerate(ys)):
+        raise ValueError("A positive Stieltjes measure cannot yield these derivative signs")
+    N = sum(map(len, jets.values()))
+    # Q_i = Q/(lambda+x_i)^multiplicity; the local coefficients of
+    # lambda^r/Q_i at -x_i give the partial fractions of lambda^r/Q.
+    cofactors = {}
+    for x in jets:
+        q = [Fraction(1)]
+        for z, ys in jets.items():
+            if z == x:
+                continue
+            for _ in ys:
+                expanded = [Fraction(0)]*(len(q)+1)
+                for j, v in enumerate(q):
+                    expanded[j] += z*v
+                    expanded[j+1] += v
+                q = expanded
+        cofactors[x] = q
+    moments = []
+    for r in range(N):
+        value = Fraction(0)
+        for x, ys in jets.items():
+            partial = _blackbox_rational_jet([0]*r+[1], cofactors[x], -x, len(ys))
+            value += sum(partial[len(ys)-1-k]*(-1)**k*y for k,y in enumerate(ys))
+        moments.append(value)
+    h = (N+1)//2
+    # First zero positive Gram pivot gives the minimum-degree monic polynomial.
+    for k in range(h):
+        poly = (solve_linear_q([[moments[i+j] for j in range(k)] for i in range(k)],
+                               [-moments[k+i] for i in range(k)]) if k else []) + [Fraction(1)]
+        square = sum(poly[i]*poly[j]*moments[i+j] for i in range(k+1) for j in range(k+1))
+        if square < 0:
+            raise ValueError("Negative square in the transformed moment scene")
+        if square:
+            continue
+        if any(sum(poly[j]*moments[i+j] for j in range(k+1))
+               for i in range(N-k)):
+            raise ValueError("A zero square conflicts with further supplied moments")
+        roots = _extract_rational_roots_monic_int_or_q(poly)
+        if sum(mult for _, mult in roots) != k:
+            return {"status": "requires-real-root-validation", "moments": moments,
+                    "conditional_support_size": k, "annihilator": poly}
+        if any(x < 0 or mult != 1 for x, mult in roots):
+            raise ValueError("The support polynomial does not have distinct nonnegative roots")
+        locations = [x for x, _ in roots]
+        rho = solve_linear_q([[x**j for x in locations] for j in range(k)], moments[:k])
+        weights = [w*math.prod((x+z)**len(ys) for z,ys in jets.items())
+                   for x,w in zip(locations,rho)]
+        if any(w <= 0 for w in weights) or any(
+            sum(w*(-1)**j/(x+z)**(j+1) for z,w in zip(locations,weights)) != y
+            for x,ys in jets.items() for j,y in enumerate(ys)):
+            raise ValueError("The reconstructed positive rational atoms do not reproduce the record")
+        return {"status": "unique-positive-measure", "moments": moments,
+                "annihilator": poly, "atoms": list(zip(locations, weights))}
+    return {"status": "full-rank-not-a-feasibility-certificate", "moments": moments,
+            "conditional_support_lower_bound": h}
 
 
 def attained_contact_displacement(
@@ -495,6 +658,51 @@ def verify_section1_confluent_pole_inversion_and_em9a() -> Dict[str, Any]:
     assert inv_2["recovered_Q_coeffs"] == [Fraction(c) for c in true_q2]
     assert inv_2["recovered_poles"] == [(Fraction(3), 2)]
 
+
+    # Degree bounds deliberately exceed the true degrees; mix ordinary and repeated nodes.
+    for true_p,true_q in (([1,2],[2,3,1]),([3,-1,2],[9,-6,1]),([0],[1]),([2,1],[1])):
+        jets = {z:_blackbox_rational_jet(true_p,true_q,z,n)
+                for z,n in ((Fraction(0),3),(Fraction(1,2),2),(Fraction(2),3))}
+        got_p,got_q = rational_interpolate_bounded_jets(jets,3,4)
+        if got_p != [Fraction(x,true_q[-1]) for x in true_p] or got_q != [Fraction(x,true_q[-1]) for x in true_q]:
+            raise RuntimeError("Bounded rational jet recovery failed")
+    # An apparent solution P=x, Q=x at a sample zero cannot hide a conflicting value.
+    try:
+        rational_interpolate_bounded_jets({Fraction(0):(Fraction(2),),Fraction(1):(Fraction(1),),
+                                           Fraction(2):(Fraction(1),)},1,1)
+    except ValueError:
+        pass
+    else:
+        raise RuntimeError("Removable apparent fit hid a conflicting jet")
+
+    # The support, number of poles and node multiplicities are all allowed to vary.
+    stieltjes_cases = 0
+    for atoms in ((), ((Fraction(2),Fraction(3)),),
+                  ((Fraction(0),Fraction(5,2)),(Fraction(2),Fraction(7,3))),
+                  ((Fraction(1,2),Fraction(1)),(Fraction(2),Fraction(4)),(Fraction(3),Fraction(2)))):
+        N = 2*len(atoms)+1
+        for counts in ((1,)*N,(N,), (2,N-2) if N>2 else (N,)):
+            xs = [Fraction(1+i*i+i, i+1) for i in range(len(counts))]
+            jets = {x:tuple(sum(w*(-1)**j/(x+z)**(j+1) for z,w in atoms)
+                            for j in range(count))
+                    for x,count in zip(xs,counts)}
+            ans = positive_stieltjes_support(jets)
+            if ans["status"] != "unique-positive-measure" or ans["atoms"] != list(atoms):
+                raise RuntimeError("Stieltjes support or weight recovery failed")
+            stieltjes_cases += 1
+    if _extract_rational_roots_monic_int_or_q([Fraction(0),Fraction(-2),Fraction(1)]) != [
+        (Fraction(0),1),(Fraction(2),1)
+    ]:
+        raise RuntimeError("Zero root obscured another rational root")
+    if positive_stieltjes_support({1:(Fraction(1),)})["status"] != "full-rank-not-a-feasibility-certificate":
+        raise RuntimeError("One reading cannot determine an unknown positive support")
+    try:
+        positive_stieltjes_support({1:(Fraction(1),Fraction(0),Fraction(1))})
+    except ValueError:
+        pass
+    else:
+        raise RuntimeError("Impossible positive Stieltjes reading admitted")
+
     # 1c. State-Coupled Contact Displacement across 27 2D contacts + endogenous counterexamples
     coupled_27 = 0
     for a in (-1, 0, 1):
@@ -532,6 +740,7 @@ def verify_section1_confluent_pole_inversion_and_em9a() -> Dict[str, Any]:
 
     return {
         "deletion_face_checks": deletion_face_checks,
+        "positive_stieltjes_support_cases": stieltjes_cases,
         "fp64_naive_error_at_1e_8": round(naive_err_h8, 4),
         "fp64_divfree_error_at_1e_8": divfree_err_h8,
         "recovered_simple_poles": [int(p) for p, _ in inv_1["recovered_poles"]],
@@ -1080,6 +1289,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         f"1. Cauchy-Jacobi jet pole & contact     : poles={s1['recovered_simple_poles']} & mult={s1['recovered_double_pole']} "
         f"(poly err {s1['poly_newton_error_at_2_999']} -> 0); coupled shift={s1['em9a_frozen_vs_retained_shift']}"
     )
+    print(f"   Positive Stieltjes support          : {s1['positive_stieltjes_support_cases']} exact mixed-jet scenes")
     print(
         f"2. Cyclotomic Q_n (n=1..120, 210)       : {s2['binary_q_count_1_to_120']} binary, Q_n=X unique at n={s2['unique_q_equals_x_index']}, "
         f"Brocard-Ramanujan={s2['brocard_ramanujan_solutions_r_le_25']}"
