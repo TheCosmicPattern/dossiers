@@ -1,26 +1,26 @@
-name: Benchmark, Integration, or Mathematical Proposal
-description: Propose a new benchmark comparison, upstream library integration, or theorem extension
+name: Mathematical question or proposal
+description: Ask about a proof or example, suggest a comparison, or propose an integration.
 title: "[Proposal]: "
 labels: ["enhancement"]
 body:
   - type: input
     id: domain
     attributes:
-      label: Scientific or Engineering Domain
-      placeholder: "e.g., Random Matrix Theory / fMRI Denoising / Quantized Linear Algebra"
+      label: Which passage, example or application?
+      description: A heading, file path, link or short description is enough.
     validations:
       required: true
   - type: textarea
     id: summary
     attributes:
-      label: Mathematical Formulation & Baseline Comparison
-      description: State the mathematical identity, its scope hypotheses, and the standard baseline it improves upon
+      label: What would you like to understand or change?
+      description: For a proof, point to the step or assumption. For an application, describe the result you need. For a benchmark, name the comparison and what you would measure.
     validations:
       required: true
   - type: textarea
     id: verification
     attributes:
-      label: Exact Reference Check
-      description: How can this be verified deterministically using int or fractions.Fraction in pure Python stdlib?
+      label: Evidence someone can check
+      description: A worked example, counterexample, measurement with its units, or command and output can help. For a numerical fast path, an exact reference calculation is useful.
     validations:
       required: false
