@@ -1215,7 +1215,7 @@ def _bespoke_op_slash_singular_divisor(
     greek_op_cache: dict[str, dict[str, Any]],
     num_duel3_mod: Any,
 ) -> list[tuple[str, str]]:
-    """Live-compute the `m = 0` singular divisor rank-bifurcation table on `action_coefficient_return` for `OP-SLASH`."""
+    """Live-compute the `m = 0` zero-mass action relation on `action_coefficient_return` for `OP-SLASH`."""
     del scene_cache, greek_op_cache, num_duel3_mod
     rows = ax_mod.law_output_rows(ax_mod.law_scene_rows("interaction_constitution:action_coefficient_return"))
     assert len(rows) == 54
@@ -1226,16 +1226,17 @@ def _bespoke_op_slash_singular_divisor(
 
     body = "\n".join(
         [
-            "In `interaction_constitution:action_coefficient_return` ($\\lvert K\\rvert = 54$ tuples $(m, k, q, u)$ for $m x + k q = u$), rational division `/` separates the regular invertible stratum $m \\ne 0$ from **two distinct singular divisor regimes** at $m = 0$ (`36 + 4 + 14 = 54`):",
+            "In `interaction_constitution:action_coefficient_return` ($\\lvert K\\rvert = 54$ tuples $(m, k, q, u)$ for $m x + k q = u$), the same equation admits the following solution sets at the stated configurations (`36 + 4 + 14 = 54`):",
             "",
             "| Divisor Regime in $m x + k q = u$ | State Count | Divisor & Residual Condition | Solver Output (`Obs 1`) | Joint Horizon $\\lvert H(\\Omega)\\rvert$ | Geometric & Topological Meaning |",
             "|---|---:|---|---|---|---|",
             f"| **1. Regular Invertible Divisor** | `{len(reg_rows)}` | $m \\in \\{{1, 2\\}}$ ($m \\ne 0$) | Exact rational `(u - k*q) / m` | **`1`** (singleton) | Unique point intersection; `(m, k, q)` + ratio determines $u = m x + k q$ uniquely |",
-            f"| **2. Singular Consistent (`0/0` Pencil)** | `{len(all_real_rows)}` | $m = 0$ and $u = k q$ (`0 * x = 0`) | `('all-real',)` | **`1`** (`u` pinned to `k*q`) | Rank drops from point to full 1D line $\\mathbb{{R}}$ (underdetermined gauge pencil) |",
-            f"| **3. Singular Inconsistent (`c/0` Obstruction)** | **`{len(empty_rows)}`** | $m = 0$ and $u \\ne k q$ (`0 * x = c != 0`) | `('empty',)` ($\\lvert H(p)\\rvert = 14$) | **`[2, 3]`** (unpinned $u \\ne k q$) | Empty solution set $\\varnothing$; `(0, k, q)` leaves $2$ or $3$ inconsistent $u$-values indistinguishable |",
+            f"| **2. Zero mass, consistent** | `{len(all_real_rows)}` | $m = 0$ and $u = k q$ (`0 * x = 0`) | `('all-real',)` | **`1`** (`u` pinned to `k*q`) | Coefficient rank is zero; every real x satisfies the equation |",
+            f"| **3. Zero mass, inconsistent** | **`{len(empty_rows)}`** | $m = 0$ and $u \\ne k q$ (`0 * x = c != 0`) | `('empty',)` ($\\lvert H(p)\\rvert = 14$) | **`[2, 3]`** (unpinned $u \\ne k q$) | Empty solution set $\\varnothing$; `(0, k, q)` leaves $2$ or $3$ inconsistent $u$-values indistinguishable |",
         ]
     )
-    return [("Singular Divisor Rank-Bifurcation (`m = 0`: `'empty'` vs. `'all-real'` on `action_coefficient_return`)", body)]
+    body += "\n\n" + "**How does the whole relation realign near zero mass?** Write $r=u-kq$, so the same incidence is $r=mx$. For any admitted sequence of real configurations with $m\\ne0$ approaching zero, $x$ stays bounded iff $r=O(|m|)$, and $x\\to\\ell$ iff $r-m\\ell=o(|m|)$. These follow by division only at the nonzero masses. If the scene admits $u=kq+m\\ell$, every finite $\\ell$ at $m=0,\\ r=0$ is attained by such a realignment. At $m=0,\\ r\\ne0$ no bounded realizing sequence can converge to that configuration. If $u,k,q,m$ are restricted, retain their actual joint possibilities; the 54-point table by itself provides no limiting process. Neither undefined division nor a prescribed bifurcation accounts for this relation."
+    return [("The action relation at zero mass (`m = 0`)", body)]
 
 
 def _bespoke_op_norm_scene_boundary_guard(
@@ -1964,6 +1965,7 @@ Thus there are exactly $2^{n-2}$ different evaluations as functions, and exactly
     },
     {
         "id": "OP-SLASH",
+        "scene_rows": {"- **Concrete Picture (": "- **Concrete Picture (the same equation at zero mass):** In `m*x + k*q = u`, the 36 nonzero-mass configurations give one solution each. At zero mass, 4 configurations satisfy `u=k*q` with x unconstrained; 14 do not satisfy it at any x. This is discerned directly from the equation, without dividing by zero."},
         "filename": "OP_05_SLASH_DIV_QUOTIENT_DOSSIER.md",
         "symbol_display": "`/` and `//`",
         "glyphs": ("/",),
@@ -1976,7 +1978,7 @@ Thus there are exactly $2^{n-2}$ different evaluations as functions, and exactly
         ),
         "greek_interlocks": "`rho` (`(b*r) // m` retained alongside `(b*r) % m`), `nu_p` (`n // p^v`), `Phi` / `phi` (divisibility `n % k == 0`)",
         "latin_counterparts": "`LAT-Q`, `FOUNDATIONAL-Q` (Euclidean floor quotient), `LAT-R` (remainder companion), `LAT-N` (zero-divisor singularity in `empty_source_not_zero`), `LAT-V`, `FOUNDATIONAL-VINCULUM` (bottom vertex $dv = 0$ uniting radix dot `.` with horizontal fraction bar `/`, `'P' ^ '/' == 0x7F`)",
-        "bound_carrier": "Linear action equations $m x + k q = u$ in `action_coefficient_return` ($|K|=54$, where $x = (u - k q)/m$ for $m \\ne 0$ and bifurcates at $m = 0$), and Euclidean division pairs $(x, m)$.",
+        "bound_carrier": "Linear action equations $m x + k q = u$ in `action_coefficient_return` ($|K|=54$, where $x = (u - k q)/m$ for $m \\ne 0$ and at $m = 0$ the equality $u=kq$ determines whether every x or none satisfies it), and Euclidean division pairs $(x, m)$.",
         "bound_quotient": "Exact rational quotient $q_/(u - k q, m) = \\frac{u - k q}{m}$ for $m \\ne 0$, integer floor quotient $q_{//}(x, m) = x // m = \\lfloor x / m \\rfloor$, or normalized completion pair $(U(x; J)/M(x), E(x; J)/M(x))$.",
         "bound_section": "Unit-denominator section $s(r) = (r, 1)$ for `/`, or zero-remainder block multiple $s(q) = m q$ for `//`.",
         "bound_void": "For exact `/`: the cancelled scale factor $d = \\gcd(\\text{num}, \\text{den})$ removed by lowest-terms reduction (`(H, hbar, c, omega)` in `cosmological_units`) and the singular zero-denominator fiber at $m = 0$. For floor `//`: the discarded remainder $x \\bmod m = x - m(x // m)$ (`%`).",
@@ -2004,13 +2006,13 @@ Thus there are exactly $2^{n-2}$ different evaluations as functions, and exactly
         "not_oeis": "Euclidean remainder $n \\bmod k = n - k\\lfloor n/k \\rfloor$ (discarded by `//`) and common divisor scale $\\gcd(n, k)$ (cancelled by `/`)",
         "bespoke_sections_fn": _bespoke_op_slash_singular_divisor,
         "extra_nonclosure_note": (
-            "Across the `54` states of `action_coefficient_return` ($m x + k q = u$), the singular divisor $m = 0$ (`18` states) bifurcates sharply into "
+            "Across the `54` states of `action_coefficient_return` ($m x + k q = u$), the $18$ zero-mass states have "
             "`4` consistent `'all-real'` pencils ($u = k q$) and `14` inconsistent `'empty'` obstructions ($u \\ne k q$), where `(0, k, q)` leaves up to `|H(Omega)| = 3` inconsistent $u$-values unpinned."
         ),
         "extra_questions": (
             (
-                "**Singular Divisor Bifurcation (`m = 0`)**: How do the `54` states of `action_coefficient_return` ($m x + k q = u$) partition across regular rational division vs. the singular divisor $m = 0$?",
-                "`36` states have $m \\in \\{1, 2\\}$ and yield unique rational quotients `(u - k*q)/m` (`|H(Omega)| = 1`); the `18` singular states at $m = 0$ split into `4` consistent `'all-real'` lines ($u = k q$, `0/0` pencil) and `14` inconsistent `'empty'` fibers ($u \\ne k q$, `c/0` obstruction with `|H(Omega)| in [2, 3]`).",
+                "**The action relation at zero mass**: How do the `54` states of `action_coefficient_return` ($m x + k q = u$) partition across regular rational division vs. the singular divisor $m = 0$?",
+                "`36` states have $m \\in \\{1, 2\\}$ and yield unique rational quotients `(u - k*q)/m` (`|H(Omega)| = 1`); the `18` singular states at $m = 0$ split into `4` consistent `'all-real'` lines ($u = k q$, the equality `0*x=0`) and `14` inconsistent `'empty'` fibers ($u \\ne k q$, inconsistent equality `0*x=c` with `|H(Omega)| in [2, 3]`).",
             ),
         ),
     },

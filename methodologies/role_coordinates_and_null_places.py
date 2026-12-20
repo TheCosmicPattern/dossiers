@@ -447,9 +447,9 @@ ROLE_SPECIFICATIONS_139: Dict[str, Dict[str, str]] = {
     "GR-delta": {
         "scene": "interaction_constitution:action_coefficient_return",
         "state_tuple": "(m, k, q, u) in action_coefficient_return (|K| = 54), lever Delta = floor(mu*x_0/W) - floor(C/W), & 3-body Romer dipole",
-        "role_coordinate": "O(delta; m, k, q, u) = solver_branch(m*x + k*q = u); Delta = floor(mu*x_0/W) - floor(C/W) = floor(mu*x_L/M) - floor(C/M)",
-        "role_variation": "m = 0 bifurcates into 'all-real' vs 'empty'; Delta + Delta_bar = mu; Romer dipole sum mu_j*Delta X_j = 0 broken by 1/r^3 tidal sieve",
-        "concrete_picture": "In `m*x + k*q = u`, singular `m = 0` bifurcates into `'empty'` vs `'all-real'`; across binary/ternary levers, multiplying by `mu` **first** gives scale-symmetric descent `Delta = floor(mu*x_0/W) - floor(C/W) = floor(mu*x_L/M) - floor(C/M)` (`Delta + Delta_bar = mu`), while in 3-body ephemerides, barycentric-preserving shifts `sum mu_j * Delta X_j = 0` sit in the `1/c` Rømer light-time null fiber and require the `1/r^3` Newtonian tidal sieve (`Delta a_E != 0`) to resolve.",
+        "role_coordinate": "O(delta; m, k, q, u) = solution_set(m*x + k*q = u); Delta = floor(mu*x_0/W) - floor(C/W) = floor(mu*x_L/M) - floor(C/M)",
+        "role_variation": "m = 0 leaves u = k*q as the entire feasibility condition; Delta + Delta_bar = mu; Romer dipole sum mu_j*Delta X_j = 0 broken by 1/r^3 tidal sieve",
+        "concrete_picture": "In `m*x + k*q = u`, at `m = 0` the same equation requires `u = k*q`, independently of x; across binary/ternary levers, multiplying by `mu` **first** gives scale-symmetric descent `Delta = floor(mu*x_0/W) - floor(C/W) = floor(mu*x_L/M) - floor(C/M)` (`Delta + Delta_bar = mu`), while in 3-body ephemerides, barycentric-preserving shifts `sum mu_j * Delta X_j = 0` sit in the `1/c` Rømer light-time null fiber and require the `1/r^3` Newtonian tidal sieve (`Delta a_E != 0`) to resolve.",
     },
     "GR-epsilon": {
         "scene": "interaction_constitution:dependent_constants",
@@ -761,8 +761,8 @@ ROLE_SPECIFICATIONS_139: Dict[str, Dict[str, str]] = {
         "scene": "interaction_constitution:action_coefficient_return",
         "state_tuple": "(m, k, q, u) for m*x + k*q = u (|K| = 54) & Euclidean quotient floor(b*x / m)",
         "role_coordinate": "O(SLASH; m, k, q, u) = (u - k*q) / m for m != 0 else ('all-real' if u == k*q else 'empty')",
-        "role_variation": "'/' (0x2F) ^ 'P' (0x50) == 0x7F; singular divisor m = 0 drops rank from unique point to empty or full line",
-        "concrete_picture": "Dividing `(u - k*q) / m` gives one exact ratio whenever `m != 0`, whereas at the singular divisor `m = 0` division bifurcates sharply into `'empty'` (`u != k*q`, inconsistent) or `'all-real'` (`0/0`, unpinned 1D gauge line).",
+        "role_variation": "'/' (0x2F) ^ 'P' (0x50) == 0x7F; at m = 0 the coefficient has rank zero and feasibility is u = k*q",
+        "concrete_picture": "The relation `m*x = u-k*q` has one solution when `m != 0`. At `m = 0` it tests equality `u = k*q` without constraining x; otherwise no solution exists. Computing the quotient there is unnecessary and undefined.",
     },
     "OP-AMPERSAND": {
         "scene": "interaction_constitution:admission_joint_parameters",

@@ -517,9 +517,9 @@ FUNCTIONALITY_FIELDS_8: Tuple[Dict[str, Any], ...] = (
                 "Coarse boolean `False` conflates empty root set, division-by-zero, and excluded domain (`LAT-N`), while `Eta_unit` separates $(-x)\\bmod 2^w$ from ones'-complement wall $(2^w-1)\\oplus x$.",
             ),
             (
-                "`GR-delta` (`δ/Δ` `Delta` coboundary & solvability bifurcation) $\\leftrightarrow$ `GR-theta` (`Theta_total`)",
+                "`GR-delta` (`δ/Δ` `Delta` coboundary & action realignment) $\\leftrightarrow$ `GR-theta` (`Theta_total`)",
                 "`action_coefficient_return` (`|K|=54`) + `Delta` (`|K|=27`)",
-                "At $m x + k q = u$, $m=0$ bifurcates into `'all-real'` ($u=kq$) vs. `'empty'` ($u\\ne kq$); cycle coboundary $(b-a,c-b,a-c)$ pairs with $a+b+c$ via $3a = (a+b+c)-(b-a)+(a-c)$.",
+                "At $m x + k q = u$, at $m=0$ the same equation requires $u=kq$ independently of x; cycle coboundary $(b-a,c-b,a-c)$ pairs with $a+b+c$ via $3a = (a+b+c)-(b-a)+(a-c)$.",
             ),
             (
                 "`GR-gamma` (`γ/Γ` `Gamma_overlap` $2\\,\\mathrm{wt}(x\\mathbin{\\&}y)$) $\\leftrightarrow$ `GR-iota` (`ι/Ι` `Iota_incidence` $x\\mathbin{\\&}y$ vs. $\\mathrm{wt}(x\\cup y)$)",
