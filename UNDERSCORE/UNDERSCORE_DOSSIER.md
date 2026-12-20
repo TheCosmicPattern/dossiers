@@ -39,7 +39,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | **Coboundary Anchor Cancellation ($\Delta(s(0), s(2)) = \Delta(s(0), s(1)) + \Delta(s(1), s(2))$)**: Shifting the ground subscript anchor $s(0)$ by a constant offset cancels under first differences $\Delta$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Positive integer subscript indices $1, 2, 3, \dots$, non-negative subscript indices $0, 1, 2, \dots$, constant unit step indices $1, 1, 1, \dots$ \| **Complementary**: Constant zero sequence $0, 0, 0, \dots$ (distinct from the unfilled template slot `____` and space codeword $\kappa(\mathtt{'\ '}) = 0$) \| `python3 methodologies/implicative_math_engine.py --lookup "FOUNDATIONAL-UNDERSCORE"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `_` (`U+005F` = 95 = `0x5F`, 7-bit `0b1011111`, `[7,4,3]` codeword `0x7F`, syndrome `6`, leader `0x20`, 7-bit complement `0x7F ^ 0x5F = 0x20` = `' '`)
 

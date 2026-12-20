@@ -86,7 +86,7 @@ def build_notebook_01() -> str:
                 "Zero-setup notebook (`Python 3.9+` standard library only, `0` external dependencies, Apache-2.0).",
                 "",
                 "Every cell below runs standalone in Google Colab, Binder, or local Jupyter without installing any packages. Modify any parameter (`b`, `p`, `L`, `x`) and re-run to explore:",
-                "$$0 \\longrightarrow \\ker(q; s) \\stackrel{\\iota}{\\longrightarrow} K \\underset{s}{\\stackrel{q}{\\rightleftarrows}} I \\longrightarrow 0, \\qquad x \\;=\\; s(q(x)) \\;+\\; \\bigl(x - s(q(x))\\bigr).$$",
+                "For an additive quotient and a section, $x=s(q(x))+(x-s(q(x)))$; an additive splitting requires an additive section.",
             ],
         ),
         _code_cell(

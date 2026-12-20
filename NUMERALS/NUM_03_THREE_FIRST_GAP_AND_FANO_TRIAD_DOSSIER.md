@@ -43,7 +43,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | Orbit projectors $A = I + P + P^2$ (`rank 3`) and $B = 3I - A$ (`rank 6`) satisfy $A B = 0$ ($3 + 6 = 9$). \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** ($U = 0$ here because all matches on 1 also agree on 2; aliases $U=0$, excluded $E=116$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: 3-adic valuation $\nu_3(n)$, ternary multiples $3n \in \{3, 6, 9, \dots\}$, ternary powers $3^n$ \| **Complementary**: Integers coprime to `3` ($n \bmod 3 \ne 0$: $1, 2, 4, 5, 7, 8, \dots$, single-digit union with `0` equals $V$) \| `python3 methodologies/implicative_math_engine.py --lookup "DIGIT-3"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 ### Numeral Identity, Nine's-Complement & Constant Census
 

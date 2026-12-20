@@ -43,7 +43,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | At unit modulus $m = 1$, remainder $x \bmod 1 = 0$ annihilates $\mathbb{Z}$ while quotient $\lfloor x/1 \rfloor = x$ is exact. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** ($U = 0$ here because all matches on 1 also agree on 2; aliases $U=0$, excluded $E=116$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Constant unit sequence $a(n) = 1$, positive compositions $\alpha_i = \nu(i) + 1$, positive integers $n = \sum_{k=1}^n 1$ \| **Complementary**: Weak compositions $\nu(i) = \alpha_i - 1 \ge 0$ allowing zero bins, constant zero sequence $a(n) = 0$ \| `python3 methodologies/implicative_math_engine.py --lookup "DIGIT-1"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 ### Numeral Identity, Nine's-Complement & Constant Census
 

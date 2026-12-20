@@ -42,7 +42,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | On any vector space or abelian group, the difference operator $C_- = \begin{pmatrix} -1 & 1 \end{pmatrix}$ annihilates the diagonal common-mode subspace $B_{\mathrm{diag}} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$ ($C_- B_{\mathrm{diag}} = 0$). \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`False`** (joint agreement has $U = 0$; aliases $U=18$, excluded $E=106$, $U+E=124$, forbidden joint pairs $\lvert N(R) \rvert = 200$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Canonical alternating signed integers $a_n = (-1)^{n+1}\lfloor(n+1)/2\rfloor$ ($0, 1, -1, 2, -2, \dots$), non-divisor count $n - \tau(n)$, and Euler cototient $n - \varphi(n)$ \| **Complementary**: Constant all-ones sequence $1, 1, 1, \dots$ (annihilated by finite difference $\Delta$) and cumulative positive integers $n = \sum_{k=1}^n 1$ (antidifference inverse of $\Delta$) \| `python3 methodologies/implicative_math_engine.py --lookup "OP-MINUS"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `-` (`U+002D` = 45 = `0x2D`, 7-bit `0b0101101`, `[7,4,3]` codeword `0x2D`, syndrome `0`, leader `0x00`, 7-bit complement `0x7F ^ 0x2D = 0x52` = `'R'`)
 

@@ -40,7 +40,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | On $\mathbb{Z}$, the right-shift operator $C_{\gg k}(x) = x \gg k = \lfloor x / 2^k \rfloor$ collapses the $2^k$-element remainder fiber $B_k = \{0, 1, \dots, 2^k - 1\}$. On ordered pairs $(a, b)$, $[a > b]$ suppresses positive magnitude differences $a - b > 0$ on the `True` branch and merges $a = b$ with $a < b$ on the `False` branch. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`False`** (joint agreement has $U = 0$, with 1 to 14 occurrences per joint record; aliases $U=18$, excluded $E=220$, $U+E=238$, forbidden joint pairs $\lvert N(R) \rvert = 5586$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Strict upper-triangular pair counts $\binom{n}{2}$ ($i > j$), dyadic right-shift floor quotients $n \gg k = \lfloor n/2^k \rfloor$, suffix threshold counts $\sum_{r \ge m-h} \nu(r)$ \| **Complementary**: Discarded low-order bit remainders $n \bmod 2^k = n \mathbin{\&} (2^k - 1)$, unit diagonal $i = j$ ($[i = j] = 1$, excluded by strict `>`) \| `python3 methodologies/implicative_math_engine.py --lookup "OP-GT"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `>` (`U+003E` = 62 = `0x3E`, 7-bit `0b0111110`, `[7,4,3]` codeword `0x1E`, syndrome `6`, leader `0x20`, 7-bit complement `0x7F ^ 0x3E = 0x41` = `'A'`)
 

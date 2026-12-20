@@ -43,7 +43,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | Over $\mathbb{F}_2$, $2x = 0$ collapses $T_m \bmod 2$ to rank `1`; integer differences over $\mathbb{Z}$ invert $T_m$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** ($U = 0$ here because all matches on 1 also agree on 2; aliases $U=0$, excluded $E=116$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Dyadic powers $2^s$, slice term count $L(s) = (s+2)2^{s-1}$, dyadic slice sum $B(s) = s \cdot 2^{s-1}$, 2-adic valuation $\nu_2(n)$ \| **Complementary**: Odd part $n / 2^{\nu_2(n)}$ after stripping all factors of `2`, odd integer progression $2n + 1$ \| `python3 methodologies/implicative_math_engine.py --lookup "DIGIT-2"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 ### Numeral Identity, Nine's-Complement & Constant Census
 

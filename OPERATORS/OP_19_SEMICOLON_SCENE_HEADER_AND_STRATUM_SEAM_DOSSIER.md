@@ -39,7 +39,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | In `nonlinear_feedforward_composes` ($\lvert K\rvert=30$), when the outer stage $g$ is purely linear ($g(y) = a y$), basepoint dependence on $F(L)$ to the left of `;` in $\Delta_g(F(L); \Delta_f(L; N)) = a\,\Delta_f(L; N)$ vanishes ($\partial_{F(L)} \Delta_g = 0$); when $g(y) = y^2$ is quadratic, the bilinear cross-term $2\,F(L)\,\Delta_f(L; N)$ couples both sides of `;` non-trivially. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`False`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=28$, $U+E=29$, forbidden joint pairs $\lvert N(R) \rvert = 190$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Catalan numbers $C_n = \frac{1}{n+1}\binom{2n}{n}$ counting multi-stage composition bracketings across `;`, dyadic slice lengths $L(s) = (s+2)2^{s-1}$ separated by `;` \| **Complementary**: Ordered Bell (Fubini) numbers $F_n = \sum_{k=0}^n k! \left\{n \atop k\right\}$ counting stratified weak orderings separated by `;` alongside intra-stratum ties `,` \| `python3 methodologies/implicative_math_engine.py --lookup "OP-SEMICOLON"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `;` (`U+003B` = 59 = `0x3B`, 7-bit `0b0111011`, `[7,4,3]` codeword `0x33`, syndrome `4`, leader `0x08`, 7-bit complement `0x7F ^ 0x3B = 0x44` = `'D'`)
 

@@ -2,9 +2,9 @@
 """Standalone, Zero-Dependency Implicative Mathematics & All-Ways Access Engine.
 
 Provides bidirectional, all-ways mathematical evaluation across all 139 dossiers:
-  1. Universal State Space & Exact Split Sequences:
-       0 -> ker(s; q) -> K <=>[q, s] I(s) -> 0
-     with exact reconstruction x = s(q(x)) + (x - s(q(x))).
+  1. Attained observation fibres; additive quotient reconstruction where defined.
+     For an additive quotient and a section, x = s(q(x)) + (x - s(q(x))).
+     An additive splitting additionally requires an additive section.
   2. One Object, Three Bijective Projections (P1 Square Array, P2 Offset Block, P3 Orbit Triangle),
      Two-Sided Pair Height Field (T, D) = (Sigma, Delta), and Mod Q / Mod QQ analysis.
   3. Universal Arbitrary Sub-Family Implication Lattice (J <= Omega):
@@ -2312,7 +2312,7 @@ def render_implicative_kernel_card(
         "",
         *table_lines,
         "",
-        "$$0 \\longrightarrow \\ker(q; s) \\stackrel{\\iota}{\\longrightarrow} K \\stackrel{q}{\\underset{s}{\\rightleftarrows}} I_p \\longrightarrow 0, \\qquad x = s(q(x)) + \\bigl(x - s(q(x))\\bigr).$$",
+        "An additive quotient with a section gives [exact residual reconstruction](dossier://RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.",
         "",
     ]
 

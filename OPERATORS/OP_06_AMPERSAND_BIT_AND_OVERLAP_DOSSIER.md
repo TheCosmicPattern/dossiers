@@ -40,7 +40,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | For any fixed mask $m$, the filter $C_m(x) = x \mathbin{\&} m$ on $\mathbb{F}_2^w$ is an **idempotent projector** ($C_m^2 = C_m$) annihilating every bit seat where $m_i = 0$, i.e. $B_m = \{z : z \mathbin{\&} m = 0\}$ ($C_m B_m = 0$). In `Iota_incidence` ($\lvert K(op)\rvert=256$), Observation 1 $\mathrm{wt}(x \mathbin{\&} y)$ has $\lvert H(p)\rvert \in [1, 81], \lvert H(\Omega)\rvert \in [1, 32], U \in [0, 80], M \in [224, 255]$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`False`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=2$, $U+E=3$, forbidden joint pairs $\lvert N(R) \rvert = 0$ (free direct product)) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Bitwise AND overlap table $n \mathbin{\&} k$, binary Hamming weight $\mathrm{wt}(x) = \mathrm{popcount}(x)$, and Kummer carry count driven by $2(x \mathbin{\&} y)$ \| **Complementary**: Bitwise XOR symmetric difference $n \oplus k = (n + k) - 2(n \mathbin{\&} k)$ and bitwise OR union $n \mid k = (n \oplus k) + (n \mathbin{\&} k)$ \| `python3 methodologies/implicative_math_engine.py --lookup "OP-AMPERSAND"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `&` (`U+0026` = 38 = `0x26`, 7-bit `0b0100110`, `[7,4,3]` codeword `0x66`, syndrome `7`, leader `0x40`, 7-bit complement `0x7F ^ 0x26 = 0x59` = `'Y'`)
 

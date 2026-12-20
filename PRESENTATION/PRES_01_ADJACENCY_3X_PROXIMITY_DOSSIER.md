@@ -39,7 +39,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | **Adjacency Triad Parity Null (`0x17 ^ 0x2B ^ 0x3C == 0x00`)**: Vanishes identically in $\mathbb{F}_2^8$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$, with 1 to 3 occurrences per joint record; aliases $U=26$, excluded $E=48$, $U+E=74$, forbidden joint pairs $\lvert N(R) \rvert = 390$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Linear natural multiples $1x, 2x, 3x, \dots$, rectangular product array $P_{n,k} = n k$, slice-length recurrence $L(s) = (s+2)2^{s-1}$ \| **Complementary**: Explicit partial-sum operator $\sum$ where `+` cannot vanish into adjacency, identically zero triad XOR `0x17 ^ 0x2B ^ 0x3C = 0` \| `python3 methodologies/implicative_math_engine.py --lookup "PRES-01-ADJACENCY-3X"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `3x` (`U+0033` = 51 = `0x33`, 7-bit `0b0110011`, `[7,4,3]` codeword `0x33`, syndrome `0`, leader `0x00`, 7-bit complement `0x7F ^ 0x33 = 0x4C` = `'L'`); `P` (`U+0050` = 80 = `0x50`, 7-bit `0b1010000`, `[7,4,3]` codeword `0x52`, syndrome `2`, leader `0x02`, 7-bit complement `0x7F ^ 0x50 = 0x2F` = `'/'`); `*` (`U+002A` = 42 = `0x2A`, 7-bit `0b0101010`, `[7,4,3]` codeword `0x2A`, syndrome `0`, leader `0x00`, 7-bit complement `0x7F ^ 0x2A = 0x55` = `'U'`)
 

@@ -40,7 +40,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | At cut $h$, the suffix sum $A(h) = \sum \nu[m-h:]$ applies the covector $(0, \dots, 0, 1, \dots, 1)$ annihilating the $m - h$ prefix entries `nu[:m-h]`, while the prefix sum applies $(1, \dots, 1, 0, \dots, 0)$ annihilating the $h$ suffix entries `nu[m-h:]`. Their signed difference $D(h) = \chi_m \nu$ across $h = 1..m$ is invertible with zero nullspace ($\lvert \det T_m\rvert = 2^{m-1} \ne 0$). \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`False`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=2$, $U+E=3$, forbidden joint pairs $\lvert N(R) \rvert = 0$ (free direct product)) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Signed suffix-minus-prefix cut profile $D(h) = \sum \nu[m-h:] - \sum \nu[:m-h]$, binomial prefix/suffix composition counts $\binom{N+m-1}{m-1}$, and within-row cut address $1 \le h \le m$ \| **Complementary**: Positive compositions $\alpha \in \mathbb{Z}_{>0}^m$ before unit shift and intra-row modular remainder offsets \| `python3 methodologies/implicative_math_engine.py --lookup "OP-COLON"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `:` (`U+003A` = 58 = `0x3A`, 7-bit `0b0111010`, `[7,4,3]` codeword `0x2A`, syndrome `5`, leader `0x10`, 7-bit complement `0x7F ^ 0x3A = 0x45` = `'E'`)
 

@@ -42,7 +42,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | Jacobian $C_{5 \times 16}$ of `constant_equations(q)` annihilates the 11D tangent space of `constant_completion`. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=2$, excluded $E=2$, $U+E=4$, forbidden joint pairs $\lvert N(R) \rvert = 5$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Quinary powers $5^n$, 5-adic valuation $\nu_5(n)$, multiples of five $5n$, CRT inverse $5 \cdot 10 \equiv 1 \pmod 7$ \| **Complementary**: Integers coprime to `5` ($n \bmod 5 \ne 0$), odd prime progression $p_n$ ($p_3 = 5$) \| `python3 methodologies/implicative_math_engine.py --lookup "DIGIT-5"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 ### Numeral Identity, Nine's-Complement & Constant Census
 

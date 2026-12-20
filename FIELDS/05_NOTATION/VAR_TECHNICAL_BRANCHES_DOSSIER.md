@@ -56,7 +56,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | Projecting onto bare family string `family` nulls `kind` and merges `{UPPER, lower, VAR-*}` (`\|H\| = 3`); retaining `('variant-of', parent)` and `('discrete-codepoint', cp)` preserves `\|H(p)\| = 1, U = 0` on all 7 branches. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** ($U = 0$ here because all matches on 1 also agree on 2; aliases $U=0$, excluded $E=116$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Singleton variant codepoint indices ($U = 0$), Pascal binomial weights $\binom{n}{k}$, Euler totient $\varphi(n)$ \| **Complementary**: Intra-block modular remainder phases, non-coprime cototient $n - \varphi(n)$ \| `python3 methodologies/implicative_math_engine.py --lookup "VAR-epsilon"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 | Role ID | Glyph | Mathematical Title | Codepoint & 7-Bit Mirror | Parent Family | Case Classification (`Obs 1`) | Bespoke Evaluation & Retained Branch Distinction |
 |---|---|---|---|---|---|---|

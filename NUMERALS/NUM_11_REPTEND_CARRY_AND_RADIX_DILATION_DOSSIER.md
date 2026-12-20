@@ -42,7 +42,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | Base-10 evaluation $\mathrm{val}_{10}$ annihilates the 5D interior carry coboundary $\{(10 c_0 - c_1, \dots, 10 c_5 - c_0) : c_0 = 0\}$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** ($U = 0$ here because all matches on 1 also agree on 2; aliases $U=0$, excluded $E=116$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Reptend cycle $d_k(1/7) = (1, 4, 2, 8, 5, 7)$, repunit seams $10^n - 1$, multiplicative order $\mathrm{ord}_p(10)$, $\log_2 3$ convergent numerators \| **Complementary**: 5-smooth terminating denominators $2^a 5^b$ (zero reptend length), non-primitive-root moduli ($\mathrm{ord}_p(b) < p - 1$) \| `python3 methodologies/implicative_math_engine.py --lookup "NUM-REPTEND-RADIX"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 ### Numeral Identity, Nine's-Complement & Constant Census
 

@@ -40,7 +40,7 @@ Compare the affine and mask examples. Subtract the affine offset and rescale by 
 | **Annihilator ($C \cdot E = 0$) & Closure** | In the real extension the differential of the product vanishes along $(e,-f,s)$ since $fe-ef=0$, and at $e = 0$ it annihilates $\delta f$ and $\delta s$ completely. In `port_dual_transport` ($\lvert K\rvert=75$), $\lvert H(p)\rvert \in [6, 27], \lvert H(\Omega)\rvert \in [1, 3], U \in [5, 26], M \in [72, 74]$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$, with 1 to 3 occurrences per joint record; aliases $U=26$, excluded $E=48$, $U+E=74$, forbidden joint pairs $\lvert N(R) \rvert = 390$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Primorial products $p_n\# = \prod_{k=1}^n p_k$, factorials $n! = \prod_{k=1}^n k$, Cauchy binomial convolutions $\sum_j \binom{a}{j}\binom{b}{n-j} = \binom{a+b}{n}$, and slice product scalings \| **Complementary**: Additive prime-subset sums $\Sigma_{\mathrm{sum}}$ (companion of $\Pi_{\mathrm{prod}}$) and $p$-adic valuations $\nu_p(a b) = \nu_p(a) + \nu_p(b)$ converting `*` into `+` \| `python3 methodologies/implicative_math_engine.py --lookup "OP-STAR"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `*` (`U+002A` = 42 = `0x2A`, 7-bit `0b0101010`, `[7,4,3]` codeword `0x2A`, syndrome `0`, leader `0x00`, 7-bit complement `0x7F ^ 0x2A = 0x55` = `'U'`)
 

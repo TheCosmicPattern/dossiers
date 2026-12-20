@@ -42,7 +42,7 @@
 | **Annihilator ($C \cdot E = 0$) & Closure** | On $\mathbb{Z}^m$, the total-sum covector $C_+ = \begin{pmatrix} 1 & 1 & \dots & 1 \end{pmatrix}$ annihilates the entire $(m-1)$-dimensional zero-sum coboundary subspace $B_\Delta = \{v \in \mathbb{Z}^m : \sum v_i = 0\}$ ($C_+ B_\Delta = 0$). \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=4$, excluded $E=20$, $U+E=24$, forbidden joint pairs $\lvert N(R) \rvert = 200$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Positive integers $n = \sum_{k=1}^n 1$, triangular partial sums $T_n = n(n+1)/2$, Pascal binomial recurrence $\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}$, and slice coordinate $s = N + m - 1$ \| **Complementary**: Section addition carry cocycle $\Gamma(m; u, v) = \Phi(m; u) + \Phi(m; v) - \Phi(m; u+v)$ and carry-free bitwise XOR $x \oplus y = (x + y) - 2(x \mathbin{\&} y)$ \| `python3 methodologies/implicative_math_engine.py --lookup "OP-PLUS"` |
 
-$$0 \longrightarrow \ker(q; s) \stackrel{\iota}{\longrightarrow} K \stackrel{q}{\underset{s}{\rightleftarrows}} I_p \longrightarrow 0, \qquad x = s(q(x)) + \bigl(x - s(q(x))\bigr).$$
+An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
 
 - **Glyph Codepoints & `[7,4,3]` Decomposition**: `+` (`U+002B` = 43 = `0x2B`, 7-bit `0b0101011`, `[7,4,3]` codeword `0x2A`, syndrome `1`, leader `0x01`, 7-bit complement `0x7F ^ 0x2B = 0x54` = `'T'`)
 
