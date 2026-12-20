@@ -620,6 +620,29 @@ class Recovery(unittest.TestCase):
         for invalid in ((None,7,7,3,4), (8,7,7,3,0)):
             with self.assertRaises(ValueError):
                 read(invalid, int.__add__, int.__neg__)
+        self.assertEqual(read((3,7,None,3,4), int.__add__, int.__neg__,
+                              allow_erasures=True), (4, (None,4,4)))
+        # Compute the possible rises from whole height assignments. An erased
+        # reading puts no restriction on the height and consumes no fault.
+        residues = range(3)
+        scenes = []
+        for x, y, z in product(residues, repeat=3):
+            row = (x, (z-x)%3, y, (z-y)%3, (y-x)%3)
+            scenes.append((row, (y-x)%3))
+        for report in product((None,0,1,2), repeat=5):
+            answers = {rise for row, rise in scenes if sum(
+                observed is not None and observed != expected
+                for observed, expected in zip(report, row)) <= 1}
+            with self.subTest(report=report):
+                def inspect():
+                    return read(report, lambda x,y: (x+y)%3, lambda x: -x%3,
+                                allow_erasures=True)
+                if len(answers) == 1:
+                    self.assertIn(inspect()[0], answers)
+                else:
+                    reason = "do not certify" if answers else "exclude"
+                    with self.assertRaisesRegex(ValueError, reason):
+                        inspect()
         # Columns encode g_v * inverse(g_u). Enumerate every anchored
         # assignment of three-symbol permutations and every single fault.
         perms = list(permutations(range(3)))
