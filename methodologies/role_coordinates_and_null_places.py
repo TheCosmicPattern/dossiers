@@ -346,10 +346,10 @@ ROLE_SPECIFICATIONS_139: Dict[str, Dict[str, str]] = {
     },
     "LAT-P": {
         "scene": "interaction_constitution:port_dual_transport",
-        "state_tuple": "(e, f, s) in {-2..2}^2 x {1, 2, 3}, projector P^2 = P, & balanced homodyne port sum S_meas = I_+ + I_-",
+        "state_tuple": "(e, f, s) in {-2..2}^2 x {1, 2, 3}, projector P^2 = P, and homodyne port readings with gains 1+eps and 1-eps: S_meas = (1+eps)I_+ + (1-eps)I_-",
         "role_coordinate": "O(P; e, f, s) = (e * f, e / s); excursion P*B*A*P - (P*B*P)*(P*A*P) = P*B*Q*A*P; D_theta = (D_meas - eps*S_meas)/(1 - eps^2)",
-        "role_variation": "Resolves reciprocal port scale e * f = (e/s)*(s*f) for e*f != 0 and self-calibrates photodiode gain drift eps = (S_0 - S_90)/(D_0 - D_90)",
-        "concrete_picture": "Reading scalar power `e * f = 2` leaves `U > 0` candidate `(effort, flow)` pairs across ratios `s` until potential `e/s` pins the operating point; for sequential projections, `P*B*A*P - (P*B*P)*(P*A*P) = P*B*Q*A*P` isolates the orthogonal excursion through `Q = I - P`, while retaining a balanced homodyne detector's discarded port sum `S_meas = I_+ + I_-` cancels unknown photodiode gain drift `eps` in situ with `0` error.",
+        "role_variation": "Scaling preserves e*f = (e/s)*(s*f). At fixed signal, oscillator intensity and gains, distinct measured differences give eps = (S_0 - S_90)/(D_0 - D_90).",
+        "concrete_picture": "Reading scalar power `e * f = 2` leaves `U > 0` candidate `(effort, flow)` pairs across ratios `s` until potential `e/s` pins the operating point; for sequential projections, `P*B*A*P - (P*B*P)*(P*A*P) = P*B*Q*A*P` isolates the orthogonal excursion through `Q = I - P`. In a homodyne detector the same measured (difference, sum) = (2, 8) fits ideal ports (5, 3) with equal gains or (4, 4) with gain imbalance 1/4. A known imbalance corrects one shot. At fixed total ideal intensity and gains, the slope of measured sum against a changing measured difference gives the imbalance.",
     },
     "LAT-Q": {
         "scene": "interaction_constitution:passive_storage_balance",

@@ -1211,9 +1211,9 @@
       ],
       "role_coordinate_projection": {
         "scene": "interaction_constitution:port_dual_transport",
-        "state_tuple": "(e, f, s) in {-2..2}^2 x {1, 2, 3}, projector P^2 = P, & balanced homodyne port sum S_meas = I_+ + I_-",
+        "state_tuple": "(e, f, s) in {-2..2}^2 x {1, 2, 3}, projector P^2 = P, and homodyne port readings with gains 1+eps and 1-eps: S_meas = (1+eps)I_+ + (1-eps)I_-",
         "role_coordinate": "O(P; e, f, s) = (e * f, e / s); excursion P*B*A*P - (P*B*P)*(P*A*P) = P*B*Q*A*P; D_theta = (D_meas - eps*S_meas)/(1 - eps^2)",
-        "role_variation": "Resolves reciprocal port scale e * f = (e/s)*(s*f) for e*f != 0 and self-calibrates photodiode gain drift eps = (S_0 - S_90)/(D_0 - D_90)"
+        "role_variation": "Scaling preserves e*f = (e/s)*(s*f). At fixed signal, oscillator intensity and gains, distinct measured differences give eps = (S_0 - S_90)/(D_0 - D_90)."
       },
       "low7_hex": "0x70",
       "counter_corollary_7bit_hex": "0x0F",

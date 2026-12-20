@@ -512,14 +512,22 @@ def trace_physics_and_quantum_bridges() -> None:
     pauli_120 = 256 - pauli_136
     assert (pauli_136, pauli_120) == (136, 120)
     print(f"  4-Qubit 256-Pauli split    : {pauli_136} Sym^2 two-boson + {pauli_120} Lambda^2 two-fermion == 256")
-    # Port-sum balanced-detector gain-imbalance self-calibration:
-    g1, g2, i_sig, i_lo = Fraction(11, 10), Fraction(9, 10), Fraction(3), Fraction(5)
-    # Phase 0 (cos=1) vs phase pi/2 (cos=0) port sums S = I_+ + I_- and differences D = I_+ - I_-:
-    d_pi2 = (g1 - g2) * (i_sig + i_lo)
-    s_pi2 = (g1 + g2) * (i_sig + i_lo)
-    eps_hat = d_pi2 / s_pi2
-    assert eps_hat == (g1 - g2) / (g1 + g2)
-    print(f"  Homodyne port-sum self-cal : discarded sum S = I_+ + I_- calibrates gain skew eps = {eps_hat} exactly\n")
+    def port_readings(eps: Fraction, plus: int, minus: int) -> tuple[Fraction, Fraction]:
+        p, n = (1 + eps) * plus, (1 - eps) * minus
+        return p - n, p + n
+
+    d_ref, s_ref = port_readings(Fraction(1, 10), 8, 8)
+    assert d_ref / s_ref == Fraction(1, 10)
+    print(f"  Equal-port reference: D/S = {d_ref / s_ref} measures gain imbalance.")
+    shared = port_readings(Fraction(0), 5, 3)
+    assert shared == port_readings(Fraction(1, 4), 4, 4) == (2, 8)
+    print("  One uncalibrated shot: D=2, S=8 fits true differences 2 and 0.")
+    # Opposite phases exchange the ideal ports at fixed total intensity.
+    d0, s0 = port_readings(Fraction(1, 4), 5, 3)
+    d1, s1 = port_readings(Fraction(1, 4), 3, 5)
+    eps_hat = (s1 - s0) / (d1 - d0)
+    assert eps_hat == Fraction(1, 4)
+    print(f"  Same gains and intensity: (D,S)=({d0},{s0}) then ({d1},{s1}); gain imbalance = {eps_hat}.\n")
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
