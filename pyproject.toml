@@ -61,7 +61,7 @@ cosmic-benchmarks = "benchmarks.run_benchmarks:main"
 cosmic-explore = "methodologies.explore:main"
 
 [tool.setuptools]
-packages = ["cosmic_pattern", "demonstrators", "benchmarks", "methodologies"]
+packages = ["cosmic_pattern", "demonstrators", "benchmarks", "methodologies", "methodologies.norms_methods"]
 
 [tool.setuptools.package-data]
 cosmic_pattern = ["py.typed"]

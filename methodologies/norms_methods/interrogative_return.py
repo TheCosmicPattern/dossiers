@@ -7,8 +7,12 @@ No undeclared structure, cost, preferred anchor or physical model is introduced.
 """
 from itertools import combinations
 from fractions import Fraction
-from completion import integer_target
-from readers import rational_carry_refinement
+if __package__:
+    from .completion import integer_target
+    from .readers import minimal_reading_covers, rational_carry_refinement
+else:
+    from completion import integer_target
+    from readers import minimal_reading_covers, rational_carry_refinement
 
 
 def _eight_seat_pin(word, seat_labels, puncture):
@@ -9996,22 +10000,24 @@ def minimal_suppliers(sources, probes, target, readings=()):
 
     For contradiction, returns all minimal inconsistent subsets. Otherwise it
     preserves the complete target image (not necessarily the full source fiber).
-    Exponential subset enumeration is explicit, finite and has no hidden cutoff.
+    All wanted values survive every subrecord because they occur with the full
+    record. For each source whose target is not wanted, at least one selected
+    reading must exclude it. Thus the exact suppliers are the minimal covers
+    of those exclusion sets, without repeatedly reconstructing every subrecord.
     Indices retain distinct instances even when probe names coincide.
     """
     sources,probes,target,readings = _validated(sources,probes,target,readings)
     full = joint_return(sources,probes,target,readings)
     wanted = full['target_values']
-    answers = []
-    for size in range(len(readings)+1):
-        for chosen in combinations(range(len(readings)),size):
-            if any(set(old)<=set(chosen) for old in answers):
-                continue
-            got = joint_return(sources,probes,target,(readings[i] for i in chosen))
-            values = got['target_values']
-            if _typed_same_family(values,wanted):
-                answers.append(chosen)
-    return {'record':full,'supplier_sets':tuple(answers),'preserves':'target image, including emptiness'}
+    requirements = []
+    for source in sources:
+        _require_reflexive_typed_value(target[source])
+        if not _typed_contains(target[source],wanted):
+            requirements.append(tuple(
+                i for i,(name,value) in enumerate(readings)
+                if not _typed_equal(probes[name][source],value)))
+    return {'record':full,'supplier_sets':minimal_reading_covers(requirements),
+            'preserves':'target image, including emptiness'}
 
 
 def next_probes(sources, probes, target, readings=(), include_branch_reports=True):
