@@ -45,6 +45,7 @@ from __future__ import annotations
 import argparse
 import ast
 from concurrent.futures import ThreadPoolExecutor
+from difflib import unified_diff
 import io
 import json
 import os
@@ -1187,6 +1188,14 @@ def check_reconstruction(root, env):
                 failures.append(f"not regenerated {path}")
             elif expected.read_bytes()!=actual.read_bytes():
                 failures.append(f"changed on regeneration {path}")
+                # Expose the authored/rebuilt distinction without accepting either version.
+                delta = list(unified_diff(
+                    expected.read_bytes().decode("utf-8").splitlines(keepends=True),
+                    actual.read_bytes().decode("utf-8").splitlines(keepends=True),
+                    fromfile=f"shipped/{path}", tofile=f"rebuilt/{path}", n=1))
+                failures.extend(line.rstrip("\n") for line in delta[:120])
+                if len(delta) > 120:
+                    failures.append(f"{len(delta) - 120} more diff lines for {path}")
         supplied, rebuilt = record_passages(root), record_passages(dest)
         if len(supplied) != 132:
             failures.append(f"expected 132 comparison passages, found {len(supplied)}")
@@ -1194,6 +1203,8 @@ def check_reconstruction(root, env):
             if (supplied.get(path) != rebuilt.get(path)
                     or any(len(lines) != 1 for lines in supplied[path])):
                 failures.append(f"missing, repeated or changed comparison in {path}")
+                failures.append(f"shipped: {supplied.get(path)!r}")
+                failures.append(f"rebuilt: {rebuilt.get(path)!r}")
     if build.returncode:
         failures.append((build.stderr or build.stdout)[-800:])
     return {"check":"page_reconstruction","returncode":int(bool(failures)),
