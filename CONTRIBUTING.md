@@ -2,7 +2,7 @@
 
 [Find open work](https://github.com/users/TheCosmicPattern/projects/2/views/2) · [Report a discrepancy](https://github.com/TheCosmicPattern/dossiers/issues/new) · [Check a revision](https://github.com/TheCosmicPattern/dossiers/actions/workflows/verify.yml)
 
-An example is enough to start. Link the passage and show which input, assumption or placement changes the conclusion. For a fix, link the issue in your pull request and include a case that would fail without the change.
+An example is enough to start. In the issue chooser, use **Mathematical question or proposal** for a proof step you cannot follow, a benchmark comparison or an integration. Use **Bug or Counterexample Report** when a stated result disagrees with a calculation or run. For a fix, link the issue in your pull request and include a case that would fail without the change.
 
 ## Changing a generated argument
 
