@@ -199,12 +199,23 @@ def run_ten_domain_benchmarks(quick: bool = False) -> Dict[str, object]:
     t0 = time.perf_counter()
     ca_rep = cal_mod.verify_seven_port_conservation_arbitrage_and_port_uniformity()
     assert ca_rep["uniform_reading_frequency_of_1232"] == 792
+    # One phase-aligned example from the calibration demonstrator. Both
+    # populations agree at every shift in base 2 and separate in base 6.
+    recovered = 0
+    for counts, expected in (((1, 0, 2, 0), (6, 9, 3, 6)), ((0, 1, 1, 1), (8, 7, 5, 4))):
+        base = cal_mod.translated_block_quotient_sums(4, 2, 0, counts)
+        shifted = cal_mod.translated_block_quotient_sums(4, 6, 0, counts)
+        result, total, compatible = cal_mod.invert_base_shear_multiplicities(4, 2, 1, 0, base, shifted)
+        if (base != (2, 2, 1, 1) or shifted != expected or
+                result != counts or total != sum(counts) or not compatible):
+            raise ValueError(f"BM-10 failed to recover the base-shear example {counts}")
+        recovered += 1
     rows.append({
         "id": "BM-10",
         "domain": "Sensor Calibration & Model Arbitrage",
         "baseline_method": "Single-model 10-sensor budget & uncalibrated blind-tread floor sums",
         "residual_method": "77/140/168 free-vs-conserved arbitrage + closed-form b'=b+mh base shear",
-        "key_gain": "9 sensors suffice under conservation (792/1232 uniform, 0 hub bias); 0 matrix inv",
+        "key_gain": f"9 sensors suffice under conservation (792/1232 uniform); {recovered}/2 populations recovered at bases 2 and 6",
         "ms": round((time.perf_counter() - t0) * 1000.0, 1),
     })
 
