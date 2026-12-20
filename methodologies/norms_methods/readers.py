@@ -14,7 +14,7 @@ Minimal Interface (Opposed Dyadic Channels):
 """
 from fractions import Fraction
 from itertools import count, islice, combinations
-from math import ceil, isqrt, gcd
+from math import ceil, isqrt, gcd, factorial
 
 
 def minimal_reading_covers(requirements):
@@ -29,9 +29,14 @@ def minimal_reading_covers(requirements):
     Distinct reading indices stay distinct even when their effects coincide.
     """
     frontier = (frozenset(),)
-    for required in map(frozenset, requirements):
+    irredundant = []
+    for required in sorted(set(map(frozenset, requirements)),
+                           key=lambda x: (len(x), tuple(sorted(x)))):
         if not required:
             return ()
+        if any(old <= required for old in irredundant):
+            continue
+        irredundant.append(required)
         extended = {cover for cover in frontier if cover & required}
         extended.update(
             cover | {index} for cover in frontier if not cover & required
@@ -42,6 +47,42 @@ def minimal_reading_covers(requirements):
             if not any(old <= cover for old in frontier):
                 frontier.append(cover)
     return tuple(tuple(sorted(cover)) for cover in frontier)
+
+
+def geometric_occupation_record(ratio, block_length, efficiency, moment_order):
+    """Exact geometric occupation and conditionally independent detection.
+
+    For P(N=n)=(1-q)q**n, n>=0, a block of L occupations gives
+    P(Q=a,R=b)=(1-q**L)(q**L)**a * (1-q)*q**b/(1-q**L).
+    The quotient and residue therefore have independent complete laws.
+    If each of N occupants is detected independently with probability eta,
+    P(no click)=E[(1-eta)**N] and the detected falling-factorial moment
+    is eta**k times the occupation moment k!*(q/(1-q))**k.
+    This specifies a mathematical model, not an inferred detector law.
+    """
+    if any(type(x) not in (int,Fraction) for x in (ratio,efficiency)):
+        raise ValueError('Use exact rational occupation ratio and efficiency')
+    q,eta = Fraction(ratio),Fraction(efficiency)
+    if (not 0 <= q < 1 or not 0 <= eta <= 1 or
+            type(block_length) is not int or block_length < 1 or
+            type(moment_order) is not int or moment_order < 0):
+        raise ValueError('Require 0<=q<1, 0<=eta<=1, positive block and nonnegative order')
+    q_block = q**block_length
+    no_click = (1-q)/(1-q*(1-eta))
+    moment = factorial(moment_order)*(q/(1-q))**moment_order
+    return {
+        'model':'geometric-occupation-with-independent-detection',
+        'population_law':('geometric-mass',1-q,q),
+        'population_support':(0,) if q == 0 else ('integers-at-least',0),
+        'normalization':Fraction(1),
+        'survival_law':('power-tail',q),
+        'quotient_q':q_block,
+        'residue_probabilities':tuple(
+            (1-q)*q**b/(1-q_block) for b in range(block_length)),
+        'no_click_probability':no_click,
+        'click_probability':1-no_click,
+        'factorial_moment':moment,
+        'detected_factorial_moment':eta**moment_order*moment}
 
 
 def _popcount(value):
