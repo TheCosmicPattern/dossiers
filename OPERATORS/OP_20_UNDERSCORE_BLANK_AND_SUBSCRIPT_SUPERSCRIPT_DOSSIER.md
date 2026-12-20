@@ -121,7 +121,6 @@ If even one $A_i\ne0$ with $i\le n-2$, its adjacent joint reading identifies $b=
 
 If every $A_i$ with $i\le n-2$ vanishes, the early digits are all zero. The *entire* family of spacings then gives only $T+A_{n-1}g_{n-1}$. All remaining admissible radices are exactly the integers $b\ge2$ such that $d_{n-1}=A_{n-1}/(b-1)$ and $d_n=T-d_{n-1}$ are integers in $[0,b-1]$. When there is only one digit, only its value $T$ is read and every radix $b>T$, $b\ge2$, is admitted. Thus full reading of all spacings sometimes identifies the reader as well as the marks, and sometimes cannot. Leading zeroes are doing mathematical work here. This is an exact contextual grammar calculation, not a law of all natural-language spaces. See [the presentation review skill](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/plugins/presentation-accountability/skills/presentation-accountability/SKILL.md) for its participation in assessing other presentations.
 
-
 ## 4. Ambiguity Resolution, Null-Place Structure & Boundary Limits
 
 - **Distinguishability Partition (`interaction_constitution:alphabet_encoding_return`, $|K| = 117$)**: Evaluating Observation 1 at anchor `('A', 65)` leaves $U(x; a) = |H(p)| - |H(\Omega)| = 2 - 1 = 1$ unresolved aliases and excludes $E(x; a) = |K| - |H(p)| = 115$ states ($M(x) = 116$, signed contrast $D(x; a) = 2|H(x; a)| - |K| = -113$ across $[-115, -113]$):
