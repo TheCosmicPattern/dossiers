@@ -1,5 +1,9 @@
 # Standalone Reference Demonstrators (`demonstrators/`)
 
+<!-- COSMIC-NAV-TOP -->
+> **[TheCosmicPattern](https://github.com/TheCosmicPattern/TheCosmicPattern)** › **[Overview](../README.md)** · **[Benchmarks](../benchmarks/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Bit-by-Bit Guide](../BIT_BY_BIT_GUIDE.md)** · **[Methods](../METHODS.md)**
+<!-- COSMIC-NAV-TOP -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/cosmic_pattern_hero.svg">
   <source media="(prefers-color-scheme: light)" srcset="../assets/cosmic_pattern_hero_light.svg">
@@ -48,10 +52,10 @@ python3 -B -W error benchmarks/run_benchmarks.py
 
 | Domain | Script | Core Mechanism & Verified Result |
 | :--- | :--- | :--- |
-| `[8,4,4]` streams & `GF(8)` ALU | [`non_von_neumann_epoch_and_untime_control.py`](non_von_neumann_epoch_and_untime_control.py) | Stateless `1.000x` 2-byte random-access `[8,4,4]` `EpochInverse` stream codec, `4096B` (`256 x 16B`) bit-selective router, non-reconstructing $\mathrm{GF}(8)^2\times\mathrm{GF}(2)$ bitwise `AND` / full-add / popcount (`0` word rebuilds), and `15/15` nonzero codeword arrival-jitter rescue (`aft ^ un`). |
+| `[8,4,4]` streams & `GF(8)` ALU | [`non_von_neumann_epoch_and_untime_control.py`](non_von_neumann_epoch_and_untime_control.py) | Stateless `1.000x` 2-byte random-access `[8,4,4]` `EpochInverse` stream codec, `4096B` (`256 x 16B`) bit-selective router, non-reconstructing $\mathrm{GF}(8)^2\times\mathrm{GF}(2)$ bitwise `AND` / full-add / popcount (`0` word rebuilds), and `15/15` nonzero codeword arrival-jitter rescue (paired arrival-phase / syndrome check). |
 | Lossless BF16 codecs & `pext8` | [`lossless_bf16_weight_compression.py`](lossless_bf16_weight_compression.py) | Reproduces `0x3157 -> 0xB57F` (`303.63x`) 4-bit sentinel corruption; implements fixed-stride `.rxp13` row winding (`13.125` bpw, $O(1)$ row seek), headerless Fano-Octave `[8,4,4]` packing (`11.36` bpw on synthetic weights vs. `11.98` `lzma`), and 8-bit `pext`/`pdep` orthogonal pair packing (`0` overhead). |
 | Bitplane `GEMV` & sparse SwiGLU | [`multiply_free_quantized_matmul.py`](multiply_free_quantized_matmul.py) | Multiply-free bitplane `popcount(X_i & Y_j) << (i + j)` contraction (`0.0` drift across `24` column orders vs. `2.0` in `FP32` MAC), two-face carry-save remainder recovery on `(1, 1, 2^-41)`, 4-bit SwiGLU routing-sketch reuse (`5.13x` lower synthetic L2 error at `87.5%` skip), and 1-pass `ker(W_comp)` pullback. |
-| `WAY`-folded `RoPE` & `ResCarry` | [`rope_way_extrapolation_and_barycentric_kv.py`](rope_way_extrapolation_and_barycentric_kv.py) | Recursive flip-reverse `WAY`-bit `RoPE` folding (`0` OOD angles and `0` wall jumps to `131,072` positions; cross-wall chirality `(k_1 ^ k_2) & 1`), Bayes-reverse head ownership $Q_{h,s}$ from softmax `(row_max, row_mass)` scalars, rational barycentric KV eviction, and `ResCarry` integration. |
+| Folded `RoPE` & `ResCarry` | [`rope_way_extrapolation_and_barycentric_kv.py`](rope_way_extrapolation_and_barycentric_kv.py) | Recursive flip-reverse folded rotary indexing (`0` OOD angles and `0` wall jumps to `131,072` positions; cross-wall parity `(k_1 ^ k_2) & 1`), Bayes-reverse head ownership $Q_{h,s}$ from softmax `(row_max, row_mass)` scalars, rational barycentric KV eviction, and `ResCarry` integration. |
 
 ### III. Medical Imaging `SVD`, Gauge Holonomy, Relativistic Lensing, QEC & Divided Differences
 
