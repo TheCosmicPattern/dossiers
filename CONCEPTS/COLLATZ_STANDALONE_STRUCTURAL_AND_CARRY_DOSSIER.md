@@ -19,7 +19,7 @@
 
 | Standing | Exact Scope |
 | :--- | :--- |
-| **1. Unconditionally Proved (All $x$ / All $L$)** | 1-step pure-order uniqueness of $3x+1$ ($\operatorname{Inv}^\downarrow(\text{odd } x) = x$, $\sum_{x=1}^{2N}\operatorname{Inv}^\downarrow(x) = N^2$); two's-complement commutation $3V(x)+q = V(3x+q)+2(q-1)$ iff $q=1$; affine transport $W T^L(x) = Mx + qC$ & `10 -> 01` swap decomposition; universal $w^2$ square settling; $B=1$ ($1^k 0^{m-k}$) descent at $q=1$; duality $T + VTV = 2I$ & $\gamma + \gamma_- = \Gamma$; exact 3-state `m -> 3m` carry automaton moments $\mathbb{E}_b[d_2], \operatorname{Var}_b[d_2]$ ($b \ge 3$); and reverse-sieve 3-adic saturation $\mu_3(\mathbb{Z}_3 \setminus V_\infty) > 1/2$. |
+| **1. Unconditionally Proved (All $x$ / All $L$)** | 1-step pure-order uniqueness of $3x+1$ ($\mathrm{Inv}^\downarrow(\text{odd } x) = x$, $\sum_{x=1}^{2N}\mathrm{Inv}^\downarrow(x) = N^2$); two's-complement commutation $3V(x)+q = V(3x+q)+2(q-1)$ iff $q=1$; affine transport $W T^L(x) = Mx + qC$ & `10 -> 01` swap decomposition; universal $w^2$ square settling; $B=1$ ($1^k 0^{m-k}$) descent at $q=1$; duality $T + VTV = 2I$ & $\gamma + \gamma_- = \Gamma$; exact 3-state `m -> 3m` carry automaton moments $\mathbb{E}_b[d_2], \mathrm{Var}_b[d_2]$ ($b \ge 3$); and reverse-sieve 3-adic saturation $\mu_3(\mathbb{Z}_3 \setminus V_\infty) > 1/2$. |
 | **2. Exhaustively Computed** | `99.139%` whole-class exclusion modulo $2^{18} 3^{14} = 1{,}253{,}826{,}625{,}536$; bounded first-crossing audit through $k \le 1000$ ($L \le 1586$, sole hit $x_0 = 1$); trajectories verified through $\lvert x \rvert \le 2^{40}$. |
 | **3. Scene Closure vs. Single-Carrier Register** | In the scene-determination register, alternate rules and the $n = 0$ mirror are dissolved nonsymmetrically by unrestricted pure-order uniqueness and the uniform `-2` $2$-adic complement-carry defect (sibling repos `collatz` and `relational-distinction`); in the single-carrier start-free variable-word register, mechanical trajectory exhaustion of $\mathcal{M}^\circ(T) := \{m \in \mathbb{Z}_{>1} : T^j(m) \ge m \text{ for all } j \ge 1\} = \varnothing$ above $2^{40}$ is tracked separately. |
 
@@ -33,12 +33,12 @@
 
 ## 2. All-$x$ Pure-Order Uniqueness & Two's-Complement Commutation
 
-For any odd integer $q = 2t + 1$, define $T_{3,q}(x) = (3x + q)/2$ for odd $x$ and $x/2$ for even $x$. Define the downward inversion count $\operatorname{Inv}^\downarrow_F(x) := \#\{y > x : F(y) < F(x)\}$ and order rank $\operatorname{rank}_F(x) := \#\{y \ge 1 : F(y) < F(x)\}$.
+For any odd integer $q = 2t + 1$, define $T_{3,q}(x) = (3x + q)/2$ for odd $x$ and $x/2$ for even $x$. Define the downward inversion count $\mathrm{Inv}^\downarrow_F(x) := \#\{y > x : F(y) < F(x)\}$ and order rank $\mathrm{rank}_F(x) := \#\{y \ge 1 : F(y) < F(x)\}$.
 
 **Theorem 1 (All-$x$ Order-Inversion Uniqueness — Proved for All $x \ge 1, N \ge 1$):**
 For every integer $x \ge 1$ and every odd $q$:
-$$\operatorname{Inv}^\downarrow_{T_{3,q}}(2m + 1) = (2m + 1) + \frac{q - 1}{2}, \qquad \operatorname{Inv}^\downarrow_{T_{3,q}}(2m) = 0, \qquad \sum_{x=1}^{2N} \operatorname{Inv}^\downarrow_{T_{3,q}}(x) = N^2 + \frac{q - 1}{2} N.$$
-*Proof:* If $x = 2m$ is even, $T_{3,q}(x) = m$. Any $y > 2m$ is either even ($y/2 > m$) or odd ($y \ge 2m+1 \implies (3y+q)/2 > m$), so zero integers $y > 2m$ land below $m$. If $x = 2m + 1$ is odd, $T_{3,q}(x) = 3m + t + 2$. Any odd $y > 2m + 1$ has $T_{3,q}(y) > T_{3,q}(x)$, while an even $y = 2k > 2m + 1$ satisfies $k < 3m + t + 2$ if and only if $m + 1 \le k \le 3m + t + 1$—exactly $(3m + t + 1) - m = (2m + 1) + t = x + (q - 1)/2$ integers. Summing over $m = 0, \dots, N - 1$ gives $\sum_{m=0}^{N-1}(2m + 1 + t) = N^2 + t N$. Thus $q = 1$ ($3x + 1$) is the unique $3x + q$ map with $\operatorname{Inv}^\downarrow(\text{odd } x) = x$ and $\sum_{x=1}^{2N}\operatorname{Inv}^\downarrow(x) = N^2$.
+$$\mathrm{Inv}^\downarrow_{T_{3,q}}(2m + 1) = (2m + 1) + \frac{q - 1}{2}, \qquad \mathrm{Inv}^\downarrow_{T_{3,q}}(2m) = 0, \qquad \sum_{x=1}^{2N} \mathrm{Inv}^\downarrow_{T_{3,q}}(x) = N^2 + \frac{q - 1}{2} N.$$
+*Proof:* If $x = 2m$ is even, $T_{3,q}(x) = m$. Any $y > 2m$ is either even ($y/2 > m$) or odd ($y \ge 2m+1 \implies (3y+q)/2 > m$), so zero integers $y > 2m$ land below $m$. If $x = 2m + 1$ is odd, $T_{3,q}(x) = 3m + t + 2$. Any odd $y > 2m + 1$ has $T_{3,q}(y) > T_{3,q}(x)$, while an even $y = 2k > 2m + 1$ satisfies $k < 3m + t + 2$ if and only if $m + 1 \le k \le 3m + t + 1$—exactly $(3m + t + 1) - m = (2m + 1) + t = x + (q - 1)/2$ integers. Summing over $m = 0, \dots, N - 1$ gives $\sum_{m=0}^{N-1}(2m + 1 + t) = N^2 + t N$. Thus $q = 1$ ($3x + 1$) is the unique $3x + q$ map with $\mathrm{Inv}^\downarrow(\text{odd } x) = x$ and $\sum_{x=1}^{2N}\mathrm{Inv}^\downarrow(x) = N^2$.
 
 *Failing Twin:* Pure 1-step order uniqueness does not by itself prove $\mathcal{M}^\circ(T) = \varnothing$: the strictly increasing perturbation $f(n) = 2n$ ($n \ge 3$), $f(n) = n$ ($n \le 2$) matches every 1-step order comparison of $T$ while fixing $6$ ($f(T(6)) = f(3) = 6$).
 
@@ -82,8 +82,8 @@ Let $s_2(m)$ be the binary popcount (sum of bits) of $m$, and define the single-
 Tracking the bit-weight change $d_2$ by a formal variable $t$ ($t^{+1}$ for $+1$ bit, $t^{-1}$ for $-1$ bit) gives the exact $3 \times 3$ transfer matrix:
 $$M(t) = \begin{pmatrix} 1 & 0 & t \\ 0 & 1 & t^{-1} \\ 1 & 1 & 0 \end{pmatrix}, \qquad \det(\lambda I - M(t)) = (\lambda - 1)\bigl(\lambda^2 - \lambda - (t + t^{-1})\bigr).$$
 Because $t + t^{-1}$ is symmetric under $t \leftrightarrow t^{-1}$, bulk drift per bit is identically $0$, and across all $2^{b-2}$ odd $b$-bit integers ($b \ge 3$) the exact mean and variance are:
-$$\mathbb{E}_b[d_2] = \frac{2}{3} + \frac{(-1)^{b-1}}{3 \cdot 2^{b-3}}, \qquad \operatorname{Var}_b[d_2] = \frac{b}{3} - \frac{(-1)^b}{9 \cdot 2^{b-3}} - \frac{1}{9 \cdot 2^{2b-6}}.$$
-Notice that the constant term in $\operatorname{Var}_b[d_2] - b/3$ cancels identically to $0$. Along any positive cycle of length $L$ with $K$ odd steps, Hamming-weight conservation telescopes to $\frac{1}{K}\sum_{\text{odd}} d_2 = 1$, whereas multi-step averages $D_a(m) = \frac{s_2(3^a m) - s_2(m)}{a}$ have mean approaching $\frac{1}{2}\log_2 3 \approx 0.7925 < 1$.
+$$\mathbb{E}_b[d_2] = \frac{2}{3} + \frac{(-1)^{b-1}}{3 \cdot 2^{b-3}}, \qquad \mathrm{Var}_b[d_2] = \frac{b}{3} - \frac{(-1)^b}{9 \cdot 2^{b-3}} - \frac{1}{9 \cdot 2^{2b-6}}.$$
+Notice that the constant term in $\mathrm{Var}_b[d_2] - b/3$ cancels identically to $0$. Along any positive cycle of length $L$ with $K$ odd steps, Hamming-weight conservation telescopes to $\frac{1}{K}\sum_{\text{odd}} d_2 = 1$, whereas multi-step averages $D_a(m) = \frac{s_2(3^a m) - s_2(m)}{a}$ have mean approaching $\frac{1}{2}\log_2 3 \approx 0.7925 < 1$.
 
 ---
 
@@ -101,7 +101,7 @@ Every new residue entering $V_k \setminus V_{k-1}$ ($k \ge 2$) arises from a fin
 
 | Condition | Exact Behavior |
 | :--- | :--- |
-| **1-Step Order vs. Multi-Step** | $\operatorname{Inv}^\downarrow(\text{odd } x) = x$ holds for $3x+1$, yet does not by itself rule out multi-step cycles. |
+| **1-Step Order vs. Multi-Step** | $\mathrm{Inv}^\downarrow(\text{odd } x) = x$ holds for $3x+1$, yet does not by itself rule out multi-step cycles. |
 | **Finite Exhaustion Boundary** | Single-carrier trajectory exhaustion is verified through $\lvert x \rvert \le 2^{40}$; scene-level nonsymmetric closure at $n = 0$ is separated in sibling repos `collatz` and `relational-distinction`. |
 | **Large-`q` Exit** | When $q > 2^k$, $q C_w$ exceeds $W^2$ and breaks $w^2$ square settling. |
 

@@ -33,14 +33,14 @@ Across the corpus, `LingCode` (`Ling/code` / `.lico` / `lingcode_relational_form
    - Strictly separates **primitives** (`TIME, NOW, SELF, POINT, LINE, PLANE, BOUNDARY, COMPOSITION, CONTAINMENT, COMPLEMENT, RELATION`) from **regime-opening allowances** (`LET` opens a virtualized hypothesis scope rather than mutating a memory slot; `IF` evaluates conditional restriction).
    - **Dual Case-Channel Register**: `lowercase` encodes the local/experiential/variable register (`@local`, matching Zone-2 of the 12-overtone ASCII friction cascade), whereas `UPPERCASE` encodes the quantified/structural/declaration register (`0x00..0x7F` codewords, `MAKE`, `COMPARE`, matching Zone-4 peaking at `'X' = 0x58`).
 2. **Stratum II — `LingCode v10` Four-Layer `[7,4,3]` Architecture & Basis-Invariance Discipline**:
-   - Forced by the unique zero-surplus Hamming fixed point $2^r = r + 5 \implies r = 3$ ($n - (r + d + t) = 7 - (3 + 3 + 1) = 0$), $|\mathcal{C}| = 16$, $\mathcal{C}^\perp = [7,3,4] \subset \mathcal{C}$, and $|\mathbb{F}_2^7 \rtimes \operatorname{GL}(3,2)| = 128 \times 168 = 21{,}504$.
+   - Forced by the unique zero-surplus Hamming fixed point $2^r = r + 5 \implies r = 3$ ($n - (r + d + t) = 7 - (3 + 3 + 1) = 0$), $|\mathcal{C}| = 16$, $\mathcal{C}^\perp = [7,3,4] \subset \mathcal{C}$, and $|\mathbb{F}_2^7 \rtimes \mathrm{GL}(3,2)| = 128 \times 168 = 21{,}504$.
    - **Pipeline Fold Conservation (`[+3, -4, +4, -3] = 0`)**: `4D RELATION` $\xrightarrow{+3}$ `7D TOKEN` $\xrightarrow{-4}$ `3D PARITY` $\xrightarrow{+4}$ `7D LIFT` $\xrightarrow{-3}$ `4D PROJECTION`.
    - **Null-Plane Identity**: Every nonzero codeword $c \in \mathcal{C}$ satisfies $\Delta(c) + \mathrm{NullCount}(c) = r = 3$ (`wt 3`: $1+2=3$; `wt 4`: $2+1=3$; `wt 7`: $3+0=3$).
-   - **Quotation Invariance Tiers**: Single quotes `'...'` denote chart-specific representations (specific $G/H$ column labels), whereas double quotes `"..."` denote basis-independent $\operatorname{GL}(3,2)$-invariant theorems.
+   - **Quotation Invariance Tiers**: Single quotes `'...'` denote chart-specific representations (specific $G/H$ column labels), whereas double quotes `"..."` denote basis-independent $\mathrm{GL}(3,2)$-invariant theorems.
 3. **Stratum III — Reversible 6-Lane Byte Reader & Pure Relational Compiler (`4,309` Forms)**:
    - Replaces stateless 1-character lookup tables (which conflate anagrams `WHO` vs. `HOW` and collapse `Ms` vs. `m s`) with **lossless interval occurrences `Read(P_i, P_j)`** over the 6-lane continuous byte state `(F, L, S, R, residual, previous)`:
 
-$$F' = F \oplus b, \quad L' = \operatorname{rotl}_8(L, 1) \oplus b, \quad S' = (S + b + (F \mathbin{\&} b)) \bmod 256, \quad R' = (11(R \oplus F') + 7) \bmod 256.$$
+$$F' = F \oplus b, \quad L' = \mathrm{rotl}_8(L, 1) \oplus b, \quad S' = (S + b + (F \mathbin{\&} b)) \bmod 256, \quad R' = (11(R \oplus F') + 7) \bmod 256.$$
 
    - Because $11 \times 163 \equiv 1 \pmod{256}$, $(F, L, S, R) \mapsto (F', L', S', R')$ is an **exact bijection on $(\mathbb{Z}/256\mathbb{Z})^4$ for every byte $b$**, while `[8,4,4]` `high_vs_parity_residual = ((b >> 7) & 1) ^ parity7(cw7)` reconstructs all 256 octets without conflating UTF-8 continuation bits (`0x80..0xBF`) with parity.
    - Compiles **4,309 situated forms across 59 fields** (`248` Greek/Latin alphabet bindings across `29` alphabet fields) using explicit `FIELD / OCCURRENCE / RECEIVE / FROM / THROUGH / YIELDS / RETAIN_INVERSE / RETAIN_RESIDUAL` clauses.
@@ -56,7 +56,7 @@ $$F' = F \oplus b, \quad L' = \operatorname{rotl}_8(L, 1) \oplus b, \quad S' = (
 | Backslash (`0x5C`) | `0x5C` (`1011100`) | **Syndrome Escape** | Projects 7D token to 3D syndrome $\backslash v = H v^\top \in \mathbb{F}_2^3$; shifted 7-bit `SCENE` codeword. |
 | `!` / `?` | `0x21` / `0x3F` | Complement / Probe | `!` flips $v \oplus \mathtt{0x7F}$; `'!' ^ '?' = 0x1E` ($\in \ker H_{\mathrm{std}}$, separated by lane `R` and scope). |
 | `--` / `::` | `0x2D^2` / `0x3A^2` | Forward / Bi-Route | Both self-cancel to `0x00` at byte 2, whereas `--` has parity-zero closure at byte 1 (`H(0x2D)=0`) while `::` stays open (`H(0x3A)=5`). |
-| `'` vs. `"` | `0x27` vs. `0x22` | Chart vs. Invariant | `'...'` = single-chart local coordinate (`0x27` = 12-overtone centroid, `'X' ^ '\'' = 0x7F`); `"..."` = $\operatorname{GL}(3,2)$ invariant. |
+| `'` vs. `"` | `0x27` vs. `0x22` | Chart vs. Invariant | `'...'` = single-chart local coordinate (`0x27` = 12-overtone centroid, `'X' ^ '\'' = 0x7F`); `"..."` = $\mathrm{GL}(3,2)$ invariant. |
 | `@ # $ %` | `40 23 24 25` | **`StateField` Views** | `@` raw 7 bits; `#` syndrome+pos (`0x23 = Σ`); `$` basin+msg (`0x24 = Τ`); `%` axes (`0x25 = Υ`). **`#(v)` + `$(v)` invert all 128 states.** |
 | `○ ● ◇ □ ⊂ ∵ ∿ ⊙` | `000..111` | **8 Universal Glyphs** | `○ NOW (000)`, simples `● WHEN (001), ◇ WHERE (010), □ WHAT (100)`, compounds `⊂ WHICH (011), ∵ WHY (101), ∿ HOW (110)`, `⊙ WHO (111)` (`WHEN^HOW = WHERE^WHY = WHAT^WHICH = 111`). |
 
@@ -68,7 +68,7 @@ $$F' = F \oplus b, \quad L' = \operatorname{rotl}_8(L, 1) \oplus b, \quad S' = (
    - For all 26 ASCII Latin letters (`n = 1..26`), $E_{\mathrm{upper}}(n) = \mathtt{0x40} \oplus n$ and $E_{\mathrm{lower}}(n) = \mathtt{0x60} \oplus n$, so subtraction and XOR coincide (`lower - upper = lower ^ upper = 0x20`).
    - For the 24 ordinary Greek letters under `G_U(c) = ord(c) - 0x0380` ($G_U = n + \mathtt{0x10}/\mathtt{0x30} + [n \ge 18]$), `lower - upper = 0x20` holds everywhere, **but XOR splits at `Ο/ο -> Π/π`**: `Α..Ο` (`n=1..15`) have `XOR = 0x20` (UTF-8 `CE`), `Π..Ω` (`n=16..24`) exhibit bit-5-to-bit-6 carry **`XOR = 0x60`** (splitting UTF-8 `CE A0..A9` vs. `CF 80..89` with 2-byte folded delta `0x21 = '!'`), and word-final `ς` (`U+03C2`) has **`ς ^ Σ = 0x61 = 'a'`**.
 2. **Functional-Alphabet 1-Bit Closure & 12-Overtone Friction Cascade**:
-   - $R_P(x) = (x \oplus \operatorname{rotl}_7(x, 1), H_{\mathrm{std}}(x))$ has maximum fiber size $2$ across all $52$ ASCII letters, so **1 case-seat bit closes the entire 52-letter alphabet**.
+   - $R_P(x) = (x \oplus \mathrm{rotl}_7(x, 1), H_{\mathrm{std}}(x))$ has maximum fiber size $2$ across all $52$ ASCII letters, so **1 case-seat bit closes the entire 52-letter alphabet**.
    - Summing Hamming distances to the operator/digit codeword triad `(%, ., 3) = (37, 46, 51)` across printable ASCII yields `1, 5, 10, 12, 15, 21, 21, 15, 12, 10, 5, 1`, placing **pure lowercase variables** (`a,b,d,k,m,n,s,u,v`) at the operator-neutral centroid (Zone 2) and **uppercase declarations/types** (`A..Z`, peaking at `'X'`) at maximum detune (Zone 4).
 3. **Case/Space `0x20` Conservation & Cumulative Parity-Zero Segmentation**:
    - `COSINE` and `cosine` share even-length terminal XOR fold `0x1D`, yet `COSINE` has **zero** internal cumulative parity-zero cuts whereas `cosine` segments into **`cos -> 0x7F`** (`1111111`), **`in -> 0x07`** (`0000111`), and `e -> 0x65`. In `COSMOS` vs. `C O S M O S`, orthography (`Δ = 0x20`) and IPA (`ˈkɑzmoʊs -> si oʊ ɛs ɛm oʊ ɛs`, `Δ = 0x3E`) form a co-change square with codeword defect `0x20 ^ 0x3E = 0x1E`.
