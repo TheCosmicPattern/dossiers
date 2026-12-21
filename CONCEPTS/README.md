@@ -4,11 +4,11 @@
 > **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Bit-by-Bit Guide](../BIT_BY_BIT_GUIDE.md)** · **[Methods](../METHODS.md)**
 <!-- COSMIC-NAV-TOP -->
 
-**Start with an attained relation:** [spaces and arbitrary digits can identify an unknown radix](../OPERATORS/OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md#what-can-the-spaces-and-digits-discern-together); [the shared readings distinguish every feasible group-valued fault pattern under the exact cut criterion](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md). The [comparative atlas](00_SCENE_AND_INDEX_ATLAS.md) locates their native companions.
+Which observations hold together? [Spaces and digits can identify an unknown radix](../OPERATORS/OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md#what-can-the-spaces-and-digits-discern-together). In a different setting, [shared readings distinguish feasible fault patterns when every cut meets the stated bound](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md). The [comparative atlas](00_SCENE_AND_INDEX_ATLAS.md) indexes the underlying examples.
 
 ## Key Identities & Structural Properties
 
-- Establishes **12 parameter-free theorem pillars** across arbitrary moduli $(m, b)$, projective spaces $PG(r-1, q)$, discrete Dirichlet Green's kernels $C(s)^2 = \frac{s}{2}T(s)$ ($\mathrm{tr}(T_+(s)^{-1}) = 1$), Carl de Boor divided differences, Bockstein $p$-torsion, two's-complement `3x + 1` transfer, Four-Way Pinch & All-Splits `96.4%` seam-carry structure, `1.000x` `[8,4,4]` `EpochInverse` stream transducers & dual-moment $\mathrm{GF}(8)$ ALUs, dispersive-gravitational/rectangular-BBP/SI/Bose–Fermi QEC, cographic $\lambda(G)$ fault repair / polarized Horn closure / Golay `[24,12,8]`, and Dedekind–Kummer prime-ideal splitting / Euler-mass peeling / torus lenses.
+- Establishes **12 parameter-free theorem pillars** across arbitrary moduli $(m, b)$, projective spaces $PG(r-1, q)$, discrete Dirichlet Green's kernels $C(s)^2 = \frac{s}{2}T(s)$ ($\operatorname{tr}(T_+(s)^{-1}) = 1$), Carl de Boor divided differences, Bockstein $p$-torsion, two's-complement `3x + 1` transfer, Four-Way Pinch & All-Splits `96.4%` seam-carry structure, `1.000x` `[8,4,4]` `EpochInverse` stream transducers & dual-moment $\mathrm{GF}(8)$ ALUs, dispersive-gravitational/rectangular-BBP/SI/Bose–Fermi QEC, cographic $\lambda(G)$ fault repair / polarized Horn closure / Golay `[24,12,8]`, and Dedekind–Kummer prime-ideal splitting / Euler-mass peeling / torus lenses.
 - Classifies all **33 verified equation scenes** into **5 Null-Place Archetypes (`1 + 1 + 4 + 16 + 11 = 33`)** and proves why 3-cell scenes fail Boolean XOR closure via Lagrange's theorem.
 - Couples exact algebraic tomography (`PRCT` across $S_7$: `30` $\mathbb{F}_2$ kernels / `172` subspaces vs. `840` rational projectors, `4,680 / 4,680` $n$-hop Schreier Fano-line cocycle triples) with **4 international standards** (`MathML`, `ISO 80000-2`, `X3D`, `STEP B-Rep`).
 
@@ -19,7 +19,7 @@
 | `1` | `Split-Exact Hub (Q / MOD / R / RESIDUAL)` | [`SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md`](SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md) |
 | `2` | `Dual-Coordinate 7-Bit & Script Atlas` | [`DUAL_COORDINATE_7BIT_AND_SCRIPT_ATLAS.md`](DUAL_COORDINATE_7BIT_AND_SCRIPT_ATLAS.md) |
 | `3` | `2D Syntax, Order & Equilibrium Guide` | [`NOTATION_SYNTAX_ORDER_AND_EQUILIBRIUM_GUIDE.md`](NOTATION_SYNTAX_ORDER_AND_EQUILIBRIUM_GUIDE.md) |
-| `4` | `4-Stage Algebraic Tomography Pipeline` | [`ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md`](ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md) |
+| `4` | `Which observations can hold together?` | [`ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md`](ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md) |
 | `5` | `Continuum Pillars` | [`GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md`](GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md) |
 | `6` | `4096 Lattice` | [`IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md`](IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md) |
 | `7` | `Scene (33 Domains)` | [`SCENE_DOSSIER.md`](SCENE_DOSSIER.md) |
