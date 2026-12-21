@@ -193,7 +193,7 @@ python3 methodologies/implicative_math_engine.py --self-test --export-atlas
 python3 methodologies/word_implication_scene_immune.py --self-test --audit-all
 python3 methodologies/completion_of_understanding.py --self-test --export-json --audit-all
 python3 benchmarks/run_benchmarks.py
-python3 -m unittest discover -s tests
+make test
 python3 methodologies/cleanroom_and_sync_gate.py --sync-check --cleanroom
 ```
 
