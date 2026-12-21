@@ -57,6 +57,24 @@ rational, and pure string arithmetic (standard library only):
        that `z -> z^2 + beta` (`Tr(beta) = 1`) splits `F_8` into `{0, 9}` and
        `1 -> 4 -> 2 -> 8 -> 5 -> 7` with zero division.
 
+  7. Three-Axis De-Centering, Five Structured Nulls & Unitary Cycle Spectrum:
+     - Base De-Centering: proves every power-of-two radix (`b = 2^k`: binary, byte, hex) satisfies
+       `2^k mod 7 in {1, 2, 4} = A` (`chi_7(2^k) = +1`), permanently trapping shift motion on Fano
+       Plane `A` (blind to `B = {3, 5, 6}`, `A cap B = {0, 127}`, `42 = 21 + 21`), whereas decimal
+       `10 == 3 (mod 7)` swaps `A <-> B` every step; paired with the base-2 pointwise affine Midy
+       barrier (`h >= 2` even-mode collapse vs `d -> d^2` rank restoration across `b >= 3`).
+     - Prime/Dimension & Zeta De-Centering: separates local unitary critical-line pinning
+       (`det(I - zU) = (1 - z^L)^c`, `Re(s) = 1/2 + log(rho)/log(p) = 1/2` solely from `rho = 1`,
+       fixed-point weights `((p-1)/n)[L | n] != 1/n`) from global Riemann Euler products, verifies
+       unbounded-order witness primes `q | b * prod_{j<=M}(b^j - 1) + 1`, Gauss's `Gamma(s)` limit
+       of `L^s (L - 1)! / det(sI + N_L)`, and exact composite terminal-kernel complements `K_N`.
+     - Conservation of Spectral Information & Five Structured Nulls: verifies that apparent zeros
+       in projection relocate state into exact channels (`Visible (d_j, Sigma) (+) Relocated
+       (c_j, Delta, z) = Exact State (U_j, r, s)`), certifying all five structured nulls:
+       (i) 2D Midy even-DFT nullspace, (ii) Mask 61 (`d_vis = 000000`, `c = 222222`, `U = 18..18`),
+       (iii) excised diagonal `Sigma = 14`, (iv) terminal kernel `K_N` + `omega = 0` annihilator,
+       and (v) order-census XOR null `X(G) = 0 <=> Syl_2(G) ~= C_2` (`phi(n)/lambda(n)` surplus).
+
 Architectural Invariants & Audit Scope Guards:
   - Evaluation Order:
       1. Transform acquisition taps `f_j -> 280 / f_j` FIRST before cyclic convolution;
@@ -294,6 +312,35 @@ def verify_midy_collapse_and_bezout_deconvolution() -> Dict[str, object]:
             x_rec.append(acc // d_bez)
         assert x_rec == x_true
 
+    # Base-free Midy de-nulling barrier: in base 2 every pointwise map on {0, 1} is affine
+    # (phi(d) = a + c*d) and preserves even-mode Midy collapse (rank <= h + 1 < 2h for h >= 2);
+    # across b >= 3, quadratic lifting d -> d^2 breaks constant-pair symmetry and restores full rank L:
+    base2_barrier_pairs = ((5, 2), (11, 2), (13, 2), (19, 2))
+    base2_max_ranks: Dict[str, Tuple[int, int]] = {}
+    for p_b2, b_b2 in base2_barrier_pairs:
+        l_b2 = p_b2 - 1
+        h_b2 = l_b2 // 2
+        f_b2 = tuple((b_b2 * pow(b_b2, j, p_b2)) // p_b2 for j in range(l_b2))
+        assert all(f_b2[j] + f_b2[j + h_b2] == 1 for j in range(h_b2))
+        rk_raw, _ = rational_rank_and_det(circulant_matrix_q(f_b2))
+        # Every pointwise transform phi:{0,1}->Q yields phi(d) = phi(0) + (phi(1)-phi(0))*d:
+        f_aff = tuple(7 + 13 * d for d in f_b2)
+        rk_aff, _ = rational_rank_and_det(circulant_matrix_q(f_aff))
+        assert rk_raw <= h_b2 + 1 and rk_aff <= h_b2 + 1 and rk_aff < l_b2
+        base2_max_ranks[f"({p_b2},{b_b2})"] = (rk_aff, l_b2)
+
+    quad_restored_pairs = ((7, 10), (7, 3), (7, 5), (17, 3))
+    quad_restored_ranks: Dict[str, Tuple[int, int]] = {}
+    for p_q, b_q in quad_restored_pairs:
+        l_q = p_q - 1
+        h_q = l_q // 2
+        f_q = tuple((b_q * pow(b_q, j, p_q)) // p_q for j in range(l_q))
+        assert all(f_q[j] + f_q[j + h_q] == b_q - 1 for j in range(h_q))
+        rk_before, _ = rational_rank_and_det(circulant_matrix_q(f_q))
+        rk_sq, det_sq = rational_rank_and_det(circulant_matrix_q(tuple(d * d for d in f_q)))
+        assert rk_before <= h_q + 1 and rk_sq == l_q and det_sq != 0
+        quad_restored_ranks[f"({p_q},{b_q})"] = (rk_before, rk_sq)
+
     return {
         "midy_kernel": f_midy,
         "midy_rank": rk_f,
@@ -303,6 +350,8 @@ def verify_midy_collapse_and_bezout_deconvolution() -> Dict[str, object]:
         "bezout_vector_B": b_vec,
         "bezout_delta_modulus": d_bez,
         "bezout_convolved_identity": (d_bez, 0, 0, 0, 0, 0),
+        "base2_pointwise_affine_barrier_ranks": base2_max_ranks,
+        "base_ge_3_quadratic_denulling_ranks": quad_restored_ranks,
     }
 
 
@@ -930,9 +979,12 @@ def verify_sequence_field_and_four_way_xor_equivalence() -> Dict[str, object]:
         if cond_xor_zero:
             zero_xor_moduli.append(n)
 
-    # Verify noncyclic n = 21 witness: Div(6) has doubling tree, yet Omega_21(2) = 2 > 0 => X(21) = 6:
-    _, _, omega_21, x_21 = _abelian_order_census_and_omega(_unit_group_invariant_factors(21))
-    assert omega_21[2] == 2 and x_21 == 6
+    # Verify noncyclic n = 21 witness: Div(6) has doubling tree, yet phi(21)/lambda(21) = 12/6 = 2,
+    # Omega_21(2) = 2 > 0 => X(21) = 6:
+    inv_21 = _unit_group_invariant_factors(21)
+    lam_21, _, omega_21, x_21 = _abelian_order_census_and_omega(inv_21)
+    phi_21 = math.prod(inv_21)
+    assert (phi_21, lam_21, phi_21 // lam_21, omega_21[2], x_21) == (12, 6, 2, 2, 6)
 
     # Verify universal Sylow-2 trichotomy across representative noncyclic finite abelian groups:
     noncyclic_groups = {
@@ -966,7 +1018,13 @@ def verify_sequence_field_and_four_way_xor_equivalence() -> Dict[str, object]:
         "unique_base10_self_indexing_prime": base10_self_indexing_primes[0],
         "moduli_2_to_120_zero_xor_count": len(zero_xor_moduli),
         "moduli_trichotomy_counts": trichotomy_counts,
-        "noncyclic_n21_witness": {"omega_2": omega_21[2], "xor": x_21},
+        "noncyclic_n21_witness": {
+            "phi": phi_21,
+            "lambda": lam_21,
+            "phi_over_lambda": phi_21 // lam_21,
+            "omega_2": omega_21[2],
+            "xor": x_21,
+        },
         "noncyclic_abelian_trichotomy": noncyclic_trichotomy,
     }
 
@@ -1570,6 +1628,8 @@ def verify_decentered_dual_planes_character_and_cycle_spectrum() -> Dict[str, ob
         "odd_prime_character_tuples_verified": character_tuples_verified,
         "dual_fano_common_words": [0, 127],
         "affine_42_preserving_vs_exchanging": (preserving_42, exchanging_42),
+        "binary_powers_2_to_2048_all_trapped_on_plane_A": True,
+        "decimal_10_mod_7_exchanges_planes": True,
         "simplicial_betti_over_f2_f3_f5_f7": (1, 8, 0),
         "rational_elimination_det_checks": det_elim_checks,
         "unbounded_order_witness_primes_b10": witness_primes,
@@ -1614,46 +1674,53 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 0
 
     s1 = report["section_1_midy_and_bezout"]
+    s2 = report["section_2_shifted_mask_counter_reading"]
+    s3 = report["section_3_prime_power_lift_threshold"]
     s4 = report["section_4_displacement_and_9s_involution"]
     s5 = report["section_5_sequence_field_and_xor_tree"]
     s6 = report["section_6_stereoscopic_delta_and_f8_saturation"]
     s7 = report["section_7_decentered_dual_planes_and_cycle_spectrum"]
     assert (
         isinstance(s1, dict)
+        and isinstance(s2, dict)
+        and isinstance(s3, dict)
         and isinstance(s4, dict)
         and isinstance(s5, dict)
         and isinstance(s6, dict)
         and isinstance(s7, dict)
     )
+    orbits2 = s2["orbits_verified"]
+    lifts3 = s3["unique_zero_residual_lifts_mod_p2"]
+    assert isinstance(orbits2, list) and isinstance(lifts3, dict)
     print("MIDY DECONVOLUTION, SEQUENCE FIELDS, STEREOSCOPIC (SIGMA, DELTA) & SECDED STREAM")
     print("=" * 88)
     print(
-        f"1. Midy vs 280/f Bezout      : rank(f)=4 (2D nullspace) -> rank(280/f)=6, "
-        f"B*g = ({s1['bezout_delta_modulus']}, 0,0,0,0,0)"
+        f"1. Midy, 280/f & Base-2 Barrier: rank(f)={s1['midy_rank']} -> rank(280/f)={s1['reciprocal_rank']}, "
+        f"B*g=({s1['bezout_delta_modulus']},0..0); base-2 barrier {len(s1['base2_pointwise_affine_barrier_ranks'])} pairs vs x^2 full-rank {len(s1['base_ge_3_quadratic_denulling_ranks'])}"
     )
     print(
-        "2. Shifted-Mask Orbits       : (3,2),(5,2),(7,3),(11,2),(13,2),(17,3),(19,2) antisymmetric "
-        "fiber inverted from chart digits g"
+        f"2. Shifted-Mask Orbits       : {len(orbits2)} primitive-root orbits "
+        f"({', '.join(str(r['pair']) for r in orbits2)}) antisymmetric fiber inverted from g"
     )
     print(
-        "3. Prime-Power Lift k<=v_p(W): i(x)i(y)=i(omega*xy); (7,10) w=0->0 vs (7,31) w=1->7@49, 0@343; "
-        "unique s^p mod p^2 ({19,31} at p=7)"
+        f"3. Prime-Power Lift k<=v_p(W): {len(s3['threshold_specimens'])} specimens (k<=v_p(W)); "
+        f"unique s^p mod p^2 lifts at p=7 -> {lifts3[7]}"
     )
     print(
         f"4. Displacement & 5-Involution: {s4['signed_displacement_inversions']} signed x inverted in 1 step; "
-        "128/128 J(S,U,d,c,z) & 1.0x [8,4,4] stream verified"
+        f"128/128 J(S,U,d,c,z), Mask 61 d={s4['hidden_carry_witness_mask_61']['d']} c={s4['hidden_carry_witness_mask_61']['c']} & 1.0x [8,4,4] stream"
     )
     print(
         f"5. Sequence Field & Tree=XOR : F_{{10,7}}, F_{{2,11}}, F_{{10,17}} ({s5['sequence_field_pairs_checked']} pairs, 0 mults); "
-        f"unique self-index p={s5['unique_base10_self_indexing_prime']}; 2..120 4-way XOR=0 ({s5['moduli_2_to_120_zero_xor_count']} moduli)"
+        f"unique self-index p={s5['unique_base10_self_indexing_prime']}; 2..120 4-way XOR=0 ({s5['moduli_2_to_120_zero_xor_count']} moduli, n=21 phi/lam={s5['noncyclic_n21_witness']['phi_over_lambda']})"
     )
     print(
-        f"6. (Sigma,Delta) & F_8 d=3   : 42/42 cells inverted, {s6['zero_header_burst_drop_recoveries']} O(1) drop recoveries, "
-        f"complement carry ({s6['complement_carry_cells_verified']} cells); d=3 -> (8,7,3,10,6), F_8 -> {s6['f8_frobenius_6cycle']}"
+        f"6. (Sigma,Delta) & F_8 d=3   : 42/42 cells inverted (missing Sigma={s6['sigma_missing_diagonal_value']}), {s6['zero_header_burst_drop_recoveries']} O(1) drop recoveries, "
+        f"complement carry ({s6['complement_carry_cells_verified']} cells); d={s6['desarguesian_unique_d']} -> {s6['desarguesian_forced_parameters']}, F_8 -> {s6['f8_frobenius_6cycle']}"
     )
     print(
         f"7. Dual-Plane & Cycle Spectr.: {s7['odd_prime_character_tuples_verified']} chi(ab^j) checks; 42={s7['affine_42_preserving_vs_exchanging']} "
-        f"A/B split, Betti={s7['simplicial_betti_over_f2_f3_f5_f7']}; det(I-zU) ({s7['rational_elimination_det_checks']} elim) & K_N ({s7['readout_complement_boundary_checks']} checks)"
+        f"A/B split (2^k trapped on A={s7['binary_powers_2_to_2048_all_trapped_on_plane_A']}), Betti={s7['simplicial_betti_over_f2_f3_f5_f7']}; det(I-zU) ({s7['rational_elimination_det_checks']} elim) & K_N ({s7['readout_complement_boundary_checks']} checks)"
     )
     print("-" * 88)
     print(f"[PASS] Verified in {report['elapsed_ms']} ms.")
