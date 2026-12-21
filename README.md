@@ -1,8 +1,8 @@
-# Dossiers — Split-Exact Applied Demonstrators & Reference Benchmarks
+# Dossiers — Runnable Experiments & Reference Benchmarks in Relational Mathematics
 
-> **Location:** [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern) › Scale II (Data, Graph & Signal) › **`dossiers`** · **Resolution:** `19` Standalone Demonstrators, `10` Benchmarks & `139` Symbol Dossiers · **Mode:** Build, Simulate & Cross-Translate · **Peers:** [`notes`](https://github.com/TheCosmicPattern/notes) (byte-identical `E2`/`E3`/`B1`/`B3`) · [`kernels`](https://github.com/TheCosmicPattern/kernels) (real C99 checkpoints) · [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) (CLI/CI workbench) · [`axioms`](https://github.com/TheCosmicPattern/axioms) · [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction)
+> **Navigation:** [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern) › [Scene Atlas: Changing participants](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#what-can-persist-through-a-change-of-participants) › **`dossiers`** · [`demonstrators/`](demonstrators/README.md) · [`benchmarks/`](benchmarks/README.md) · [`CONCEPTS/`](CONCEPTS/README.md) · [`FIELDS/`](FIELDS/README.md) · Peers: [`notes`](https://github.com/TheCosmicPattern/notes) · [`kernels`](https://github.com/TheCosmicPattern/kernels) · [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) · [`axioms`](https://github.com/TheCosmicPattern/axioms) · [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction)
 
-**Every demonstrator here takes one split-exact mechanism from [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern) — keeping the dropped remainder, complement, or cycle syndrome — and runs it standalone in an empty directory on Python `3.9+` standard library alone.** Across `19` zero-dependency scientific scripts, `10` head-to-head benchmarks (`BM-01`..`BM-10`), and `139` indexed symbol dossiers, `dossiers` bridges Scale I–II engineering (SLAM, fMRI SVD, BF16 packing, RoPE, bosonic QEC, Horn logic, rational poles, Unicode) directly to the Scale III proofs in [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) and [`axioms`](https://github.com/TheCosmicPattern/axioms).
+**Runnable applications of relational mathematics across `19` zero-dependency Python `3.9+` demonstrators, `10` head-to-head benchmarks (`BM-01`..`BM-10`), and `139` indexed symbol dossiers.** Each experiment asks what the original measurement establishes, what may vary independently, and which additional relation enables a stronger conclusion — running standalone in an empty temporary directory with Python standard library alone. Each result keeps its own domain, hypotheses, and inverse.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/cosmic_pattern_hero.svg">
@@ -22,7 +22,7 @@
 
 ---
 
-## 1. Headline Findings & Drop-In Matrix
+## 1. Outstanding Findings & Drop-In Matrix
 
 Each problem domain appears **once** below with its verified benchmark result (`python3 -B -W error benchmarks/run_benchmarks.py`, `< 2.2 s`), baseline comparison, drop-in code, and concept hub:
 
@@ -91,11 +91,11 @@ assert mass == Fraction(37037, 17280) and peel_prime_set_from_euler_mass(mass) =
 
 ## 3. One Split Underneath Every Demonstrator
 
-For a surjective homomorphism of abelian groups $q:K\to I$ and any section $s$ with $q\circ s=\mathrm{id}_I$, the retained residual satisfies
+A projection can preserve some distinctions and leave others unresolved. For a surjective homomorphism of abelian groups $q:K\to I$ and any section $s$ with $q\circ s=\mathrm{id}_I$, the retained residual satisfies
 
 $$x=s(q(x))+\bigl(x-s(q(x))\bigr),\qquad x-s(q(x))\in\ker q.$$
 
-The sequence splits as groups only when the section preserves addition; $\ker q$ is section-invariant while the residual value shifts with $s$. Other domains supply their own native operations and sufficiency proofs. Three complement readings recur across the `19` scripts:
+The sequence splits as groups only when the section preserves addition; $\ker q$ is section-invariant while the residual value shifts with $s$. Other demonstrators have different native operations and need their own inverse or sufficiency argument. Three complement readings recur across the `19` scripts:
 
 1. **Window / 9s complement** ($(s - 1) - h$, $\mathtt{0x7F} \oplus c = 127 - c$): reflects inside a fixed window $\{0, \dots, s-1\}$.
 2. **Period / All's complement** ($s - t$, $(-x) \bmod 2^w$): reflects across the full period $s$, removing wrap jumps ($u(s, t) = t(s-t)$).
@@ -105,16 +105,16 @@ On an 8-bit register or odometer, Window and Period disagree by the exact `+1` c
 
 ---
 
-## 4. All Ten Reference Benchmarks Ordered by Scale (`benchmarks/`)
+## 4. All Ten Reference Benchmarks by Domain (`benchmarks/`)
 
-Run `python3 -B -W error benchmarks/run_benchmarks.py` (`< 2.2 s`). Every benchmark lives in [`benchmarks/README.md`](benchmarks/README.md) with exact equations, data conditions, and failing controls across four ascending scales:
+Run `python3 -B -W error benchmarks/run_benchmarks.py` (`< 2.2 s`). Every benchmark lives in [`benchmarks/README.md`](benchmarks/README.md) with exact equations, data conditions, and failing controls:
 
-| Benchmark Scale | IDs | What the Suite Compares | Connected Workshop Sibling |
+| Domain | IDs | What the Suite Compares | Peer Repository |
 | :--- | :--- | :--- | :--- |
-| **Bit & Weight** | `BM-01`, `BM-02` | Lossless BF16 packing vs. `zlib`/`lzma`; bitplane permutation invariance across all `24` orders; 4-bit SwiGLU sketch reuse (synthetic benches). | Real `SmolLM2-135M` C99 measurements in [`kernels`](https://github.com/TheCosmicPattern/kernels) |
-| **Context & Stream** | `BM-03`, `BM-08` | `WAY`-folded RoPE boundedness across `131,072` indices & KV hits; stateless `EpochInverse` stream recovery under `[8,4,4]` slips. | Stream framing header `epoch_stream.h` in [`kernels`](https://github.com/TheCosmicPattern/kernels) |
-| **Signal, Poles & Physics** | `BM-04`, `BM-07`, `BM-09`, `BM-10` | Rectangular BBP shrinkage (`nordic_rectangular_bbp_shrink.m`) + FD drift sieve; confluent Hankel poles vs. Newton; even-cutoff bosonic QEC; conservation sensor-budget compression. | Byte-identical `E2`, `B1`, `B3` letters in [`notes`](https://github.com/TheCosmicPattern/notes) |
-| **Graph & Logic** | `BM-05`, `BM-06` | Cycle-syndrome SLAM / $\mathrm{SO}(3,\mathbb{Q})$ fault localization vs. $L^2$; complement-polarized Horn lifting vs. standard parity closure. | Byte-identical `E3` in [`notes`](https://github.com/TheCosmicPattern/notes); Horn & circuits in [`p-vs-np`](https://github.com/TheCosmicPattern/p-vs-np) |
+| **Weights & Arithmetic** | `BM-01`, `BM-02` | Lossless BF16 packing vs. `zlib`/`lzma`; bitplane permutation invariance across all `24` orders; 4-bit SwiGLU sketch reuse (synthetic benches). | Real `SmolLM2-135M` C99 measurements in [`kernels`](https://github.com/TheCosmicPattern/kernels) |
+| **Context & Streams** | `BM-03`, `BM-08` | `WAY`-folded RoPE boundedness across `131,072` indices & KV hits; stateless `EpochInverse` stream recovery under `[8,4,4]` slips. | Stream framing header `epoch_stream.h` in [`kernels`](https://github.com/TheCosmicPattern/kernels) |
+| **Signals, Poles & Physics** | `BM-04`, `BM-07`, `BM-09`, `BM-10` | Rectangular BBP shrinkage (`nordic_rectangular_bbp_shrink.m`) + FD drift sieve; confluent Hankel poles vs. Newton; even-cutoff bosonic QEC; conservation sensor-budget compression. | Byte-identical `E2`, `B1`, `B3` letters in [`notes`](https://github.com/TheCosmicPattern/notes) |
+| **Graphs & Logic** | `BM-05`, `BM-06` | Cycle-syndrome SLAM / $\mathrm{SO}(3,\mathbb{Q})$ fault localization vs. $L^2$; complement-polarized Horn lifting vs. standard parity closure. | Byte-identical `E3` in [`notes`](https://github.com/TheCosmicPattern/notes); Horn & circuits in [`p-vs-np`](https://github.com/TheCosmicPattern/p-vs-np) |
 
 ---
 
@@ -143,9 +143,9 @@ Every algorithm here operates under explicit hypotheses (these are specific comp
 
 ---
 
-## Workshop Synergy, Citation & License
+## Peer Repositories, Citation & License
 
-Part of [`TheCosmicPattern`](https://github.com/TheCosmicPattern) — applying the theory in [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`147` Lean 4 theorems) and [`axioms`](https://github.com/TheCosmicPattern/axioms) alongside [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals), [`kernels`](https://github.com/TheCosmicPattern/kernels), [`mathlint`](https://github.com/TheCosmicPattern/mathlint) (spacing & homograph checks), and [`notes`](https://github.com/TheCosmicPattern/notes) (byte-identical `E2`/`E3`/`B1`/`B3` LaTeX letters).
+Part of [`TheCosmicPattern`](https://github.com/TheCosmicPattern) — working alongside [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`147` Lean 4 theorems), [`axioms`](https://github.com/TheCosmicPattern/axioms), [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals), [`kernels`](https://github.com/TheCosmicPattern/kernels), [`mathlint`](https://github.com/TheCosmicPattern/mathlint) (spacing & homograph checks), and [`notes`](https://github.com/TheCosmicPattern/notes) (byte-identical `E2`/`E3`/`B1`/`B3` LaTeX letters).
 
 ```bibtex
 @software{TheCosmicPattern2026CosmicPattern,
