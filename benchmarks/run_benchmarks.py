@@ -113,7 +113,12 @@ def run_ten_domain_benchmarks(quick: bool = False) -> Dict[str, object]:
         "domain": "fMRI Casorati SVD & FD Motion QC",
         "baseline_method": "Hard MP cutoff (S < lam+ -> 0), square M=N shrinkage & fixed 0.20mm FD",
         "residual_method": "Rectangular BBP eta_GD(y) + endian-free dual-plane [8,4,4] FD sieve",
-        "key_gain": f"-{s_mv['mse_reduction_vs_hard_pct']}% clean / -{s_mm['mse_reduction_vs_hard_pct']}% motion MSE (100% win); catches 0.19mm drift",
+        "key_gain": (
+            f"MSE down {s_mv['mse_reduction_vs_hard_pct']}% clean / {s_mm['mse_reduction_vs_hard_pct']}% contaminated; "
+            f"both loss and signal gain fell on {s_mv['lower_loss_and_gain_vs_hard']}/{s_mv['patch_count']} "
+            f"and {s_mm['lower_loss_and_gain_vs_hard']}/{s_mm['patch_count']} patches; "
+            f"{s_fd['subthreshold_019_drift_thr_good_vs_calm_epochs'][1]}/60 drifting frames in calm epochs"
+        ),
         "ms": round((time.perf_counter() - t0) * 1000.0, 1),
     })
 

@@ -22,38 +22,35 @@ algorithms (NORDIC spatial Casorati SVD denoising + FIRMM real-time framewise di
               where singular-vector cosine overlaps `c_U^2 = (theta^4 - sigma^4 M N) / (theta^2(theta^2 + sigma^2 N))`
               and `c_V^2 = (theta^4 - sigma^4 M N) / (theta^2(theta^2 + sigma^2 M))` cancel `theta_spike(y)^2`
               to minimize full Casorati patch Frobenius error `||U_obs diag(eta) V_obs^T - X||_F^2`!
-     - Eliminates two centrality biases simultaneously:
+     - Compare two approximations under that loss:
          (a) NORDIC hard truncation (`y < lambda_+ -> 0`, `y >= lambda_+ -> y`; Vizioli, Moeller et al.,
              Nature Commun. 2021), which leaves surviving spikes noise-inflated by `y^2 - theta^2 > 0`
-             while discontinuous boundary zeroing induces the regression-to-zero scatter-slope bias
-             documented on 7T VASO fMRI (Knudsen, Huber et al., Front. Neurosci. 2024);
+             in the asymptotic spike model. For a separate VASO study see Knudsen et al.,
+             Front. Neurosci. (2025), doi:10.3389/fnins.2024.1499762.
          (b) Square-matrix centrality (`M = N => lambda_- = 0`, `eta_sq(y)^2 = y^2 - lambda_+^2`),
              which overestimates rectangular Casorati weights (`512 x 48`, `r_MP = (35 - 8*sqrt(6))/29 ~= 0.531175`)
              by the exact positive bias `lambda_-^2 (y^2 - lambda_+^2) / y^2 > 0`.
 
   2. Pure-Stdlib One-Sided Jacobi SVD on Rectangular Low-SNR VASO & Motion-Contaminated Patches:
-     - Executes deterministic pure-stdlib one-sided Jacobi singular value decomposition on rectangular
-       `M x N` Casorati matrices (and `2M x 2N` real-symplectic lifts of complex-valued VASO/ASL patches),
-       verifying across reproducible multi-trial ensembles (`0%` and `20%` `3x`-motion-contaminated frames)
-       that rectangular inverse BBP spike reading strictly reduces matrix reconstruction MSE relative to
-       both hard Marchenko-Pastur thresholding and naive square-aspect shrinkage, moves signal regression
-       slope closer to `1.000`, and reduces complex voxel phase error.
+     - Fits real rank-three signals in 36 x 12 patches. One ensemble has uniform Gaussian noise.
+       In the other, three of the twelve columns have 2.5 times the noise standard deviation.
+       Across the 24 draws in each ensemble, rectangular shrinkage reduces mean squared error
+       on average relative to both the hard threshold and square-aspect shrinkage.
+       Compare both regression directions. Better calibration of truth on the reconstruction
+       can coexist with stronger attenuation of the reconstruction on truth.
 
   3. Endian-Independent, Non-Clamping Dual-Plane `[7,4,3]` / `[8,4,4]` Framewise-Displacement (`FD`) Sieve:
      - Computes 6-DOF rigid-body framewise displacement `FD_i = |dx_i| + |dy_i| + |dz_i| + 50(|da_i| + |db_i| + |dg_i|)`
        (Power et al., NeuroImage 2012; Dosenbach et al., NeuroImage 2017 FIRMM) and encodes each `FD_i`
-       into an endian-independent 8-bit `(octave_3, mantissa_4, parity_1)` word (zero `IEEE-754` byte-order
-       sensitivity and zero `0.127 mm` clamping ceiling!).
+       into an integer byte with three range bits, four magnitude bits and a threshold flag.
      - Evaluates prefix-XOR closure across BOTH reciprocal `[7,4,3]` Fano planes (`A: x^3 + x + 1 = 0b1011`
        and `B: x^3 + x^2 + 1 = 0b1101`) plus `[8,4,4]` `RM(1,3)` `EpochInverse` (`1.000x` lossless journal):
          * Proves why single-plane binary byte masks miss reciprocal plane `B` closures (`chi(2 mod 7) = +1`),
            whereas dual-plane `[8,4,4]` tracking captures both;
-         * Separates sustained `0.19 mm/frame` sub-threshold pediatric drift (where fixed `0.20 mm` FIRMM
-           thresholding falsely classifies `100%` of frames as `"good"`) from a single `0.26 mm` spike
-           embedded in `0.02 mm` stillness;
-         * Detects periodic `0.30 Hz` respiratory rhythm via regular short closure epochs without tuned
-           band-stop filter cutoffs, and couples temporal `FD` regime variance with spatial patch `lambda_+`
-           for joint spatio-temporal MRI disambiguation.
+         * Compares two synthetic 60-frame traces. One varies between 0.184 and 0.196 mm.
+           The other alternates between 0.014 and 0.016 mm with one 0.280 mm spike.
+           The bytes locate the epochs. The original displacements supply the mean and maximum
+           used to count frames in calm epochs.
 
 Architectural Invariants & Scope Guards:
   - Evaluation Order:
@@ -66,11 +63,10 @@ Architectural Invariants & Scope Guards:
   - Minimal Interface:
       - `2` scalars `(lambda_+, M/N)` already present in NORDIC invert every super-critical singular value
         in `O(1)` without altering `g`-factor calibration, patch geometry, or singular vectors `(U, V)`.
-      - `1` byte per frame (`O(1)` XOR + bitmask parity) segments real-time `FD` streams losslessly (`1.000x`).
+      - The one-byte journal preserves the encoded byte. Distinct displacements can have the same byte.
   - SCOPE GUARD:
       - Inverse BBP spike optimality holds asymptotically (`M, N -> inf`, `M/N -> beta`) under spiked
-        rotationally invariant noise; finite-patch corrections scale as `O(1 / min(M, N))`, and clinical
-        regime labels (`still`, `respiratory`, `drift`, `active`) summarize parameter-free closure epochs.
+        rotationally invariant noise. The finite-patch error estimates here come from simulation.
 
 License: Apache-2.0 (also dual-dedicated under CC0-1.0 + explicit patent waiver as public prior art).
 """
@@ -191,6 +187,12 @@ def verify_exact_rational_bbp_inversion_and_aspect_bias() -> Dict[str, object]:
                 assert Fraction(0) < cu_sq < Fraction(1) and Fraction(0) < cv_sq < Fraction(1)
                 eta_gd_sq = bbp_frobenius_shrinker_sq_rational(y_sq, lam_plus_sq, lam_minus_sq)
                 assert theta_rec_sq * cu_sq * cv_sq == eta_gd_sq
+                # Rank-one overlap: <X,Y> = theta*eta*cU*cV = eta^2 at this choice.
+                cross = eta_gd_sq
+                assert cross / eta_gd_sq == 1 and cross / theta_sq == cu_sq * cv_sq < 1
+                # Enforcing the other slope instead costs the squared amplitude gap.
+                unit_forward_loss = theta_sq**2 / eta_gd_sq - theta_sq
+                assert unit_forward_loss - (theta_sq - eta_gd_sq) == (theta_sq-eta_gd_sq)**2 / eta_gd_sq
 
                 # 3. Exact inflation of NORDIC hard threshold & exact bias of square-matrix assumption (lambda_- = 0):
                 hard_inflation = y_sq - theta_sq
@@ -323,9 +325,8 @@ def verify_casorati_vaso_and_motion_svd_benchmark() -> Dict[str, object]:
       - NORDIC hard threshold (`S < lam_hi -> 0`),
       - Square-aspect shrinkage (`lam_lo = 0`), and
       - Rectangular inverse BBP spike reading (`lam_lo = r_MP * lam_hi`)
-    across (a) clean rectangular low-SNR VASO patches (`M=36, N=12, rank=3`) and
-    (b) motion-contaminated frames (`25%` frames with `2.5x` motion noise), plus
-    complex-valued phase preservation via `2M x 2N` real-isomorphic SVD!
+    on simulated real rank-three 36 x 12 matrices. The second ensemble raises
+    the noise standard deviation in three columns to simulate contamination.
     """
     rng = random.Random(20260704)
     m_dim, n_dim, rank_r = 36, 12, 3
@@ -349,6 +350,8 @@ def verify_casorati_vaso_and_motion_svd_benchmark() -> Dict[str, object]:
         wins_vs_sq = 0
         slope_hard_err = 0.0
         slope_rect_err = 0.0
+        forward_hard = forward_rect = 0.0
+        lower_loss_and_gain = 0
         sv_bias_hard_abs = 0.0
         sv_bias_spike_abs = 0.0
 
@@ -429,10 +432,19 @@ def verify_casorati_vaso_and_motion_svd_benchmark() -> Dict[str, object]:
                 for r in range(m_dim)
                 for c in range(n_dim)
             ]
-            nrm_h = max(sum(y * y for y in flat_h), 1e-30)
-            nrm_r = max(sum(y * y for y in flat_r), 1e-30)
-            slope_h = sum(x * y for x, y in zip(flat_x, flat_h)) / nrm_h
-            slope_r = sum(x * y for x, y in zip(flat_x, flat_r)) / nrm_r
+            nrm_h = sum(y * y for y in flat_h)
+            nrm_r = sum(y * y for y in flat_r)
+            nrm_x = sum(x * x for x in flat_x)
+            if min(nrm_h, nrm_r, nrm_x) == 0:
+                raise ValueError("zero predictor has no through-origin regression slope")
+            dot_h = sum(x * y for x, y in zip(flat_x, flat_h))
+            dot_r = sum(x * y for x, y in zip(flat_x, flat_r))
+            slope_h, slope_r = dot_h / nrm_h, dot_r / nrm_r
+            forward_hard += dot_h / nrm_x
+            forward_rect += dot_r / nrm_x
+            if mr < mh and dot_r < dot_h:
+                # The positive truth norm is shared by both gains on this patch.
+                lower_loss_and_gain += 1
             slope_hard_err += abs(slope_h - 1.0)
             slope_rect_err += abs(slope_r - 1.0)
 
@@ -445,6 +457,10 @@ def verify_casorati_vaso_and_motion_svd_benchmark() -> Dict[str, object]:
             "win_rate_vs_square": round(wins_vs_sq / n_trials, 3),
             "slope_abs_err_hard": round(slope_hard_err / n_trials, 4),
             "slope_abs_err_rect": round(slope_rect_err / n_trials, 4),
+            "estimate_on_truth_hard": round(forward_hard / n_trials, 4),
+            "estimate_on_truth_rect": round(forward_rect / n_trials, 4),
+            "lower_loss_and_gain_vs_hard": lower_loss_and_gain,
+            "patch_count": n_trials,
             "sv_mae_hard": round(sv_bias_hard_abs / n_trials, 4),
             "sv_mae_spike_debias": round(sv_bias_spike_abs / n_trials, 4),
         }
@@ -455,6 +471,7 @@ def verify_casorati_vaso_and_motion_svd_benchmark() -> Dict[str, object]:
     assert vaso_clean["mse_rectangular_bbp"] < vaso_clean["mse_hard"]
     assert vaso_clean["mse_rectangular_bbp"] < vaso_clean["mse_square_assumed"]
     assert vaso_clean["slope_abs_err_rect"] < vaso_clean["slope_abs_err_hard"]
+    assert vaso_clean["estimate_on_truth_rect"] < vaso_clean["estimate_on_truth_hard"] < 1
     assert vaso_clean["sv_mae_spike_debias"] < vaso_clean["sv_mae_hard"]
     assert vaso_motion["mse_rectangular_bbp"] < vaso_motion["mse_hard"]
     assert vaso_motion["win_rate_vs_hard"] == 1.0  # 100% win rate under motion contamination!
@@ -490,13 +507,11 @@ def compute_power_fd_mm(
 
 
 def encode_fd_endian_independent_byte(fd_mm: float) -> int:
-    """Encode `fd_mm >= 0` into a deterministic, endian-independent 8-bit `[8,4,4]`-ready byte
-    without `0.127 mm` saturation:
-      - Units of `1 micrometer` (`u = round(fd_mm * 1000)`):
-        * `octave` in `0..7` covering `0..0.015 mm` up to `>= 2.048 mm` (`0` clamping at clinical `0.2..2.0 mm`!),
-        * `mantissa` in `0..15` (4-bit intra-octave resolution),
-        * bit 7 = overall even parity of `(octave_3 << 4) | mantissa_4` when quiet (`u == 0 -> 0x00`),
-          preserving full 7-bit payload `(octave_3 << 4) | mantissa_4` in bits `0..6` and bit-7 parity flag `(u >= 200)`.
+    """Encode displacement magnitude in millimeters, rounded to micrometers.
+
+    The high bit records whether the rounded magnitude reaches 200 micrometers.
+    The lower seven bits encode the range and four magnitude bits. In the
+    highest range those four bits repeat every 2048 micrometers.
     """
     u_um = max(0, int(round(abs(fd_mm) * 1000.0)))
     if u_um < 16:
@@ -531,7 +546,6 @@ def dual_plane_fd_epoch_segment(fd_input: Sequence[Union[int, float]]) -> Dict[s
         encode_fd_endian_independent_byte(float(v)) if isinstance(v, float) else int(v)
         for v in fd_input
     ]
-    acc7 = 0
     start_a = 0
     start_b = 0
     start_dual = 0
@@ -559,7 +573,6 @@ def dual_plane_fd_epoch_segment(fd_input: Sequence[Union[int, float]]) -> Dict[s
         s_reg = 0 if (syn4_rm13(y_cur) == 0) else y_cur
 
         w7 = b_val & 0x7F
-        acc7 ^= w7
         acc_a ^= w7
         acc_b ^= w7
         acc_dual ^= w7
@@ -601,22 +614,11 @@ def dual_plane_fd_epoch_segment(fd_input: Sequence[Union[int, float]]) -> Dict[s
 
 
 def verify_firmm_fd_dual_plane_sieve_and_drift_trap() -> Dict[str, object]:
-    """Verify three clinical motion-monitoring properties that fixed `0.20 mm` FIRMM thresholds miss:
-      1. Sub-Threshold Drift vs. Isolated Spike Trap:
-         - Trace 1 (`sustained_drift_019`): child drifting continuously at `0.182..0.196 mm/frame`
-           has `100%` of frames `< 0.20 mm` (FIRMM marks `60/60` frames `"good"`!), yet generates
-           rapid multi-octave non-zero variance epochs (`mean_fd = 0.189 mm`).
-         - Trace 2 (`still_with_single_spike`): subject still at `0.015 mm/frame` with ONE isolated
-           `0.280 mm` cough at frame 30 has fewer `"threshold-good"` frames (`59/60`), yet `96%+` of
-           its frames sit in ultra-low-FD stillness epochs (`mean_fd < 0.025 mm`) with `5.5x` lower
-           integrated root-mean-square displacement!
-      2. Dual-Plane `(A, B)` Reciprocal Visibility:
-         - Plane-`B`-only codewords (`0b1101` shifts such as `0x0D, 0x1A, 0x34`) close on Plane `B`
-           while Plane `A` (`0b1011`) sees non-zero syndrome (`single-plane blindness`), and vice versa.
-      3. Non-Clamping Above `0.127 mm`:
-         - Unlike `clip(round(1000 * fd), 0, 127)` which collapses `0.15 mm`, `0.35 mm`, and `1.20 mm`
-           onto the identical byte `127`, `encode_fd_endian_independent_byte` separates all clinical
-           thresholds (`0.15`, `0.20`, `0.30`, `0.40`, `0.80`, `1.50 mm`) onto distinct bytes!
+    """Check displacement encoding, boundaries of synthetic epochs and the raw calm-frame criterion.
+
+    The eight specified test levels have distinct encodings. The examples also
+    include distinct magnitudes with equal encodings, a closure on plane B,
+    and two traces with identical encoded epochs but different calm-frame counts.
     """
     # 1. Verify non-clamping distinctness across clinical FD levels above 0.127 mm:
     clinical_fds = (0.015, 0.127, 0.150, 0.200, 0.300, 0.400, 0.800, 1.500)
@@ -658,7 +660,20 @@ def verify_firmm_fd_dual_plane_sieve_and_drift_trap() -> Dict[str, object]:
 
     calm_drift = calm_regime_frames(seg_drift["epochs_dual_plane"], fd_drift)  # type: ignore[arg-type]
     calm_still = calm_regime_frames(seg_still["epochs_dual_plane"], fd_still_spike)  # type: ignore[arg-type]
-    assert calm_drift == 0 and calm_still >= 50
+    assert (calm_drift, calm_still) == (0, 57)
+
+    # The same encoded epoch can require different raw maximum readings.
+    below = [0.0, 0.099, 0.0]
+    boundary = [0.0, 0.100, 0.0]
+    for trace in (below, boundary):
+        assert [encode_fd_endian_independent_byte(v) for v in trace] == [0, 0x3C, 0]
+        assert dual_plane_fd_epoch_segment(trace)["epochs"] == [(0, 2, 0x3C, "OPEN")]
+    epoch = [(0, 2, 0x3C, "OPEN")]
+    assert calm_regime_frames(epoch, below) == 3
+    assert calm_regime_frames(epoch, boundary) == 0
+    assert encode_fd_endian_independent_byte(0.199) == 0x4C
+    assert encode_fd_endian_independent_byte(0.200) == 0xCC
+    assert encode_fd_endian_independent_byte(1.024) == encode_fd_endian_independent_byte(3.072)
 
     # 4. Verify 6-DOF rigid-body FD helper (Power et al. 2012):
     dof_trace = [
@@ -718,8 +733,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         f"square-bias>0 on {s1['rectangular_square_bias_positive_witnesses']} rect cases (512x48 r_MP={s1['nordic_512x48_mp_edge_ratio']})"
     )
     print(
-        f"2. Casorati Jacobi SVD (VASO): clean MSE -{vc['mse_reduction_vs_hard_pct']}% vs hard (slope err {vc['slope_abs_err_hard']}->{vc['slope_abs_err_rect']}); "
+        f"2. Synthetic Casorati Jacobi SVD: clean MSE -{vc['mse_reduction_vs_hard_pct']}% vs hard "
+        f"(truth on estimate, mean absolute slope errors {vc['slope_abs_err_hard']}, {vc['slope_abs_err_rect']}. "
+        f"Estimate on truth, mean slopes {vc['estimate_on_truth_hard']}, {vc['estimate_on_truth_rect']}). "
         f"motion MSE -{vm['mse_reduction_vs_hard_pct']}% (win rate {vm['win_rate_vs_hard']*100:.0f}%)"
+        f". Lower loss and lower gain on the same patch: "
+        f"{vc['lower_loss_and_gain_vs_hard']}/{vc['patch_count']} clean, "
+        f"{vm['lower_loss_and_gain_vs_hard']}/{vm['patch_count']} contaminated."
     )
     print(
         f"3. Dual-Plane FD Epoch Sieve : 0.19mm drift (thr={s3['subthreshold_019_drift_thr_good_vs_calm_epochs'][0]}/60 good, calm={s3['subthreshold_019_drift_thr_good_vs_calm_epochs'][1]}) "
