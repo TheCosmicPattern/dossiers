@@ -483,7 +483,7 @@ LATIN_TO_GREEK_AND_OEIS: dict[str, dict[str, Any]] = {
         "not_oeis": "Composite integers (the exact non-prime complement in $\\mathbb{Z}_{\\ge 2}$, first detected by floor step $\\gamma_m(v,1) = \\lfloor v/m\\rfloor - \\lfloor(v-1)/m\\rfloor \\ne 0$ at $m = \\mathrm{lpf}(v)$), essential discriminant index divisors $p \\mid [\\mathbb{Z}_K : \\mathbb{Z}[\\theta]]$",
         "exaptation_whole_byproduct": "In `port_dual_transport` ($|K|=75$), `LAT-P` serves as the dual effort coordinate $e$ paired with flow $f$ in power $P = e f$, and in operator algebra a projector $P^2 = P$ arises by discarding its complementary subspace $Q = I - P$. In algebraic number theory (`demonstrators/prime_constants_lenses_and_ideal_splitting.py`), rational primes $p$ decompose in $K = \\mathbb{Q}(\\theta)$ into prime ideals $p\\mathbb{Z}_K = \\prod_{i=1}^g \\mathfrak{p}_i^{e_i}$ ($\\sum e_i f_i = [K:\\mathbb{Q}]$) via Dedekind-Kummer factorization mod $p$ when $p \\nmid [\\mathbb{Z}_K : \\mathbb{Z}[\\theta]]$ (with Kummer's 1847 valuation reagent $\\beta_i \\in \\mathbb{Z}_K \\setminus p\\mathbb{Z}_K$ certifying $v_{\\mathfrak{p}_i}(p) = e_i$, e.g. $p = 7$ totally ramified $e=6$ in $\\mathbb{Q}(\\zeta_7)$ and $p \\in \\{5, 31\\}$ totally split vs. $\\{2,3,7,59,137\\}$ inert in the $\\mathrm{Disc}=169$ cubic subfield of $\\mathbb{Q}(\\zeta_{13})$), whereas at Dedekind's 1878 essential index divisor $p = 2$ on $x^3 + x^2 - 2x + 8$ ($d_T = -2012 = 2^2(-503)$), $\\lvert\\mathbb{F}_2\\rvert = 2 < 3$ blocks every monogenic $\\mathbb{Z}[\\alpha]$ until Frobenius idempotents $(u_1, u_2, u_3) = (\\theta, \\theta+\\eta, 1+\\eta)$ on $\\mathbb{Z}_K = \\mathbb{Z}\\oplus\\mathbb{Z}\\theta\\oplus\\mathbb{Z}\\frac{\\theta^2+\\theta}{2}$ split $2\\mathbb{Z}_K = \\mathfrak{p}_1\\mathfrak{p}_2\\mathfrak{p}_3$.",
         "exaptation_sibling_handoff": "What projector $P$ discards ($Q = I - P$) generates the exact non-Markovian excursion $P B Q A P$ (`LAT-Q`); in finite prime sets, Euler's reciprocal mass $M(S) = \\prod_{p \\in S}\\frac{p}{p-1} = \\frac{N}{D}$ isolates $p_{\\max}(S) = p_{\\max}(N)$ so iterative multiplication by $(p_{\\max}-1)/p_{\\max}$ reconstructs $S$ losslessly even after internal cancellations (`M({3,7}) = 7/4 -> (3,7)`, `M({3,7,11,13,37}) = 37037/17280`); on $T^2(13,3)$, Cornacchia's $O(\\log^2 p)$ Euclidean descent splits the `9,592` primes $\\le 10^5$ into `200` geodesic primes $p = 169x^2 + 9y^2$ (smallest `313`) and `9,392` void primes (with explicit scope guard: constant wheel enrichment, zero asymptotic factoring speedup); and in `port_dual_transport` $(e/s, s f)$ links `LAT-P` directly to `LAT-F`, `LAT-V`, `GR-iota`, and `GR-tau`.",
-        "selective_null_matrix": "A projector $P$ annihilates the entire complementary subspace $B_Q = \\mathrm{im}(Q) = \\ker(P)$ ($P Q = 0$); in `port_dual_transport`, the scalar power reading $e f$ annihilates all hyperbolic scaling $(e, f) \\mapsto (e/s, s f)$ ($|H((1,1,1); p)| = 6$, refined by Observation 2 $(e/s, s f)$ to $|H(\\Omega)| = 3$).",
+        "selective_null_matrix": "For Q = I - P, P Q = 0. In the port table, power 1 admits six input triples. The scaled ports (1, 1) among those six specify the single input (1, 1, 1). The three-way tie occurs at scaled ports (0, 0).",
     },
     "LAT-Q": {
         "greek_counterpart": "`GR-theta` & archaic koppa ancestry, paired with `GR-rho` (quotient-residue Euclidean split)",
@@ -1824,6 +1824,7 @@ def render_single_dossier(
         ax_mod=ax_mod,
         role_4096_info=role_4096_info,
         low7=low7,
+        sec1_title=rspec.get("overview_title", "## 1. Overview, Intuition & Concrete Witness"),
     )
 
     # Section 2: Mathematical Specification + Identity Details (deduplicated against specification table rows)
@@ -1841,7 +1842,7 @@ def render_single_dossier(
         bound_carrier=bound_carrier_str,
         bound_quotient=bound_quotient_str,
         bound_section=bound_section_str,
-        bound_void=bound_void_str,
+        bound_void=rspec.get("kernel_residual", bound_void_str),
         selective_null_desc=meta.get("selective_null_matrix", ""),
         are_oeis=are_inv_clean,
         not_oeis=not_inv_clean,
