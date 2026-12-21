@@ -63,7 +63,7 @@ This document specifies the deterministic dependency graph connecting the Python
 | `E1` (Tarball Export) | Packs tracked repository files (excluding `.git`, `__pycache__`, `.DS_Store`, and local ignored directories) and extracts into an isolated temp directory with ambient `RX_*` and `PYTHONPATH` variables removed. |
 | `E2` (Zero Bytecode / OS Artifacts) | Confirms zero `.pyc`, `__pycache__`, or `.DS_Store` entries exist in the exported tree. |
 | `E3` (Contained Relative Links & Visuals) | Resolves every relative Markdown link and embedded image target inside the temp directory, confirming `0` broken targets and `0` `..` escapes outside the repository root. |
-| `E4` (Isolated Test & Benchmark Execution) | Runs `python3 -m unittest discover -s tests`, `demonstrators/run_all.py`, `generate_visual_assets.py --check`, and `generate_notebooks.py --check` inside the temp directory. |
+| `E4` (Tests in the exported tree) | Runs the named unit tests and their failure controls through `cleanroom_and_sync_gate.py --unit`, all 19 demonstrators, the SVG check and the notebook check in the extracted copy. |
 | `E5` (Zero External Path Escapes) | Parses the Python AST of every exported `.py` file to verify no string literal contains local home-directory prefixes and no static `open()`/`Path()` escapes above the repository root. |
 | `E6` (Per-File Standalone Execution, `19/19`) | Copies every demonstrator `.py` script individually into its own completely empty temporary directory (zero sibling files, stripped env) and executes `python3 -B -W error <script>.py`. |
 | `M6` (Exposition Hygiene) | Checks active Markdown files for leftover chronology/session narration. |
