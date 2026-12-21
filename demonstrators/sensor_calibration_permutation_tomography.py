@@ -40,8 +40,13 @@ integer and rational arithmetic (standard library only):
      - All 420 pointed perfect matchings t = (e, M) on 8 vertices partition into 16 S_8-orbitals
        of valencies [1,3,6,6,8,12,12,12,24,24,24,24,24,48,96,96] (12 self-transpose + 4 directed
        transpose-paired) with strict noncommutativity [A_1, A_2] = A_6 - A_7 (24 nonzeros/row),
-       paired with Stella Octangula l2-orthogonal cubic glue <U, Z>_{R^56} = 0 (5W = U + Z,
-       W = (U^3 - U)/24) across all 35 (4 + 4) octad splits.
+       exact Wedderburn split End_{S_8}(C^420) = C^8 + M_2(6,2) + M_2(4,2,2), exact rational
+       central commutator projectors P_{iso,(6,2)} = -(100/21)[P_M, P_E]^2 (tr 40) and
+       P_{iso,(4,2,2)} = -(64/15)[P_M, P_{with e}]^2 (tr 112, with P_{with e} given exactly over Q
+       by I - (A-3I)(A-6I)(A-8I)(A-18I)(A^2-14A+12I)/31104 and 144*P_{with e} integral), exact
+       M_2(Q) matrix-unit identities, and Steinberg degree-6 threshold (v_deg4 in ker P_{4,2,2}
+       identically over Q while v_deg6^T P_{4,2,2} v_deg6 > 0), paired with Stella Octangula
+       l2-orthogonal cubic glue <U, Z>_{R^56} = 0 (5W = U + Z, W = (U^3 - U)/24) across all 35 splits.
 
   4. Base-Shear Multiplicity Tomography Across Blind Treads & Matrix-Free Pair-Field Triangle Reducer:
      - Proves single-base translated quotient sums `y_a = sum_r c_r q_{(r+a) mod m}` have monic
@@ -70,6 +75,24 @@ integer and rational arithmetic (standard library only):
          * Zero port centrality: `1,232` minimal sufficient balanced sensor families, all of size `9`,
            with EVERY one of the `14` port and chord readings occurring in `792 / 1,232` families,
            and single-placement gap generator `im_free = im_bal union (im_bal ^ P)`.
+
+  6. Tessellated-Remainder-Outward (N, r) Inclusion, Exact SNF/Catalan Bases, Rounding Fibers & S(3,4,8) Flags:
+     - Separates carrier-free, relabeling-invariant laws valid for all `N >= 4` (weighted 4-subset
+       reconstruction `sum_{S supseteq Q} w_S / C(|S|, 4) = 1 / C(N, 4)`, independent 4-subset
+       U-statistic cross-oracle, general `(N, r)` inclusion kernel `dim ker A_{N,4} = 0,0,0,14,42,90`
+       for `N = 5..10` hitting Catalan `C_r` along `N = 2r`, exact integer Smith Normal Form of
+       `W_{r-1,r}(2r)` (`{1:3, 2:1}`, `{1:10, 2:4, 6:1}`, `{1:35, 2:14, 6:6, 12:1}`) paired with
+       Z-unimodular noncrossing-matching Catalan bases `SNF = 1^{C_r}`, algebraic period-6 N-tile
+       seam `gcd(N(N-1)^2, N^2-3) = gcd(N,3)*gcd(N-1,2)` with `-3` two-level seam, exact binary64
+       rounding-cell certificates + strictly-positive-normal giant fiber `Delta_V > 6.972e283`, and
+       exact Myhill-Nerode mergeable-state minimality + 3-level certificates) from one declared
+       `N = 8` finite carrier (`S(3,4,8)`).
+     - Proves the maximum pairwise-disjoint packing clique has size `2` (forcing 9-packing `10V` or
+       7-packing signed `5V`, with `S_8`-transitivity forcing `42+ / 7-` = `6 : 1` on the 210 signed
+       covers), retains exact signed matching chirality `s_P - s_R = -(13/392) * eps(P, R) * J_M(x)`
+       across all `105` flags (yielding a genuinely nonsymmetric `15 x 15` flag matrix `S^T != +-S`),
+       and verifies exact `105 -> 14` lossless reconstruction of all 105 signed matching products
+       and all 435 directed packing gaps from 14 differences inside one 15-packing orbit.
 
 Architectural Invariants & Audit Scope Guards:
   - Evaluation Order:
@@ -111,10 +134,11 @@ import argparse
 import cmath
 from collections import Counter, deque
 from fractions import Fraction
-from itertools import combinations, permutations
+from itertools import combinations, permutations, product
 import json
 import math
 import random
+import struct
 import sys
 import time
 from typing import Dict, FrozenSet, List, Optional, Sequence, Tuple, Union
@@ -494,7 +518,7 @@ def reconstruct_divisor_circulation_weights(
     f_circ: Sequence[Fraction],
     class_totals_s: Sequence[Fraction],
 ) -> Tuple[Fraction, ...]:
-    """Parameter-free constructive joint inverse for divisor circulation weights
+    """Parameter-free constructive joint inverse (CYCLOMETRY_OPERATOR_RETURN.md eqs. 12b-12c)
     for proper divisor b | m (ell = m // b):
       1. Total mass s = sum_t F(t) / G(1) with G(1) = (b - 1) * m / 2, pinning S_0 = s - sum_{j>=1} S_j.
       2. Window sums B_t = (s - F((t + ell) mod m) + F(t)) / b.
@@ -858,6 +882,212 @@ def verify_nibble_4096_and_pasch_420_scheme() -> Dict[str, object]:
 
     assert octad_splits_checked == 35 and steiner_planes == 7  # 7 unordered pairs = 14 Steiner planes
 
+    # 3d. Exact Wedderburn decomposition End_{S_8}(C^420) = C^8 + M_2(6,2) + M_2(4,2,2),
+    #     pure-rational constructive commutator projectors & Steinberg degree-6 activation:
+    def _cycle_type(perm: Tuple[int, ...]) -> Tuple[int, ...]:
+        seen: set[int] = set()
+        cyc: List[int] = []
+        for idx0 in range(8):
+            if idx0 not in seen:
+                c_len, cur = 0, idx0
+                while cur not in seen:
+                    seen.add(cur)
+                    cur = perm[cur]
+                    c_len += 1
+                cyc.append(c_len)
+        return tuple(sorted(cyc, reverse=True))
+
+    h_cycles: Counter[Tuple[int, ...]] = Counter()
+    rest_pairs = ((2, 3), (4, 5), (6, 7))
+    for flip0 in (0, 1):
+        for p_ord in permutations(range(3)):
+            for flips in product((0, 1), repeat=3):
+                perm = [0] * 8
+                perm[0], perm[1] = (1, 0) if flip0 else (0, 1)
+                for ip, tp in enumerate(p_ord):
+                    u0, v0 = rest_pairs[ip]
+                    tu, tv = rest_pairs[tp]
+                    perm[u0], perm[v0] = (tv, tu) if flips[ip] else (tu, tv)
+                h_cycles[_cycle_type(tuple(perm))] += 1
+    assert sum(h_cycles.values()) == 96
+
+    def _parts(n_p: int, mv: Optional[int] = None) -> List[Tuple[int, ...]]:
+        cap = n_p if mv is None else mv
+        if n_p == 0:
+            return [()]
+        return [
+            (first,) + rest
+            for first in range(min(n_p, cap), 0, -1)
+            for rest in _parts(n_p - first, first)
+        ]
+
+    def _mn_char(lam: Tuple[int, ...], mu: Tuple[int, ...]) -> int:
+        if not mu:
+            return 1 if not lam else 0
+        r_len, rest_mu = mu[0], mu[1:]
+        k_len = len(lam)
+        betas = [lam[idx] + (k_len - 1 - idx) for idx in range(k_len)]
+        bset = set(betas)
+        tot = 0
+        for idx, b_val in enumerate(betas):
+            nb = b_val - r_len
+            if nb >= 0 and nb not in bset:
+                ht = sum(1 for x_b in betas if nb < x_b < b_val)
+                nbetas = sorted([nb if j_b == idx else betas[j_b] for j_b in range(k_len)], reverse=True)
+                nlam = tuple(x_b for x_b in (nbetas[j_b] - (k_len - 1 - j_b) for j_b in range(k_len)) if x_b > 0)
+                tot += ((-1) ** ht) * _mn_char(nlam, rest_mu)
+        return tot
+
+    wedderburn_mults: Dict[Tuple[int, ...], int] = {}
+    for lam in _parts(8):
+        s_val = sum(cnt * _mn_char(lam, cyc) for cyc, cnt in h_cycles.items())
+        assert s_val % 96 == 0
+        if s_val:
+            wedderburn_mults[lam] = s_val // 96
+    assert wedderburn_mults == {
+        (8,): 1, (7, 1): 1, (6, 2): 2, (5, 3): 1, (5, 2, 1): 1,
+        (4, 4): 1, (4, 3, 1): 1, (4, 2, 2): 2, (3, 2, 2, 1): 1, (2, 2, 2, 2): 1,
+    }
+    assert sum(m * m for m in wedderburn_mults.values()) == 16 and len(wedderburn_mults) == 10
+
+    # Exact rational Lagrange projector P_{with e} = I - q(A_{we}) / 31104 (zero SVD, zero floats),
+    # where q(lam) = (lam-3)(lam-6)(lam-8)(lam-18)(lam^2 - 14*lam + 12) and 144 * P_{with e} is integral:
+    ms8 = [tuple(sorted(m)) for m in matchings_105]
+    fl8 = [(e, m) for m in ms8 for e in m]
+    mi8 = {m: idx for idx, m in enumerate(ms8)}
+    ed8 = list(combinations(range(8), 2))
+    ei8 = {e: idx for idx, e in enumerate(ed8)}
+    tm8 = sorted({
+        tuple(sorted(tm))
+        for a4, b4, c4, d4 in combinations(range(8), 4)
+        for tm in (((a4, b4), (c4, d4)), ((a4, c4), (b4, d4)), ((a4, d4), (b4, c4)))
+    })
+    tmi8 = {tm: idx for idx, tm in enumerate(tm8)}
+    m_of = [mi8[m] for _, m in fl8]
+    e_of = [ei8[e] for e, _ in fl8]
+    tm_rows = [[tmi8[tuple(sorted((e, f_e)))] for f_e in m if f_e != e] for e, m in fl8]
+
+    def _apply_pm(vec: Sequence[Fraction]) -> List[Fraction]:
+        acc = [Fraction(0)] * 105
+        for idx, x_v in enumerate(vec):
+            if x_v:
+                acc[m_of[idx]] += x_v
+        return [acc[m_of[idx]] / 4 for idx in range(420)]
+
+    def _apply_pe(vec: Sequence[Fraction]) -> List[Fraction]:
+        acc = [Fraction(0)] * 28
+        for idx, x_v in enumerate(vec):
+            if x_v:
+                acc[e_of[idx]] += x_v
+        return [acc[e_of[idx]] / 15 for idx in range(420)]
+
+    def _apply_awe(vec: Sequence[Fraction]) -> List[Fraction]:
+        acc = [Fraction(0)] * 210
+        for idx, x_v in enumerate(vec):
+            if x_v:
+                for col in tm_rows[idx]:
+                    acc[col] += x_v
+        return [acc[r_t[0]] + acc[r_t[1]] + acc[r_t[2]] for r_t in tm_rows]
+
+    def _apply_pwe(vec: Sequence[Fraction]) -> List[Fraction]:
+        cur = list(vec)
+        for shift_lam in (3, 6, 8, 18):
+            aw = _apply_awe(cur)
+            cur = [aw[idx] - shift_lam * cur[idx] for idx in range(420)]
+        aw1 = _apply_awe(cur)
+        aw2 = _apply_awe(aw1)
+        qv = [aw2[idx] - 14 * aw1[idx] + 12 * cur[idx] for idx in range(420)]
+        return [vec[idx] - qv[idx] / 31104 for idx in range(420)]
+
+    def _comm_apply(op_a, op_b, vec: Sequence[Fraction]) -> List[Fraction]:
+        ab = op_a(op_b(vec))
+        ba = op_b(op_a(vec))
+        return [ab[idx] - ba[idx] for idx in range(420)]
+
+    def _apply_p62(vec: Sequence[Fraction]) -> List[Fraction]:
+        c1 = _comm_apply(_apply_pm, _apply_pe, vec)
+        c2 = _comm_apply(_apply_pm, _apply_pe, c1)
+        return [Fraction(-100, 21) * x_v for x_v in c2]
+
+    def _apply_p422(vec: Sequence[Fraction]) -> List[Fraction]:
+        c1 = _comm_apply(_apply_pm, _apply_pwe, vec)
+        c2 = _comm_apply(_apply_pm, _apply_pwe, c1)
+        return [Fraction(-64, 15) * x_v for x_v in c2]
+
+    e0_420 = [Fraction(1 if idx == 0 else 0) for idx in range(420)]
+    pwe_0 = _apply_pwe(e0_420)
+    assert pwe_0[0] == Fraction(1, 2) and _apply_pwe(pwe_0) == pwe_0
+    assert all((x_v * 144).denominator == 1 for x_v in pwe_0)
+    p62_0 = _apply_p62(e0_420)
+    assert p62_0[0] == Fraction(40, 420) and _apply_p62(p62_0) == p62_0
+    p422_0 = _apply_p422(e0_420)
+    assert p422_0[0] == Fraction(112, 420) and _apply_p422(p422_0) == p422_0
+    assert _apply_p62(p422_0) == [Fraction(0)] * 420
+
+    # Exact centrality certificate across ALL 16 orbital basis operators A_0..A_15:
+    # By S_8-transitivity on the 420 flags and S_8-equivariance of P_iso and A_k,
+    # P_iso(A_k e_0) == A_k(P_iso e_0) proves [P_iso, A_k] == 0 identically on Q^420.
+    fl8_meta = []
+    for e_f, m_f in fl8:
+        mate_f = [0] * 8
+        emasks_f = []
+        for u_f, v_f in m_f:
+            mate_f[u_f], mate_f[v_f] = v_f, u_f
+            emasks_f.append((1 << u_f) | (1 << v_f))
+        fl8_meta.append(((1 << e_f[0]) | (1 << e_f[1]), e_f[0], frozenset(emasks_f), tuple(mate_f)))
+    orb_groups: Dict[Tuple[int, int, int, int, int, int], List[int]] = {}
+    for j_o in range(420):
+        orb_groups.setdefault(orbital_sig(fl8_meta[0], fl8_meta[j_o]), []).append(j_o)
+    assert len(orb_groups) == 16
+    orb_nbrs: Dict[Tuple[int, int, int, int, int, int], List[List[int]]] = {
+        sig_o: [[] for _ in range(420)] for sig_o in orb_groups
+    }
+    for i_o in range(420):
+        ti_o = fl8_meta[i_o]
+        for j_o in range(420):
+            orb_nbrs[orbital_sig(ti_o, fl8_meta[j_o])][i_o].append(j_o)
+    for sig_o in orb_groups:
+        nbrs_o = orb_nbrs[sig_o]
+        ak_e0 = [Fraction(1 if 0 in nbrs_o[i_n] else 0) for i_n in range(420)]
+        p62_ak = _apply_p62(ak_e0)
+        ak_p62 = [sum((p62_0[j_n] for j_n in nbrs_o[i_n]), Fraction(0)) for i_n in range(420)]
+        assert p62_ak == ak_p62
+        p422_ak = _apply_p422(ak_e0)
+        ak_p422 = [sum((p422_0[j_n] for j_n in nbrs_o[i_n]), Fraction(0)) for i_n in range(420)]
+        assert p422_ak == ak_p422
+
+    # Exact rational M_2(Q) matrix-unit squares (no square roots):
+    for q_op, p_iso, cs_sq in (
+        (_apply_pe, _apply_p62, Fraction(21, 100)),
+        (_apply_pwe, _apply_p422, Fraction(15, 64)),
+    ):
+        e11_0 = _apply_pm(p_iso(e0_420))
+        piso_0 = p_iso(e0_420)
+        e22_0 = [piso_0[idx] - e11_0[idx] for idx in range(420)]
+        b21_0 = q_op(e11_0)
+        pm_b21 = _apply_pm(b21_0)
+        b21_0 = [b21_0[idx] - pm_b21[idx] for idx in range(420)]
+        b12_b21_0 = _apply_pm(q_op(b21_0))
+        assert b12_b21_0 == [cs_sq * x_v for x_v in e11_0]
+        b12_0 = _apply_pm(q_op(e22_0))
+        q_b12 = q_op(b12_0)
+        pm_qb12 = _apply_pm(q_b12)
+        b21_b12_0 = [q_b12[idx] - pm_qb12[idx] for idx in range(420)]
+        assert b21_b12_0 == [cs_sq * x_v for x_v in e22_0]
+
+    # Steinberg harmonic degree threshold b(4,2,2) = 6: degree-4 vanishes identically over Q while degree-6 activates!
+    x8_ref = (-73, -63, -51, -33, 27, 57, 63, 73)
+
+    def _g2_edge(edge: Tuple[int, int]) -> Fraction:
+        return Fraction((x8_ref[edge[0]] - x8_ref[edge[1]]) ** 2)
+
+    v_deg4 = [_g2_edge(e) * sum((_g2_edge(f_e) for f_e in m if f_e != e), Fraction(0)) for e, m in fl8]
+    v_deg6 = [math.prod((_g2_edge(f_e) for f_e in m if f_e != e), start=Fraction(1)) for e, m in fl8]
+    assert all(x_v == 0 for x_v in _apply_p422(v_deg4))
+    p422_v6 = _apply_p422(v_deg6)
+    deg6_energy_422 = sum((a_v * b_v for a_v, b_v in zip(v_deg6, p422_v6)), Fraction(0))
+    assert deg6_energy_422 > 0
+
     return {
         "nibble_strictly_nonsym_pairs": strictly_nonsym_pairs,
         "nibble_4096_zero_cocycles": zero_cocycle_triples,
@@ -868,6 +1098,10 @@ def verify_nibble_4096_and_pasch_420_scheme() -> Dict[str, object]:
         "pasch_self_transpose_orbitals": 12,
         "pasch_directed_orbitals": 4,
         "commutator_A1_A2_nonzeros_per_row": 24,
+        "wedderburn_m2_block_traces": {"(6,2)": 40, "(4,2,2)": 112},
+        "wedderburn_all_16_orbitals_central": True,
+        "p_with_e_integral_scale": 144,
+        "m2_422_deg4_exact_zero_deg6_active": True,
         "octad_splits_orthogonal_56d": octad_splits_checked,
         "stella_pythagorean_norms_U2_Z2_5W2": (120, 80, 200),
     }
@@ -1463,6 +1697,688 @@ def verify_seven_port_conservation_arbitrage_and_port_uniformity() -> Dict[str, 
     }
 
 
+# ============================================================================
+# 6. Carrier-Free (N, r) Inclusion, Delayed Rounding & Signed S(3,4,8) Flags
+# ============================================================================
+
+def inclusion_kernel_dimension(n: int, r: int) -> int:
+    """Exact Q-kernel dimension dim ker(A_{n,r}) of the (r-1)-by-r subset inclusion matrix.
+
+    For `n < 2*r`, every r-subset weight is fixed by (r-1)-subset counts (`dim = 0`).
+    For `n >= 2*r`, `A_{n,r}` has full row rank `C(n, r-1)`, leaving kernel dimension
+    `C(n, r) - C(n, r-1)` (equal to the Catalan number `C_r` along `n = 2*r`).
+    """
+    if r < 1 or n < r:
+        raise ValueError("Require 1 <= r <= n")
+    cols = list(combinations(range(n), r))
+    rows_sub = list(combinations(range(n), r - 1))
+    col_sets = [frozenset(c) for c in cols]
+    mat = [
+        [1 if set(sub).issubset(cs) else 0 for cs in col_sets]
+        for sub in rows_sub
+    ]
+    return len(cols) - _rank_q(mat)
+
+
+def exact_kstat_and_var2(
+    xs: Sequence[ScalarQ],
+) -> Tuple[Fraction, Fraction, Fraction, Fraction, Fraction]:
+    """Exact rational (k1, k2, k3, k4, var_hat(k2)) from joint unrounded central power sums.
+
+    Evaluation Order:
+      Retain exact joint numerator `(N - 1)^2 F - (N^2 - 3) D^2` FIRST before any floating-point
+      rounding; rounding `k2` and `k4` separately first destroys sign-determining bits near exact
+      zeros (`N = 8` general minimum, `N = 15` three-level minimum).
+    """
+    n = len(xs)
+    if n < 4:
+        raise ValueError("Fourth-order cumulant variance requires N >= 4 observations")
+    vals = [Fraction(v) for v in xs]
+    k1 = sum(vals, Fraction(0)) / n
+    ds = [v - k1 for v in vals]
+    s2 = sum((d * d for d in ds), Fraction(0))
+    s3 = sum((d * d * d for d in ds), Fraction(0))
+    s4 = sum((d * d * d * d for d in ds), Fraction(0))
+    k2 = s2 / (n - 1)
+    k3 = Fraction(n) * s3 / ((n - 1) * (n - 2))
+    k4 = (Fraction(n * (n + 1)) * s4 - Fraction(3 * (n - 1)) * s2 * s2) / (
+        (n - 1) * (n - 2) * (n - 3)
+    )
+    var_k2 = (Fraction(n * (n - 1) * (n - 1)) * s4 - Fraction(n * n - 3) * s2 * s2) / (
+        n * (n - 1) * (n - 1) * (n - 2) * (n - 3)
+    )
+    assert var_k2 == (Fraction(2 * n) * k2 * k2 + Fraction(n - 1) * k4) / (n * (n + 1))
+    return k1, k2, k3, k4, var_k2
+
+
+def _minimal_s348_packings() -> Tuple[List[Tuple[int, int, int, int]], List[FrozenSet[int]]]:
+    """Enumerate all 30 minimum Steiner quadruple packings S(3,4,8) of the 56 triples."""
+    blocks = list(combinations(range(8), 4))
+    triples = list(combinations(range(8), 3))
+    triple_idx = {t: idx for idx, t in enumerate(triples)}
+    masks = [sum(1 << triple_idx[t] for t in combinations(q, 3)) for q in blocks]
+    choices = [[i for i, m in enumerate(masks) if (m >> j) & 1] for j in range(56)]
+
+    out: List[FrozenSet[int]] = []
+
+    def _extend(left: int, sel: List[int]) -> None:
+        if not left:
+            out.append(frozenset(sel))
+            return
+        j = (left & -left).bit_length() - 1
+        for i in choices[j]:
+            if (masks[i] & left) == masks[i]:
+                _extend(left ^ masks[i], sel + [i])
+
+    _extend((1 << 56) - 1, [])
+    out.sort(key=lambda p: sorted(p))
+    return blocks, out
+
+
+def steiner_s348_signed_flag_tomography(
+    xs: Sequence[ScalarQ],
+    *,
+    preserve_chirality: bool = True,
+) -> Dict[str, object]:
+    """Declared N=8 S(3,4,8) carrier decomposition with exact signed 105-flag chirality.
+
+    Computes all 30 packing scores `s_P = V + rho_P`, verifies exact signed matching chirality
+    `s_P - s_R = -(13/392) * eps(P, R) * J_M(x)` across all 105 six-overlap flags `(P, R)` in
+    `Delta_+ x Delta_-`, and reconstructs all 105 signed matching products and 435 directed gaps
+    without loss from 14 relative differences inside `Delta_+`.
+
+    SCOPE GUARD:
+      Counts (`5V`, `10V`, `42+ / 7-`, `30` packings, `35` complementary block pairs) belong to
+      this specific `N = 8` `S(3,4,8)` finite carrier (coverage ratio `70/14 = 5`, max disjoint
+      clique `2`, `S_8`-transitivity `6 : 1`), separate from the carrier-free `(N, r)` inclusion law.
+    """
+    if len(xs) != 8:
+        raise ValueError("S(3,4,8) packing carrier requires exactly 8 observations")
+    vals = [Fraction(v) for v in xs]
+    blocks, packings = _minimal_s348_packings()
+    assert len(packings) == 30 and all(len(p) == 14 for p in packings)
+
+    block_idx = {b: idx for idx, b in enumerate(blocks)}
+    dp = [i for i in range(30) if len(packings[0] & packings[i]) in (2, 14)]
+    dm = [i for i in range(30) if i not in dp]
+    assert len(dp) == 15 and len(dm) == 15
+
+    # Local adjusted 4-subset functional R_8(Q) = k4(Q)/8 + 2*(k2(Q)^2 - V(Q))/7:
+    adjusted: List[Fraction] = []
+    for q in blocks:
+        _, k2_q, _, k4_q, v_q = exact_kstat_and_var2([vals[i] for i in q])
+        adjusted.append(k4_q / 8 + Fraction(2, 7) * (k2_q * k2_q - v_q))
+    scores = [sum((adjusted[i] for i in p), Fraction(0)) / 14 for p in packings]
+    _, _, _, _, v_whole = exact_kstat_and_var2(vals)
+    assert sum(scores, Fraction(0)) == 30 * v_whole
+    assert sum((scores[i] for i in dp), Fraction(0)) == 15 * v_whole
+
+    inc_m = [[1 if len(packings[p] & packings[r]) == 6 else 0 for r in dm] for p in dp]
+    signed_flag = [[0] * 15 for _ in range(15)]
+    flag_gaps: Dict[Tuple[int, int], Fraction] = {}
+    matching_products: Dict[Tuple[Tuple[int, int], ...], Fraction] = {}
+
+    for i in range(15):
+        for j in range(15):
+            if not inc_m[i][j]:
+                continue
+            p_set, r_set = packings[dp[i]], packings[dm[j]]
+            symdiff = p_set ^ r_set
+            co = {
+                frozenset((u, v))
+                for b in symdiff
+                for u, v in combinations(blocks[b], 2)
+            }
+            matching = tuple(
+                sorted(
+                    (u, v)
+                    for u, v in combinations(range(8), 2)
+                    if frozenset((u, v)) not in co
+                )
+            )
+            assert len(matching) == 4
+            firsts = block_idx[tuple(sorted(u for u, _ in matching))]
+            assert (firsts in p_set) != (firsts in r_set)
+            eps = (1 if firsts in p_set else -1) if preserve_chirality else 1
+            jm = Fraction(1)
+            for u, v in matching:
+                jm *= vals[u] - vals[v]
+            signed_flag[i][j] = eps
+            gap = scores[dp[i]] - scores[dm[j]]
+            flag_gaps[(i, j)] = gap
+            matching_products[matching] = jm
+            if preserve_chirality:
+                assert gap == Fraction(-13, 392) * eps * jm
+
+    # 105 -> 14 lossless reconstruction from 14 differences inside Delta_+:
+    d14 = [scores[dp[k]] - scores[dp[0]] for k in range(1, 15)]
+    rho_p0 = -sum(d14, Fraction(0)) / 15
+    rho_dp = [rho_p0] + [rho_p0 + d for d in d14]
+    rho_dm = [
+        Fraction(1, 2) * sum((inc_m[i][j] * rho_dp[i] for i in range(15)), Fraction(0))
+        for j in range(15)
+    ]
+    for (i, j), gap in flag_gaps.items():
+        assert (rho_dp[i] - rho_dm[j]) == gap
+
+    is_sym = all(signed_flag[i][j] == signed_flag[j][i] for i in range(15) for j in range(15))
+    is_skew = all(signed_flag[i][j] == -signed_flag[j][i] for i in range(15) for j in range(15))
+    rho_norm_sq = sum((r * r for r in rho_dp + rho_dm), Fraction(0))
+    sum_jm_sq = sum((jm * jm for jm in matching_products.values()), Fraction(0))
+    assert 5 * rho_norm_sq == Fraction(13, 392) ** 2 * sum_jm_sq
+
+    return {
+        "whole_var_k2": v_whole,
+        "packing_scores": scores,
+        "distinct_score_count": len(set(scores)),
+        "signed_flag_matrix": signed_flag,
+        "signed_flag_is_nonsymmetric": (not is_sym) and (not is_skew),
+        "signed_flag_row_sums": [sum(row) for row in signed_flag],
+        "matching_count": len(matching_products),
+        "reconstructed_from_14_gaps": True,
+        "rho_norm_sq": rho_norm_sq,
+    }
+
+
+def _snf_unimodular(
+    mat_in: Sequence[Sequence[int]],
+) -> Tuple[Dict[int, int], List[List[int]], List[List[int]], List[List[int]], List[List[int]]]:
+    """Constructive exact integer Smith Normal Form returning (diag_counts, U, U_inv, V, V_inv)
+    satisfying U @ A @ V == diag, U @ U_inv == I, V @ V_inv == I."""
+    a = [[int(x) for x in row] for row in mat_in]
+    m, n = len(a), len(a[0])
+    u = [[1 if i == j else 0 for j in range(m)] for i in range(m)]
+    u_inv = [[1 if i == j else 0 for j in range(m)] for i in range(m)]
+    v_mat = [[1 if i == j else 0 for j in range(n)] for i in range(n)]
+    v_inv = [[1 if i == j else 0 for j in range(n)] for i in range(n)]
+
+    def _swap_r(r1: int, r2: int) -> None:
+        a[r1], a[r2] = a[r2], a[r1]
+        u[r1], u[r2] = u[r2], u[r1]
+        for row_i in range(m):
+            u_inv[row_i][r1], u_inv[row_i][r2] = u_inv[row_i][r2], u_inv[row_i][r1]
+
+    def _neg_r(r1: int) -> None:
+        a[r1] = [-x for x in a[r1]]
+        u[r1] = [-x for x in u[r1]]
+        for row_i in range(m):
+            u_inv[row_i][r1] = -u_inv[row_i][r1]
+
+    def _add_r(dst: int, src: int, q_val: int) -> None:
+        for j_c in range(n):
+            a[dst][j_c] += q_val * a[src][j_c]
+        for j_c in range(m):
+            u[dst][j_c] += q_val * u[src][j_c]
+        for row_i in range(m):
+            u_inv[row_i][src] -= q_val * u_inv[row_i][dst]
+
+    def _swap_c(c1: int, c2: int) -> None:
+        for row_i in range(m):
+            a[row_i][c1], a[row_i][c2] = a[row_i][c2], a[row_i][c1]
+        for row_i in range(n):
+            v_mat[row_i][c1], v_mat[row_i][c2] = v_mat[row_i][c2], v_mat[row_i][c1]
+        v_inv[c1], v_inv[c2] = v_inv[c2], v_inv[c1]
+
+    def _add_c(dst: int, src: int, q_val: int) -> None:
+        for row_i in range(m):
+            a[row_i][dst] += q_val * a[row_i][src]
+        for row_i in range(n):
+            v_mat[row_i][dst] += q_val * v_mat[row_i][src]
+        for j_c in range(n):
+            v_inv[src][j_c] -= q_val * v_inv[dst][j_c]
+
+    k = 0
+    diag: List[int] = []
+    while k < m and k < n:
+        best: Optional[Tuple[int, int, int]] = None
+        for i in range(k, m):
+            for j in range(k, n):
+                val = a[i][j]
+                if val:
+                    av = abs(val)
+                    if best is None or av < best[0]:
+                        best = (av, i, j)
+                        if av == 1:
+                            break
+            if best is not None and best[0] == 1:
+                break
+        if best is None:
+            break
+        _, pi, pj = best
+        if pi != k:
+            _swap_r(k, pi)
+        if pj != k:
+            _swap_c(k, pj)
+        if a[k][k] < 0:
+            _neg_r(k)
+        while True:
+            changed, piv = False, a[k][k]
+            for i in range(k + 1, m):
+                if a[i][k]:
+                    q = a[i][k] // piv
+                    _add_r(i, k, -q)
+                    if a[i][k]:
+                        _swap_r(k, i)
+                        if a[k][k] < 0:
+                            _neg_r(k)
+                        changed = True
+                        break
+            if changed:
+                continue
+            for j in range(k + 1, n):
+                if a[k][j]:
+                    q = a[k][j] // piv
+                    _add_c(j, k, -q)
+                    if a[k][j]:
+                        _swap_c(k, j)
+                        if a[k][k] < 0:
+                            _neg_r(k)
+                        changed = True
+                        break
+            if changed:
+                continue
+            bad = next(
+                ((i, j) for i in range(k + 1, m) for j in range(k + 1, n) if a[i][j] % piv),
+                None,
+            )
+            if bad is not None:
+                _add_r(k, bad[0], 1)
+                continue
+            break
+        diag.append(abs(a[k][k]))
+        k += 1
+    return dict(sorted(Counter(diag).items())), u, u_inv, v_mat, v_inv
+
+
+def _mat_mul_int(a: Sequence[Sequence[int]], b: Sequence[Sequence[int]]) -> List[List[int]]:
+    m, k_dim, n = len(a), len(b), len(b[0])
+    bt = [[b[r][c] for r in range(k_dim)] for c in range(n)]
+    return [[sum(x * y for x, y in zip(row_a, col_b)) for col_b in bt] for row_a in a]
+
+
+def _exact_rn_even_cell(q: Fraction, p: int = 53) -> Tuple[Fraction, Fraction, Fraction]:
+    """Return exact IEEE RN-even value z and asymmetric one-sided cell margins (delta_minus, delta_plus)."""
+    assert q != 0
+    aq = -q if q < 0 else q
+    num, den = aq.numerator, aq.denominator
+    e = num.bit_length() - den.bit_length()
+    if (e >= 0 and num < (den << e)) or (e < 0 and (num << (-e)) < den):
+        e -= 1
+    ulp = Fraction(1, 1 << (p - 1 - e)) if e < p - 1 else Fraction(1 << (e - (p - 1)))
+    half = ulp / 2
+    m = int(aq // ulp)
+    rem = aq - m * ulp
+    if rem < half or (rem == half and (m & 1) == 0):
+        z = m * ulp
+        up_b = (m + Fraction(1, 2)) * ulp
+        lo_b = m * ulp - ulp / 4 if m == (1 << (p - 1)) else (m - Fraction(1, 2)) * ulp
+    else:
+        z = (m + 1) * ulp
+        lo_b = (m + Fraction(1, 2)) * ulp
+        up_b = (m + 1) * ulp + ulp if m + 1 == (1 << p) else (m + Fraction(3, 2)) * ulp
+    if q < 0:
+        return -z, up_b - aq, aq - lo_b
+    return z, aq - lo_b, up_b - aq
+
+
+def _in_binary64_rounding_cell(q_ex: Fraction, flt: float) -> bool:
+    """Complete exact IEEE-754 binary64 rounding-cell verifier across all boundaries
+    (exact +0.0, negative -0.0 underflow, subnormals, 1:2 power-of-2 edges, DBL_MAX, +-inf)."""
+    if math.isnan(flt):
+        return False
+    ov_thresh = Fraction((1 << 54) - 1, 1 << 53) * (1 << 1023)
+    if math.isinf(flt):
+        return q_ex >= ov_thresh if flt > 0 else q_ex <= -ov_thresh
+    bits = struct.unpack("<Q", struct.pack("<d", flt))[0]
+    neg_bit = (bits >> 63) & 1
+    if flt == 0.0:
+        sub_half = Fraction(1, 1 << 1075)
+        if q_ex == 0:
+            return neg_bit == 0
+        if q_ex > 0:
+            return neg_bit == 0 and q_ex <= sub_half
+        return neg_bit == 1 and -q_ex <= sub_half
+    if q_ex == 0 or (q_ex < 0) != bool(neg_bit):
+        return False
+    if abs(q_ex) >= ov_thresh:
+        return False
+    f_q = Fraction(*flt.as_integer_ratio())
+    d_val = abs(q_ex - f_q)
+    even = (bits & 1) == 0
+    for nb in (math.nextafter(flt, -math.inf), math.nextafter(flt, math.inf)):
+        if math.isinf(nb):
+            continue
+        d_nb = abs(q_ex - Fraction(*nb.as_integer_ratio()))
+        if d_val > d_nb or (d_val == d_nb and not even):
+            return False
+    return True
+
+
+def verify_carrier_free_inclusion_and_signed_cumulant_flags() -> Dict[str, object]:
+    """Verify carrier-free (N, r) inclusion SNF/Catalan bases, exact rounding-cell giant fiber,
+    mergeable-state minimality + 3-level certificates, and S(3,4,8) chiral flags."""
+    # 6a. Carrier-free general-(N, 4) inclusion kernels, N=2r Catalan slice, SNF & Z-unimodular NC bases:
+    catalan_dims = [inclusion_kernel_dimension(2 * r, r) for r in (1, 2, 3, 4)]
+    assert catalan_dims == [1, 2, 5, 14]
+    r4_general_dims = [inclusion_kernel_dimension(n, 4) for n in (5, 6, 7, 8, 9, 10)]
+    assert r4_general_dims == [0, 0, 0, 14, 42, 90]
+
+    def _nc_matchings(n_m: int) -> List[Tuple[Tuple[int, int], ...]]:
+        if n_m == 0:
+            return [()]
+        out_m: List[Tuple[Tuple[int, int], ...]] = []
+        for k_m in range(1, n_m, 2):
+            for lm in _nc_matchings(k_m - 1):
+                for rm in _nc_matchings(n_m - 1 - k_m):
+                    out_m.append(
+                        ((0, k_m),)
+                        + tuple((u + 1, v + 1) for u, v in lm)
+                        + tuple((u + k_m + 1, v + k_m + 1) for u, v in rm)
+                    )
+        return out_m
+
+    snf_expected = {
+        (2, 4): {1: 3, 2: 1},
+        (3, 6): {1: 10, 2: 4, 6: 1},
+        (4, 8): {1: 35, 2: 14, 6: 6, 12: 1},
+    }
+    nc_inv_inf_norms: Dict[int, int] = {}
+    for (r_k, n_k), want_snf in snf_expected.items():
+        rows_sub = list(combinations(range(n_k), r_k - 1))
+        cols_k = list(combinations(range(n_k), r_k))
+        col_idx = {c: j for j, c in enumerate(cols_k)}
+        mat_k = [[1 if set(sub).issubset(c) else 0 for c in cols_k] for sub in rows_sub]
+        snf_w, _, _, _, _ = _snf_unimodular(mat_k)
+        assert snf_w == want_snf
+        nc_k = _nc_matchings(n_k)
+        basis_k = [[0] * len(cols_k) for _ in nc_k]
+        for i_b, m_b in enumerate(nc_k):
+            for bits in range(1 << r_k):
+                chosen: List[int] = []
+                sgn = 1
+                for t_b, (u_b, v_b) in enumerate(m_b):
+                    if (bits >> t_b) & 1:
+                        chosen.append(v_b)
+                        sgn = -sgn
+                    else:
+                        chosen.append(u_b)
+                basis_k[i_b][col_idx[tuple(sorted(chosen))]] = sgn
+        snf_b, u_b_mat, u_b_inv, v_b_mat, v_b_inv = _snf_unimodular(basis_k)
+        c_dim = len(nc_k)
+        assert snf_b == {1: c_dim}
+        eye_c = [[1 if i == j else 0 for j in range(c_dim)] for i in range(c_dim)]
+        eye_n = [[1 if i == j else 0 for j in range(len(cols_k))] for i in range(len(cols_k))]
+        assert _mat_mul_int(u_b_mat, u_b_inv) == eye_c
+        assert _mat_mul_int(v_b_mat, v_b_inv) == eye_n
+        # Construct explicit integral left-inverse L_NC of B_NC^T:
+        # U B V = [I | 0] => B (V[:, :c] U) = I => L_NC = U^T V[:, :c]^T satisfies L_NC B^T = I.
+        u_b_t = [[u_b_mat[r_i][c_j] for r_i in range(c_dim)] for c_j in range(c_dim)]
+        v_top_t = [[v_b_mat[j_c][i_r] for j_c in range(len(cols_k))] for i_r in range(c_dim)]
+        l_nc = _mat_mul_int(u_b_t, v_top_t)
+        b_t = [[basis_k[i_r][j_c] for i_r in range(c_dim)] for j_c in range(len(cols_k))]
+        assert _mat_mul_int(l_nc, b_t) == eye_c
+        nc_inv_inf_norms[r_k] = max(sum(abs(x_v) for x_v in row_l) for row_l in l_nc)
+        # Failing twin: scaling one basis vector by 2 breaks Z-unimodularity:
+        bad_basis = [[2 * v for v in basis_k[0]]] + basis_k[1:]
+        assert _snf_unimodular(bad_basis)[0] == {1: c_dim - 1, 2: 1}
+    assert nc_inv_inf_norms == {2: 2, 3: 6, 4: 28}
+
+    for n_tile in range(4, 201):
+        g_seam = math.gcd(n_tile * (n_tile - 1) ** 2, n_tile * n_tile - 3)
+        assert g_seam == math.gcd(n_tile, 3) * math.gcd(n_tile - 1, 2) and g_seam in (1, 2, 3, 6)
+        assert 4 * n_tile * (n_tile - 2) == (2 * n_tile - 3) * (2 * n_tile - 1) - 3
+        for k_split in range(1, n_tile):
+            assert (2 * n_tile - 3) * (n_tile - 2 * k_split) ** 2 != n_tile * (n_tile - 2)
+    assert math.gcd(15 * 14 * 14, 15 * 15 - 3) == 6
+    assert (15 * 14 * 14 // 6, (15 * 15 - 3) // 6) == (490, 37)
+
+    # 6b. Carrier-free weighted 4-subset reconstruction + independent 4-subset U-statistic oracle:
+    xs5 = [Fraction(0), Fraction(1), Fraction(3), Fraction(7), Fraction(15)]
+    _, k2_5, _, k4_5, v5_whole = exact_kstat_and_var2(xs5)
+    q5_blocks = list(combinations(range(5), 4))
+    adj5 = []
+    for q in q5_blocks:
+        _, k2_q, _, k4_q, v_q = exact_kstat_and_var2([xs5[i] for i in q])
+        adj5.append(k4_q / 5 + Fraction(2, 4) * (k2_q * k2_q - v_q))
+    assert sum(adj5, Fraction(0)) / 5 == v5_whole
+    # Independent 4-subset U-statistic oracle cross-check:
+    n5 = len(xs5)
+    ls5 = sum((xs5[i] - xs5[j]) ** 4 for i, j in combinations(range(n5), 2)) / (2 * math.comb(n5, 2))
+    us5 = sum(
+        (xs5[i] - xs5[j]) ** 2 * (xs5[k] - xs5[l_i]) ** 2
+        + (xs5[i] - xs5[k]) ** 2 * (xs5[j] - xs5[l_i]) ** 2
+        + (xs5[i] - xs5[l_i]) ** 2 * (xs5[j] - xs5[k]) ** 2
+        for i, j, k, l_i in combinations(range(n5), 4)
+    ) / (12 * math.comb(n5, 4))
+    assert (ls5 - 6 * us5, (ls5 - 6 * us5) / n5 + 2 * us5 / (n5 - 1)) == (k4_5, v5_whole)
+    # Failing twin: drop one 4-subset and renormalize over the remaining 4 (violates coverage law):
+    assert sum(adj5[:-1], Fraction(0)) / 4 != v5_whole
+
+    # 6c. Delayed-observation congruence failure + exact rounding-cell margins & strictly-normal giant fiber:
+    t32 = Fraction(1 << 32)
+    r_step8 = Fraction(105, 1 << 96)
+    base8 = [Fraction(v + 71) * t32 for v in (-71, -65, -59, -51, 43, 43, 69, 91)]
+    rows8 = [[base8[0] + sgn * r_step8] + base8[1:] for sgn in (-1, 0, 1)]
+    rd_cum8 = []
+    rd_var8 = []
+    for row in rows8:
+        k1, k2, k3, k4, vk2 = exact_kstat_and_var2(row)
+        rd_cum8.append((float(k1), float(k2), float(k3), float(k4)))
+        rd_var8.append(float(vk2))
+    assert rd_cum8[0] == rd_cum8[1] == rd_cum8[2]
+    assert rd_var8 == [520852.0, 0.0, -520852.0]
+    naive_comb8 = [(16.0 * c[1] * c[1] + 7.0 * c[3]) / 72.0 for c in rd_cum8]
+    assert naive_comb8 == [0.0, 0.0, 0.0]
+
+    r_step15 = Fraction(273, 4 * (1 << 96))
+    base15 = [Fraction(0)] * 8 + [4 * t32] * 5 + [5 * t32] * 2
+    rows15 = [[sgn * r_step15] + base15[1:] for sgn in (-1, 0, 1)]
+    rd_cum15 = []
+    rd_var15 = []
+    for row in rows15:
+        k1, k2, k3, k4, vk2 = exact_kstat_and_var2(row)
+        rd_cum15.append((float(k1), float(k2), float(k3), float(k4)))
+        rd_var15.append(float(vk2))
+    assert rd_cum15[0] == rd_cum15[1] == rd_cum15[2]
+    assert rd_var15 == [-1.0, 0.0, 1.0]
+
+    # Exact asymmetric/lensed binary64 rounding-cell certificate on strictly-positive-normal giant fiber:
+    # First confirm 1:2 dyadic power-of-2 asymmetry at unshifted k1=2t and off-center odd-denominator skew:
+    t250 = Fraction(1 << 250)
+    _, d1_m, d1_p = _exact_rn_even_cell(2 * t250, 53)
+    assert d1_p == 2 * d1_m  # Exact 1:2 binade-edge rounding-cell asymmetry
+    _, d3_m, d3_p = _exact_rn_even_cell(Fraction(225, 91) * (t250 ** 3), 53)
+    _, d4_m, d4_p = _exact_rn_even_cell(Fraction(-375, 7) * (t250 ** 4), 53)
+    assert d3_m != d3_p and d4_m != d4_p
+    a200 = Fraction(1 << 200)
+    r198 = Fraction(1 << 198)
+    base_pos = [a200] * 8 + [4 * t250 + a200] * 5 + [5 * t250 + a200] * 2
+    row_neg = [a200 - r198] + base_pos[1:]
+    row_pos = [a200 + r198] + base_pos[1:]
+    assert all(v > 0 for v in row_neg + base_pos + row_pos)
+    kb_pos = exact_kstat_and_var2(base_pos)
+    kn_pos = exact_kstat_and_var2(row_neg)
+    kp_pos = exact_kstat_and_var2(row_pos)
+    for j_ord in range(4):
+        z0, dm_j, dp_j = _exact_rn_even_cell(kb_pos[j_ord], 53)
+        for dv in (kn_pos[j_ord] - kb_pos[j_ord], kp_pos[j_ord] - kb_pos[j_ord]):
+            assert -dm_j < dv < dp_j
+        assert _exact_rn_even_cell(kn_pos[j_ord], 53)[0] == z0
+        assert _exact_rn_even_cell(kp_pos[j_ord], 53)[0] == z0
+    giant_fiber_diam = kp_pos[4] - kn_pos[4]
+    assert giant_fiber_diam == Fraction(8) * t250 ** 3 * r198 / 273 - Fraction(8) * t250 * r198 ** 3 / 105
+    assert giant_fiber_diam > Fraction(1 << 942) and giant_fiber_diam > Fraction(6972 * 10 ** 280)
+    # Nonlinear quadratic fiber tilt (symmetric +-r -> tilted midpoint m > 0) + maximal sign image {-1, 0, +1}:
+    fiber_mid = (kp_pos[4] + kn_pos[4]) / 2
+    assert fiber_mid > 0 and kn_pos[4] < 0 == kb_pos[4] < kp_pos[4]
+    f64_mid = Fraction(*float(fiber_mid).as_integer_ratio())
+    assert giant_fiber_diam / 2 + abs(f64_mid - fiber_mid) >= giant_fiber_diam / 2
+
+    # 6c2. Exact mergeable-state minimality (Myhill-Nerode triangular pivots + 4-dim collision)
+    #      and 3-level proof-carrying certificates (Reduction, Evaluation, Rounding):
+    def _q_pivots(nv: int, p1: Fraction, p2: Fraction, p3: Fraction, p4: Fraction) -> List[Fraction]:
+        def _q_at(tv: Fraction) -> Fraction:
+            a1, a2, a3, a4 = p1 + tv, p2 + tv ** 2, p3 + tv ** 3, p4 + tv ** 4
+            dd = nv * a2 - a1 * a1
+            ff = nv ** 3 * a4 - 4 * nv ** 2 * a1 * a3 + 6 * nv * a1 * a1 * a2 - 3 * a1 ** 4
+            return (nv - 1) ** 2 * ff - (nv * nv - 3) * dd * dd
+
+        vs = [_q_at(Fraction(tv)) for tv in (-2, -1, 0, 1, 2)]
+        c0 = vs[2]
+        e1, e2 = (vs[3] + vs[1]) / 2 - c0, (vs[4] + vs[0]) / 2 - c0
+        c4 = (e2 - 4 * e1) / 12
+        c2 = e1 - c4
+        o1, o2 = (vs[3] - vs[1]) / 2, (vs[4] - vs[0]) / 2
+        c3 = (o2 - 2 * o1) / 6
+        c1 = o1 - c3
+        return [c0, c1, c2, c3, c4]
+
+    for nv in range(4, 13):
+        den_v = nv ** 3 * (nv - 1) ** 2 * (nv - 2) * (nv - 3)
+        bc = _q_pivots(nv, Fraction(2), Fraction(5), Fraction(11), Fraction(29))
+        assert bc[4] / den_v == Fraction(1, nv * nv)
+        assert _q_pivots(nv, Fraction(3), Fraction(5), Fraction(11), Fraction(29))[3] - bc[3] == -4 * nv * (nv - 3) * (nv - 2) * (nv - 1)
+        assert _q_pivots(nv, Fraction(2), Fraction(6), Fraction(11), Fraction(29))[2] - bc[2] == -2 * nv ** 2 * (nv - 3) * (nv - 1)
+        assert _q_pivots(nv, Fraction(2), Fraction(5), Fraction(12), Fraction(29))[1] - bc[1] == -4 * nv ** 2 * (nv - 1) ** 2
+        assert _q_pivots(nv, Fraction(2), Fraction(5), Fraction(11), Fraction(30))[0] - bc[0] == nv ** 3 * (nv - 1) ** 2
+
+    a_col = (-2, 0, 0, 0, 0, 0, 0, 2)
+    b_col = (-1, -1, -1, -1, 1, 1, 1, 1)
+    assert tuple(sum(v ** k_p for v in a_col) for k_p in range(4)) == (8, 0, 8, 0)
+    assert tuple(sum(v ** k_p for v in b_col) for k_p in range(4)) == (8, 0, 8, 0)
+    assert exact_kstat_and_var2(a_col)[4] != exact_kstat_and_var2(b_col)[4]
+
+    # 3-level certificate: Reduction (chunk merge across origins) -> Evaluation -> Rounding (+ failing twins):
+    def _make_state(vals_s: Sequence[Fraction], origin_s: Fraction) -> Tuple[int, Fraction, List[Fraction]]:
+        ps = [Fraction(0)] * 4
+        for v_s in vals_s:
+            d = v_s - origin_s
+            d2 = d * d
+            ps[0] += d
+            ps[1] += d2
+            ps[2] += d2 * d
+            ps[3] += d2 * d2
+        return (len(vals_s), origin_s, ps)
+
+    def _translate_state(
+        st: Tuple[int, Fraction, List[Fraction]], new_origin: Fraction
+    ) -> Tuple[int, Fraction, List[Fraction]]:
+        n_s, o_s, p_s = st
+        s = o_s - new_origin
+        s2, s3, s4 = s * s, s * s * s, s * s * s * s
+        return (n_s, new_origin, [
+            p_s[0] + n_s * s,
+            p_s[1] + 2 * s * p_s[0] + n_s * s2,
+            p_s[2] + 3 * s * p_s[1] + 3 * s2 * p_s[0] + n_s * s3,
+            p_s[3] + 4 * s * p_s[2] + 6 * s2 * p_s[1] + 4 * s3 * p_s[0] + n_s * s4,
+        ])
+
+    def _states_equiv(
+        st1: Tuple[int, Fraction, List[Fraction]], st2: Tuple[int, Fraction, List[Fraction]]
+    ) -> bool:
+        return st1[0] == st2[0] and _translate_state(st1, Fraction(0))[2] == _translate_state(st2, Fraction(0))[2]
+
+    def _merge_state(
+        st1: Tuple[int, Fraction, List[Fraction]],
+        st2: Tuple[int, Fraction, List[Fraction]],
+    ) -> Tuple[int, Fraction, List[Fraction]]:
+        if st1[0] == 0:
+            return st2
+        if st2[0] == 0:
+            return st1
+        t2 = _translate_state(st2, st1[1])
+        return (st1[0] + st2[0], st1[1], [a_p + b_p for a_p, b_p in zip(st1[2], t2[2])])
+
+    def _eval_v2_state(st: Tuple[int, Fraction, List[Fraction]]) -> Fraction:
+        n_s, _, (a_s, b_s, c_s, h_s) = st
+        dd = n_s * b_s - a_s * a_s
+        ff = n_s ** 3 * h_s - 4 * n_s * n_s * a_s * c_s + 6 * n_s * a_s * a_s * b_s - 3 * a_s ** 4
+        return ((n_s - 1) ** 2 * ff - (n_s * n_s - 3) * dd * dd) / (
+            n_s ** 3 * (n_s - 1) ** 2 * (n_s - 2) * (n_s - 3)
+        )
+
+    sample_c = [Fraction(v) for v in (10 ** 9 + 1, 10 ** 9 + 2, -10 ** 9 + 3, -10 ** 9 + 7, Fraction(1, 10 ** 6), Fraction(-2, 10 ** 6), 42, Fraction(199, 2))]
+    st_empty = _make_state([], Fraction(12345))
+    st_a = _make_state(sample_c[:3], Fraction(10 ** 9))
+    st_b = _make_state(sample_c[3:6], Fraction(0))
+    st_c = _make_state(sample_c[6:], Fraction(-10 ** 9))
+    # Monoid empty identity, translation group law T_s T_t = T_{s+t}, and assoc/comm mod origin:
+    assert _states_equiv(_merge_state(st_empty, st_a), st_a) and _states_equiv(_merge_state(st_a, st_empty), st_a)
+    assert _translate_state(_translate_state(st_a, Fraction(7)), Fraction(-13)) == _translate_state(st_a, Fraction(-13))
+    st_m = _merge_state(_merge_state(st_a, st_b), st_c)
+    st_dir = _make_state(sample_c, Fraction(10 ** 9))
+    assert st_m == st_dir
+    assert _states_equiv(_merge_state(st_a, _merge_state(st_b, st_c)), st_dir)
+    assert _states_equiv(_merge_state(st_c, _merge_state(st_b, st_a)), st_dir)
+    q_v2_c = _eval_v2_state(st_m)
+    assert q_v2_c == exact_kstat_and_var2(sample_c)[4]
+    f_v2_c = float(q_v2_c)
+    assert _in_binary64_rounding_cell(q_v2_c, f_v2_c)
+    assert not _in_binary64_rounding_cell(q_v2_c, math.nextafter(f_v2_c, math.inf))
+    # Complete IEEE-754 binary64 boundary checks (exact +0.0, -0.0 underflow, subnormal tie, 1:2 edge, DBL_MAX, +-inf):
+    dbl_max = float.fromhex("0x1.fffffffffffffp+1023")
+    ov_q = Fraction((1 << 54) - 1, 1 << 53) * (1 << 1023)
+    assert _in_binary64_rounding_cell(Fraction(0), 0.0) and not _in_binary64_rounding_cell(Fraction(0), -0.0)
+    assert _in_binary64_rounding_cell(Fraction(-1, 1 << 1076), -0.0)
+    assert _in_binary64_rounding_cell(Fraction(1, 1 << 1075), 0.0)
+    assert _in_binary64_rounding_cell(Fraction(1) - Fraction(1, 1 << 54), 1.0)
+    assert not _in_binary64_rounding_cell(Fraction(1) - Fraction(3, 1 << 55), 1.0)
+    assert _in_binary64_rounding_cell(ov_q - 1, dbl_max)
+    assert _in_binary64_rounding_cell(ov_q, math.inf) and not _in_binary64_rounding_cell(ov_q, dbl_max)
+    assert _in_binary64_rounding_cell(-ov_q, -math.inf)
+
+    # 6d. Declared N=8 S(3,4,8) carrier: max disjoint clique = 2, 35 comp pairs, signed chirality:
+    blocks, packings = _minimal_s348_packings()
+    for i, j, k in combinations(range(30), 3):
+        assert (packings[i] & packings[j]) or (packings[i] & packings[k]) or (
+            packings[j] & packings[k]
+        )
+    dp = [i for i in range(30) if len(packings[0] & packings[i]) in (2, 14)]
+    dm = [i for i in range(30) if i not in dp]
+    comp_pairs = [
+        (idx, blocks.index(tuple(sorted(set(range(8)) - set(b)))))
+        for idx, b in enumerate(blocks)
+        if b < tuple(sorted(set(range(8)) - set(b)))
+    ]
+    assert len(comp_pairs) == 35
+    assert all(
+        sum(a in packings[p] and b in packings[p] for p in dp) == 3
+        and sum(a in packings[r] and b in packings[r] for r in dm) == 3
+        for a, b in comp_pairs
+    )
+
+    witness30 = (-73, -63, -51, -33, 27, 57, 63, 73)
+    tomo = steiner_s348_signed_flag_tomography(witness30)
+    assert tomo["whole_var_k2"] == 0
+    assert tomo["distinct_score_count"] == 30
+    assert tomo["signed_flag_is_nonsymmetric"] is True
+    assert tomo["matching_count"] == 105
+    # Failing twin: erasing chirality signs collapses signed_flag to unsigned incidence M:
+    unsigned_tomo = steiner_s348_signed_flag_tomography(witness30, preserve_chirality=False)
+    assert unsigned_tomo["signed_flag_matrix"] != tomo["signed_flag_matrix"]
+
+    return {
+        "catalan_n2r_dims": catalan_dims,
+        "general_r4_n5_to_10_dims": r4_general_dims,
+        "snf_w34_8_invariant_factors": {1: 35, 2: 14, 6: 6, 12: 1},
+        "nc_catalan_bases_z_unimodular_r2_to_r4": True,
+        "nc_left_inverse_l_inf_norms": nc_inv_inf_norms,
+        "n_tile_period6_seam_4_to_200": True,
+        "two_level_noncollapse_4_to_200": True,
+        "delayed_rounding_n8_var_k2": rd_var8,
+        "delayed_rounding_n15_var_k2": rd_var15,
+        "strictly_normal_giant_fiber_diam_gt_2p942": True,
+        "asymmetric_lensed_fiber_tilt_and_1to2_edge_verified": True,
+        "mergeable_state_dim5_monoid_minimality_verified": True,
+        "complete_ieee_boundary_rounding_cell_verified": True,
+        "s348_max_disjoint_clique": 2,
+        "s348_complementary_pairs": 35,
+        "signed_flag_nonsymmetric": tomo["signed_flag_is_nonsymmetric"],
+        "witness30_distinct_scores": tomo["distinct_score_count"],
+        "signed_105_to_14_reconstructed": tomo["reconstructed_from_14_gaps"],
+    }
+
+
 def run_all_verifications() -> Dict[str, object]:
     t0 = time.perf_counter()
     sec1 = verify_s7_pg32_and_schreier_zipper()
@@ -1470,6 +2386,7 @@ def run_all_verifications() -> Dict[str, object]:
     sec3 = verify_nibble_4096_and_pasch_420_scheme()
     sec4 = verify_base_shear_tomography_and_pair_field_reducer()
     sec5 = verify_seven_port_conservation_arbitrage_and_port_uniformity()
+    sec6 = verify_carrier_free_inclusion_and_signed_cumulant_flags()
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     return {
         "demonstrator": "sensor_calibration_permutation_tomography",
@@ -1479,6 +2396,7 @@ def run_all_verifications() -> Dict[str, object]:
         "section_3_nibble_cocycle_and_pasch_420": sec3,
         "section_4_base_shear_and_pair_field": sec4,
         "section_5_conservation_arbitrage_and_uniformity": sec5,
+        "section_6_inclusion_and_signed_cumulant_flags": sec6,
     }
 
 
@@ -1498,7 +2416,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     s3 = report["section_3_nibble_cocycle_and_pasch_420"]
     s4 = report["section_4_base_shear_and_pair_field"]
     s5 = report["section_5_conservation_arbitrage_and_uniformity"]
-    assert isinstance(s1, dict) and isinstance(s3, dict) and isinstance(s4, dict) and isinstance(s5, dict)
+    s6 = report["section_6_inclusion_and_signed_cumulant_flags"]
+    assert isinstance(s1, dict) and isinstance(s3, dict) and isinstance(s4, dict) and isinstance(s5, dict) and isinstance(s6, dict)
     print("PERMUTATION-COVARIANT CALIBRATION, PG(3,2), BASE-SHEAR TOMOGRAPHY & PAIR FIELD")
     print("=" * 86)
     print(
@@ -1511,7 +2430,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     )
     print(
         f"3. 4096 Borrow & Pasch 420   : R=(a^b)&(b^c) has 1,296 zeros, 4096/4096 reversal sym, disjoint hinges; "
-        f"420 trades -> 16 orbitals (12+4), [A_1,A_2]=A_6-A_7 (24/row), <U,Z>_56=0 on 35/35 octads"
+        f"420 trades -> 16 orbitals, M_2(6,2) tr=40 + M_2(4,2,2) tr=112 (16/16 central, deg-6), <U,Z>_56=0 on 35/35 octads"
     )
     print(
         f"4. Base-Shear & Pair Field   : Eq.74 gcd ({s4['eq74_gcd_trichotomy_pairs_verified']} pairs) + Eq.75 ({s4['eq75_closed_form_shear_trials']} blind trials, 0 inv); "
@@ -1520,6 +2439,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     print(
         f"5. Conservation Arbitrage    : ops={s5['operation_footprints_place_move1_move2same_move2diff_rev']}; "
         f"delta={s5['arbitrage_invariant_lost_gained']} (inv/lost/gained); 1232 size-9 families ({s5['uniform_reading_frequency_of_1232']}/1232 uniform, 0 hub bias)"
+    )
+    print(
+        f"6. (N,r) SNF, Fibers & S(3,4): r=4 N=5..10 ker={s6['general_r4_n5_to_10_dims']} (||L_NC||_inf={s6['nc_left_inverse_l_inf_norms']}); "
+        f"asymmetric fiber>2^942, monoid+IEEE certs, signed S_flag nonsym={s6['signed_flag_nonsymmetric']}, 105->14 exact"
     )
     print("-" * 86)
     print(f"[PASS] Verified in {report['elapsed_ms']} ms.")

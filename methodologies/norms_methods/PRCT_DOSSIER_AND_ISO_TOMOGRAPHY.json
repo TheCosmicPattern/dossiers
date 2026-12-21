@@ -438,8 +438,8 @@
       "VINCULUM/VINCULUM_DOSSIER.md",
       "WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md"
     ],
-    "inline_link_directions": 2763,
-    "mutual_inline_link_pairs": 744,
+    "inline_link_directions": 2764,
+    "mutual_inline_link_pairs": 745,
     "one_way_inline_links": [
       [
         "00_PROGRAM_PLAN.md",
@@ -5532,10 +5532,6 @@
       [
         "WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md",
         "Q/Q_DOSSIER.md"
-      ],
-      [
-        "WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md",
-        "README.md"
       ],
       [
         "WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md",

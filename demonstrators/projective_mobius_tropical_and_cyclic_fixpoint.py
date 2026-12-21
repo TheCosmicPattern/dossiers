@@ -42,6 +42,29 @@ cyclotomic / asymmetric operator equipoise (standard library only, `0` floating-
        complement commutator; bitwise drain across `4,096` pairs), alongside the `1,792`-cell
        All-Way Fano census (`128/128` odd subsets nonzero in all `7` directions; `70 = 14 + 56` quads).
 
+  4. Compensated Mobius Cumulant Invariance & Three-Way Symmetry / Skew / Non-Symmetry Regimes:
+     - Under fractional linear maps `y_i = (a*x_i + b)/(c*x_i + d)` on `N = 8` observations, every
+       matching product `J_M(x) = prod_{(i,j) in M} (x_i - x_j)` scales by one matching-independent
+       cocycle `(ad - bc)^4 / prod_i (c*x_i + d)`: `A > 0` preserves all `435` directed `S(3,4,8)`
+       packing differences `s(y) - s(x) = [V(y) - V(x)] * 1_30`, whereas `A < 0` (odd point split
+       across the pole) skew-reverses every packing gap (`rho(y) = -rho(x)`).
+     - Locally at `h = 0`, `V'(0) = (55*B*S_3 - 196*S_5) / 1470`, and every real mirror-symmetric
+       exact zero at `N = 8` satisfies `1 <= u_i / (B/56) <= 13` and sharp algebraic second-variation
+       remainder bounds `(1/4802) B^3 <= V''(0) = (2/3) S_6 - (3781/230496) B^3 <= (15/4802) B^3`
+       (ratio `1 : 15`, from `(u_i - 1)(u_i - 9)^2 >= 0` and `(13 - u_i)(u_i - 5)^2 >= 0` with no
+       manifold curvature).
+     - Globally, mirror symmetry does NOT lock sign: exact rational mirror-symmetric inversion
+       `(-9,-9,-9,-4,4,9,9,9) <-> 54/x = (-6,-6,-6,-27/2,27/2,6,6,6)` preserves all `435` packing
+       gaps identically while flipping `V` from `-1251/20 < 0` to `+11377341/15680 > 0`, and the
+       mirror-symmetric exact zero `(-sqrt13, -sqrt5^3, sqrt5^3, sqrt13)` crosses `(-1152/637, 0,
+       +45952/35721)` at rational poles `p = 0, inf, -2` (`A > 0`). Exact rational Sturm-sequence
+       certification counts every global real Mobius sign-change root across all inter-observation
+       intervals (`(deg, sf_deg, mult_0, real_roots) = (8,7,2,1), (20,20,1,4), (24,24,1,2), (8,8,0,2)`),
+       and exhaustive 3-level Rational-Root-Theorem certification over `4 <= N <= 15` (`251` orbits,
+       `4,275` coprime divisor pairs, `666` exact evals) proves `N = 15` (`(8,5,2)` at `(0,4,5)`) is
+       the minimal 3-level rational exact zero. One absolute score plus its `8` disjoint differences
+       restores `V = s_P + (1/10) sum_{D cap P = empty} (s_D - s_P)`.
+
 Evaluation Order (Stage Precedence):
   - Clear fractional parts via `x_trial = lcm(denominators)` (or projective cross-ratio products)
     FIRST before division; dividing early introduces rounding drift or misses projective `"1/0"` poles.
@@ -779,11 +802,415 @@ def verify_cyclotomic_equipoise_apposed_and_fano() -> Dict[str, object]:
     }
 
 
+# =============================================================================
+# 4. Compensated Mobius Cumulant Invariance & Three-Way Projective Regimes
+# =============================================================================
+
+
+def _exact_var_k2(xs: Sequence[Union[Fraction, int]]) -> Tuple[Fraction, Fraction, Fraction]:
+    """Return exact rational (k2, k4, var_hat(k2)) for N >= 4 observations."""
+    n = len(xs)
+    vals = [Fraction(v) for v in xs]
+    mu = sum(vals, Fraction(0)) / n
+    ds = [v - mu for v in vals]
+    s2 = sum((d * d for d in ds), Fraction(0))
+    s4 = sum((d * d * d * d for d in ds), Fraction(0))
+    k2 = s2 / (n - 1)
+    k4 = (Fraction(n * (n + 1)) * s4 - Fraction(3 * (n - 1)) * s2 * s2) / (
+        (n - 1) * (n - 2) * (n - 3)
+    )
+    v = (Fraction(n * (n - 1) * (n - 1)) * s4 - Fraction(n * n - 3) * s2 * s2) / (
+        n * (n - 1) * (n - 1) * (n - 2) * (n - 3)
+    )
+    return k2, k4, v
+
+
+def _s348_packing_scores(xs: Sequence[Union[Fraction, int]]) -> Tuple[List[Fraction], List[Tuple[int, ...]], Fraction]:
+    """Compute the 30 S(3,4,8) packing scores, disjoint-neighbor lists, and whole var_hat(k2)."""
+    blocks = list(combinations(range(8), 4))
+    triples = list(combinations(range(8), 3))
+    t_idx = {t: i for i, t in enumerate(triples)}
+    masks = [sum(1 << t_idx[t] for t in combinations(q, 3)) for q in blocks]
+    choices = [[i for i, m in enumerate(masks) if (m >> j) & 1] for j in range(56)]
+    packings: List[frozenset[int]] = []
+
+    def _ext(left: int, sel: List[int]) -> None:
+        if not left:
+            packings.append(frozenset(sel))
+            return
+        j = (left & -left).bit_length() - 1
+        for i in choices[j]:
+            if (masks[i] & left) == masks[i]:
+                _ext(left ^ masks[i], sel + [i])
+
+    _ext((1 << 56) - 1, [])
+    packings.sort(key=lambda p: sorted(p))
+
+    vals = [Fraction(v) for v in xs]
+    adj: List[Fraction] = []
+    for q in blocks:
+        k2_q, k4_q, v_q = _exact_var_k2([vals[i] for i in q])
+        adj.append(k4_q / 8 + Fraction(2, 7) * (k2_q * k2_q - v_q))
+    scores = [sum((adj[i] for i in p), Fraction(0)) / 14 for p in packings]
+    disj = [tuple(j for j in range(30) if not (packings[i] & packings[j])) for i in range(30)]
+    _, _, v_whole = _exact_var_k2(vals)
+    return scores, disj, v_whole
+
+
+def mobius_compensated_cumulant_regimes(
+    xs: Sequence[Union[Fraction, int]],
+    pole: Optional[Fraction] = None,
+    *,
+    preserve_cocycle_sign: bool = True,
+) -> Dict[str, object]:
+    """Evaluate exact compensated Mobius action on N=8 cumulant packing scores.
+
+    For `y_i = 1 / (pole - x_i)` (pole finite, avoiding all `x_i`), the matching cocycle is
+    `A = prod_i (pole - x_i)`. Scaling `s(y)` by `|A|` separates:
+      - `A > 0` (even point split): `|A| * rho(y) == +rho(x)` (all 435 packing gaps preserved);
+      - `A < 0` (odd point split):  `|A| * rho(y) == -rho(x)` (pure skew-reversal of all 435 gaps).
+    Also reports the exact local centered derivative `V'(0) = (55*B*S_3 - 196*S_5)/1470`.
+    """
+    if len(xs) != 8:
+        raise ValueError("N=8 packing regime check requires exactly 8 observations")
+    vals = [Fraction(v) for v in xs]
+    mu = sum(vals, Fraction(0)) / 8
+    cvals = [v - mu for v in vals]
+    b_val = sum((u * u for u in cvals), Fraction(0))
+    s3_val = sum((u ** 3 for u in cvals), Fraction(0))
+    s5_val = sum((u ** 5 for u in cvals), Fraction(0))
+    v_prime_0 = (55 * b_val * s3_val - 196 * s5_val) / 1470
+
+    sx, disj, vx = _s348_packing_scores(vals)
+    rho_x = [s - vx for s in sx]
+    t_sq = sum((s * s for s in sx), Fraction(0))
+    norm_sep = None if t_sq == 0 else Fraction(1) - (30 * vx * vx) / t_sq
+
+    if pole is None:
+        return {
+            "whole_var_k2": vx,
+            "local_mobius_slope_v_prime_0": v_prime_0,
+            "normalized_separation": norm_sep,
+            "distinct_packing_scores": len(set(sx)),
+            "pin_recovered_v": sx[0] + sum((sx[j] - sx[0] for j in disj[0]), Fraction(0)) / 10,
+        }
+
+    if any(pole == v for v in vals):
+        raise ValueError("Pole cannot coincide with an observation")
+    a_cocycle = Fraction(1)
+    for v in vals:
+        a_cocycle *= pole - v
+    ys = [Fraction(1) / (pole - v) for v in vals]
+    sy, _, vy = _s348_packing_scores(ys)
+    rho_y = [s - vy for s in sy]
+    scale_mag = abs(a_cocycle)
+    sgn = (1 if a_cocycle > 0 else -1) if preserve_cocycle_sign else 1
+    scaled_rho_y = [scale_mag * r for r in rho_y]
+    gaps_preserved = all(ry == rx for ry, rx in zip(scaled_rho_y, rho_x))
+    gaps_skew_reversed = all(ry == -rx for ry, rx in zip(scaled_rho_y, rho_x))
+    return {
+        "whole_var_k2": vx,
+        "transformed_scaled_var_k2": scale_mag * vy,
+        "cocycle_A": a_cocycle,
+        "cocycle_sign": sgn,
+        "regime": "preserve_all_435_gaps" if sgn > 0 else "skew_reverse_all_435_gaps",
+        "gaps_preserved": gaps_preserved,
+        "gaps_skew_reversed": gaps_skew_reversed,
+        "local_mobius_slope_v_prime_0": v_prime_0,
+    }
+
+
+def verify_projective_cumulant_nonsymmetry_and_inversion() -> Dict[str, object]:
+    """Verify exact local/global Mobius cumulant regimes, sharp mirror V''(0) bounds, and pins."""
+    sym_x = (-9, -9, -9, -4, 4, 9, 9, 9)
+    sym_y = tuple(Fraction(54, v) for v in sym_x)
+    sx, disj_x, vx = _s348_packing_scores(sym_x)
+    sy, _, vy = _s348_packing_scores(sym_y)
+    assert vx == Fraction(-1251, 20) and vy == Fraction(11377341, 15680)
+    assert len(set(sx)) == 3 and all((a - vx) == (b - vy) for a, b in zip(sx, sy))
+    assert sx[0] + sum((sx[j] - sx[0] for j in disj_x[0]), Fraction(0)) / 10 == vx
+    assert sy[0] + sum((sy[j] - sy[0] for j in disj_x[0]), Fraction(0)) / 10 == vy
+
+    assert sum((u - 1) * (u - 9) ** 2 for u in (9, 9, 9, 1)) == 0
+    assert sum((13 - u) * (u - 5) ** 2 for u in (5, 5, 5, 13)) == 0
+    b_norm = Fraction(56)
+    s6_lo = Fraction(2 * (3 * 9 ** 3 + 1 ** 3))
+    s6_hi = Fraction(2 * (3 * 5 ** 3 + 13 ** 3))
+    v2_lo = Fraction(2, 3) * s6_lo - Fraction(3781, 230496) * (b_norm ** 3)
+    v2_hi = Fraction(2, 3) * s6_hi - Fraction(3781, 230496) * (b_norm ** 3)
+    assert v2_lo == Fraction(256, 7) and v2_hi == Fraction(3840, 7)
+    assert v2_lo / (b_norm ** 3) == Fraction(1, 4802) and v2_hi / (b_norm ** 3) == Fraction(15, 4802)
+
+    def _q_mul(u: Tuple[Fraction, ...], v: Tuple[Fraction, ...]) -> Tuple[Fraction, ...]:
+        return (
+            u[0] * v[0] + 5 * u[1] * v[1] + 13 * u[2] * v[2] + 65 * u[3] * v[3],
+            u[0] * v[1] + u[1] * v[0] + 13 * u[2] * v[3] + 13 * u[3] * v[2],
+            u[0] * v[2] + 5 * u[1] * v[3] + u[2] * v[0] + 5 * u[3] * v[1],
+            u[0] * v[3] + u[1] * v[2] + u[2] * v[1] + u[3] * v[0],
+        )
+
+    def _q_add(u: Tuple[Fraction, ...], v: Tuple[Fraction, ...]) -> Tuple[Fraction, ...]:
+        return tuple(a + b for a, b in zip(u, v))
+
+    def _q_sc(u: Tuple[Fraction, ...], c: Fraction) -> Tuple[Fraction, ...]:
+        return tuple(a * c for a in u)
+
+    quad_pole_v: Dict[str, str] = {}
+    for pole_val, exp_a, exp_av in (
+        (Fraction(0), Fraction(1625), Fraction(-1152, 637)),
+        (Fraction(-1), Fraction(768), Fraction(-1532, 1323)),
+        (Fraction(-2), Fraction(9), Fraction(45952, 35721)),
+        (Fraction(-3), Fraction(-256), Fraction(4932, 49)),
+    ):
+        d5, d13 = pole_val * pole_val - 5, pole_val * pole_val - 13
+        a_val = d13 * (d5 ** 3)
+        assert a_val == exp_a
+        yv = (
+            [(pole_val / d13, Fraction(0), Fraction(1, d13), Fraction(0)),
+             (pole_val / d13, Fraction(0), Fraction(-1, d13), Fraction(0))]
+            + [(pole_val / d5, Fraction(1, d5), Fraction(0), Fraction(0))] * 3
+            + [(pole_val / d5, Fraction(-1, d5), Fraction(0), Fraction(0))] * 3
+        )
+        mu_q = (Fraction(0), Fraction(0), Fraction(0), Fraction(0))
+        for z in yv:
+            mu_q = _q_add(mu_q, z)
+        mu_q = _q_sc(mu_q, Fraction(1, 8))
+        ds_q = [_q_add(z, _q_sc(mu_q, Fraction(-1))) for z in yv]
+        s2_q = (Fraction(0), Fraction(0), Fraction(0), Fraction(0))
+        s4_q = (Fraction(0), Fraction(0), Fraction(0), Fraction(0))
+        for d in ds_q:
+            d2 = _q_mul(d, d)
+            s2_q = _q_add(s2_q, d2)
+            s4_q = _q_add(s4_q, _q_mul(d2, d2))
+        num_q = _q_add(_q_sc(s4_q, Fraction(392)), _q_sc(_q_mul(s2_q, s2_q), Fraction(-61)))
+        av_q = _q_sc(num_q, abs(a_val) / Fraction(8 * 49 * 6 * 5))
+        assert av_q == (exp_av, 0, 0, 0)
+        quad_pole_v[str(pole_val)] = str(exp_av)
+
+    row30 = (-73, -63, -51, -33, 27, 57, 63, 73)
+    base_reg = mobius_compensated_cumulant_regimes(row30)
+    assert base_reg["whole_var_k2"] == 0
+    assert base_reg["local_mobius_slope_v_prime_0"] == Fraction(4741632)
+    assert base_reg["normalized_separation"] == 1
+    assert base_reg["distinct_packing_scores"] == 30
+    assert base_reg["pin_recovered_v"] == 0
+
+    reg_neg = mobius_compensated_cumulant_regimes(row30, pole=Fraction(10000))
+    reg_pos = mobius_compensated_cumulant_regimes(row30, pole=Fraction(-10000))
+    assert reg_neg["gaps_preserved"] is True and reg_pos["gaps_preserved"] is True
+    assert reg_neg["transformed_scaled_var_k2"] < 0 < reg_pos["transformed_scaled_var_k2"]  # type: ignore[operator]
+    reg_skew = mobius_compensated_cumulant_regimes(row30, pole=Fraction(68))
+    assert reg_skew["cocycle_sign"] == -1 and reg_skew["gaps_skew_reversed"] is True and reg_skew["gaps_preserved"] is False
+
+    def _p_trim(poly: Sequence[Fraction]) -> List[Fraction]:
+        out = list(poly)
+        while len(out) > 1 and out[-1] == 0:
+            out.pop()
+        return out
+
+    def _p_add(a: Sequence[Fraction], b: Sequence[Fraction]) -> List[Fraction]:
+        res = [Fraction(0)] * max(len(a), len(b))
+        for idx, val in enumerate(a):
+            res[idx] += val
+        for idx, val in enumerate(b):
+            res[idx] += val
+        return _p_trim(res)
+
+    def _p_sub(a: Sequence[Fraction], b: Sequence[Fraction]) -> List[Fraction]:
+        return _p_add(a, [-v for v in b])
+
+    def _p_mul(a: Sequence[Fraction], b: Sequence[Fraction]) -> List[Fraction]:
+        res = [Fraction(0)] * (len(a) + len(b) - 1)
+        for i, xv in enumerate(a):
+            if xv:
+                for j, yv in enumerate(b):
+                    res[i + j] += xv * yv
+        return _p_trim(res)
+
+    def _p_divmod(a_in: Sequence[Fraction], b_in: Sequence[Fraction]) -> Tuple[List[Fraction], List[Fraction]]:
+        a, b = _p_trim(a_in), _p_trim(b_in)
+        if len(a) < len(b):
+            return [Fraction(0)], a
+        q = [Fraction(0)] * (len(a) - len(b) + 1)
+        rem = list(a)
+        lb = b[-1]
+        for i in range(len(q) - 1, -1, -1):
+            c = rem[i + len(b) - 1] / lb
+            q[i] = c
+            if c:
+                for j, bv in enumerate(b):
+                    rem[i + j] -= c * bv
+        return _p_trim(q), _p_trim(rem)
+
+    def _p_deriv(a: Sequence[Fraction]) -> List[Fraction]:
+        return [Fraction(0)] if len(a) <= 1 else _p_trim([a[i] * i for i in range(1, len(a))])
+
+    def _p_gcd(a_in: Sequence[Fraction], b_in: Sequence[Fraction]) -> List[Fraction]:
+        a, b = _p_trim(a_in), _p_trim(b_in)
+        while len(b) > 1 or b[0] != 0:
+            _, rem = _p_divmod(a, b)
+            a, b = b, rem
+        return [v / a[-1] for v in a] if a[-1] else [Fraction(0)]
+
+    def _mobius_sturm_profile(xs_in: Sequence[int]) -> Tuple[Tuple[int, int, int, int], List[Fraction]]:
+        n_m = len(xs_in)
+        ds = [[Fraction(1), Fraction(x)] for x in xs_in]
+        qpoly = [Fraction(1)]
+        for d in ds:
+            qpoly = _p_mul(qpoly, d)
+        ys = [[c * Fraction(x) for c in _p_divmod(qpoly, d)[0]] for x, d in zip(xs_in, ds)]
+        s1 = s2 = s3 = s4 = [Fraction(0)]
+        for y in ys:
+            y2 = _p_mul(y, y)
+            s1, s2 = _p_add(s1, y), _p_add(s2, y2)
+            s3, s4 = _p_add(s3, _p_mul(y2, y)), _p_add(s4, _p_mul(y2, y2))
+        dd = _p_sub([c * n_m for c in s2], _p_mul(s1, s1))
+        s1_2 = _p_mul(s1, s1)
+        ff = _p_add(
+            _p_sub([c * (n_m ** 3) for c in s4], [c * (4 * n_m * n_m) for c in _p_mul(s1, s3)]),
+            _p_sub([c * (6 * n_m) for c in _p_mul(s1_2, s2)], [c * 3 for c in _p_mul(s1_2, s1_2)]),
+        )
+        num = _p_sub([c * ((n_m - 1) ** 2) for c in ff], [c * (n_m * n_m - 3) for c in _p_mul(dd, dd)])
+        for pole_h in sorted({Fraction(-1, x) for x in xs_in if x != 0}):
+            lin2 = _p_mul([-pole_h, Fraction(1)], [-pole_h, Fraction(1)])
+            while True:
+                q_div, rem = _p_divmod(num, lin2)
+                if rem == [Fraction(0)]:
+                    num = q_div
+                else:
+                    break
+        mult0 = 0
+        tmp = list(num)
+        while len(tmp) > 1 and tmp[0] == 0:
+            mult0 += 1
+            tmp = tmp[1:]
+        sf = _p_divmod(num, _p_gcd(num, _p_deriv(num)))[0]
+        chain = [sf, _p_deriv(sf)]
+        while len(chain[-1]) > 1:
+            rem = _p_divmod(chain[-2], chain[-1])[1]
+            if rem == [Fraction(0)]:
+                break
+            chain.append([-v for v in rem])
+
+        def _sign_changes(inf_sign: int) -> int:
+            vals_inf = [p[-1] if (inf_sign > 0 or (len(p) - 1) % 2 == 0) else -p[-1] for p in chain]
+            sgns = [1 if v > 0 else -1 for v in vals_inf if v != 0]
+            return sum(sgns[i] != sgns[i + 1] for i in range(len(sgns) - 1))
+
+        return (len(num) - 1, len(sf) - 1, mult0, _sign_changes(-1) - _sign_changes(1)), num
+
+    def _p_eval(poly: Sequence[Fraction], hv: Fraction) -> Fraction:
+        acc = Fraction(0)
+        for c in reversed(poly):
+            acc = acc * hv + c
+        return acc
+
+    sturm_full = {
+        "mirror_zero_3_1": _mobius_sturm_profile((-3, -3, -3, -1, 1, 3, 3, 3)),
+        "asym_zero_71": _mobius_sturm_profile((-71, -65, -59, -51, 43, 43, 69, 91)),
+        "row30_zero_73": _mobius_sturm_profile((-73, -63, -51, -33, 27, 57, 63, 73)),
+        "mirror_inv_9_4": _mobius_sturm_profile((-9, -9, -9, -4, 4, 9, 9, 9)),
+    }
+    sturm_profiles = {k: v[0] for k, v in sturm_full.items()}
+    assert sturm_profiles == {
+        "mirror_zero_3_1": (8, 7, 2, 1),
+        "asym_zero_71": (20, 20, 1, 4),
+        "row30_zero_73": (24, 24, 1, 2),
+        "mirror_inv_9_4": (8, 8, 0, 2),
+    }
+    poly_caustic = sturm_full["mirror_zero_3_1"][1]
+    poly_pocket = sturm_full["row30_zero_73"][1]
+    assert _p_eval(poly_caustic, Fraction(-1, 2)) > 0 and _p_eval(poly_caustic, Fraction(0)) == 0
+    assert _p_eval(poly_caustic, Fraction(1, 2)) > 0
+    assert _p_eval(poly_pocket, Fraction(-1, 500)) > 0 and _p_eval(poly_pocket, Fraction(-1, 10000)) < 0
+    assert _p_eval(poly_pocket, Fraction(1, 10000)) > 0
+
+    def _poly_3lvl_prim(n3: int, m1: int, m2: int) -> Tuple[int, int, int, int, int]:
+        c_n, d_n = (n3 - 1) ** 2, n3 * n3 - 3
+
+        def _ev(pv: int, qv: int) -> int:
+            a1 = m1 * pv + m2 * qv
+            a2 = m1 * pv * pv + m2 * qv * qv
+            a3 = m1 * pv ** 3 + m2 * qv ** 3
+            a4 = m1 * pv ** 4 + m2 * qv ** 4
+            dd = n3 * a2 - a1 * a1
+            ff = n3 ** 3 * a4 - 4 * n3 * n3 * a1 * a3 + 6 * n3 * a1 * a1 * a2 - 3 * a1 ** 4
+            return c_n * ff - d_n * dd * dd
+
+        v0, v4 = _ev(0, 1), _ev(1, 0)
+        vp1, vm1 = _ev(1, 1), _ev(-1, 1)
+        vp2, vm2 = _ev(2, 1), _ev(-2, 1)
+        a2 = (vp1 + vm1) // 2 - v0 - v4
+        o1, o2 = (vp1 - vm1) // 2, (vp2 - vm2) // 2
+        a3 = (o2 - 2 * o1) // 6
+        a1 = o1 - a3
+        g_c = gcd(abs(v0), gcd(abs(a1), gcd(abs(a2), gcd(abs(a3), abs(v4)))))
+        return (v0 // g_c, a1 // g_c, a2 // g_c, a3 // g_c, v4 // g_c)
+
+    orbits_3lvl, prim_pairs_3lvl, mod_rej_3lvl, exact_evals_3lvl = 0, 0, 0, 0
+    hits_3lvl: List[Tuple[int, int, int, int, int, int]] = []
+    for n3 in range(4, 16):
+        for m0 in range(1, n3 - 1):
+            for m1 in range(1, n3 - m0):
+                m2 = n3 - m0 - m1
+                if m0 > m2:
+                    continue
+                orbits_3lvl += 1
+                a0, a1, a2, a3, a4 = _poly_3lvl_prim(n3, m1, m2)
+                assert a0 != 0 and a4 != 0
+                end_p, end_q = abs(a0), abs(a4)
+                divs_p = sorted({d for i in range(1, isqrt(end_p) + 1) if end_p % i == 0 for d in (i, end_p // i)})
+                divs_q = sorted({d for i in range(1, isqrt(end_q) + 1) if end_q % i == 0 for d in (i, end_q // i)})
+                for qv in divs_q:
+                    for pv in divs_p:
+                        if pv >= qv:
+                            break
+                        if m0 == m2 and 2 * pv > qv:
+                            continue
+                        if gcd(pv, qv) != 1:
+                            continue
+                        prim_pairs_3lvl += 1
+                        p5, q5 = pv % 5, qv % 5
+                        if (a0 * q5**4 + a1 * p5 * q5**3 + a2 * p5**2 * q5**2 + a3 * p5**3 * q5 + a4 * p5**4) % 5 != 0:
+                            mod_rej_3lvl += 1
+                            continue
+                        p7, q7 = pv % 7, qv % 7
+                        if (a0 * q7**4 + a1 * p7 * q7**3 + a2 * p7**2 * q7**2 + a3 * p7**3 * q7 + a4 * p7**4) % 7 != 0:
+                            mod_rej_3lvl += 1
+                            continue
+                        exact_evals_3lvl += 1
+                        if a0 * qv**4 + a1 * pv * qv**3 + a2 * pv**2 * qv**2 + a3 * pv**3 * qv + a4 * pv**4 == 0:
+                            hits_3lvl.append((n3, m0, m1, m2, pv, qv))
+    assert orbits_3lvl == 251 and prim_pairs_3lvl == 4275 and mod_rej_3lvl == 3609 and exact_evals_3lvl == 666
+    assert hits_3lvl == [(15, 2, 5, 8, 1, 5)]
+    r0, r1, r2, r3, r4 = _poly_3lvl_prim(15, 5, 2)
+    assert r0 * 5**4 + r1 * 4 * 5**3 + r2 * 16 * 5**2 + r3 * 64 * 5 + r4 * 256 == 0
+
+    return {
+        "rational_mirror_inversion_v_pair": [str(vx), str(vy)],
+        "mirror_v2_ratio_bounds_over_B3": ["1/4802", "15/4802"],
+        "quad_mirror_zero_pole_values": quad_pole_v,
+        "nonsym_row30_slope_v_prime_0": 4741632,
+        "skew_odd_pole_reversed_all_435_gaps": reg_skew["gaps_skew_reversed"],
+        "max_normalized_separation_at_zero": 1,
+        "sturm_global_mobius_profiles": {k: list(v) for k, v in sturm_profiles.items()},
+        "projective_caustic_and_lensed_pocket_verified": True,
+        "three_level_exhaustion_n4_to_15": {
+            "canonical_orbits": orbits_3lvl,
+            "primitive_coprime_pairs": prim_pairs_3lvl,
+            "mod_5_7_rejected": mod_rej_3lvl,
+            "exact_quartic_evals": exact_evals_3lvl,
+            "minimal_orbit_and_reflection": [[15, 2, 5, 8, 1, 5], [15, 8, 5, 2, 4, 5]],
+        },
+    }
+
+
 def run_all_verifications() -> Dict[str, object]:
     t0 = time.perf_counter()
     s1 = verify_egyptian_mobius_and_thiele()
     s2 = verify_tropical_fixpoint_and_weightless_learner()
     s3 = verify_cyclotomic_equipoise_apposed_and_fano()
+    s4 = verify_projective_cumulant_nonsymmetry_and_inversion()
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
     return {
         "demonstrator": "projective_mobius_tropical_and_cyclic_fixpoint",
@@ -791,6 +1218,7 @@ def run_all_verifications() -> Dict[str, object]:
         "section_1_egyptian_mobius_and_thiele": s1,
         "section_2_tropical_fixpoint_and_learner": s2,
         "section_3_cyclotomic_equipoise_and_fano": s3,
+        "section_4_projective_cumulant_regimes": s4,
     }
 
 
@@ -809,7 +1237,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     s1 = report["section_1_egyptian_mobius_and_thiele"]
     s2 = report["section_2_tropical_fixpoint_and_learner"]
     s3 = report["section_3_cyclotomic_equipoise_and_fano"]
-    assert isinstance(s1, dict) and isinstance(s2, dict) and isinstance(s3, dict)
+    s4 = report["section_4_projective_cumulant_regimes"]
+    assert isinstance(s1, dict) and isinstance(s2, dict) and isinstance(s3, dict) and isinstance(s4, dict)
     print("PROJECTIVE MOBIUS CROSS-RATIO, TROPICAL CREASES, CYCLIC FIXPOINTS & EQUIPOISE")
     print("=" * 84)
     print(
@@ -823,6 +1252,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     print(
         f"3. b^m-1, Equipoise & Fano   : Phi_d(10)|6={s3['decimal_m6_cyclotomic_factors']}; Xi_att!=Xi_can yet W-C exact; "
         f"TV={s3['multiplicative_order_tv_5_to_11']}; Fano 128 odd + {s3['fano_70_quad_split']} quads"
+    )
+    print(
+        f"4. Mobius Cumulant Regimes   : mirror inv V={s4['rational_mirror_inversion_v_pair']}; V''/B^3 in {s4['mirror_v2_ratio_bounds_over_B3']}; "
+        f"Sturm roots (1,4,2,2)+caustic/pocket, 3-lvl N<=15 (251 orbits, 666 exact -> N=15), odd-pole skew={s4['skew_odd_pole_reversed_all_435_gaps']}"
     )
     print("-" * 84)
     print(f"[PASS] Verified in {report['elapsed_ms']} ms.")
