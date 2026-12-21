@@ -1,12 +1,6 @@
-# Dossiers — experiments in relational mathematics
+# Dossiers — Split-Exact Applied Demonstrators & Reference Benchmarks
 
-Runnable applications of relational mathematics, from fault isolation and rule learning to model weights and physical models. Each experiment asks what the original measurement establishes, what may vary independently, and which additional relation enables a stronger conclusion.
-
-**On the supplied graph faults, least squares spreads the error; retaining the cycle evidence recovers the healthy potentials with `0` smearing. On the parity-code examples, ordinary AND-Horn closure invents `28` or `36` words; retaining each bit’s complement reduces that count to `0`. On `8,192` synthetic BF16 weights, lossless packing takes `11.36` bits per weight with `0` bit errors.**
-
-Run `python3 -B -W error benchmarks/run_benchmarks.py`; [the benchmark definitions](benchmarks/README.md) give each baseline and witness. The compression figure belongs to the declared synthetic exponent distribution; graph recovery requires enough redundancy for the fault count; Horn “hallucinations” are extra binary words admitted by a rule closure. Each result keeps its own domain and inverse.
-
-The dossiers connect these calculations to rectangular SVD shrinkage, RoPE boundary coordinates, Fock-cutoff corrections, and coalescing-pole inversion. Their [`19` standalone demonstrators](demonstrators/README.md) run independently with Python `3.9+` and no third-party packages; the [symbol and field references](FIELDS/README.md) carry the definitions and proof paths behind them.
+**`19` standalone zero-dependency Python demonstrators and `10` head-to-head benchmarks turning dropped remainders, complements, and cycle syndromes into exact graph fault isolation, lossless BF16 weight packing, rectangular fMRI SVD shrinkage, zero-hallucination Horn logic, and exact rational pole recovery.** Every demonstrator runs independently in an empty directory on Python `3.9+` standard library alone, paired with explicit mathematical scope boundaries and failing baselines.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/cosmic_pattern_hero.svg">
@@ -23,6 +17,21 @@ The dossiers connect these calculations to rectangular SVD shrinkage, RoPE bound
   <a href="https://colab.research.google.com/github/TheCosmicPattern/dossiers/blob/main/notebooks/02_applied_benchmarks_ml_mri_physics.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open Benchmarks In Colab"></a>
   <a href="https://mybinder.org/v2/gh/TheCosmicPattern/dossiers/HEAD?labpath=notebooks%2F01_interactive_residual_tour.ipynb"><img src="https://mybinder.org/badge_logo.svg" alt="Launch Binder"></a>
 </p>
+
+## Headline Findings
+
+Every benchmark below is reproduced in `< 2.2 s` by `python3 -B -W error benchmarks/run_benchmarks.py` (exact definitions, synthetic vs. exact scopes, and baselines live in [`benchmarks/README.md`](benchmarks/README.md)):
+
+| Domain (`BM`) | Bottom-Line Result | Scope & Baseline | Source |
+|---|---|---|---|
+| **SLAM & Gauge Fault Isolation (`BM-05`)** | Cycle-syndrome projection isolates single- and double-edge faults with **0 smearing** (exact `(3, 7)` where $L^2$ least squares smears healthy nodes to `(29/8, 51/8)`), extending to rational non-abelian $\mathrm{SO}(3,\mathbb{Q})$ loops (**`6/6`** $K_4$ edges). | Exact $\mathbb{Q}$ · needs min-cut redundancy $\lambda(G)$ | [`nonabelian_gauge_holonomy_and_cographic_faults.py`](demonstrators/nonabelian_gauge_holonomy_and_cographic_faults.py) · [`E3 Brief`](shipping_pack/E3_SLAM_HOLONOMY_BRIEF.md) |
+| **Zero-Hallucination Horn Logic (`BM-06`)** | Complement-polarized lifting $\iota(x) = (x, \mathbf{1}_n \oplus x)$ cuts false parity words from **`28` (`[7,4,3]`) and `36` (`[8,4,4]`) down to `0`** on every binary relation, with `16/16` exact Berkson $\Delta = \det H$ checks. | Exact combinatorial theorem on $\{0,1\}^n$ | [`relational_schema_repair_and_polarized_horn.py`](demonstrators/relational_schema_repair_and_polarized_horn.py) |
+| **fMRI Casorati SVD Shrinkage (`BM-04`)** | Exact rectangular Marchenko–Pastur BBP shrinkage cuts synthetic Casorati SVD MSE by **`26.5%` (clean) and `29.71%` (contaminated)** vs. hard thresholding across `24/24` patches, and flags `60/60` steady-drift frames missed by fixed `< 0.20 mm` cutoffs. | Synthetic `36×12`/`512×48` patches + MATLAB/Octave drop-in | [`nordic_rectangular_bbp_shrink.m`](shipping_pack/nordic_rectangular_bbp_shrink.m) · [`spiked_casorati_svd_and_fd_epoch_sieve.py`](demonstrators/spiked_casorati_svd_and_fd_epoch_sieve.py) |
+| **Confluent Rational Poles (`BM-07`)** | Confluent Cauchy–Jacobi Hankel inversion recovers coalescing rational poles with **`0` exact error** where divided differences hit `0/0` and Newton interpolation explodes to **`397.21`**, and classifies `73/120` binary cyclotomic factors. | Exact $\mathbb{Q}$ jet recovery | [`coalescing_nodes_divided_differences.py`](demonstrators/coalescing_nodes_divided_differences.py) |
+| **Lossless BF16 & Multiply-Free `GEMV` (`BM-01`, `BM-02`)** | Headerless Fano-Octave `[8,4,4]` packs `8,192` synthetic BF16 weights to **`11.36` bpw** (`-0.63` bpw below `lzma`, `0` bit errors, `0` entropy tables); bitplane contraction gives **`0.0` drift across `24` orders**, and 4-bit SwiGLU sketches cut $L^2$ error **`5.13×`** at `87.5%` skip. | Synthetic bench (see [`kernels`](https://github.com/TheCosmicPattern/kernels) for real `SmolLM2-135M`) | [`lossless_bf16_weight_compression.py`](demonstrators/lossless_bf16_weight_compression.py) · [`multiply_free_quantized_matmul.py`](demonstrators/multiply_free_quantized_matmul.py) |
+| **Bosonic QEC, Stream Framing & `128K` RoPE (`BM-03`, `BM-08`, `BM-10`)** | Thermal bosonic QEC matches finite fermionic syndromes with **`0` odd Fock-cutoff bias**; stateless `1.000×` `EpochInverse` rescues **`15/15`** `[8,4,4]` codeword slips; `WAY`-folded RoPE spans `131,072` indices with `0` OOD jumps (`8/8` synthetic KV hits); conservation cuts a `10`-sensor budget to **`9`**. | Exact proofs + synthetic demos (`19` standalone scripts) | [`boson_fermion_stabilizer_and_symplectic_pauli.py`](demonstrators/boson_fermion_stabilizer_and_symplectic_pauli.py) · [`rope_way_extrapolation_and_barycentric_kv.py`](demonstrators/rope_way_extrapolation_and_barycentric_kv.py) |
+
+The [symbol and field references](FIELDS/README.md) carry all `139` indexed symbol/role dossiers and proof paths behind these `19` zero-dependency demonstrators (`demonstrators/README.md`).
 
 
 ---
