@@ -1,6 +1,8 @@
 # Dossiers — Split-Exact Applied Demonstrators & Reference Benchmarks
 
-**`19` standalone zero-dependency Python demonstrators and `10` head-to-head benchmarks turning dropped remainders, complements, and cycle syndromes into exact graph fault isolation, lossless BF16 weight packing, rectangular fMRI SVD shrinkage, zero-hallucination Horn logic, and exact rational pole recovery.** Every demonstrator runs independently in an empty directory on Python `3.9+` standard library alone, paired with explicit mathematical scope boundaries and failing baselines.
+> **Location:** [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern) › Scale II (Data, Graph & Signal) › **`dossiers`** · **Resolution:** `19` Standalone Demonstrators, `10` Benchmarks & `139` Symbol Dossiers · **Mode:** Build, Simulate & Cross-Translate · **Peers:** [`notes`](https://github.com/TheCosmicPattern/notes) (byte-identical `E2`/`E3`/`B1`/`B3`) · [`kernels`](https://github.com/TheCosmicPattern/kernels) (real C99 checkpoints) · [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) (CLI/CI workbench) · [`axioms`](https://github.com/TheCosmicPattern/axioms) · [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction)
+
+**Every demonstrator here takes one split-exact mechanism from [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern) — keeping the dropped remainder, complement, or cycle syndrome — and runs it standalone in an empty directory on Python `3.9+` standard library alone.** Across `19` zero-dependency scientific scripts, `10` head-to-head benchmarks (`BM-01`..`BM-10`), and `139` indexed symbol dossiers, `dossiers` bridges Scale I–II engineering (SLAM, fMRI SVD, BF16 packing, RoPE, bosonic QEC, Horn logic, rational poles, Unicode) directly to the Scale III proofs in [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) and [`axioms`](https://github.com/TheCosmicPattern/axioms).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/cosmic_pattern_hero.svg">
@@ -18,40 +20,26 @@
   <a href="https://mybinder.org/v2/gh/TheCosmicPattern/dossiers/HEAD?labpath=notebooks%2F01_interactive_residual_tour.ipynb"><img src="https://mybinder.org/badge_logo.svg" alt="Launch Binder"></a>
 </p>
 
-## Headline Findings
-
-Every benchmark below is reproduced in `< 2.2 s` by `python3 -B -W error benchmarks/run_benchmarks.py` (exact definitions, synthetic vs. exact scopes, and baselines live in [`benchmarks/README.md`](benchmarks/README.md)):
-
-| Domain (`BM`) | Bottom-Line Result | Scope & Baseline | Source |
-|---|---|---|---|
-| **SLAM & Gauge Fault Isolation (`BM-05`)** | Cycle-syndrome projection isolates single- and double-edge faults with **0 smearing** (exact `(3, 7)` where $L^2$ least squares smears healthy nodes to `(29/8, 51/8)`), extending to rational non-abelian $\mathrm{SO}(3,\mathbb{Q})$ loops (**`6/6`** $K_4$ edges). | Exact $\mathbb{Q}$ · needs min-cut redundancy $\lambda(G)$ | [`nonabelian_gauge_holonomy_and_cographic_faults.py`](demonstrators/nonabelian_gauge_holonomy_and_cographic_faults.py) · [`E3 Brief`](shipping_pack/E3_SLAM_HOLONOMY_BRIEF.md) |
-| **Zero-Hallucination Horn Logic (`BM-06`)** | Complement-polarized lifting $\iota(x) = (x, \mathbf{1}_n \oplus x)$ cuts false parity words from **`28` (`[7,4,3]`) and `36` (`[8,4,4]`) down to `0`** on every binary relation, with `16/16` exact Berkson $\Delta = \det H$ checks. | Exact combinatorial theorem on $\{0,1\}^n$ | [`relational_schema_repair_and_polarized_horn.py`](demonstrators/relational_schema_repair_and_polarized_horn.py) |
-| **fMRI Casorati SVD Shrinkage (`BM-04`)** | Exact rectangular Marchenko–Pastur BBP shrinkage cuts synthetic Casorati SVD MSE by **`26.5%` (clean) and `29.71%` (contaminated)** vs. hard thresholding across `24/24` patches, and flags `60/60` steady-drift frames missed by fixed `< 0.20 mm` cutoffs. | Synthetic `36×12`/`512×48` patches + MATLAB/Octave drop-in | [`nordic_rectangular_bbp_shrink.m`](shipping_pack/nordic_rectangular_bbp_shrink.m) · [`spiked_casorati_svd_and_fd_epoch_sieve.py`](demonstrators/spiked_casorati_svd_and_fd_epoch_sieve.py) |
-| **Confluent Rational Poles (`BM-07`)** | Confluent Cauchy–Jacobi Hankel inversion recovers coalescing rational poles with **`0` exact error** where divided differences hit `0/0` and Newton interpolation explodes to **`397.21`**, and classifies `73/120` binary cyclotomic factors. | Exact $\mathbb{Q}$ jet recovery | [`coalescing_nodes_divided_differences.py`](demonstrators/coalescing_nodes_divided_differences.py) |
-| **Lossless BF16 & Multiply-Free `GEMV` (`BM-01`, `BM-02`)** | Headerless Fano-Octave `[8,4,4]` packs `8,192` synthetic BF16 weights to **`11.36` bpw** (`-0.63` bpw below `lzma`, `0` bit errors, `0` entropy tables); bitplane contraction gives **`0.0` drift across `24` orders**, and 4-bit SwiGLU sketches cut $L^2$ error **`5.13×`** at `87.5%` skip. | Synthetic bench (see [`kernels`](https://github.com/TheCosmicPattern/kernels) for real `SmolLM2-135M`) | [`lossless_bf16_weight_compression.py`](demonstrators/lossless_bf16_weight_compression.py) · [`multiply_free_quantized_matmul.py`](demonstrators/multiply_free_quantized_matmul.py) |
-| **Bosonic QEC, Stream Framing & `128K` RoPE (`BM-03`, `BM-08`, `BM-10`)** | Thermal bosonic QEC matches finite fermionic syndromes with **`0` odd Fock-cutoff bias**; stateless `1.000×` `EpochInverse` rescues **`15/15`** `[8,4,4]` codeword slips; `WAY`-folded RoPE spans `131,072` indices with `0` OOD jumps (`8/8` synthetic KV hits); conservation cuts a `10`-sensor budget to **`9`**. | Exact proofs + synthetic demos (`19` standalone scripts) | [`boson_fermion_stabilizer_and_symplectic_pauli.py`](demonstrators/boson_fermion_stabilizer_and_symplectic_pauli.py) · [`rope_way_extrapolation_and_barycentric_kv.py`](demonstrators/rope_way_extrapolation_and_barycentric_kv.py) |
-
-The [symbol and field references](FIELDS/README.md) carry all `139` indexed symbol/role dossiers and proof paths behind these `19` zero-dependency demonstrators (`demonstrators/README.md`).
-
-
 ---
 
-## 1. Start With Your Problem
+## 1. Headline Findings & Drop-In Matrix
 
-| If you are fighting… | Run / Drop In | Open the Hub |
+Each problem domain appears **once** below with its verified benchmark result (`python3 -B -W error benchmarks/run_benchmarks.py`, `< 2.2 s`), baseline comparison, drop-in code, and concept hub:
+
+| Problem You Are Solving (`BM`) | Bottom-Line Verified Result & Baseline | Drop-In Script & Concept Hub |
 | :--- | :--- | :--- |
-| **Biased SVD on rectangular fMRI / Casorati patches** | [`nordic_rectangular_bbp_shrink.m`](shipping_pack/nordic_rectangular_bbp_shrink.m) · [`spiked_casorati_svd_and_fd_epoch_sieve.py`](demonstrators/spiked_casorati_svd_and_fd_epoch_sieve.py) | [`Split-Exact Hub`](CONCEPTS/SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md) |
-| **Non-associative FP32 drift or BF16 weight bloat** | [`lossless_bf16_weight_compression.py`](demonstrators/lossless_bf16_weight_compression.py) · [`multiply_free_quantized_matmul.py`](demonstrators/multiply_free_quantized_matmul.py) | [`demonstrators/`](demonstrators/README.md) · [`benchmarks/`](benchmarks/README.md) |
-| **RoPE wall jumps past context length or KV eviction drift** | [`rope_way_extrapolation_and_barycentric_kv.py`](demonstrators/rope_way_extrapolation_and_barycentric_kv.py) | [`OFFSET`](OFFSET/OFFSET_DOSSIER.md) · [`ORDER`](ORDER/ORDER_DOSSIER.md) |
-| **$L^2$ SLAM smearing a single corrupted loop-closure edge** | [`nonabelian_gauge_holonomy_and_cographic_faults.py`](demonstrators/nonabelian_gauge_holonomy_and_cographic_faults.py) · [`E3 Brief`](shipping_pack/E3_SLAM_HOLONOMY_BRIEF.md) | [`4-Stage Tomography`](CONCEPTS/ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md) |
-| **Odd Fock-cutoff bias in bosonic QEC simulators** | [`boson_fermion_stabilizer_and_symplectic_pauli.py`](demonstrators/boson_fermion_stabilizer_and_symplectic_pauli.py) · [`E2 Brief`](shipping_pack/E2_BOSE_FERMI_LETTER_BRIEF.md) | [`Field 08 · Physics`](FIELDS/08_PHYSICS/00_PHYSICS_ATLAS.md) |
-| **`0/0` coalescing poles, Horn hallucinations, or Unicode homographs** | [`coalescing_nodes_divided_differences.py`](demonstrators/coalescing_nodes_divided_differences.py) · [`relational_schema_repair_and_polarized_horn.py`](demonstrators/relational_schema_repair_and_polarized_horn.py) · [`unicode_math_homograph_sanitizer.py`](demonstrators/unicode_math_homograph_sanitizer.py) | [`7-Bit Dual Atlas`](CONCEPTS/DUAL_COORDINATE_7BIT_AND_SCRIPT_ATLAS.md) · [`Syntax & Equilibrium`](CONCEPTS/NOTATION_SYNTAX_ORDER_AND_EQUILIBRIUM_GUIDE.md) |
+| **$L^2$ SLAM smearing a corrupted loop-closure edge (`BM-05`)** | Cycle-syndrome projection isolates single- and double-edge faults with **0 smearing** (exact `(3, 7)` where $L^2$ shifts healthy nodes to `(29/8, 51/8)`), extending to rational non-abelian $\mathrm{SO}(3,\mathbb{Q})$ loops (**`6/6`** $K_4$ edges; requires min-cut redundancy $\lambda(G)$). | [`nonabelian_gauge_holonomy_and_cographic_faults.py`](demonstrators/nonabelian_gauge_holonomy_and_cographic_faults.py) · [`E3 Brief`](shipping_pack/E3_SLAM_HOLONOMY_BRIEF.md) · [`4-Stage Tomography`](CONCEPTS/ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md) |
+| **Hallucinated parity words in binary Horn schemas (`BM-06`)** | Complement-polarized lifting $\iota(x) = (x, \mathbf{1}_n \oplus x)$ cuts false parity words from **`28` (`[7,4,3]`) and `36` (`[8,4,4]`) down to `0`** on every binary relation, with `16/16` exact Berkson $\Delta = \det H$ checks. | [`relational_schema_repair_and_polarized_horn.py`](demonstrators/relational_schema_repair_and_polarized_horn.py) · [`7-Bit Dual Atlas`](CONCEPTS/DUAL_COORDINATE_7BIT_AND_SCRIPT_ATLAS.md) |
+| **Biased SVD on rectangular fMRI / Casorati patches (`BM-04`)** | Exact rectangular Marchenko–Pastur BBP shrinkage cuts synthetic Casorati SVD MSE by **`26.5%` (clean) and `29.71%` (contaminated)** vs. hard thresholding across `24/24` patches, and flags `60/60` steady-drift frames missed by fixed `< 0.20 mm` cutoffs. | [`nordic_rectangular_bbp_shrink.m`](shipping_pack/nordic_rectangular_bbp_shrink.m) · [`spiked_casorati_svd_and_fd_epoch_sieve.py`](demonstrators/spiked_casorati_svd_and_fd_epoch_sieve.py) · [`Split-Exact Hub`](CONCEPTS/SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md) |
+| **`0/0` coalescing poles or Unicode homographs (`BM-07`)** | Confluent Cauchy–Jacobi Hankel inversion recovers coalescing rational poles at **`0` exact error** where divided differences hit `0/0` and Newton interpolation explodes to **`397.21`**, classifies `73/120` binary cyclotomic factors, and pairs with Unicode homograph sanitization. | [`coalescing_nodes_divided_differences.py`](demonstrators/coalescing_nodes_divided_differences.py) · [`unicode_math_homograph_sanitizer.py`](demonstrators/unicode_math_homograph_sanitizer.py) · [`Syntax & Equilibrium`](CONCEPTS/NOTATION_SYNTAX_ORDER_AND_EQUILIBRIUM_GUIDE.md) |
+| **Non-associative FP32 drift or BF16 weight bloat (`BM-01`, `BM-02`)** | Headerless Fano-Octave `[8,4,4]` packs `8,192` synthetic BF16 weights to **`11.36` bpw** (`-0.63` below `lzma`, `0` bit errors, `0` entropy tables); bitplane contraction gives **`0.0` drift across `24` orders**; 4-bit SwiGLU cuts $L^2$ error **`5.13×`** at `87.5%` skip (real `SmolLM2-135M` C99 benchmarks live in [`kernels`](https://github.com/TheCosmicPattern/kernels)). | [`lossless_bf16_weight_compression.py`](demonstrators/lossless_bf16_weight_compression.py) · [`multiply_free_quantized_matmul.py`](demonstrators/multiply_free_quantized_matmul.py) · [`benchmarks/`](benchmarks/README.md) |
+| **Odd Fock-cutoff bias, `128K` RoPE jumps, stream slips & sensor budgets (`BM-03`, `BM-08`, `BM-09`, `BM-10`)** | Even-cutoff thermal bosonic QEC matches finite fermionic syndromes with **`0` odd-cutoff bias**; `WAY`-folded RoPE spans `131,072` indices with `0` OOD jumps (`8/8` synthetic KV hits); stateless `1.000×` `EpochInverse` rescues **`15/15`** `[8,4,4]` slips; conservation trims a `10`-sensor budget to **`9`**. | [`boson_fermion_stabilizer_and_symplectic_pauli.py`](demonstrators/boson_fermion_stabilizer_and_symplectic_pauli.py) · [`E2 Brief`](shipping_pack/E2_BOSE_FERMI_LETTER_BRIEF.md) · [`rope_way_extrapolation_and_barycentric_kv.py`](demonstrators/rope_way_extrapolation_and_barycentric_kv.py) · [`OFFSET`](OFFSET/OFFSET_DOSSIER.md) · [`ORDER`](ORDER/ORDER_DOSSIER.md) · [`Field 08 · Physics`](FIELDS/08_PHYSICS/00_PHYSICS_ATLAS.md) |
 
 ---
 
 <a id="2-try-it-in-two-seconds-zero-external-dependencies"></a>
 
-## 2. Run the checks
+## 2. Run the Checks
 
 ```bash
 git clone https://github.com/TheCosmicPattern/dossiers.git
@@ -59,7 +47,7 @@ cd dossiers
 make verify
 ```
 
-`make verify` runs tests, demonstrators, benchmarks, the continuum checks, audits and a clean-room export. The export also runs each of the 19 demonstrators in its own temporary directory. To run just that last check from the checkout, use `make standalone`.
+`make verify` runs unit tests, all `19` demonstrators, all `10` benchmarks, continuum checks, audits, and a clean-room export that executes every demonstrator inside its own isolated temporary directory (`make standalone` runs just the isolated check).
 
 Import directly from [`cosmic_pattern`](cosmic_pattern/README.md) (`python3 -m pip install .`) or copy any single file from [`demonstrators/`](demonstrators/README.md):
 
@@ -103,56 +91,61 @@ assert mass == Fraction(37037, 17280) and peel_prime_set_from_euler_mass(mass) =
 
 ## 3. One Split Underneath Every Demonstrator
 
-A projection can preserve some distinctions and leave others unresolved. For a surjective homomorphism of abelian groups $q:K\to I$ and any section $s$ with $q\circ s=\mathrm{id}_I$, the retained residual satisfies
+For a surjective homomorphism of abelian groups $q:K\to I$ and any section $s$ with $q\circ s=\mathrm{id}_I$, the retained residual satisfies
 
 $$x=s(q(x))+\bigl(x-s(q(x))\bigr),\qquad x-s(q(x))\in\ker q.$$
 
-The sequence splits as groups only if the section preserves addition. The kernel is independent of the section; the residual value is not. Other demonstrators have different native operations and need their own inverse or sufficiency argument. Three complement readings recur in these examples:
+The sequence splits as groups only when the section preserves addition; $\ker q$ is section-invariant while the residual value shifts with $s$. Other domains supply their own native operations and sufficiency proofs. Three complement readings recur across the `19` scripts:
 
 1. **Window / 9s complement** ($(s - 1) - h$, $\mathtt{0x7F} \oplus c = 127 - c$): reflects inside a fixed window $\{0, \dots, s-1\}$.
-2. **Period / All's complement** ($s - t$, $(-x) \bmod 2^w$): reflects across the full period $s$, removing wrap jumps ($`u(s, t) = t(s-t)`$).
+2. **Period / All's complement** ($s - t$, $(-x) \bmod 2^w$): reflects across the full period $s$, removing wrap jumps ($u(s, t) = t(s-t)$).
 3. **Whole's complement** ($K \setminus H(x; J)$, zero-sum balance $T(s, r, h_0) = -\sum_{h \ne h_0} T(s, r, h)$): radix-free, pinning any missing entry from the surrounding balance.
 
-On an 8-bit register or odometer, Window and Period disagree by the exact `+1` carry (`-(-128) = -128` when dropped), while Whole's complement resolves the balance with no numeral base at all. The full derivation and all ten foundational symbol roles (`MOD`, `Q`, `VINCULUM`, `UNDERSCORE`, `OFFSET`, `ORDER`, `PRESENTATION`, `R`, `RESIDUAL`, `NOMINAL`) live in [`CONCEPTS/SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md`](CONCEPTS/SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md) and [`NOMINAL/NOMINAL_DOSSIER.md`](NOMINAL/NOMINAL_DOSSIER.md).
+On an 8-bit register or odometer, Window and Period disagree by the exact `+1` carry (`-(-128) = -128` when dropped), while Whole's complement resolves the balance with no numeral base at all. Full derivations and the ten foundational symbol roles (`MOD`, `Q`, `VINCULUM`, `UNDERSCORE`, `OFFSET`, `ORDER`, `PRESENTATION`, `R`, `RESIDUAL`, `NOMINAL`) live in [`CONCEPTS/SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md`](CONCEPTS/SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md) and [`NOMINAL/NOMINAL_DOSSIER.md`](NOMINAL/NOMINAL_DOSSIER.md).
 
 ---
 
-## 4. Reference Benchmarks (`benchmarks/`)
+## 4. All Ten Reference Benchmarks Ordered by Scale (`benchmarks/`)
 
-Run `python3 -B -W error benchmarks/run_benchmarks.py` (`< 2.2 s`) — full definitions and equations live in **[`benchmarks/README.md`](benchmarks/README.md)**:
+Run `python3 -B -W error benchmarks/run_benchmarks.py` (`< 2.2 s`). Every benchmark lives in [`benchmarks/README.md`](benchmarks/README.md) with exact equations, data conditions, and failing controls across four ascending scales:
 
-The benchmark guide contains the complete ten-domain comparison, definitions, data conditions and numerical witnesses. Among the other results: exactly zero permutation drift in the bitplane test across all 24 orders; zero folded-angle excursions outside the prescribed range in the 131,072-position test; and exact rational pole inversion at coalesced nodes. These are specific comparisons, not a general guarantee for every production workload.
+| Benchmark Scale | IDs | What the Suite Compares | Connected Workshop Sibling |
+| :--- | :--- | :--- | :--- |
+| **Bit & Weight** | `BM-01`, `BM-02` | Lossless BF16 packing vs. `zlib`/`lzma`; bitplane permutation invariance across all `24` orders; 4-bit SwiGLU sketch reuse (synthetic benches). | Real `SmolLM2-135M` C99 measurements in [`kernels`](https://github.com/TheCosmicPattern/kernels) |
+| **Context & Stream** | `BM-03`, `BM-08` | `WAY`-folded RoPE boundedness across `131,072` indices & KV hits; stateless `EpochInverse` stream recovery under `[8,4,4]` slips. | Stream framing header `epoch_stream.h` in [`kernels`](https://github.com/TheCosmicPattern/kernels) |
+| **Signal, Poles & Physics** | `BM-04`, `BM-07`, `BM-09`, `BM-10` | Rectangular BBP shrinkage (`nordic_rectangular_bbp_shrink.m`) + FD drift sieve; confluent Hankel poles vs. Newton; even-cutoff bosonic QEC; conservation sensor-budget compression. | Byte-identical `E2`, `B1`, `B3` letters in [`notes`](https://github.com/TheCosmicPattern/notes) |
+| **Graph & Logic** | `BM-05`, `BM-06` | Cycle-syndrome SLAM / $\mathrm{SO}(3,\mathbb{Q})$ fault localization vs. $L^2$; complement-polarized Horn lifting vs. standard parity closure. | Byte-identical `E3` in [`notes`](https://github.com/TheCosmicPattern/notes); Horn & circuits in [`p-vs-np`](https://github.com/TheCosmicPattern/p-vs-np) |
 
 ---
 
 ## 5. Proper Hubs Inside This Repository
 
-Rather than browsing 47 root entries, jump straight into the hub that matches your work:
+Rather than browsing root folders, open the hub matching your resolution:
 
 | Hub | What Lives There | Open Directly |
 | :--- | :--- | :--- |
 | **19 Standalone Demonstrators** | Zero-import scripts across ML/quantization (`4`), medical imaging/SLAM/QEC/physics (`5`), and algebra/number theory/logic/Unicode (`10`), verified individually in empty tempdirs (`Gate E6`) | **[`demonstrators/README.md`](demonstrators/README.md)** · `python3 demonstrators/run_all.py` |
-| **10 Head-to-Head Benchmarks & Drop-Ins** | Exact definitions of `BM-01`..`BM-10`, MATLAB/Octave [`nordic_rectangular_bbp_shrink.m`](shipping_pack/nordic_rectangular_bbp_shrink.m), `E2`/`E3` briefs, and JOSS manuscript [`paper/paper.md`](paper/paper.md) | **[`benchmarks/README.md`](benchmarks/README.md)** · **[`shipping_pack/`](shipping_pack/)** · **[`notebooks/`](notebooks/)** |
-| **30 Cross-Domain Concept Hubs** | `Split-Exact Hub`, `12` parameter-free continuum pillars, `4-Stage Tomography`, `7-Bit Dual Atlas`, `Syntax & Equilibrium Guide`, and 4 ISO standards (`MathML`, `ISO 80000-2`, `X3D`, `STEP B-Rep`) | **[`CONCEPTS/README.md`](CONCEPTS/README.md)** · **[`BIT_BY_BIT_GUIDE.md`](BIT_BY_BIT_GUIDE.md)** |
+| **10 Head-to-Head Benchmarks & Drop-Ins** | Exact `BM-01`..`BM-10` harnesses, MATLAB/Octave [`nordic_rectangular_bbp_shrink.m`](shipping_pack/nordic_rectangular_bbp_shrink.m), `E2`/`E3` briefs, Colab/Binder notebooks, and JOSS manuscript [`paper/paper.md`](paper/paper.md) | **[`benchmarks/README.md`](benchmarks/README.md)** · **[`shipping_pack/`](shipping_pack/)** · **[`notebooks/`](notebooks/)** |
+| **30 Cross-Domain Concept Hubs** | `Split-Exact Hub`, `12` continuum pillars, `4-Stage Tomography`, `7-Bit Dual Atlas`, `Syntax & Equilibrium Guide`, and 4 ISO standards (`MathML`, `ISO 80000-2`, `X3D`, `STEP B-Rep`) | **[`CONCEPTS/README.md`](CONCEPTS/README.md)** · **[`BIT_BY_BIT_GUIDE.md`](BIT_BY_BIT_GUIDE.md)** |
 | **8 Scientific Fields & 139 Symbol Roles** | All `139` indexed symbol/role dossiers (`165` documents in the [named inventory](00_PROGRAM_PLAN.md)) right-scoped across `Relations`, `Logic`, `Arithmetic`, `Numerals & Codes`, `Notation`, `Description`, `LingCode`, and `Physics` | **[`FIELDS/README.md`](FIELDS/README.md)** · **[`ALPHABET_DOSSIER_INDEX.md`](ALPHABET_DOSSIER_INDEX.md)** |
-| **Methods, Scope & Verification Gates** | Exact verification pipeline (`M6/M10` sync + `E1..E7` cleanroom), standing ledger, and reproducible CLI explorer | **[`METHODS.md`](METHODS.md)** · **[`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md)** |
+| **Methods, Scope & Verification Gates** | Exact verification pipeline (`M6`/`M10` sync + `E1..E7` cleanroom), standing ledger, and reproducible CLI explorer | **[`METHODS.md`](METHODS.md)** · **[`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md)** |
 
 ---
 
 ## 6. Scope, Tradeoffs & Non-Claims
 
-Every algorithm here operates under explicit hypotheses:
-- **Synthetic benchmarks (`BM-01`..`BM-04`):** `11.36` bpw compression (`8,192` weights), `5.13x` SwiGLU sketch reuse, and `-26.5%` / `-29.7%` Casorati SVD MSE (`512 × 48` spiked patches) are measured on deterministic synthetic test benches, not clinical DICOM archives or production LLM checkpoints (for real-checkpoint C99 benchmarks on `SmolLM2-135M-Instruct`, see [`kernels`](https://github.com/TheCosmicPattern/kernels)).
-- **BF16 compression distribution (`BM-01`):** Fano-Octave `[8,4,4]` beats `lzma` when per-row exponents cluster within 7 octaves; uniform random 16-bit data expands above 16 bpw due to the `0b111` escape prefix.
-- **Cross-wall `WAY`-RoPE (`BM-03`):** Folding eliminates OOD angles and jumps at $p = k L_0$ within each octave; attention across octave walls requires keeping the octave parity index $k$.
-- **Collatz scope:** [`collatz_seam_carry_and_horizon_bit.py`](demonstrators/collatz_seam_carry_and_horizon_bit.py) verifies exact finite-length identities, `3x + q` falsifiers, and conditional $|x| \le 2^{40}$ cycle bounds; the carrier-free pure-order structure and classical trajectory standing live in [`collatz`](https://github.com/TheCosmicPattern/collatz) and [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction).
+Every algorithm here operates under explicit hypotheses (these are specific comparisons, not blanket guarantees for arbitrary production workloads):
+- **Synthetic vs. real checkpoints (`BM-01`..`BM-04`):** `BM-01`..`BM-04` run on deterministic synthetic benches rather than clinical DICOM archives or production LLM checkpoints; see [`kernels`](https://github.com/TheCosmicPattern/kernels) for real `SmolLM2-135M-Instruct` C99 measurements.
+- **Exponent clustering (`BM-01`):** Fano-Octave `[8,4,4]` beats `lzma` when per-row exponents cluster within 7 octaves; uniform random 16-bit data expands above `16` bpw due to the `0b111` escape prefix.
+- **Cross-wall `WAY`-RoPE (`BM-03`):** Folding eliminates OOD angles and boundary jumps at $p = k L_0$ within each octave; attention across octave walls requires retaining the octave parity index $k$.
+- **Collatz finite scope:** [`collatz_seam_carry_and_horizon_bit.py`](demonstrators/collatz_seam_carry_and_horizon_bit.py) verifies exact finite identities, `3x + q` falsifiers, and conditional $|x| \le 2^{40}$ cycle bounds; carrier-free pure-order structure and classical trajectory standing live in [`collatz`](https://github.com/TheCosmicPattern/collatz) and [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction).
 - **Cornacchia lens (`prime_constants_lenses_and_ideal_splitting.py`):** $169x^2 + 9y^2 = p$ classifies splitting primes algebraically and does not replace Miller–Rabin for general primality testing.
 
 ---
 
-## Workshop Neighbors, Citation & License
+## Workshop Synergy, Citation & License
 
-Part of [`TheCosmicPattern`](https://github.com/TheCosmicPattern) — applying the theory in [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`147` Lean 4 theorems) and [`axioms`](https://github.com/TheCosmicPattern/axioms) alongside [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals), [`kernels`](https://github.com/TheCosmicPattern/kernels), and [`notes`](https://github.com/TheCosmicPattern/notes) (which compiles the `E2`/`E3` LaTeX letters byte-for-byte with this repo).
+Part of [`TheCosmicPattern`](https://github.com/TheCosmicPattern) — applying the theory in [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`147` Lean 4 theorems) and [`axioms`](https://github.com/TheCosmicPattern/axioms) alongside [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals), [`kernels`](https://github.com/TheCosmicPattern/kernels), [`mathlint`](https://github.com/TheCosmicPattern/mathlint) (spacing & homograph checks), and [`notes`](https://github.com/TheCosmicPattern/notes) (byte-identical `E2`/`E3`/`B1`/`B3` LaTeX letters).
 
 ```bibtex
 @software{TheCosmicPattern2026CosmicPattern,
@@ -167,4 +160,4 @@ Part of [`TheCosmicPattern`](https://github.com/TheCosmicPattern) — applying t
 
 Released under [Apache-2.0](LICENSE) with Section 3 patent grant and [`NOTICE`](NOTICE) prior-art disclosure. See [`CITATION.cff`](CITATION.cff), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`OUTSIDE_REPORTS.md`](OUTSIDE_REPORTS.md), [`SECURITY.md`](SECURITY.md), [`CHANGELOG.md`](CHANGELOG.md), and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). *(Maintainer provenance & build specs: [`00_PROGRAM_PLAN.md`](00_PROGRAM_PLAN.md), [`ARCHITECTURE_AND_BIDIRECTIONAL_SYNC.md`](ARCHITECTURE_AND_BIDIRECTIONAL_SYNC.md), [`CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md`](CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md).)*
 
-[Explore connected scenes](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#what-can-persist-through-a-change-of-participants) · [Workshop map](https://github.com/TheCosmicPattern/TheCosmicPattern).
+[Explore connected scenes](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#what-can-persist-through-a-change-of-participants) · [Workshop Root (`TheCosmicPattern`)](https://github.com/TheCosmicPattern/TheCosmicPattern)
