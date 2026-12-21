@@ -144,6 +144,13 @@ class TestPublicApiAndGitHubStandards(unittest.TestCase):
         self.assertEqual(failures, 0)
         self.assertGreaterEqual(attempted, 16)
 
+    def test_encoded_displacement_range(self) -> None:
+        segment = cosmic_pattern.dual_plane_fd_epoch_segment
+        self.assertEqual(segment([0, 0.200, 255]), segment([0, 0xCC, 255]))
+        for value in (-1, 256):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "index 1"):
+                segment([0, value])
+
     def test_core_library_calls(self) -> None:
         # 1. Exact rational BBP shrinkage:
         y_sq = cosmic_pattern.bbp_forward_y_sq_rational(Fraction(16), Fraction(1), 16, 9)
