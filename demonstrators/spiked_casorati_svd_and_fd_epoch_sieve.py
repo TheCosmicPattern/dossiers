@@ -42,18 +42,15 @@ algorithms (NORDIC spatial Casorati SVD denoising + FIRMM real-time framewise di
   3. Endian-Independent, Non-Clamping Dual-Plane `[7,4,3]` / `[8,4,4]` Framewise-Displacement (`FD`) Sieve:
      - Computes 6-DOF rigid-body framewise displacement `FD_i = |dx_i| + |dy_i| + |dz_i| + 50(|da_i| + |db_i| + |dg_i|)`
        (Power et al., NeuroImage 2012; Dosenbach et al., NeuroImage 2017 FIRMM) and encodes each `FD_i`
-       into an endian-independent 8-bit `(octave_3, mantissa_4, parity_1)` word (zero `IEEE-754` byte-order
-       sensitivity and zero `0.127 mm` clamping ceiling!).
+       into an integer byte with three range bits, four magnitude bits and a threshold flag.
      - Evaluates prefix-XOR closure across BOTH reciprocal `[7,4,3]` Fano planes (`A: x^3 + x + 1 = 0b1011`
        and `B: x^3 + x^2 + 1 = 0b1101`) plus `[8,4,4]` `RM(1,3)` `EpochInverse` (`1.000x` lossless journal):
          * Proves why single-plane binary byte masks miss reciprocal plane `B` closures (`chi(2 mod 7) = +1`),
            whereas dual-plane `[8,4,4]` tracking captures both;
-         * Separates sustained `0.19 mm/frame` sub-threshold pediatric drift (where fixed `0.20 mm` FIRMM
-           thresholding falsely classifies `100%` of frames as `"good"`) from a single `0.26 mm` spike
-           embedded in `0.02 mm` stillness;
-         * Detects periodic `0.30 Hz` respiratory rhythm via regular short closure epochs without tuned
-           band-stop filter cutoffs, and couples temporal `FD` regime variance with spatial patch `lambda_+`
-           for joint spatio-temporal MRI disambiguation.
+         * Compares two synthetic 60-frame traces. One varies between 0.184 and 0.196 mm.
+           The other alternates between 0.014 and 0.016 mm with one 0.280 mm spike.
+           The bytes locate the epochs. The original displacements supply the mean and maximum
+           used to count frames in calm epochs.
 
 Architectural Invariants & Scope Guards:
   - Evaluation Order:
@@ -66,11 +63,10 @@ Architectural Invariants & Scope Guards:
   - Minimal Interface:
       - `2` scalars `(lambda_+, M/N)` already present in NORDIC invert every super-critical singular value
         in `O(1)` without altering `g`-factor calibration, patch geometry, or singular vectors `(U, V)`.
-      - `1` byte per frame (`O(1)` XOR + bitmask parity) segments real-time `FD` streams losslessly (`1.000x`).
+      - The one-byte journal preserves the encoded byte. Distinct displacements can have the same byte.
   - SCOPE GUARD:
       - Inverse BBP spike optimality holds asymptotically (`M, N -> inf`, `M/N -> beta`) under spiked
-        rotationally invariant noise; finite-patch corrections scale as `O(1 / min(M, N))`, and clinical
-        regime labels (`still`, `respiratory`, `drift`, `active`) summarize parameter-free closure epochs.
+        rotationally invariant noise. The finite-patch error estimates here come from simulation.
 
 License: Apache-2.0 (also dual-dedicated under CC0-1.0 + explicit patent waiver as public prior art).
 """
@@ -511,13 +507,11 @@ def compute_power_fd_mm(
 
 
 def encode_fd_endian_independent_byte(fd_mm: float) -> int:
-    """Encode `fd_mm >= 0` into a deterministic, endian-independent 8-bit `[8,4,4]`-ready byte
-    without `0.127 mm` saturation:
-      - Units of `1 micrometer` (`u = round(fd_mm * 1000)`):
-        * `octave` in `0..7` covering `0..0.015 mm` up to `>= 2.048 mm` (`0` clamping at clinical `0.2..2.0 mm`!),
-        * `mantissa` in `0..15` (4-bit intra-octave resolution),
-        * bit 7 = overall even parity of `(octave_3 << 4) | mantissa_4` when quiet (`u == 0 -> 0x00`),
-          preserving full 7-bit payload `(octave_3 << 4) | mantissa_4` in bits `0..6` and bit-7 parity flag `(u >= 200)`.
+    """Encode displacement magnitude in millimeters, rounded to micrometers.
+
+    The high bit records whether the rounded magnitude reaches 200 micrometers.
+    The lower seven bits encode the range and four magnitude bits. In the
+    highest range those four bits repeat every 2048 micrometers.
     """
     u_um = max(0, int(round(abs(fd_mm) * 1000.0)))
     if u_um < 16:
@@ -552,7 +546,6 @@ def dual_plane_fd_epoch_segment(fd_input: Sequence[Union[int, float]]) -> Dict[s
         encode_fd_endian_independent_byte(float(v)) if isinstance(v, float) else int(v)
         for v in fd_input
     ]
-    acc7 = 0
     start_a = 0
     start_b = 0
     start_dual = 0
@@ -580,7 +573,6 @@ def dual_plane_fd_epoch_segment(fd_input: Sequence[Union[int, float]]) -> Dict[s
         s_reg = 0 if (syn4_rm13(y_cur) == 0) else y_cur
 
         w7 = b_val & 0x7F
-        acc7 ^= w7
         acc_a ^= w7
         acc_b ^= w7
         acc_dual ^= w7
@@ -622,22 +614,11 @@ def dual_plane_fd_epoch_segment(fd_input: Sequence[Union[int, float]]) -> Dict[s
 
 
 def verify_firmm_fd_dual_plane_sieve_and_drift_trap() -> Dict[str, object]:
-    """Verify three clinical motion-monitoring properties that fixed `0.20 mm` FIRMM thresholds miss:
-      1. Sub-Threshold Drift vs. Isolated Spike Trap:
-         - Trace 1 (`sustained_drift_019`): child drifting continuously at `0.182..0.196 mm/frame`
-           has `100%` of frames `< 0.20 mm` (FIRMM marks `60/60` frames `"good"`!), yet generates
-           rapid multi-octave non-zero variance epochs (`mean_fd = 0.189 mm`).
-         - Trace 2 (`still_with_single_spike`): subject still at `0.015 mm/frame` with ONE isolated
-           `0.280 mm` cough at frame 30 has fewer `"threshold-good"` frames (`59/60`), yet `96%+` of
-           its frames sit in ultra-low-FD stillness epochs (`mean_fd < 0.025 mm`) with `5.5x` lower
-           integrated root-mean-square displacement!
-      2. Dual-Plane `(A, B)` Reciprocal Visibility:
-         - Plane-`B`-only codewords (`0b1101` shifts such as `0x0D, 0x1A, 0x34`) close on Plane `B`
-           while Plane `A` (`0b1011`) sees non-zero syndrome (`single-plane blindness`), and vice versa.
-      3. Non-Clamping Above `0.127 mm`:
-         - Unlike `clip(round(1000 * fd), 0, 127)` which collapses `0.15 mm`, `0.35 mm`, and `1.20 mm`
-           onto the identical byte `127`, `encode_fd_endian_independent_byte` separates all clinical
-           thresholds (`0.15`, `0.20`, `0.30`, `0.40`, `0.80`, `1.50 mm`) onto distinct bytes!
+    """Check displacement encoding, boundaries of synthetic epochs and the raw calm-frame criterion.
+
+    The eight specified test levels have distinct encodings. The examples also
+    include distinct magnitudes with equal encodings, a closure on plane B,
+    and two traces with identical encoded epochs but different calm-frame counts.
     """
     # 1. Verify non-clamping distinctness across clinical FD levels above 0.127 mm:
     clinical_fds = (0.015, 0.127, 0.150, 0.200, 0.300, 0.400, 0.800, 1.500)
@@ -679,7 +660,20 @@ def verify_firmm_fd_dual_plane_sieve_and_drift_trap() -> Dict[str, object]:
 
     calm_drift = calm_regime_frames(seg_drift["epochs_dual_plane"], fd_drift)  # type: ignore[arg-type]
     calm_still = calm_regime_frames(seg_still["epochs_dual_plane"], fd_still_spike)  # type: ignore[arg-type]
-    assert calm_drift == 0 and calm_still >= 50
+    assert (calm_drift, calm_still) == (0, 57)
+
+    # The same encoded epoch can require different raw maximum readings.
+    below = [0.0, 0.099, 0.0]
+    boundary = [0.0, 0.100, 0.0]
+    for trace in (below, boundary):
+        assert [encode_fd_endian_independent_byte(v) for v in trace] == [0, 0x3C, 0]
+        assert dual_plane_fd_epoch_segment(trace)["epochs"] == [(0, 2, 0x3C, "OPEN")]
+    epoch = [(0, 2, 0x3C, "OPEN")]
+    assert calm_regime_frames(epoch, below) == 3
+    assert calm_regime_frames(epoch, boundary) == 0
+    assert encode_fd_endian_independent_byte(0.199) == 0x4C
+    assert encode_fd_endian_independent_byte(0.200) == 0xCC
+    assert encode_fd_endian_independent_byte(1.024) == encode_fd_endian_independent_byte(3.072)
 
     # 4. Verify 6-DOF rigid-body FD helper (Power et al. 2012):
     dof_trace = [
