@@ -22,22 +22,22 @@ algorithms (NORDIC spatial Casorati SVD denoising + FIRMM real-time framewise di
               where singular-vector cosine overlaps `c_U^2 = (theta^4 - sigma^4 M N) / (theta^2(theta^2 + sigma^2 N))`
               and `c_V^2 = (theta^4 - sigma^4 M N) / (theta^2(theta^2 + sigma^2 M))` cancel `theta_spike(y)^2`
               to minimize full Casorati patch Frobenius error `||U_obs diag(eta) V_obs^T - X||_F^2`!
-     - Eliminates two centrality biases simultaneously:
+     - Compare two approximations under that loss:
          (a) NORDIC hard truncation (`y < lambda_+ -> 0`, `y >= lambda_+ -> y`; Vizioli, Moeller et al.,
              Nature Commun. 2021), which leaves surviving spikes noise-inflated by `y^2 - theta^2 > 0`
-             while discontinuous boundary zeroing induces the regression-to-zero scatter-slope bias
-             documented on 7T VASO fMRI (Knudsen, Huber et al., Front. Neurosci. 2024);
+             in the asymptotic spike model. For a separate VASO study see Knudsen et al.,
+             Front. Neurosci. (2025), doi:10.3389/fnins.2024.1499762.
          (b) Square-matrix centrality (`M = N => lambda_- = 0`, `eta_sq(y)^2 = y^2 - lambda_+^2`),
              which overestimates rectangular Casorati weights (`512 x 48`, `r_MP = (35 - 8*sqrt(6))/29 ~= 0.531175`)
              by the exact positive bias `lambda_-^2 (y^2 - lambda_+^2) / y^2 > 0`.
 
   2. Pure-Stdlib One-Sided Jacobi SVD on Rectangular Low-SNR VASO & Motion-Contaminated Patches:
-     - Executes deterministic pure-stdlib one-sided Jacobi singular value decomposition on rectangular
-       `M x N` Casorati matrices (and `2M x 2N` real-symplectic lifts of complex-valued VASO/ASL patches),
-       verifying across reproducible multi-trial ensembles (`0%` and `20%` `3x`-motion-contaminated frames)
-       that rectangular inverse BBP spike reading strictly reduces matrix reconstruction MSE relative to
-       both hard Marchenko-Pastur thresholding and naive square-aspect shrinkage, moves signal regression
-       slope closer to `1.000`, and reduces complex voxel phase error.
+     - Fits real rank-three signals in 36 x 12 patches. One ensemble has uniform Gaussian noise.
+       In the other, three of the twelve columns have 2.5 times the noise standard deviation.
+       Across the 24 draws in each ensemble, rectangular shrinkage reduces mean squared error
+       on average relative to both the hard threshold and square-aspect shrinkage.
+       Compare both regression directions. Better calibration of truth on the reconstruction
+       can coexist with stronger attenuation of the reconstruction on truth.
 
   3. Endian-Independent, Non-Clamping Dual-Plane `[7,4,3]` / `[8,4,4]` Framewise-Displacement (`FD`) Sieve:
      - Computes 6-DOF rigid-body framewise displacement `FD_i = |dx_i| + |dy_i| + |dz_i| + 50(|da_i| + |db_i| + |dg_i|)`
@@ -191,6 +191,12 @@ def verify_exact_rational_bbp_inversion_and_aspect_bias() -> Dict[str, object]:
                 assert Fraction(0) < cu_sq < Fraction(1) and Fraction(0) < cv_sq < Fraction(1)
                 eta_gd_sq = bbp_frobenius_shrinker_sq_rational(y_sq, lam_plus_sq, lam_minus_sq)
                 assert theta_rec_sq * cu_sq * cv_sq == eta_gd_sq
+                # Rank-one overlap: <X,Y> = theta*eta*cU*cV = eta^2 at this choice.
+                cross = eta_gd_sq
+                assert cross / eta_gd_sq == 1 and cross / theta_sq == cu_sq * cv_sq < 1
+                # Enforcing the other slope instead costs the squared amplitude gap.
+                unit_forward_loss = theta_sq**2 / eta_gd_sq - theta_sq
+                assert unit_forward_loss - (theta_sq - eta_gd_sq) == (theta_sq-eta_gd_sq)**2 / eta_gd_sq
 
                 # 3. Exact inflation of NORDIC hard threshold & exact bias of square-matrix assumption (lambda_- = 0):
                 hard_inflation = y_sq - theta_sq
@@ -323,9 +329,8 @@ def verify_casorati_vaso_and_motion_svd_benchmark() -> Dict[str, object]:
       - NORDIC hard threshold (`S < lam_hi -> 0`),
       - Square-aspect shrinkage (`lam_lo = 0`), and
       - Rectangular inverse BBP spike reading (`lam_lo = r_MP * lam_hi`)
-    across (a) clean rectangular low-SNR VASO patches (`M=36, N=12, rank=3`) and
-    (b) motion-contaminated frames (`25%` frames with `2.5x` motion noise), plus
-    complex-valued phase preservation via `2M x 2N` real-isomorphic SVD!
+    on simulated real rank-three 36 x 12 matrices. The second ensemble raises
+    the noise standard deviation in three columns to simulate contamination.
     """
     rng = random.Random(20260704)
     m_dim, n_dim, rank_r = 36, 12, 3
@@ -349,6 +354,8 @@ def verify_casorati_vaso_and_motion_svd_benchmark() -> Dict[str, object]:
         wins_vs_sq = 0
         slope_hard_err = 0.0
         slope_rect_err = 0.0
+        forward_hard = forward_rect = 0.0
+        lower_loss_and_gain = 0
         sv_bias_hard_abs = 0.0
         sv_bias_spike_abs = 0.0
 
@@ -429,10 +436,19 @@ def verify_casorati_vaso_and_motion_svd_benchmark() -> Dict[str, object]:
                 for r in range(m_dim)
                 for c in range(n_dim)
             ]
-            nrm_h = max(sum(y * y for y in flat_h), 1e-30)
-            nrm_r = max(sum(y * y for y in flat_r), 1e-30)
-            slope_h = sum(x * y for x, y in zip(flat_x, flat_h)) / nrm_h
-            slope_r = sum(x * y for x, y in zip(flat_x, flat_r)) / nrm_r
+            nrm_h = sum(y * y for y in flat_h)
+            nrm_r = sum(y * y for y in flat_r)
+            nrm_x = sum(x * x for x in flat_x)
+            if min(nrm_h, nrm_r, nrm_x) == 0:
+                raise ValueError("zero predictor has no through-origin regression slope")
+            dot_h = sum(x * y for x, y in zip(flat_x, flat_h))
+            dot_r = sum(x * y for x, y in zip(flat_x, flat_r))
+            slope_h, slope_r = dot_h / nrm_h, dot_r / nrm_r
+            forward_hard += dot_h / nrm_x
+            forward_rect += dot_r / nrm_x
+            if mr < mh and dot_r < dot_h:
+                # The positive truth norm is shared by both gains on this patch.
+                lower_loss_and_gain += 1
             slope_hard_err += abs(slope_h - 1.0)
             slope_rect_err += abs(slope_r - 1.0)
 
@@ -445,6 +461,10 @@ def verify_casorati_vaso_and_motion_svd_benchmark() -> Dict[str, object]:
             "win_rate_vs_square": round(wins_vs_sq / n_trials, 3),
             "slope_abs_err_hard": round(slope_hard_err / n_trials, 4),
             "slope_abs_err_rect": round(slope_rect_err / n_trials, 4),
+            "estimate_on_truth_hard": round(forward_hard / n_trials, 4),
+            "estimate_on_truth_rect": round(forward_rect / n_trials, 4),
+            "lower_loss_and_gain_vs_hard": lower_loss_and_gain,
+            "patch_count": n_trials,
             "sv_mae_hard": round(sv_bias_hard_abs / n_trials, 4),
             "sv_mae_spike_debias": round(sv_bias_spike_abs / n_trials, 4),
         }
@@ -455,6 +475,7 @@ def verify_casorati_vaso_and_motion_svd_benchmark() -> Dict[str, object]:
     assert vaso_clean["mse_rectangular_bbp"] < vaso_clean["mse_hard"]
     assert vaso_clean["mse_rectangular_bbp"] < vaso_clean["mse_square_assumed"]
     assert vaso_clean["slope_abs_err_rect"] < vaso_clean["slope_abs_err_hard"]
+    assert vaso_clean["estimate_on_truth_rect"] < vaso_clean["estimate_on_truth_hard"] < 1
     assert vaso_clean["sv_mae_spike_debias"] < vaso_clean["sv_mae_hard"]
     assert vaso_motion["mse_rectangular_bbp"] < vaso_motion["mse_hard"]
     assert vaso_motion["win_rate_vs_hard"] == 1.0  # 100% win rate under motion contamination!
@@ -718,8 +739,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         f"square-bias>0 on {s1['rectangular_square_bias_positive_witnesses']} rect cases (512x48 r_MP={s1['nordic_512x48_mp_edge_ratio']})"
     )
     print(
-        f"2. Casorati Jacobi SVD (VASO): clean MSE -{vc['mse_reduction_vs_hard_pct']}% vs hard (slope err {vc['slope_abs_err_hard']}->{vc['slope_abs_err_rect']}); "
+        f"2. Synthetic Casorati Jacobi SVD: clean MSE -{vc['mse_reduction_vs_hard_pct']}% vs hard "
+        f"(truth on estimate, mean absolute slope errors {vc['slope_abs_err_hard']}, {vc['slope_abs_err_rect']}. "
+        f"Estimate on truth, mean slopes {vc['estimate_on_truth_hard']}, {vc['estimate_on_truth_rect']}). "
         f"motion MSE -{vm['mse_reduction_vs_hard_pct']}% (win rate {vm['win_rate_vs_hard']*100:.0f}%)"
+        f". Lower loss and lower gain on the same patch: "
+        f"{vc['lower_loss_and_gain_vs_hard']}/{vc['patch_count']} clean, "
+        f"{vm['lower_loss_and_gain_vs_hard']}/{vm['patch_count']} contaminated."
     )
     print(
         f"3. Dual-Plane FD Epoch Sieve : 0.19mm drift (thr={s3['subthreshold_019_drift_thr_good_vs_calm_epochs'][0]}/60 good, calm={s3['subthreshold_019_drift_thr_good_vs_calm_epochs'][1]}) "
