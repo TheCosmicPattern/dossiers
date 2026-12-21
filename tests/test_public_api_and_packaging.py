@@ -17,6 +17,24 @@ import cosmic_pattern
 
 
 class TestPublicApiAndGitHubStandards(unittest.TestCase):
+    def test_generated_concepts_index_lists_each_authored_guide_once(self):
+        from tempfile import TemporaryDirectory
+        from methodologies.navigation_and_linking import generate_missing_folder_readmes
+
+        concepts = REPO_ROOT / "CONCEPTS"
+        expected = sorted(p.name for p in concepts.glob("*.md")
+                          if p.name not in {"README.md", "00_SCENE_AND_INDEX_ATLAS.md"})
+        with TemporaryDirectory() as directory:
+            destination = Path(directory)
+            (destination / "CONCEPTS").mkdir()
+            (destination / "methodologies").mkdir()
+            generate_missing_folder_readmes(destination)
+            index = (destination / "CONCEPTS" / "README.md").read_text(encoding="utf-8")
+        links = re.findall(r"^\| `\d+` \|.*?\]\(([^)]+)\) \|$", index, re.MULTILINE)
+        self.assertCountEqual(links, expected)
+        self.assertIn("#what-can-the-spaces-and-digits-discern-together)", index)
+        self.assertIn("docs/PROOFS_AND_PLAYBOOKS.md)", index)
+
     def test_memory_response_through_a_gap(self):
         from demonstrators.rope_way_extrapolation_and_barycentric_kv import (
             local_response_slots, lse_knot_merge, lse_knot_singleton)

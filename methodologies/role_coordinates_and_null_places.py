@@ -1083,7 +1083,7 @@ ROLE_SPECIFICATIONS_139: Dict[str, Dict[str, str]] = {
         "state_tuple": "(s, r) in quantum_channel_admission (|K| = 21) & PRCT (S, D, R) + K -> K' scope guard",
         "role_coordinate": "O(PLUS4_PRCT; x) = (PRCT_signatures Sigma(x; y), cocycle R_{u>>v}, scope_witness K -> K')",
         "role_variation": "Tracks 4-cell signature partition (|F_empty|, |F_{1}|, |F_{0}|, |F_{0,1}|) & finite-to-continuum extension hypotheses",
-        "concrete_picture": "Beyond the 10 interrogative axes, `PRES-18` binds the 4-cell PRCT disagreement-signature partition and explicit `K -> K'` scope guard so theorems verified on finite carriers carry exact hypotheses when lifted to unbounded domains.",
+        "concrete_picture": "At zero survival the damped output admits all seven input preparations. Restricting the fifteen-position code to positions 1–10 changes a different question: positions 1, 4 and 8 still give syndrome 13, but its single-position correction lies outside the restriction. Apply the four-cell PRCT comparison to the observations available on each domain.",
     },
     "PRES-19-FRAME-PRESENTATIONS-R-BLOCKING-ZERO": {
         "scene": "interaction_constitution:thermochemical_sign",
