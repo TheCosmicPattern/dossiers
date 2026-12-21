@@ -268,8 +268,8 @@
     },
     "manual_jargon_dictionary_families": 81,
     "active_markdown_files_scanned": 165,
-    "at_rest_symmetric_co_incidence_pairs": 2018,
-    "non_coincident_file_pairs": 11512,
+    "at_rest_symmetric_co_incidence_pairs": 2019,
+    "non_coincident_file_pairs": 11511,
     "radial_asymmetry_defects_I_minus_IT": 0,
     "indexed_markdown_paths": [
       "00_PROGRAM_PLAN.md",
@@ -438,7 +438,7 @@
       "VINCULUM/VINCULUM_DOSSIER.md",
       "WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md"
     ],
-    "inline_link_directions": 2762,
+    "inline_link_directions": 2763,
     "mutual_inline_link_pairs": 744,
     "one_way_inline_links": [
       [
@@ -628,6 +628,10 @@
       [
         "CONCEPTS/ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md",
         "ALPHABET_DOSSIER_INDEX.md"
+      ],
+      [
+        "CONCEPTS/ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md",
+        "CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md"
       ],
       [
         "CONCEPTS/ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md",
