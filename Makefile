@@ -17,6 +17,7 @@ help:
 	@echo "  make verify        Run the local checks including isolated export verification"
 
 test:
+	$(PYTHON) $(PYFLAGS) demonstrators/boson_fermion_stabilizer_and_symplectic_pauli.py --check-steane-table shipping_pack/E2_Bose_Fermi_QEC_Letter.tex
 	$(PYTHON) $(PYFLAGS) -m doctest cosmic_pattern/__init__.py
 	$(PYTHON) $(PYFLAGS) methodologies/cleanroom_and_sync_gate.py --unit
 
