@@ -12,7 +12,7 @@
 
 Deterministic, zero-dependency synthetic and exact-arithmetic microbenchmarks comparing projection-only, hard-thresholded, or single-chart baselines against split-exact residual-inverting methods (`Python 3.9+` standard library, [Apache-2.0](../LICENSE)). Every benchmark is defined from first principles below alongside [`run_benchmarks.py`](run_benchmarks.py).
 
-> **Scope Note**: `BM-01` (`8,192` multi-octave BF16 weights), `BM-02` (sparse SwiGLU routing), `BM-03` (`128K` RoPE/KV eviction), and `BM-04` (`512 x 48` spiked Gaussian Casorati patches and 60-frame `FD` traces) use deterministic synthetic test benches designed to isolate each analytical mechanism reproducibly with zero external data downloads, not raw clinical DICOM archives or trained LLM checkpoints.
+> **Scope.** BM-01 through BM-04 use deterministic synthetic data. BM-04 runs the SVD on rank-three 36 × 12 patches and checks the edge ratio separately for 512 × 48. Motion traces span 60 frames. These experiments establish no clinical or trained-model performance.
 
 ## Run the Benchmark Suite
 
