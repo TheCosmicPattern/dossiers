@@ -145,7 +145,7 @@ Every algorithm here operates under explicit hypotheses (these are specific comp
 
 ## Peer Repositories, Citation & License
 
-Part of [`TheCosmicPattern`](https://github.com/TheCosmicPattern) — working alongside [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`171` bare-`Init` Lean 4 theorems · [`CROSS_KERNEL_MAP.md`](https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/CROSS_KERNEL_MAP.md)), [`axioms`](https://github.com/TheCosmicPattern/axioms), [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals), [`kernels`](https://github.com/TheCosmicPattern/kernels), [`mathlint`](https://github.com/TheCosmicPattern/mathlint) (spacing & homograph checks), and [`notes`](https://github.com/TheCosmicPattern/notes) (byte-identical `E2`/`E3`/`B1`/`B3` LaTeX letters).
+Part of [`TheCosmicPattern`](https://github.com/TheCosmicPattern) — working alongside [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`179` bare-`Init` Lean 4 theorems · [`CROSS_KERNEL_MAP.md`](https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/CROSS_KERNEL_MAP.md)), [`axioms`](https://github.com/TheCosmicPattern/axioms), [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals), [`kernels`](https://github.com/TheCosmicPattern/kernels), [`mathlint`](https://github.com/TheCosmicPattern/mathlint) (spacing & homograph checks), and [`notes`](https://github.com/TheCosmicPattern/notes) (byte-identical `E2`/`E3`/`B1`/`B3` LaTeX letters).
 
 ```bibtex
 @software{TheCosmicPattern2026CosmicPattern,
