@@ -1520,7 +1520,7 @@
         "scene": "interaction_constitution:ancilla_counterexample",
         "state_tuple": "state in {'bell', 'classical', 'product'} (|K| = 3) & 4-qubit Pauli split 256 = 136 symmetric + 120 skew",
         "role_coordinate": "O(U; state) = Tr_B(rho_AB) vs partial transpose rho^(T_B); Pauli transpose parity (-1)^wt(x & z) on F_2^8",
-        "role_variation": "Tr_B('bell') == Tr_B('classical') == I_2/2 (U = 1); symplectic inner product splits 256 Paulis into 136 bosonic + 120 fermionic"
+        "role_variation": "Tr_B('bell') == Tr_B('classical') == I_2/2 (U = 1); in the computational basis transpose fixes 136 Hermitian Paulis and negates 120"
       },
       "low7_hex": "0x75",
       "counter_corollary_7bit_hex": "0x0A",

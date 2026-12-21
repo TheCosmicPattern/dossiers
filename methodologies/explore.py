@@ -492,7 +492,7 @@ def trace_physics_and_quantum_bridges() -> None:
       elimination; quotient bosonic Fock modes mod `2` onto `(1-q_i)/(1+q_i)` BEFORE syndrome sum.
     Minimal Interface:
       `2s*T_+(s)^-1 = (I+J)*L_{s-1}` has integer entries in `{-1..3}` and universal `tr == 1` (`s >= 2`);
-      `8` phase-space bits `(x_4, alpha_4)` split `256 = 136` bosons + `120` fermions.
+      Transposition preserves 136 four-qubit Hermitian Paulis and negates 120.
     """
     print("=== Trace 10: Dirichlet Green's Inverse, Dispersive-Gravitational Sieve & 256-Pauli QEC ===")
     for s_side in (3, 5, 7):
@@ -511,7 +511,7 @@ def trace_physics_and_quantum_bridges() -> None:
     pauli_136 = sum(1 for x in range(16) for a in range(16) if (bin(x & a).count("1") & 1) == 0)
     pauli_120 = 256 - pauli_136
     assert (pauli_136, pauli_120) == (136, 120)
-    print(f"  4-Qubit 256-Pauli split    : {pauli_136} Sym^2 two-boson + {pauli_120} Lambda^2 two-fermion == 256")
+    print(f"  Four-qubit Pauli transpose: {pauli_136} symmetric, {pauli_120} antisymmetric in the computational basis")
     def port_readings(eps: Fraction, plus: int, minus: int) -> tuple[Fraction, Fraction]:
         p, n = (1 + eps) * plus, (1 - eps) * minus
         return p - n, p + n
