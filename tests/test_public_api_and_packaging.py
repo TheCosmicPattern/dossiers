@@ -62,6 +62,14 @@ class TestPublicApiAndGitHubStandards(unittest.TestCase):
             self.assertEqual((total, mass), expected)
             self.assertEqual(total / mass, Fraction(3, 5))
             self.assertEqual(total / (mass + 1), with_zero)
+            head = None
+            for w, (x, y), value in rows:
+                log_weight = math.log(w) + (x / 2 + y) * math.log(2)
+                entry = lse_knot_singleton(log_weight, value)
+                head = entry if head is None else lse_knot_merge(head, entry)
+            self.assertAlmostEqual(head[2][0], 3/5)
+            extended = lse_knot_merge(head, lse_knot_singleton(0, (0,)))
+            self.assertAlmostEqual(extended[2][0], float(with_zero))
 
         # Full rank with unequal masses and a zero-valued occurrence.
         cloud = [(2,(0,0),(0,0)), (3,(1,0),(0,2)), (5,(0,1),(1,0))]
