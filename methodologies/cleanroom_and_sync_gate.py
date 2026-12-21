@@ -1044,6 +1044,7 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_signed_arrivals",
         "test_recovery.Recovery.test_relative_dilation",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_public_api_exports_and_doctests",
+        "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_memory_response_through_a_gap",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_core_library_calls",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_github_community_and_joss_files_present",
         "test_suite.TestCosmicPatternCore.test_decentered_dual_planes_and_orbit_character",
