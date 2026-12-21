@@ -8,7 +8,7 @@
 
 Link the passage or failing run and describe what you expected and what happened. An input that contradicts a claim is enough. A suspected gap is welcome too. You can use the issue without submitting code.
 
-Does a [derivation](README.md) agree with its worked example? A hand calculation is welcome. For a passage that changes on regeneration, include the heading, the [source](methodologies/) and the first difference. See the [rebuild instructions](CONTRIBUTING.md).
+If a proof step is unclear, [ask a mathematical question](https://github.com/TheCosmicPattern/dossiers/issues/new?template=mathematical_question.yml). Name the passage and what you want to understand. Evidence is optional. If a calculation disagrees with a worked example, [report the discrepancy](https://github.com/TheCosmicPattern/dossiers/issues/new?template=bug_report.yml) with your input and the two results. For a passage that changes on regeneration, include the heading, the [source](methodologies/) and the first difference. See the [rebuild instructions](CONTRIBUTING.md).
 
 ## Before you write
 
