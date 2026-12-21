@@ -8,7 +8,7 @@
 
 ## 1. Overview, Intuition & Concrete Witness
 
-- **Mathematical Insight (`CONCEPT-TOPOLOGY-RESIDUES-PDECFL-GALOIS`)**: Unifies five exact algebraic-analytic mechanisms that fail under naive scalar summaries or floating-point approximations: (1) signed measure **Jordan–Hahn** decomposition and **Doob–Meyer** optional stopping vs. anticipative times; (2) algebraic **Laurent-jet residues** $\operatorname{Res}_{z=a}$ modulo $h^m$ over $\mathbb{Q}(z)$ plus cyclotomic **Donoho–Stark** uncertainty; (3) **Galerkin Céa** optimality, **upwind CFL** ($\nu \le 1$ vs. $\nu = 3/2$), and nilpotent **Volterra** operators; (4) **Levi-Civita** connection $\Gamma^k_{ij}$ and discrete **Descartes Gauss–Bonnet** curvature; and (5) **$\mathbb{F}_8$ Frobenius** orbits, **Čech $H^1$** Möbius holonomy, **Lie Killing** form, and **$\mathbb{Z}[\sqrt{-5}]$** non-UFD element factorization vs. unique ideal factorization.
+- **Mathematical Insight (`CONCEPT-TOPOLOGY-RESIDUES-PDECFL-GALOIS`)**: Unifies five exact algebraic-analytic mechanisms that fail under naive scalar summaries or floating-point approximations: (1) signed measure **Jordan–Hahn** decomposition and **Doob–Meyer** optional stopping vs. anticipative times; (2) algebraic **Laurent-jet residues** $\mathrm{Res}_{z=a}$ modulo $h^m$ over $\mathbb{Q}(z)$ plus cyclotomic **Donoho–Stark** uncertainty; (3) **Galerkin Céa** optimality, **upwind CFL** ($\nu \le 1$ vs. $\nu = 3/2$), and nilpotent **Volterra** operators; (4) **Levi-Civita** connection $\Gamma^k_{ij}$ and discrete **Descartes Gauss–Bonnet** curvature; and (5) **$\mathbb{F}_8$ Frobenius** orbits, **Čech $H^1$** Möbius holonomy, **Lie Killing** form, and **$\mathbb{Z}[\sqrt{-5}]$** non-UFD element factorization vs. unique ideal factorization.
 - **Misunderstanding Addressed**: People routinely treat signed net mass `mu(Omega) = 0` as zero total variation `|mu|(Omega) = 0`, treat anticipative stopping times as valid martingales, run explicit advection past CFL `nu = 1`, or assume `Z[sqrt(-5)]` has unique element factorization because it is an integral domain.
 - **Space Bridged**: Bridges measure theory, algebraic residue calculus, numerical PDE stability, discrete differential geometry, and algebraic number theory on a single exact $\mathbb{Z}/\mathbb{Q}$ footing without $\sqrt{\cdot}$, contour integrals, or floating-point rounding.
 - **Concrete Picture**: Consider a bank account with `+100` in deposits and `-100` in withdrawals: net balance is `0`, yet total transaction volume (`|mu|`) is `200`, not `0`. In the same way, an anticipative trader who peeks one step into the future breaks martingale fairness, an upwind PDE step with Courant number `3/2` outruns its domain of dependence and blows up, and `6 = 2 * 3 = (1 + sqrt(-5))(1 - sqrt(-5))` splits uniquely only when lifted from elements to ideals.
@@ -49,15 +49,15 @@ For any rational function $f(z) = P(z)/Q(z) \in \mathbb{Q}(z)$ with a pole of or
   - Numerator: $(1 + h)^2 + 1 = 2 + 2h + h^2 \equiv 2 + 2h \pmod{h^2}$.
   - Smooth denominator: $Q_0(1 + h) = 2 + h$, whose exact inverse mod $h^2$ is $\frac{1}{2}\left(1 - \frac{h}{2}\right) = \frac{1}{2} - \frac{h}{4}$.
   - Product mod $h^2$: $(2 + 2h)\left(\frac{1}{2} - \frac{h}{4}\right) \equiv 1 + \frac{1}{2}h \pmod{h^2}$.
-  - The coefficient of $h^{m-1} = h^1$ gives $\operatorname{Res}_{z=1} f(z) = \frac{1}{2}$ using **zero $\pi$, zero $i$, and zero contour integrals**.
+  - The coefficient of $h^{m-1} = h^1$ gives $\mathrm{Res}_{z=1}\, f(z) = \frac{1}{2}$ using **zero $\pi$, zero $i$, and zero contour integrals**.
 - **Failing Twin**: Truncating at $\bmod\, h^1$ instead of $\bmod\, h^m$ yields only the leading pole coefficient $1$, losing the residue $\frac{1}{2}$.
 
 ### 3.2 Cyclotomic Donoho–Stark Uncertainty on $\mathbb{Z}/p\mathbb{Z}$
 
-For any nonzero vector $x \in \mathbb{C}^N$ and its discrete Fourier transform $\hat{x} \in \mathbb{C}^N$, the support sizes satisfy $\lvert \operatorname{supp}(x) \rvert \cdot \lvert \operatorname{supp}(\hat{x}) \rvert \ge N$, and for prime $N = p$, Chebotarev's theorem gives the stronger additive bound:
-$$\lvert \operatorname{supp}(x) \rvert + \lvert \operatorname{supp}(\hat{x}) \rvert \ge p + 1.$$
-- **Witness ($p = 5$)**: Over $\mathbb{Q}(\zeta_5)$ ($\zeta_5^4 + \zeta_5^3 + \zeta_5^2 + \zeta_5 + 1 = 0$), $x = (1, 0, 0, 0, 0)$ has $\lvert \operatorname{supp}(x) \rvert = 1$ and $\hat{x} = (1, 1, 1, 1, 1)$ has $\lvert \operatorname{supp}(\hat{x}) \rvert = 5$, saturating $1 + 5 = 6 = p + 1$.
-- **Failing Twin**: At composite $N = 4$, the sublattice comb $x = (1, 0, 1, 0)$ has $\hat{x} = (2, 0, 2, 0)$, giving $\lvert \operatorname{supp}(x) \rvert + \lvert \operatorname{supp}(\hat{x}) \rvert = 2 + 2 = 4 < 4 + 1$: prime $p$ prevents proper subgroup concentration.
+For any nonzero vector $x \in \mathbb{C}^N$ and its discrete Fourier transform $\hat{x} \in \mathbb{C}^N$, the support sizes satisfy $\lvert \mathrm{supp}(x) \rvert \cdot \lvert \mathrm{supp}(\hat{x}) \rvert \ge N$, and for prime $N = p$, Chebotarev's theorem gives the stronger additive bound:
+$$\lvert \mathrm{supp}(x) \rvert + \lvert \mathrm{supp}(\hat{x}) \rvert \ge p + 1.$$
+- **Witness ($p = 5$)**: Over $\mathbb{Q}(\zeta_5)$ ($\zeta_5^4 + \zeta_5^3 + \zeta_5^2 + \zeta_5 + 1 = 0$), $x = (1, 0, 0, 0, 0)$ has $\lvert \mathrm{supp}(x) \rvert = 1$ and $\hat{x} = (1, 1, 1, 1, 1)$ has $\lvert \mathrm{supp}(\hat{x}) \rvert = 5$, saturating $1 + 5 = 6 = p + 1$.
+- **Failing Twin**: At composite $N = 4$, the sublattice comb $x = (1, 0, 1, 0)$ has $\hat{x} = (2, 0, 2, 0)$, giving $\lvert \mathrm{supp}(x) \rvert + \lvert \mathrm{supp}(\hat{x}) \rvert = 2 + 2 = 4 < 4 + 1$: prime $p$ prevents proper subgroup concentration.
 
 ---
 
@@ -72,7 +72,7 @@ $$u_j^{n+1} = (1 - \nu) u_j^n + \nu u_{j-1}^n.$$
 
 ### 4.2 Root-Free Galerkin Céa Optimality & Nilpotent Volterra
 
-- **Galerkin Céa**: On any symmetric positive-definite bilinear form $a(u, v) = u^T A v$ with $A \succ 0$ and subspace $V_h = \operatorname{span}(v_1, \dots, v_k)$, solving $(V_h^T A V_h) c = V_h^T b$ minimizes the energy error $\lVert u - u_h \rVert_A^2$ orthogonally over $V_h$ using rational $A$-Gram-Schmidt (zero $\sqrt{\cdot}$).
+- **Galerkin Céa**: On any symmetric positive-definite bilinear form $a(u, v) = u^T A v$ with $A \succ 0$ and subspace $V_h = \mathrm{span}(v_1, \dots, v_k)$, solving $(V_h^T A V_h) c = V_h^T b$ minimizes the energy error $\lVert u - u_h \rVert_A^2$ orthogonally over $V_h$ using rational $A$-Gram-Schmidt (zero $\sqrt{\cdot}$).
 - **Nilpotent Volterra**: Discrete causal integration $(V f)_i = \sum_{j < i} f_j$ is strictly lower triangular ($V^n = 0$ on $n$ nodes), so $(I - \lambda V)^{-1} = \sum_{k=0}^{n-1} \lambda^k V^k$ is exact as a finite polynomial for every $\lambda \in \mathbb{Q}$.
 
 ---
@@ -83,7 +83,7 @@ $$u_j^{n+1} = (1 - \nu) u_j^n + \nu u_{j-1}^n.$$
 
 Given a symmetric metric tensor $g_{ij}(x)$ over $\mathbb{Q}(x_1, \dots, x_d)$ with exact adjugate inverse $g^{kl}$, the Levi-Civita connection symbols:
 $$\Gamma^k_{ij} = \frac{1}{2} \sum_l g^{kl} \left( \partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij} \right)$$
-are pure rational functions requiring zero square roots. In polar coordinates $g = \operatorname{diag}(1, r^2)$, $\Gamma^r_{\theta\theta} = -r$ and $\Gamma^\theta_{r\theta} = \Gamma^\theta_{\theta r} = \frac{1}{r}$ while all others vanish.
+are pure rational functions requiring zero square roots. In polar coordinates $g = \mathrm{diag}(1, r^2)$, $\Gamma^r_{\theta\theta} = -r$ and $\Gamma^\theta_{r\theta} = \Gamma^\theta_{\theta r} = \frac{1}{r}$ while all others vanish.
 - **Failing Twin**: Dropping $\partial_l g_{ij}$ from $\Gamma^k_{ij}$ makes $\Gamma^r_{\theta\theta} = 0$, erasing centripetal acceleration on flat $\mathbb{R}^2$.
 
 ### 5.2 Descartes Discrete Gauss–Bonnet Defect
@@ -104,7 +104,7 @@ $$\sum_{v \in V} \delta_v = 2\pi \bigl(V - E + F\bigr) = 2\pi \chi(M).$$
 
 ### 6.2 Lie Killing Form & $\mathbb{Z}[\sqrt{-5}]$ Ideal Factorization
 
-- **Lie Killing Form**: For $\mathfrak{sl}_2(\mathbb{Q})$ with basis $(e, h, f)$ ($[h, e] = 2e$, $[h, f] = -2f$, $[e, f] = h$), the Killing matrix $K(X, Y) = \operatorname{tr}(\operatorname{ad}_X \operatorname{ad}_Y)$ has $\det K = -128 \ne 0$ (semisimple), whereas the 3D Heisenberg algebra ($[x, y] = z$, $[x, z] = [y, z] = 0$) has $K \equiv 0$ (`det K = 0`, nilpotent).
+- **Lie Killing Form**: For $\mathfrak{sl}_2(\mathbb{Q})$ with basis $(e, h, f)$ ($[h, e] = 2e$, $[h, f] = -2f$, $[e, f] = h$), the Killing matrix $K(X, Y) = \mathrm{tr}(\mathrm{ad}_X\, \mathrm{ad}_Y)$ has $\det K = -128 \ne 0$ (semisimple), whereas the 3D Heisenberg algebra ($[x, y] = z$, $[x, z] = [y, z] = 0$) has $K \equiv 0$ (`det K = 0`, nilpotent).
 - **$\mathbb{Z}[\sqrt{-5}]$ Non-UFD vs. Unique Ideal Factorization**: In $\mathbb{Z}[\sqrt{-5}]$, norm $N(a + b\sqrt{-5}) = a^2 + 5b^2$ shows $2, 3, 1 \pm \sqrt{-5}$ are all **irreducible** (no element has norm $2$ or $3$ since $a^2 + 5b^2 \in \{2, 3\}$ has no integer solutions), yet:
   $$6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5}).$$
   Lifting to prime ideals $\mathfrak{p}_2 = (2, 1 + \sqrt{-5})$, $\mathfrak{p}_3 = (3, 1 + \sqrt{-5})$, $\mathfrak{p}_3' = (3, 1 - \sqrt{-5})$ restores unique factorization:
