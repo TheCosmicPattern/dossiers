@@ -346,10 +346,26 @@ ROLE_SPECIFICATIONS_139: Dict[str, Dict[str, str]] = {
     },
     "LAT-P": {
         "scene": "interaction_constitution:port_dual_transport",
+        "overview_title": "## 1. Misunderstanding Addressed, Intuition & Concrete Witness",
         "state_tuple": "(e, f, s) in {-2..2}^2 x {1, 2, 3}, projector P^2 = P, and homodyne port readings with gains 1+eps and 1-eps: S_meas = (1+eps)I_+ + (1-eps)I_-",
         "role_coordinate": "O(P; e, f, s) = (e * f, e / s); excursion P*B*A*P - (P*B*P)*(P*A*P) = P*B*Q*A*P; D_theta = (D_meas - eps*S_meas)/(1 - eps^2)",
         "role_variation": "Scaling preserves e*f = (e/s)*(s*f). At fixed signal, oscillator intensity and gains, distinct measured differences give eps = (S_0 - S_90)/(D_0 - D_90).",
-        "concrete_picture": "Reading scalar power `e * f = 2` leaves `U > 0` candidate `(effort, flow)` pairs across ratios `s` until potential `e/s` pins the operating point; for sequential projections, `P*B*A*P - (P*B*P)*(P*A*P) = P*B*Q*A*P` isolates the orthogonal excursion through `Q = I - P`. In a homodyne detector the same measured (difference, sum) = (2, 8) fits ideal ports (5, 3) with equal gains or (4, 4) with gain imbalance 1/4. A known imbalance corrects one shot. At fixed total ideal intensity and gains, the slope of measured sum against a changing measured difference gives the imbalance.",
+        "kernel_residual": "Power leaves 5 to 26 occurrences with different scaled ports in the 75-state table. At scaled ports (0, 0), all three ratios s = 1, 2, 3 remain possible. For a projector P the omitted contribution to a product is P B Q A P, where Q = I - P.",
+        "concrete_picture": (
+            "Power 2 and scaled effort 1 fix scaled flow at 2. Both triples (e, f, s) = (1, 2, 1) and (2, 1, 2) "
+            "give these readings. If the scaled effort is zero, power is zero for every flow. "
+            "Measuring the scaled flow as well distinguishes those flows to the extent allowed by the scale."
+            "\n\nIn a homodyne detector, measured (difference, sum) = (2, 8) fits ideal ports (5, 3) with equal gains "
+            "or (4, 4) with gain imbalance 1/4. A known imbalance corrects one shot. At fixed total ideal intensity "
+            "and gains, the slope of measured sum against a changing measured difference gives the imbalance."
+            "\n\nFor a projector P, the difference between P B A P and (P B P)(P A P) is P B Q A P, where Q = I − P. "
+            "For example, project onto the first coordinate and let A and B both exchange the two coordinates. "
+            "Each compressed exchange is zero, but their product before compression is the identity."
+            "\n\nDedekind's 1878 cubic provides a separate example of information lost in a representation. "
+            "For a root θ of x³ + x² − 2x + 8, the order ℤ[θ] has index 2 in the ring of integers. "
+            "Reduction of that polynomial modulo 2 cannot exhibit three distinct linear factors over the two-element field. "
+            "Adjoining (θ² + θ)/2 gives the full ring of integers, in which 2 splits into three distinct prime ideals."
+        ),
     },
     "LAT-Q": {
         "scene": "interaction_constitution:passive_storage_balance",

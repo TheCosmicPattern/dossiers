@@ -1664,6 +1664,30 @@ class Recovery(unittest.TestCase):
             terms = engine.mixed_defect_xi_remainder_recovery(10,-8,15,h)["xi_non_zero_coset_terms"]
             self.assertEqual(recover(10,dict(enumerate(terms,1))),[((-8+h)%10,(15+h)%10)])
 
+    def test_published_port_examples(self):
+        import json
+        import internal_relations_and_registry as laws
+        from role_coordinates_and_null_places import ROLE_SPECIFICATIONS_139
+
+        root = Path(__file__).resolve().parents[1]
+        page = (root / "FIELDS/03_ARITHMETIC/LAT_P_DOSSIER.md").read_text(encoding="utf-8")
+        atlas = json.loads((root / "methodologies/norms_methods/IMPLICATIVE_DOSSIER_ATLAS.json")
+                           .read_text(encoding="utf-8"))
+        section = ROLE_SPECIFICATIONS_139["LAT-P"]
+        self.assertIn(section["concrete_picture"], page)
+        self.assertIn(section["kernel_residual"], page)
+        self.assertIn(atlas["roles"]["LAT-P"]["selective_null"], page)
+        self.assertIn("Dedekind's 1878 cubic", section["concrete_picture"])
+
+        rows = laws.law_scene_rows("interaction_constitution:port_dual_transport")
+        self.assertEqual(sum(record[0] == 1 for _, record in rows), 6)
+        for ports, expected in (
+            ((1, 1), {(1, 1, 1)}),
+            ((1, 2), {(1, 2, 1), (2, 1, 2)}),
+            ((0, 0), {(0, 0, 1), (0, 0, 2), (0, 0, 3)}),
+        ):
+            self.assertEqual({state for state, record in rows if record[1:] == ports}, expected)
+
     def test_port_records(self):
         import internal_relations_and_registry as laws
         from itertools import product

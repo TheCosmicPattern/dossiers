@@ -1226,7 +1226,7 @@
       "seat_844_index": 15,
       "seat_844_bits": "1111",
       "seat_844_p_word": "prose",
-      "selective_null": "A projector $P$ annihilates the entire complementary subspace $B_Q = \\mathrm{im}(Q) = \\ker(P)$ ($P Q = 0$); in `port_dual_transport`, the scalar power reading $e f$ annihilates all hyperbolic scaling $(e, f) \\mapsto (e/s, s f)$ ($|H((1,1,1); p)| = 6$, refined by Observation 2 $(e/s, s f)$ to $|H(\\Omega)| = 3$).",
+      "selective_null": "For Q = I - P, P Q = 0. In the port table, power 1 admits six input triples. The scaled ports (1, 1) among those six specify the single input (1, 1, 1). The three-way tie occurs at scaled ports (0, 0).",
       "are_oeis": "Prime constants ($2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 59, 137, 313, 1093, 8543957, \\dots$), prime-delta rows $D(p,k) = (p-k) - \\varphi(k)[k\\mid p-1]$, integer partition counts $p(n)$, Pascal binomial array $\\binom{n}{k}$",
       "not_oeis": "Composite integers (the exact non-prime complement in $\\mathbb{Z}_{\\ge 2}$, first detected by floor step $\\gamma_m(v,1) = \\lfloor v/m\\rfloor - \\lfloor(v-1)/m\\rfloor \\ne 0$ at $m = \\mathrm{lpf}(v)$), essential discriminant index divisors $p \\mid [\\mathbb{Z}_K : \\mathbb{Z}[\\theta]]$",
       "operator_atlas": "Prime Constants & Dedekind-Kummer `PrimeIdeal` Splitting, Idempotent Projection ($P^2=P$), Product ($\\prod$), Polynomial Evaluation ($P(b)$) ([Operator Symbology Atlas](dossier://OPERATORS/00_OPERATOR_SYMBOLOGY_ATLAS.md))",

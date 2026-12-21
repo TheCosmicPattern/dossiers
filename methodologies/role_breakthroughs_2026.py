@@ -81,7 +81,7 @@ ROLE_BREAKTHROUGHS_2026: Dict[str, Dict[str, str]] = {
         "world_2026": "Preserves relative observation equivalences `Eq(O, J)` under uniform datum shifts in distributed sensor arrays without requiring a global reference clock.",
     },
     "LAT-P": {
-        "aha": "`'P'` (`80`) complements `'/'` (`47`) via `0x7F`, collapsing unresolved aliases `U` into excluded states `E` (`Delta E = -Delta U`), tracking non-Markovian projector excursions `P*B*A*P - (P*B*P)*(P*A*P) = P*B*Q*A*P` (`port_dual_transport`), and stratifying Finster `n = 1` causal-fermion support weights `84,000 > 80,000 > 40,000 > 20,000`.",
+        "aha": "Scaled effort and scaled flow reproduce the measured power. Which source triples remain possible when both port readings are known? The projection example below asks the same question about the intermediate coordinate. The letter P also has an encoding: its seven-bit complement is the slash (80 XOR 127 = 47).",
         "world_2026": "Quantifies constraint propagation (`Delta E = -Delta U`), two-port scaling `(e/s, s*f)`, and regularized causal-fermion projector support splitting (`84,000 > 80,000 > 40,000 > 20,000`).",
     },
     "LAT-Q": {
