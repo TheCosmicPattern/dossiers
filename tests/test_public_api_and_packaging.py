@@ -44,6 +44,25 @@ class TestPublicApiAndGitHubStandards(unittest.TestCase):
             self.assertEqual(response(wrong, q), 0)
             self.assertAlmostEqual(response(slots, q), math.tanh(q))
             self.assertAlmostEqual(response(block, q), math.tanh(q))
+        # At this query the block averages agree. A shared zero-valued entry
+        # exposes the change in their unnormalized weights.
+        def corner_totals(rows):
+            mass = total = Fraction(0)
+            for weight, (x, y), (value,) in rows:
+                scaled = weight * Fraction(2) ** (x // 2 + y)
+                mass += scaled
+                total += scaled * value
+            return total, mass
+
+        collapsed = [(2, (0, y), (y,)) for y in (-1, 1)]
+        for rows, expected, with_zero in (
+                (block, (Fraction(15, 4), Fraction(25, 4)), Fraction(15, 29)),
+                (collapsed, (3, 5), Fraction(1, 2))):
+            total, mass = corner_totals(rows)
+            self.assertEqual((total, mass), expected)
+            self.assertEqual(total / mass, Fraction(3, 5))
+            self.assertEqual(total / (mass + 1), with_zero)
+
         # Full rank with unequal masses and a zero-valued occurrence.
         cloud = [(2,(0,0),(0,0)), (3,(1,0),(0,2)), (5,(0,1),(1,0))]
         flat = [(1,(0,y),(3,)) for y in (-1,1)]
