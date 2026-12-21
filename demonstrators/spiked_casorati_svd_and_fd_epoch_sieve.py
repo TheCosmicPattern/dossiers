@@ -540,7 +540,7 @@ def dual_plane_fd_epoch_segment(fd_input: Sequence[Union[int, float]]) -> Dict[s
       - Plane `A` (`x^3 + x + 1 = 0b1011`, quadratic residues `{1,2,4}`),
       - Reciprocal Plane `B` (`x^3 + x^2 + 1 = 0b1101`, non-residues `{3,5,6}`), and
       - Dual-plane union (`A or B` closure, eliminating single-plane binary byte blindness),
-    while also verifying lossless `1.000x` `[8,4,4]` `EpochInverse` stream recovery!
+    with one journal byte per encoded input. Integer inputs must lie in 0..255.
     """
     fd_bytes: List[int] = [
         encode_fd_endian_independent_byte(float(v)) if isinstance(v, float) else int(v)
@@ -568,6 +568,8 @@ def dual_plane_fd_epoch_segment(fd_input: Sequence[Union[int, float]]) -> Dict[s
     acc_b = 0
 
     for idx, b_val in enumerate(fd_bytes):
+        if not 0 <= b_val <= 255:
+            raise ValueError(f"encoded displacement at index {idx} is outside 0..255: {b_val}")
         y_cur = (s_reg ^ b_val) & 0xFF
         journal8.append(y_cur)
         s_reg = 0 if (syn4_rm13(y_cur) == 0) else y_cur
