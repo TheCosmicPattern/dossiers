@@ -254,6 +254,10 @@ SUITES_ORDERED: List[Tuple[str, str, str, List[Tuple[str, str]]]] = [
         "Logic · Arithmetic · Description",
         [
             ("CONCEPTS/00_SCENE_AND_INDEX_ATLAS.md", "Concepts Atlas"),
+            ("CONCEPTS/SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md", "Split-Exact Hub (Q / MOD / R / RESIDUAL)"),
+            ("CONCEPTS/DUAL_COORDINATE_7BIT_AND_SCRIPT_ATLAS.md", "Dual-Coordinate 7-Bit & Script Atlas"),
+            ("CONCEPTS/NOTATION_SYNTAX_ORDER_AND_EQUILIBRIUM_GUIDE.md", "2D Syntax, Order & Equilibrium Guide"),
+            ("CONCEPTS/ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md", "Which observations can hold together?"),
             ("CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md", "Continuum Pillars"),
             ("CONCEPTS/IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md", "4096 Lattice"),
             ("CONCEPTS/SCENE_DOSSIER.md", "Scene (33 Domains)"),
@@ -261,6 +265,10 @@ SUITES_ORDERED: List[Tuple[str, str, str, List[Tuple[str, str]]]] = [
             ("CONCEPTS/EQUIPOISE_DOSSIER.md", "Equipoise"),
             ("CONCEPTS/PRCT_TOMOGRAPHY_AND_COCYCLE_DOSSIER.md", "PRCT Cocycle"),
             ("CONCEPTS/DTT_TOPOS_AUGMENTATION_AND_OPERATOR_DISSOLUTION_DOSSIER.md", "DTT & Topos"),
+            ("CONCEPTS/COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md", "Collatz Standalone"),
+            ("CONCEPTS/CERTIFIED_INTERVALS_CAUSAL_DO_AND_ARROW_KKT_DOSSIER.md", "Certified Intervals & Arrow"),
+            ("CONCEPTS/SPECTRAL_INERTIA_SACHS_HOLONOMY_AND_LAGUERRE_HANKEL_DOSSIER.md", "Spectral Inertia & Holonomy"),
+            ("CONCEPTS/TOPOLOGY_RESIDUES_PDECFL_AND_GALOIS_RINGS_DOSSIER.md", "Topology, Residues, CFL & Rings"),
             ("CONCEPTS/AT_REST_NON_CURVATURE_AND_SIGNIFICAND_WARDING_DOSSIER.md", "At-Rest Warding"),
             ("CONCEPTS/SLICE_LIFECYCLE_OPENER_DEVOLVER_AND_MUTUAL_NOT_COVERS_DOSSIER.md", "Slice Lifecycle"),
             ("CONCEPTS/H_INCIDENCE_PAIR_RECONSTRUCTION_MIXED_DEFECT_AND_AMBIGUITY_BOUNDARY_DOSSIER.md", "H-Reconstruction"),
@@ -920,7 +928,7 @@ _SUBFOLDER_READMES: List[Tuple[str, str, str, List[str], List[Tuple[str, str]]]]
     ),
     (
         "CONCEPTS",
-        "Cross-Domain Concepts, 12 Continuum Pillars, Null-Place Scenes & ISO Standards (`22` Dossiers)",
+        "Cross-Domain Concepts, 12 Continuum Pillars, Null-Place Scenes & ISO Standards (`30` Dossiers)",
         "00_SCENE_AND_INDEX_ATLAS.md",
         [
             "Establishes **12 parameter-free theorem pillars** across arbitrary moduli $(m, b)$, projective spaces $PG(r-1, q)$, discrete Dirichlet Green's kernels $C(s)^2 = \\frac{s}{2}T(s)$ ($\\operatorname{tr}(T_+(s)^{-1}) = 1$), Carl de Boor divided differences, Bockstein $p$-torsion, two's-complement `3x + 1` transfer, Four-Way Pinch & All-Splits `96.4%` seam-carry structure, `1.000x` `[8,4,4]` `EpochInverse` stream transducers & dual-moment $\\mathrm{GF}(8)$ ALUs, dispersive-gravitational/rectangular-BBP/SI/Bose–Fermi QEC, cographic $\\lambda(G)$ fault repair / polarized Horn closure / Golay `[24,12,8]`, and Dedekind–Kummer prime-ideal splitting / Euler-mass peeling / torus lenses.",
@@ -978,11 +986,20 @@ def generate_missing_folder_readmes(dossiers_root: Path = DOSSIERS_ROOT) -> List
         for idx, (md_file, label) in enumerate(file_list, 1):
             lbl_fmt = label if label.startswith("`") else f"`{label}`"
             grid_lines.append(f"| `{idx}` | {lbl_fmt} | [`{md_file}`]({md_file}) |")
+        introduction = f"**Comparative Atlas**: **[`{folder}/{atlas_md}`]({atlas_md})**"
+        if folder == "CONCEPTS":
+            introduction = (
+                "Which observations hold together? [Spaces and digits can identify an unknown radix]"
+                "(../OPERATORS/OP_20_UNDERSCORE_BLANK_AND_SUBSCRIPT_SUPERSCRIPT_DOSSIER.md#what-can-the-spaces-and-digits-discern-together). "
+                "In a different setting, [shared readings distinguish feasible fault patterns when every cut meets the stated bound]"
+                "(https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md). "
+                f"The [comparative atlas]({atlas_md}) indexes the underlying examples."
+            )
         body = "\n".join(
             [
                 f"# {title}",
                 "",
-                f"**Comparative Atlas**: **[`{folder}/{atlas_md}`]({atlas_md})**",
+                introduction,
                 "",
                 "## Key Identities & Structural Properties",
                 "",
