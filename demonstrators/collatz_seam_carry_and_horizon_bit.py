@@ -1531,8 +1531,71 @@ def verify_section6_structural_determination_and_falsification() -> Dict[str, An
     }
 
 
+def verify_reverse_returns() -> int:
+    """Check the two reverse events, popcount(3m)-popcount(m) exact mean/variance, and uncovered-measure bound."""
+    for k in range(1, 9):
+        modulus = 3 ** k
+        seen = set()
+        x = 0
+        for _ in range(modulus):
+            x = (4 * x + 1) % modulus
+            seen.add(x)
+        assert len(seen) == modulus
+    for t in range(1, 101):
+        x = (4 ** t - 1) // 3
+        assert x % 2 and (3 * x + 1) // 2 == 2 ** (2 * t - 1)
+    for t in range(-25, 26):
+        def step(n: int) -> int:
+            return (3 * n + 2 * t + 1) // 2 if n % 2 else n // 2
+
+        for n in range(1, 51):
+            m = n // 2
+            expected = n + t if n % 2 else -((2 * m + t + 2) // 3)
+            assert sum(step(y) < step(n) for y in range(n + 1, 256)) == max(0, expected)
+    for b in range(3, 14):
+        vals = [
+            bin(3 * m).count("1") - bin(m).count("1")
+            for m in range(2 ** (b - 1) + 1, 2 ** b, 2)
+        ]
+        a = Fraction(sum(vals), len(vals))
+        v = Fraction(sum(d * d for d in vals), len(vals)) - a * a
+        h = Fraction((-1) ** b, 2 ** (b - 3))
+        assert a == Fraction(2, 3) - h / 3 and v == Fraction(b, 3) - (h + h * h) / 9
+
+    # Prepend steps to a suffix. Adding an odd step adds its old multiplier.
+    flags = bytearray(3 ** 14)
+
+    def extend(w_val: int, m_val: int, c_val: int) -> None:
+        if 3 * m_val > 2 * w_val:
+            mod = 3 * m_val
+            r = (2 * c_val + m_val) * pow(2 * w_val, -1, mod) % mod
+            flags[r::mod] = bytes([1]) * (len(flags) // mod)
+        elif m_val < 3 ** 13:
+            extend(2 * w_val, 3 * m_val, 2 * c_val + m_val)
+        if 4 * w_val < 3 ** 14:
+            extend(2 * w_val, m_val, 2 * c_val)
+
+    extend(1, 1, 0)
+    assert sum(flags) == 2233499
+    assert {r for r in range(9) if all(flags[r::9])} == {2, 4, 5, 8}
+    upper = Fraction(sum(flags), len(flags)) + 22 * Fraction(21, 22) ** 201
+    row = [1] + [0] * 200
+    length = 0
+    for j in range(15, 201):
+        while length < (3 ** j).bit_length() - 2:
+            length += 1
+            row = [
+                row[i] + (row[i - 1] if i else 0) if 2 ** length > 3 ** i else 0
+                for i in range(201)
+            ]
+        upper += Fraction(row[j - 1], 3 ** j)
+    assert upper < Fraction(12, 25)
+    return sum(flags)
+
+
 def run_all_verifications() -> Dict[str, Any]:
-    """Execute all six verification suites and return structured summary dictionary."""
+    """Execute all verification suites and return structured summary dictionary."""
+    reverse_flags = verify_reverse_returns()
     sec1 = verify_section1_continual_freeze_and_radix_couple()
     sec2 = verify_section2_lever_commutator_and_equipoise()
     sec3 = verify_section3_hamming_cosets()
@@ -1541,6 +1604,7 @@ def run_all_verifications() -> Dict[str, Any]:
     sec6 = verify_section6_structural_determination_and_falsification()
     return {
         "demonstrator": "collatz_seam_carry_and_horizon_bit",
+        "reverse_returns_3p14_covered_flags": reverse_flags,
         "section1_continual_freeze_and_radix_couple": sec1,
         "section2_lever_commutator_and_equipoise": sec2,
         "section3_hamming_cosets": sec3,
