@@ -399,8 +399,8 @@ ROLE_SPECIFICATIONS_139: Dict[str, Dict[str, str]] = {
         "scene": "interaction_constitution:ancilla_counterexample",
         "state_tuple": "state in {'bell', 'classical', 'product'} (|K| = 3) & 4-qubit Pauli split 256 = 136 symmetric + 120 skew",
         "role_coordinate": "O(U; state) = Tr_B(rho_AB) vs partial transpose rho^(T_B); Pauli transpose parity (-1)^wt(x & z) on F_2^8",
-        "role_variation": "Tr_B('bell') == Tr_B('classical') == I_2/2 (U = 1); symplectic inner product splits 256 Paulis into 136 bosonic + 120 fermionic",
-        "concrete_picture": "Inspect qubit `A` alone (`Tr_B`): a Bell pair and a classical 50/50 mixture share `0.5 * I_2` (`U = 1`) until partial transposition `rho^(T_B)` exposes the `-1/2 < 0` eigenvalue; across 4 qubits (`4^4 = 256` unsigned Paulis), matrix transposition `P^T = (-1)^wt(x & z) P` splits the operator algebra into `136` symmetric two-boson operators and `120` skew-symmetric two-fermion operators.",
+        "role_variation": "Tr_B('bell') == Tr_B('classical') == I_2/2 (U = 1); in the computational basis transpose fixes 136 Hermitian Paulis and negates 120",
+        "concrete_picture": "A Bell pair and the equal mixture of 00 and 11 have the same one-qubit marginal. Partial transpose of the joint state gives an eigenvalue of -1/2 for the Bell pair. Ordinary transpose asks a different question. Of the 256 Hermitian four-qubit Paulis, 136 are symmetric and 120 are antisymmetric in the computational basis. An odd number of Y factors gives the negative transpose sign.",
     },
     "LAT-V": {
         "scene": "interaction_constitution:port_dual_transport",
