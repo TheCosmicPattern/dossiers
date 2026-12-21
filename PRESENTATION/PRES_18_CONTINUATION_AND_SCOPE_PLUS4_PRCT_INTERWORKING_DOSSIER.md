@@ -14,7 +14,7 @@
 - **7-Bit Complement & Parity Geometry**: `0x50` ('P') $\oplus \mathtt{0x7F} = \mathtt{0x2F}$ ('/'; `80 + 47 = 127`, bit-weights `2 + 5 = 7`) — distinct from carrier exclusion ($E = 12$).
 - **Concrete Picture (`PRES-18-CONTINUATION-AND-SCOPE-PLUS4-PRCT` on `quantum channel admission`)**: Beyond the 10 interrogative axes, `PRES-18` binds the 4-cell PRCT disagreement-signature partition and explicit `K -> K'` scope guard so theorems verified on finite carriers carry exact hypotheses when lifted to unbounded domains.
   - **Reason:** Checking `K -> K'` rank constancy and in-bounds section hypotheses catches `[15,11,3]` syndrome `13` (`2^{12} = 4096 >= 1024`) exiting a 10-bit slice, and retaining pre-channel `r` separates all `7` Bloch inputs at `s = 0`.
-  - **Failing Twin:** Lifting a finite-domain syndrome rule blindly from `[7,4,3]` (`2^{s-1} < 128`) to a 10-bit slice produces out-of-bounds leaders (`4096 >= 1024`), and reading only damped `(0, 0, 1)` loses pre-channel history.
+  - **Failing Twin:** In the seven-position code each nonzero syndrome labels an available position. In the fifteen-position code restricted to positions 1–10, positions 1, 4 and 8 still have syndrome 13, but the single correction at position 13 is unavailable. In the channel example, reading only the damped `(0, 0, 1)` loses the pre-channel history.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Description · Logic · Arithmetic) |
 |---|---|---|
