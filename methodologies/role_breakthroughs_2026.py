@@ -101,7 +101,7 @@ ROLE_BREAKTHROUGHS_2026: Dict[str, Dict[str, str]] = {
         "world_2026": "Monitors rank-changing Jacobian transitions in numerical ODE integrators and continuation algorithms across singular bifurcations.",
     },
     "LAT-U": {
-        "aha": "`'U'` (`85 = 0b1010101`) and `'*'` (`42 = 0b0101010`) are the two alternating `[7,4,3]` codewords (`U ^ '*' = 0x7F`), exposing bipartite entanglement hidden by `Tr_B` (`ancilla_counterexample`) and partitioning the `256` 4-qubit unsigned Pauli operators under symplectic transposition into `136` two-boson symmetric vs. `120` two-fermion skew operators.",
+        "aha": "The alternating seven-bit codewords U (85) and * (42) differ at every position. The ancilla example compares joint states with the same marginal. In the separate four-qubit Pauli example, transpose preserves 136 matrices and negates 120. Count the Y factors to predict the sign of any tensor product.",
         "world_2026": "Detects bipartite ancilla entanglement via partial transposition and separates `256 = 136 + 120` 4-qubit Pauli operators into bosonic symmetric vs. fermionic skew sectors.",
     },
     "LAT-V": {

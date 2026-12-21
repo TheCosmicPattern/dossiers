@@ -119,6 +119,5 @@ jobs:
         run: |
           python3 -m pip install .
           (cd "$RUNNER_TEMP" && python3 -c 'import cosmic_pattern')
-          python3 -B -W error -m doctest cosmic_pattern/__init__.py
+          make test
           (cd "$RUNNER_TEMP" && PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error cosmic-demonstrators)
-          python3 -B -W error methodologies/cleanroom_and_sync_gate.py --unit

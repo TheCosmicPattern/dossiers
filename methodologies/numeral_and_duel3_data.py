@@ -7,11 +7,9 @@ PRCT numerical profile, and clean 5-section Markdown rendering helpers.
 
 Architectural Discipline (evaluation-order and minimal-interface):
   1. `evaluation order` (Non-Commuting Evaluation Precedence & Defect Cocycles):
-     - Contragredient Symplectic Basis Before Pauli Parity (`256 = 136 + 120`): Transform
-       4-qubit phase-space pairs `(x, alpha)` contragrediently via `(T*x, T^{-T}*alpha)` FIRST
-       before evaluating symplectic inner product `x . alpha (mod 2)` NEXT; applying `(T*x, T*alpha)`
-       without `T^{-T}` scrambles the `C(17,2) = 136` symmetric two-boson and `C(16,2) = 120`
-       skew-Hermitian two-fermion subspaces by defect `x^T (T^T T - I_4) alpha (mod 2)`.
+     - For four-qubit Pauli matrices, the transpose sign is (-1)^(x . alpha).
+       The relabelling (T*x, T^{-T}*alpha) preserves this sign. Using T*alpha instead
+       changes the exponent by x^T (T^T T - I_4) alpha modulo two.
      - Higgs-Yukawa `[7,4,3]` Kernel Before `SU(2)_L` Center Quotient (`6 -> 8 -> 7 -> 4`):
        Solve the 3 Yukawa sign constraints on the 6 Standard Model fields `(Q, u^c, d^c, L, e^c, Phi)`
        FIRST (`2^(6-3) = 8` generation-uniform `Z_2` symmetries, `7` nonzero `[7,4,3]` parity columns),
@@ -893,9 +891,9 @@ NUMERAL_SPECS: tuple[dict[str, Any], ...] = (
             (
                 "`256 = 136 + 120` 4-Qubit Pauli Symplectic Boson–Fermion Split & Contragredient Invariance",
                 (
-                    "Across $16 \\times 16 = 256$ 4-qubit Pauli operators $P_{x, \\alpha} = X^x Z^\\alpha$ indexed by $(x, \\alpha) \\in \\mathbb{F}_2^4 \\times \\mathbb{F}_2^4$ ($X^x Z^\\alpha = (-1)^{x \\cdot \\alpha} Z^\\alpha X^x$), transpose/time-reversal parity $P_{x, \\alpha}^T = (-1)^{x \\cdot \\alpha} P_{x, \\alpha}$ partitions all **`256` operators** into **`136` symmetric two-boson operators** and **`120` skew-symmetric/skew-Hermitian two-fermion operators**:\n\n"
+                    "For each four-bit shift $x$ and phase label $\\alpha$, let $U=X^x Z^\\alpha$ and $b=x\\cdot\\alpha\\bmod 2$. Transposing the real matrix reverses the factor order, so $U^T=(-1)^b U$. The Hermitian representative $P=i^bU$ has the same transpose sign. For $b=1$, $U$ is real and skew-Hermitian, while $P$ is imaginary and Hermitian.\n\n"
                     "$$256 \\;=\\; \\binom{17}{2} + \\binom{16}{2} \\;=\\; 136 + 120, \\qquad x \\cdot \\alpha \\equiv 0 \\pmod 2 \\;\\;(136\\text{ symmetric}) \\quad\\text{vs.}\\quad x \\cdot \\alpha \\equiv 1 \\pmod 2 \\;\\;(120\\text{ skew}).$$\n\n"
-                    "- **Exact Fiber Count (`16 + 15 x 8` vs. `0 + 15 x 8`)**: At $x = 0$, all $16$ pure-$Z$ operators satisfy $0 \\cdot \\alpha = 0$; at each of the $15$ nonzero $x \\in \\mathbb{F}_2^4 \\setminus \\{0\\}$, the hyperplane $x \\cdot \\alpha \\equiv 0 \\pmod 2$ contains $8$ elements ($16 + 15 \\times 8 = 136 = \\binom{17}{2}$, matching symmetric two-boson bilinears on $16 + 1$ modes or $1 + 135$) while the affine coset $x \\cdot \\alpha \\equiv 1 \\pmod 2$ contains $8$ elements ($15 \\times 8 = 120 = \\binom{16}{2}$, matching Majorana/fermion wedge bilinears $\\gamma_i \\gamma_j$ for $1 \\le i < j \\le 16$).\n"
+                    "- **Count at each shift.** All 16 labels at $x=0$ have positive transpose sign. For each of the other 15 shifts, eight phase labels have each sign. The totals are $16+15\\times8=136$ and $15\\times8=120$. In the computational basis, vectorizing a matrix turns transpose into exchange of two 16-level factors. Their symmetric and antisymmetric spaces have dimensions $\\binom{17}{2}$ and $\\binom{16}{2}$. The latter also counts the distinct products $\\gamma_i\\gamma_j$ with $1\\le i<j\\le16$.\n"
                     "- **Contragredient `GL_4(F_2)` Invariance (`evaluation order`)**: Under any invertible linear change of 4-qubit coordinates $T \\in \\mathrm{GL}_4(\\mathbb{F}_2)$ (`|GL_4(F_2)| = 20,160`), transforming shift $x \\mapsto T x$ and phase $\\alpha \\mapsto T^{-T}\\alpha$ contragrediently FIRST preserves $(T x) \\cdot (T^{-T}\\alpha) = x^T T^T T^{-T}\\alpha = x \\cdot \\alpha \\pmod 2$ identically across all `256` operators, whereas co-transforming $(T x, T\\alpha)$ introduces the parity defect $x^T(T^T T - I_4)\\alpha \\pmod 2$ whenever $T$ is non-orthogonal."
                 ),
             ),
@@ -903,7 +901,7 @@ NUMERAL_SPECS: tuple[dict[str, Any], ...] = (
         "extra_questions": (
             (
                 "**`256 = 136 + 120` 4-Qubit Pauli Symplectic Split**: How does $x \\cdot \\alpha \\pmod 2$ partition $\\mathbb{F}_2^4 \\times \\mathbb{F}_2^4$, and why is $(x, \\alpha) \\mapsto (T x, T^{-T}\\alpha)$ invariant across all $T \\in \\mathrm{GL}_4(\\mathbb{F}_2)$?",
-                "For $x = 0$ all `16` vectors $\\alpha$ have $x \\cdot \\alpha = 0$, and for each of the `15` nonzero $x$ exactly `8` vectors $\\alpha$ have $x \\cdot \\alpha \\equiv 0$ and `8` have $x \\cdot \\alpha \\equiv 1$, yielding $16 + 120 = 136 = \\binom{17}{2}$ symmetric two-boson Paulis and $15 \\times 8 = 120 = \\binom{16}{2}$ skew two-fermion Paulis; contragredient pairing satisfies $(Tx)^T(T^{-T}\\alpha) = x^T(T^T T^{-T})\\alpha = x \\cdot \\alpha \\pmod 2$.",
+                "At $x=0$ all 16 phase labels have positive transpose sign. Every other shift has eight phase labels of each sign. This gives 136 symmetric and 120 antisymmetric matrices. Under $(x,\\alpha)\\mapsto(Tx,T^{-T}\\alpha)$ the sign is unchanged because $(Tx)^T T^{-T}\\alpha=x^T\\alpha$.",
             ),
         ),
     },
@@ -1938,7 +1936,7 @@ def render_numeral_atlas(numeral_rows_index: list[tuple[str, str, str, str, str]
         "- **Cut–Cycle Hodge Preservation on $K_6$ & Standard Model Higgs–Yukawa `6 -> 8 -> 7 -> 4` Sign Kernel (`DIGIT-6`)**: Decomposes $K_6$ (`15` edges) via $D^*D = 6I - J$ into `5` cut + `10` cycle dimensions, and maps the `6` fields $(Q, u^c, d^c, L, e^c, \\Phi)$ onto `8` Yukawa sign symmetries (`7` nonzero `[7,4,3]` columns) quotiented modulo $-I_2 \\in Z(\\mathrm{SU}(2)_L)$ to `4` physical global symmetries.",
         "- **Length-7 Three-Rulers Witness & Guardian Duad-Defect $\\det(2I_7 + J_7) = 576 = 24^2$ (`DIGIT-7`)**: At $x_0 = 7$ along $(1,1,1,0,1,0,0)$, $(W, M, u, v, C) = (128, 81, 7, 5, 73)$ ($\\mu = 47, \\Delta = 2$) satisfies $73 \\notin \\langle 128, 81 \\rangle \\cup \\langle 81, 47 \\rangle \\cup \\langle 128, 47 \\rangle$, while $\\det(2I_7 + J_7) = 2^6(2 + 7) = 576 = 24^2$ gives exact square normalization over $\\mathbb{Z}[1/2, 1/3]$.",
         "- **Extended Hamming `[8,4,4]` Ternary Coset-Sum Law & `NAX8 = 192 = 16 x 12` Equipartition (`DIGIT-8`)**: Across the `16` cosets of `[8,4,4]` in $\\{0, 1\\}^8$, code coset `(0, 0)` sums $3^{\\mathrm{wt}(v)}$ to `7696` via $K = (-8)^{8/2} = 4096$ ($7696 - 3^8 = 1135 < 4096$), and `NAX8 = 192 = 16 x 12` distributes `12` active syndrome-weight states uniformly per codeword basin.",
-        "- **`256 = 136 + 120` 4-Qubit Pauli Symplectic Boson–Fermion Split (`NUM_10`)**: Contragredient symplectic parity $x \\cdot \\alpha \\pmod 2$ on $\\mathbb{F}_2^4 \\times \\mathbb{F}_2^4$ splits `256` Pauli operators into $\\binom{17}{2} = 136$ symmetric two-boson operators ($x \\cdot \\alpha \\equiv 0$) and $\\binom{16}{2} = 120$ skew-Hermitian two-fermion operators ($x \\cdot \\alpha \\equiv 1$), invariant under $(x, \\alpha) \\mapsto (T x, T^{-T}\\alpha)$.",
+        "- **Four-qubit Pauli transpose signs (NUM_10).** In the computational basis, 136 Hermitian Paulis are symmetric and 120 are antisymmetric. Under vectorization these are bases of the symmetric and antisymmetric two-particle spaces on 16 levels. The shift and phase relabelling $(x,\\alpha)\\mapsto(Tx,T^{-T}\\alpha)$ preserves the transpose sign.",
         "- **Lifted 5-Tuple `999999 = 7 x 142857` Carry Coboundary Inverse & $\\log_2 3$ Convergents (`NUM_11`)**: Pinning $c_0 = (\\mathrm{val}_{10}(u) - \\mathrm{val}_{10}(a)) / 999999$ FIRST inverts the 5-tuple interior coboundary $c_k = 10^k c_0 - \\sum_{j=0}^{k-1} 10^{k-1-j}(u_j - a_j)$ ($1 \\le k \\le 5$) NEXT alongside least primitive-root bases $a(n)$ and exact integer differences $2^p - 3^q$.",
         "",
     ])
