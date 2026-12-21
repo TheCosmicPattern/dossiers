@@ -79,8 +79,8 @@ jobs:
           (cd "$RUNNER_TEMP" && python3 -c 'import cosmic_pattern')
           python3 -B -W error -m doctest cosmic_pattern/__init__.py
           cosmic-benchmarks --quick > /dev/null
-      - name: Require successful named tests including inverse calls and failure controls
-        run: python3 -B -W error methodologies/cleanroom_and_sync_gate.py --unit
+      - name: Check the published cutoff table, named tests and failure controls
+        run: make test
       - name: Run 19 standalone demonstrators & 10-domain reference benchmarks
         run: |
           (cd "$RUNNER_TEMP" && PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error cosmic-demonstrators)
