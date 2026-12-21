@@ -17,6 +17,74 @@ import cosmic_pattern
 
 
 class TestPublicApiAndGitHubStandards(unittest.TestCase):
+    def test_memory_response_through_a_gap(self):
+        from demonstrators.rope_way_extrapolation_and_barycentric_kv import (
+            local_response_slots, lse_knot_merge, lse_knot_singleton)
+        import math
+
+        def moments(rows):
+            return [[sum(w*(1 if i == 0 else v[i-1])*(1 if j == 0 else k[j-1])
+                         for w, k, v in rows)
+                     for j in range(1+len(rows[0][1]))]
+                    for i in range(1+len(rows[0][2]))]
+
+        def response(rows, q):
+            knots = [lse_knot_singleton(math.log(w)+q*k[1], v) for w,k,v in rows]
+            head = knots[0]
+            for knot in knots[1:]:
+                head = lse_knot_merge(head, knot)
+            return head[2][0]
+
+        block = [(1, (x,y), (y,)) for x in (-2,2) for y in (-1,1)]
+        wrong = [(2, (x,0), (0,)) for x in (-2,2)]
+        slots = local_response_slots(block)
+        self.assertEqual(len(slots), 2)
+        self.assertEqual(response(wrong, 0), response(block, 0))
+        for q in (-1, 1):
+            self.assertEqual(response(wrong, q), 0)
+            self.assertAlmostEqual(response(slots, q), math.tanh(q))
+            self.assertAlmostEqual(response(block, q), math.tanh(q))
+        # Full rank with unequal masses and a zero-valued occurrence.
+        cloud = [(2,(0,0),(0,0)), (3,(1,0),(0,2)), (5,(0,1),(1,0))]
+        flat = [(1,(0,y),(3,)) for y in (-1,1)]
+        for rows, size in ((block,2), (cloud,3), (flat,1)):
+            small = local_response_slots(rows)
+            self.assertEqual(len(small), size)
+            self.assertEqual(moments(rows), moments(small))
+        # Same mass and first response, different curvature under extension.
+        add = [(1,(0,0),(0,))]
+        self.assertNotAlmostEqual(response(flat+add, 1), response(local_response_slots(flat)+add, 1))
+        # Eight distinct keys, seven distinct values. An occupied repeat
+        # reduces the local minimum, but loses mass at a displaced query.
+        basis = [tuple(int(i == j) for i in range(8)) for j in range(8)]
+        repeated = [(1, basis[i], basis[1 if i == 4 else i]) for i in range(8)]
+        reduced = local_response_slots(repeated)
+        self.assertEqual(len(reduced), 7)
+        self.assertEqual(moments(repeated), moments(reduced))
+        mean_key = tuple(Fraction(a+b, 2) for a,b in zip(basis[1], basis[4]))
+        joined = [row for i,row in enumerate(repeated) if i not in (1,4)]
+        joined.append((2, mean_key, basis[1]))
+        self.assertEqual(moments(repeated), moments(joined))
+        # With these basis keys the omitted coordinate of the key sum is
+        # zero for every reweighting of survivors. The original sum is one.
+        for omitted, key in enumerate(basis):
+            survivors = [row for row in repeated if row[1] != key]
+            self.assertTrue(all(k[omitted] == 0 for _, k, _ in survivors))
+            self.assertEqual(moments(repeated)[0][1 + omitted], 1)
+        self.assertNotIn(mean_key, basis)
+        # Moving along coordinate 0 leaves both repeat scores unchanged.
+        # Moving along coordinate 1 scales one by four, the other by one,
+        # and the midpoint by two. The original mass is then larger by one.
+        for axis, expected_gap in ((0, 0), (1, 1)):
+            original_mass = sum(w * 2**int(2*k[axis]) for w, k, _ in repeated)
+            joined_mass = sum(w * 2**int(2*k[axis]) for w, k, _ in joined)
+            self.assertEqual(original_mass - joined_mass, expected_gap)
+        self.assertAlmostEqual(response(repeated, math.log(4)), 1/11)
+        self.assertAlmostEqual(response(joined, math.log(4)), 1/10)
+        for invalid in ([], [(0,(1,),(1,))], block+cloud):
+            with self.assertRaises(ValueError):
+                local_response_slots(invalid)
+
     def test_public_api_exports_and_doctests(self) -> None:
         self.assertEqual(cosmic_pattern.__version__, "1.4.0")
         pyproj = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
