@@ -105,16 +105,16 @@ On an 8-bit register or odometer, Window and Period disagree by the exact `+1` c
 
 ---
 
-## 4. All Ten Reference Benchmarks by Domain (`benchmarks/`)
+## 4. How the Ten Benchmarks Connect to Peer Repositories
 
-Run `python3 -B -W error benchmarks/run_benchmarks.py` (`< 2.2 s`). Every benchmark lives in [`benchmarks/README.md`](benchmarks/README.md) with exact equations, data conditions, and failing controls:
+Run `python3 -B -W error benchmarks/run_benchmarks.py` (`< 2.2 s`; equations, baselines, and failing controls live in [`benchmarks/README.md`](benchmarks/README.md)). Each benchmark group pairs directly with a sibling repository carrying its real-checkpoint C99 implementation, standalone LaTeX letter, or formal proof:
 
-| Domain | IDs | What the Suite Compares | Peer Repository |
-| :--- | :--- | :--- | :--- |
-| **Weights & Arithmetic** | `BM-01`, `BM-02` | Lossless BF16 packing vs. `zlib`/`lzma`; bitplane permutation invariance across all `24` orders; 4-bit SwiGLU sketch reuse (synthetic benches). | Real `SmolLM2-135M` C99 measurements in [`kernels`](https://github.com/TheCosmicPattern/kernels) |
-| **Context & Streams** | `BM-03`, `BM-08` | `WAY`-folded RoPE boundedness across `131,072` indices & KV hits; stateless `EpochInverse` stream recovery under `[8,4,4]` slips. | Stream framing header `epoch_stream.h` in [`kernels`](https://github.com/TheCosmicPattern/kernels) |
-| **Signals, Poles & Physics** | `BM-04`, `BM-07`, `BM-09`, `BM-10` | Rectangular BBP shrinkage (`nordic_rectangular_bbp_shrink.m`) + FD drift sieve; confluent Hankel poles vs. Newton; even-cutoff bosonic QEC; conservation sensor-budget compression. | Byte-identical `E2`, `B1`, `B3` letters in [`notes`](https://github.com/TheCosmicPattern/notes) |
-| **Graphs & Logic** | `BM-05`, `BM-06` | Cycle-syndrome SLAM / $\mathrm{SO}(3,\mathbb{Q})$ fault localization vs. $L^2$; complement-polarized Horn lifting vs. standard parity closure. | Byte-identical `E3` in [`notes`](https://github.com/TheCosmicPattern/notes); Horn & circuits in [`p-vs-np`](https://github.com/TheCosmicPattern/p-vs-np) |
+| Benchmark Group | Peer Repository & Shared Artifact |
+| :--- | :--- |
+| **`BM-01`, `BM-02`** *(BF16 packing, FP32 bitplane contraction, 4-bit SwiGLU)* | Real `SmolLM2-135M-Instruct` C99 measurements in [`kernels`](https://github.com/TheCosmicPattern/kernels) |
+| **`BM-03`, `BM-08`** *(`WAY`-folded RoPE, stateless `EpochInverse` stream recovery)* | Standalone C99 stream header `epoch_stream.h` in [`kernels`](https://github.com/TheCosmicPattern/kernels) |
+| **`BM-04`, `BM-07`, `BM-09`, `BM-10`** *(BBP shrinkage, confluent poles, even-cutoff QEC, sensor budgets)* | Byte-identical `B1`, `B3`, and `E2` LaTeX letters & Octave drop-ins in [`notes`](https://github.com/TheCosmicPattern/notes) |
+| **`BM-05`, `BM-06`** *(cycle-syndrome SLAM / $\mathrm{SO}(3,\mathbb{Q})$ cuts, complement-polarized Horn)* | Byte-identical `E3` letter in [`notes`](https://github.com/TheCosmicPattern/notes); quadratic circuits & Horn in [`p-vs-np`](https://github.com/TheCosmicPattern/p-vs-np) |
 
 ---
 
@@ -145,7 +145,7 @@ Every algorithm here operates under explicit hypotheses (these are specific comp
 
 ## Peer Repositories, Citation & License
 
-Part of [`TheCosmicPattern`](https://github.com/TheCosmicPattern) — working alongside [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`147` Lean 4 theorems), [`axioms`](https://github.com/TheCosmicPattern/axioms), [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals), [`kernels`](https://github.com/TheCosmicPattern/kernels), [`mathlint`](https://github.com/TheCosmicPattern/mathlint) (spacing & homograph checks), and [`notes`](https://github.com/TheCosmicPattern/notes) (byte-identical `E2`/`E3`/`B1`/`B3` LaTeX letters).
+Part of [`TheCosmicPattern`](https://github.com/TheCosmicPattern) — working alongside [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`171` bare-`Init` Lean 4 theorems · [`CROSS_KERNEL_MAP.md`](https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/CROSS_KERNEL_MAP.md)), [`axioms`](https://github.com/TheCosmicPattern/axioms), [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals), [`kernels`](https://github.com/TheCosmicPattern/kernels), [`mathlint`](https://github.com/TheCosmicPattern/mathlint) (spacing & homograph checks), and [`notes`](https://github.com/TheCosmicPattern/notes) (byte-identical `E2`/`E3`/`B1`/`B3` LaTeX letters).
 
 ```bibtex
 @software{TheCosmicPattern2026CosmicPattern,
