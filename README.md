@@ -20,6 +20,8 @@
   <a href="https://mybinder.org/v2/gh/TheCosmicPattern/dossiers/HEAD?labpath=notebooks%2F01_interactive_residual_tour.ipynb"><img src="https://mybinder.org/badge_logo.svg" alt="Launch Binder"></a>
 </p>
 
+> **Jump straight to runnable evidence (`< 2.2 s`, stdlib only):** **[`benchmarks/README.md`](benchmarks/README.md)** (`BM-01`..`BM-10` head-to-head comparisons & baselines) · **[`shipping_pack/E3_SLAM_HOLONOMY_BRIEF.md`](shipping_pack/E3_SLAM_HOLONOMY_BRIEF.md)** (`0`-smearing graph & $\mathrm{SO}(3,\mathbb{Q})$ holonomy brief, `6/6` $K_4$ edges) · **[`demonstrators/README.md`](demonstrators/README.md)** (`19` cleanroom zero-import scripts) · **[`shipping_pack/E2_BOSE_FERMI_LETTER_BRIEF.md`](shipping_pack/E2_BOSE_FERMI_LETTER_BRIEF.md)** (even-cutoff bosonic QEC)
+
 ---
 
 ## 1. Outstanding Findings & Drop-In Matrix
@@ -95,7 +97,7 @@ A projection can preserve some distinctions and leave others unresolved. For a s
 
 $$x=s(q(x))+\bigl(x-s(q(x))\bigr),\qquad x-s(q(x))\in\ker q.$$
 
-The sequence splits as groups only when the section preserves addition; $\ker q$ is section-invariant while the residual value shifts with $s$. Other demonstrators have different native operations and need their own inverse or sufficiency argument. Three complement readings recur across the `19` scripts:
+The sequence splits as groups only when the section preserves addition; $\ker q$ is section-invariant while the residual value shifts with $s$. Across all `19` demonstrators, the same order-of-operations discipline governs recovery: apply nonlinear transforms, retain carries, and pair antisymmetric coboundaries (`Δ` alongside `Σ`) *before* projecting modulo a window rather than trying to guess discarded channels back afterward (machine-checked alongside finite-abelian XOR mod-4 separation in [`relational-distinction/lean/CROSS_KERNEL_MAP.md`](https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/CROSS_KERNEL_MAP.md)). Other demonstrators have different native operations and need their own inverse or sufficiency argument. Three complement readings recur across the `19` scripts:
 
 1. **Window / 9s complement** ($(s - 1) - h$, $\mathtt{0x7F} \oplus c = 127 - c$): reflects inside a fixed window $\{0, \dots, s-1\}$.
 2. **Period / All's complement** ($s - t$, $(-x) \bmod 2^w$): reflects across the full period $s$, removing wrap jumps ($u(s, t) = t(s-t)$).
@@ -145,7 +147,7 @@ Every algorithm here operates under explicit hypotheses (these are specific comp
 
 ## Peer Repositories, Citation & License
 
-Part of [`TheCosmicPattern`](https://github.com/TheCosmicPattern) — working alongside [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`179` bare-`Init` Lean 4 theorems · [`CROSS_KERNEL_MAP.md`](https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/CROSS_KERNEL_MAP.md)), [`axioms`](https://github.com/TheCosmicPattern/axioms), [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals), [`kernels`](https://github.com/TheCosmicPattern/kernels), [`mathlint`](https://github.com/TheCosmicPattern/mathlint) (spacing & homograph checks), and [`notes`](https://github.com/TheCosmicPattern/notes) (byte-identical `E2`/`E3`/`B1`/`B3` LaTeX letters).
+Part of [`TheCosmicPattern`](https://github.com/TheCosmicPattern) — working alongside [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (bare-`Init` Lean 4 core · [`CROSS_KERNEL_MAP.md`](https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/CROSS_KERNEL_MAP.md)), [`axioms`](https://github.com/TheCosmicPattern/axioms), [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals), [`kernels`](https://github.com/TheCosmicPattern/kernels), [`mathlint`](https://github.com/TheCosmicPattern/mathlint) (spacing & homograph checks), and [`notes`](https://github.com/TheCosmicPattern/notes) (byte-identical `E2`/`E3`/`B1`/`B3` LaTeX letters).
 
 ```bibtex
 @software{TheCosmicPattern2026CosmicPattern,
