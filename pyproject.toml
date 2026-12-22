@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "the-cosmic-pattern"
 version = "1.4.0"
-description = "Split-exact quotient-section-residual algorithms, 19 standalone zero-dependency demonstrators, 12 parameter-free continuum pillars, and a 10-domain scientific benchmark suite."
+description = "Split-exact quotient-section-residual algorithms, 21 standalone zero-dependency demonstrators, 12 parameter-free continuum pillars, and a 10-domain scientific benchmark suite."
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "Apache-2.0"}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the 19 registered demonstrators with Python 3.9+ and its standard library.
+"""Run the 21 registered demonstrators with Python 3.9+ and its standard library.
 
 Use `cosmic-demonstrators` after installation or run this file from a checkout.
 Both check the installed or checked-out script names against the same list.
@@ -61,6 +61,7 @@ def required_demonstrators() -> List[str]:
         "coalescing_nodes_divided_differences.py",
         "collatz_seam_carry_and_horizon_bit.py",
         "dirichlet_greens_carry_and_schur_memory.py",
+        "hydrogen_embedded_lens_eversion.py",
         "integer_lattice_torsion_solver.py",
         "lossless_bf16_weight_compression.py",
         "multiply_free_quantized_matmul.py",
@@ -68,6 +69,7 @@ def required_demonstrators() -> List[str]:
         "nonabelian_gauge_holonomy_and_cographic_faults.py",
         "presentation_deck_hamming_instrument.py",
         "prime_constants_lenses_and_ideal_splitting.py",
+        "projection_artifact_spectroscopy.py",
         "projective_mobius_tropical_and_cyclic_fixpoint.py",
         "relational_schema_repair_and_polarized_horn.py",
         "relativistic_ephemeris_and_lensing_tomography.py",
@@ -91,7 +93,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     scripts = discover_demonstrators()
     found_names = [s.name for s in scripts]
     if found_names != expected_names:
-        raise SystemExit(f"Expected exactly these 19 demonstrators {expected_names}, found {found_names}")
+        raise SystemExit(f"Expected exactly these 21 demonstrators {expected_names}, found {found_names}")
 
     suite_t0 = time.perf_counter()
     if args.sequential:

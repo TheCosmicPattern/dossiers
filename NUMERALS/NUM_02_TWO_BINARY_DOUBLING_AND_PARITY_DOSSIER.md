@@ -9,7 +9,7 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`DIGIT-2`)**: ASCII `'2'` (`0x32`) complements `'M'` (`modulus / max span`) via `0x7F`: every step of `D(h) = 2*A(h) - N` scales cell counts by `2`, and all binary carry geometry (`x + y = (x^y) + 2(x&y)`) hinges on the base-2 parity shift.
-- **Misunderstanding Addressed**: People routinely reduce `D(h)` modulo `2` (collapsing `T_m` to rank `1`) or truncate bosonic Fock modes at finite `N_max` instead of summing even pairs `2*k_j` analytically first.
+- **Misunderstanding Addressed**: A possible error is to reduce `D(h)` modulo `2` (collapsing `T_m` to rank `1`) or truncate bosonic Fock modes at finite `N_max` instead of summing even pairs `2*k_j` analytically first.
 - **Space Bridged**: Bridges `D(h) = 2*A(h) - N` (`|det T_m| = 2^{m-1}`) and `divmod(x, 2)` half-even complement transfer `T(x) = q_2 + r_2(x + 1)` with exact `O(2^r n)` Bose-Fermi parity-syndrome equivalence.
 - **7-Bit Complement & Parity Geometry**: `0x32` ('2') $\oplus \mathtt{0x7F} = \mathtt{0x4D}$ ('M'; `50 + 77 = 127`, bit-weights `3 + 4 = 7`) — distinct from carrier exclusion ($E = 116$).
 - **Concrete Picture (`DIGIT-2` on `alphabet encoding return`)**: Numeral `'2'` (`0x32`, singleton `U = 0` in `alphabet_encoding_return`) is the minimal non-unary radix: every integer `x` and its complement `-1 - x` have opposite parity mod `2`, splitting every coordinate into quotient `floor(x/2)` and parity bit `x mod 2`.

@@ -9,11 +9,11 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`DIGIT-7`)**: ASCII `'7'` (`0x37`) complements `'H'` (`72`) directly across the binary-cube seam (`0b0110111 ^ 0b1001000 = 0x7F`), unifying `[7,4,3]` Hamming length `7`, `det(X) = 7`, `7 * 142857 = 999999`, and `quantum_context_return` (`|K|=7`).
-- **Misunderstanding Addressed**: People routinely assume a multiplicative unit-group homomorphism exists between `(Z/7Z)^x` (order `6`) and `F_8^x` (order `7`), or assume binary reptend period `L_2(p)` bounds decimal period `L_10(p)` from above.
+- **Misunderstanding Addressed**: A possible error is to assume a nontrivial multiplicative unit-group homomorphism exists between `(Z/7Z)^x` (order `6`) and `F_8^x` (order `7`), or assume binary reptend period `L_2(p)` bounds decimal period `L_10(p)` from above.
 - **Space Bridged**: Bridges `[7,4,3]` Fano parity (`7 = 2^3 - 1`, `det(2I_7 + J_7) = 24^2`), `quantum_context_return` (`|K| = 7`), the length-7 Three-Rulers witness `(128, 81, 7, 5, 73)`, and inverse-Doppler expansion `L_2(7) = 3 -> L_10(7) = 6`.
 - **7-Bit Complement & Parity Geometry**: `0x37` ('7') $\oplus \mathtt{0x7F} = \mathtt{0x48}$ ('H'; `55 + 72 = 127`, bit-weights `5 + 2 = 7`) — distinct from carrier exclusion ($E = 2$).
 - **Concrete Picture (`DIGIT-7` on `quantum context return`)**: `7 = 2^3 - 1` unites the 7 points and 7 lines of the Fano plane `[7,4,3]`, the 7-state Bloch tomography cross (`E_12 = 0`), the first base-10 full-reptend prime `1/7`, and the canonical length-7 lever witness `(W,M,u,v,C) = (128,81,7,5,73)`.
-  - **Reason:** Because `gcd(6, 7) = 1`, `(7, 10)` couples to `[7,4,3]` via coordinate permutation in `Aff(F_7)` (`42 = 6 x 7`), and `73 = 128*5 - 81*7` sits outside `<128,81> U <81,47> U <128,47>` to certify `Delta >= 1`.
+  - **Reason:** Despite the obstruction `gcd(6, 7) = 1`, `(7, 10)` couples to `[7,4,3]` via coordinate permutation in `Aff(F_7)` (`42 = 6 x 7`), and `73 = 128*5 - 81*7` sits outside `<128,81> U <81,47> U <128,47>` to certify `Delta >= 1`.
   - **Failing Twin:** Looking for a group homomorphism `F_7^x -> F_8^x` yields only the trivial map, and measuring `Z`-basis `(1/2, 1/2)` alone leaves `U = 4` equatorial Bloch aliases unresolved.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Arithmetic · Logic · Description) |

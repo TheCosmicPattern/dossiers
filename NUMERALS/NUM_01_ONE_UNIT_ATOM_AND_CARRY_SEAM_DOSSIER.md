@@ -9,7 +9,7 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`DIGIT-1`)**: ASCII `'1'` (`0x31`) complements `'N'` (`0x4E`) via `0x7F`: `alpha_i = nu_i + 1` bijects zero-admitting weak compositions onto positive compositions (`s = N + m - 1`), while carry `c in {0, 1}` quantizes threshold overflow.
-- **Misunderstanding Addressed**: People routinely treat `1` as just a scalar count, forgetting that `+1` is simultaneously the stars-and-bars offset (`alpha_i = nu_i + 1`), the two's-complement bridge (`(-x) mod 2^w = ((wall ^ x) + 1) mod 2^w`), and the threshold carry bit across `b - 1 -> b`.
+- **Misunderstanding Addressed**: A possible error is to treat `1` as just a scalar count, forgetting that `+1` is simultaneously the stars-and-bars offset (`alpha_i = nu_i + 1`), the two's-complement bridge (`(-x) mod 2^w = ((wall ^ x) + 1) mod 2^w`), and the threshold carry bit across `b - 1 -> b`.
 - **Space Bridged**: Bridges caseless `DIGIT-1` (`U = 0` on `alphabet_encoding_return`) with `alpha_i = nu_i + 1`, `H_16` column 0 (`omega(1) = 0`), and 2-adic complement transfer `+1 = -(-1)`.
 - **7-Bit Complement & Parity Geometry**: `0x31` ('1') $\oplus \mathtt{0x7F} = \mathtt{0x4E}$ ('N'; `49 + 78 = 127`, bit-weights `3 + 4 = 7`) — distinct from carrier exclusion ($E = 116$).
 - **Concrete Picture (`DIGIT-1` on `alphabet encoding return`)**: Unlike letters `'A'/'a'` that come in uppercase/lowercase pairs (`U = 1`), numeral `'1'` (`0x31`) has no case twin (`|H(p)| = 1, U = 0`) — and in radix `b`, adding unit `+1` across the wall `b - 1 -> b` carries into the next place `10_b`.

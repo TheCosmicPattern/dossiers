@@ -1,7 +1,7 @@
 # Certified Rational Intervals, Causal `do`-Intervention, and Finite Social-Choice & KKT Equilibrium
 
 <!-- COSMIC-NAV-TOP -->
-> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [Collatz Structural & Carry](COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md) \| [Spectral Inertia & Holonomy](SPECTRAL_INERTIA_SACHS_HOLONOMY_AND_LAGUERRE_HANKEL_DOSSIER.md) →
+> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [Collatz Standalone](COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md) \| [Spectral Inertia & Holonomy](SPECTRAL_INERTIA_SACHS_HOLONOMY_AND_LAGUERRE_HANKEL_DOSSIER.md) →
 <!-- COSMIC-NAV-TOP -->
 
 > **Standalone Standard:** Every definition, exact rational bracket, worked numerical witness, proof, and failing twin in this dossier is self-contained inline, with zero reliance on external theorem labels or sibling files.
@@ -42,10 +42,14 @@ Represent any real target $x$ by a rational bracket $I = \langle \ell, u \rangle
 1. **Kraft–McMillan Prefix Budget:** A $D$-ary prefix code with codeword lengths $(\ell_1, \dots, \ell_n)$ exists if and only if $\sum_{j=1}^n D^{-\ell_j} \le 1$, with exact rational slack $1 - \sum_{j=1}^n D^{-\ell_j} \ge 0$.
    *Failing Twin:* Binary lengths $(1, 1, 2)$ give $2^{-1} + 2^{-1} + 2^{-2} = 5/4 > 1$ (slack $-1/4 < 0$, impossible).
 2. **Exact Rational $\chi^2$ Data Processing Inequality (DPI):** For any Markov chain $X \to Y \to Z$ with row-stochastic transition matrix $K$ from $Y$ to $Z$, convexity of $f(t) = (t - 1)^2$ forces:
+
    $$I_{\chi^2}(X; Z) \;\le\; I_{\chi^2}(X; Y), \qquad I_{\chi^2}(X; Y) := \sum_{x, y} P(x) P(y) \left(\frac{P(x, y)}{P(x)P(y)} - 1\right)^2 \in \mathbb{Q}.$$
+
    *Failing Twin:* Adding a direct shortcut edge $X \to Z$ bypassing $Y$ breaks the Markov condition and lets $I_{\chi^2}(X; Z) > I_{\chi^2}(X; Y)$.
 3. **Observational Conditioning vs. Causal `do`-Intervention:** Let binary confounder $Z \in \{0, 1\}$ satisfy $P(Z = 1) = 1/2$, $P(X = 1 \mid Z = 0) = 1/5$, $P(X = 1 \mid Z = 1) = 4/5$, and outcome $P(Y = 1 \mid Z, X)$ depend on both $Z$ and $X$ via backdoor adjustment:
+
    $$P(Y = y \mid \mathrm{do}(X = x)) = \sum_{z} P(Z = z)\, P(Y = y \mid Z = z, X = x) \in \mathbb{Q}.$$
+
    When $P(Y=1 \mid Z=0, X=1) = 1/5$ and $P(Y=1 \mid Z=1, X=1) = 4/5$, holding $Z$ fixed at $P(Z=1)=1/2$ gives $P(Y=1 \mid \mathrm{do}(X=1)) = \frac{1}{2}\cdot\frac{1}{5} + \frac{1}{2}\cdot\frac{4}{5} = \frac{1}{2}$, whereas naive observational conditioning weights $Z=1$ four times heavier under $X=1$ and yields $P(Y=1 \mid X=1) = \frac{1}{5}\cdot\frac{1}{5} + \frac{4}{5}\cdot\frac{4}{5} = \frac{17}{25}$ (exact confounding gap $17/25 - 1/2 = 9/50 \ne 0$).
    *Failing Twin:* Replacing $\mathrm{do}(X=x)$ with $P(Y \mid X=x)$ mistakes correlation induced by the backdoor path $X \leftarrow Z \to Y$ for a causal effect.
 
@@ -87,5 +91,5 @@ Represent any real target $x$ by a rational bracket $I = \langle \ell, u \rangle
 <!-- COSMIC-NAV-BOTTOM -->
 ---
 
-**Navigate**: ← [Collatz Structural & Carry](COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md) · **[Concepts & Continuum](README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Overview](../README.md)** · [Spectral Inertia & Holonomy](SPECTRAL_INERTIA_SACHS_HOLONOMY_AND_LAGUERRE_HANKEL_DOSSIER.md) →
+**Navigate**: ← [Collatz Standalone](COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md) · **[Concepts & Continuum](README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Overview](../README.md)** · [Spectral Inertia & Holonomy](SPECTRAL_INERTIA_SACHS_HOLONOMY_AND_LAGUERRE_HANKEL_DOSSIER.md) →
 <!-- COSMIC-NAV-BOTTOM -->

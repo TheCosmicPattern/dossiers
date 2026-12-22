@@ -6,8 +6,8 @@ PYFLAGS := -B -W error
 help:
 	@echo "Targets for the-cosmic-pattern (pure Python 3.9+ stdlib):"
 	@echo "  make test          Run doctests, required unit tests and deliberate failure controls"
-	@echo "  make demonstrators Run all 19 standalone problem demonstrators"
-	@echo "  make standalone    Run each of the 19 demonstrators alone in an empty temp dir (E6)"
+	@echo "  make demonstrators Run all 21 standalone problem demonstrators"
+	@echo "  make standalone    Run each of the 21 demonstrators alone in an empty temp dir (E6)"
 	@echo "  make bench         Run the 10-domain head-to-head benchmark suite"
 	@echo "  make continuum     Verify all 12 parameter-free continuum pillars"
 	@echo "  make assets        Regenerate light & dark SVG phase portraits"

@@ -9,7 +9,7 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`DIGIT-8`)**: ASCII `'8'` (`0x38`) complements `'G'` (`71`) via `0x7F`, fixing `[8,4,4]` 3-cube width `2^3 = 8`, top attained `(7,10)` value `q_6 = 8`, and the exact final column `8 = 2^3` resolved by bit+prime rows in `H_{16}` before composite residuals start at `9` (`passive_storage_balance`, `|H(p)| <= 8`).
-- **Misunderstanding Addressed**: People routinely treat equal-energy shells `(q^2 + p^2)/2 = 5/2` as complete state descriptors, or assume `[8,4,4]` cosets have uneven syndrome-weight distributions across the `16` basins.
+- **Misunderstanding Addressed**: A possible error is to treat equal-energy shells `(q^2 + p^2)/2 = 5/2` as complete state descriptors, or assume `[8,4,4]` cosets have uneven syndrome-weight distributions across the `16` basins.
 - **Space Bridged**: Bridges `passive_storage_balance` (`|H(p)| = 8 -> 1`), `[8,4,4]` ternary coset sums (`K = (-8)^{8/2} = 4096`), and `NAX8 = 192 = 16 x 12` uniform basin syndrome-weight equipartition.
 - **7-Bit Complement & Parity Geometry**: `0x38` ('8') $\oplus \mathtt{0x7F} = \mathtt{0x47}$ ('G'; `56 + 71 = 127`, bit-weights `3 + 4 = 7`) — distinct from carrier exclusion ($E = 17$).
 - **Concrete Picture (`DIGIT-8` on `passive storage balance`)**: In `passive_storage_balance` (`|K| = 25`), stored energy `(q^2 + p^2)/2 = 5/2` groups 8 lattice points `(+-1, +-2), (+-2, +-1)` into one dihedral shell (`|H(p)| = 8, U = 7`) resolved by velocity `(p, -q - p)`, while an overall parity bit extends `[7,4,3]` to the self-dual `[8,4,4]` block of width `8`.

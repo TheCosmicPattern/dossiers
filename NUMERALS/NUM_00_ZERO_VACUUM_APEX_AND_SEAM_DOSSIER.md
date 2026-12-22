@@ -8,12 +8,12 @@
 
 ## 1. Overview, Intuition & Concrete Witness
 
-- **Mathematical Insight (`DIGIT-0`)**: ASCII `'0'` (`0x30`) complements `'O'` (`0x4F`) via `0x7F`, anchoring the `s=0` slice origin `D(0) = -D(m)` and proving that out-of-domain values (`undefined` at `position=15`) and carry-bearing zero digits (`d'_j = 0, U'_j = 18`) are fundamentally distinct from empty solution sets `()` (`empty_source_not_zero`).
-- **Misunderstanding Addressed**: People routinely coerce `0`, `()`, `undefined`, and `outside-domain` into a single untyped `False`, or omit a dedicated zero-indicator row in prime-valuation matrices (`integer_h_prime_matrix`).
+- **Mathematical Insight (`DIGIT-0`)**: Seven-bit complement exchanges 0 and O as codes. The endpoint identity D(0) = -D(m) belongs to a separate count. Neither identifies a zero digit with an empty solution set, an invalid glyph or an unobserved position.
+- **Misunderstanding Addressed**: A possible error is to coerce `0`, `()`, `undefined`, and `outside-domain` into a single untyped `False`, or omit a dedicated zero-indicator row in prime-valuation matrices (`integer_h_prime_matrix`).
 - **Space Bridged**: Bridges typed balanced zero `('solutions', (0,))` (`empty_source_not_zero`) with `H_16` column 15 (`int(n == 0)` keeping `|det| = 1`), coprime seam witness `gcd(m, b) - 1 = 0`, and 12-bit closure apex `0xFFF`.
 - **7-Bit Complement & Parity Geometry**: `0x30` ('0') $\oplus \mathtt{0x7F} = \mathtt{0x4F}$ ('O'; `48 + 79 = 127`, bit-weights `2 + 5 = 7`) — distinct from carrier exclusion ($E = 2$).
 - **Concrete Picture (`DIGIT-0` on `empty source not zero`)**: Solving `x^2 = 0` returns a genuine number `0` (`('solutions', (0,))`), whereas `x^2 = -1` over `R` returns an empty set `()` and `1/0` is `undefined`: numeral `0` is a precise balance point on the number line, never a synonym for missing or invalid data.
-  - **Reason:** Keeping `('solutions', (0,))`, `()`, `undefined`, and `outside-domain` strictly typed separates inhabited zero roots from empty/undefined states (`U = 2 -> 0`), and row 15 (`int(n == 0)`) keeps `0` out of the `H_16` nullspace.
+  - **Reason:** The presence test pools the root sets {0} and {-1,1} (one alternative). Absence pools no real root, undefined reciprocal and exclusion by domain (two alternatives). Retaining the typed response separates all five. Row 15 marks the zero address in H_16.
   - **Failing Twin:** Collapsing `False` across `x^2 = -1` and `1/0` pools `('real-square', -1)` with `('reciprocal', 0)` (`|H(p)| = 3`), and dropping row 15 makes `integer_h_prime_matrix()` singular at `n = 0`.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Arithmetic · Logic · Description) |

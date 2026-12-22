@@ -6,6 +6,10 @@
 
 **Comparative Atlas**: **[`NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md`](00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md)**
 
+## When equal digits have different causes
+
+In the [atlas](00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md) column addition of 142857 and 285714 leaves a different record from three copies of 142857. Their printed digits and wrap agree. Even every carry can agree for arbitrarily many different populations. The calculation counts them, then recovers every occurrence count by translating the starts. The [structural tests](../NOMINAL/NOMINAL_DOSSIER.md) apply to each proposed identification separately.
+
 ## Key Identities & Structural Properties
 
 - ASCII digits `'0'..'9'` (`0x30..0x39`) carry **no case partner (`U = 0` null case aliasing)** and map under `0x7F ^ c` in reverse order onto `'O'..'F'` (`'0' <-> 'O'`, `'7' <-> 'H'`, `'9' <-> 'F'`).

@@ -1,21 +1,16 @@
 # `CONCEPT-DTT-TOPOS-GROUP-MODULE` (`DTT / TOPOS / GROUP-MODULE`) — Dependent-Type, Topos & Group-Module Filtration: Functorial Operator Dissolution
 
 <!-- COSMIC-NAV-TOP -->
-> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [PRCT Cocycle](PRCT_TOMOGRAPHY_AND_COCYCLE_DOSSIER.md) \| [At-Rest Warding](AT_REST_NON_CURVATURE_AND_SIGNIFICAND_WARDING_DOSSIER.md) →
+> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [PRCT Cocycle](PRCT_TOMOGRAPHY_AND_COCYCLE_DOSSIER.md) \| [Collatz Standalone](COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md) →
 <!-- COSMIC-NAV-TOP -->
 
 > **Full Scope**: Dependent-Type / Topos / Group-Module & Augmentation Filtration — Parameter-Detection Heuristic & Functorial Operator Dissolution
 
-## 1. Misunderstanding Addressed, Intuition & Concrete Witness
+## 1. Overview, Intuition & Concrete Witness
 
-- **Misunderstanding Addressed:** Treating hardcoded finite constants (`7, 8, 120, 136, 256`) or operations (`floor`, `mod`, `x^2`) as arbitrary magic numbers rather than structural signatures of group-ring augmentations, involution eigenspaces, and eliminated interior modes.
-- **Space Bridged:** Between hardcoded finite specimens and parameter-free module/group-ring filtrations (`I(G)/I(G)^2 ~= G`, unique unit-span section `Phi(u)` of `0 -> ker H -> Z^K -> Z -> 0`, and Schur memory coend `int_0^inf C e^{-Dt} C^T dt = A - E`).
-- **Concrete Picture (`Why 256 = 136 + 120` & `Why Unit-Span Phi(u) Is Unique`):**
-  1. On a 4-qubit space ($2^4 = 16$ basis states), symmetric vs. alternating tensor splitting gives $\dim\mathrm{Sym}^2(\mathbb{C}^{16}) = \binom{17}{2} = 136$ and $\dim\mathrm{Alt}^2(\mathbb{C}^{16}) = \binom{16}{2} = 120$, explaining why `256 = 136 + 120` appears universally across 4-qubit Pauli operators without any ad hoc counting.
-  2. On any cyclic torsor $K$ of size $M$, requiring a section $\Phi(u) \in \mathbb{Z}^K$ with sum $u$ and amplitude $\max \Phi(u) - \min \Phi(u) \le 1$ forces the unique floor-step distribution $\Phi(u)_h = \lfloor(u + h)/M\rfloor$.
-- **Reason:** Group-ring quotients $I(G)/I(G)^2 \cong G$ extract first moments canonically, and any involution $\tau^2 = \mathrm{id}$ splits every module into $+1$ symmetric and $-1$ skew subspaces.
-- **Failing Twin:** Replacing $\Phi(u)$ with a non-unit-span lift ($\max - \min \ge 2$) breaks shift equivariance $\Phi(u + M) = \Phi(u) + \mathbf{1}_K$.
-- **7-Bit Complement & Parity Geometry:** `0x49` (`'I'`) $\oplus \mathtt{0x7F} = \mathtt{0x36}$ (`'6'`; `73 + 54 = 127`, bit-weights `3 + 4 = 7`) — fixed-width bitwise duality, distinct from carrier exclusion ($E = 30$).
+- **Mathematical Insight (`CONCEPT-DTT-TOPOS-GROUP-MODULE`)**: Dissolves specimen constants (`7, 8, 120, 256`) into functorial group-ring augmentation ideals `I(G)/I(G)^2 ~= G`, unique unit-span module sections `Phi(u)` of `0 -> ker H -> Z^K -> Z -> 0`, two-point punctures, and Schur memory coends (`section_independent_calibration`).
+- **7-Bit Complement & Parity Geometry**: `0x49` ('I') $\oplus \mathtt{0x7F} = \mathtt{0x36}$ ('6'; `73 + 54 = 127`, bit-weights `3 + 4 = 7`) — distinct from carrier exclusion ($E = 30$).
+- **Concrete Picture (`CONCEPT-DTT-TOPOS-GROUP-MODULE` on `section independent calibration`)**: In `section_independent_calibration` (`|K| = 32`), endpoint differences cancel intermediate section shifts uniformly (`U = 1` 2-sheet bundle), mirroring how dependent-type total space `Sigma_{y in I_p} q^(-1)(y) ~= K` and carry cocycle `Gamma_m(u, v) = floor((r_u + r_v)/m)` in `H^2(Z/mZ; Z)` glue fibers without arbitrary global coordinates.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Logic · Arithmetic · Description) |
 |---|---|---|
@@ -135,5 +130,5 @@ $$U(x; a) + E(x; a) = 1 + 30 = 31 = M(x), \qquad \frac{1}{31} + \frac{30}{31} = 
 <!-- COSMIC-NAV-BOTTOM -->
 ---
 
-**Navigate**: ← [PRCT Cocycle](PRCT_TOMOGRAPHY_AND_COCYCLE_DOSSIER.md) · **[Concepts & Continuum](README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Overview](../README.md)** · [At-Rest Warding](AT_REST_NON_CURVATURE_AND_SIGNIFICAND_WARDING_DOSSIER.md) →
+**Navigate**: ← [PRCT Cocycle](PRCT_TOMOGRAPHY_AND_COCYCLE_DOSSIER.md) · **[Concepts & Continuum](README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Overview](../README.md)** · [Collatz Standalone](COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md) →
 <!-- COSMIC-NAV-BOTTOM -->

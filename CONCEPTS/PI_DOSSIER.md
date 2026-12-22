@@ -9,12 +9,8 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`CONCEPT-PI`)**: Separates four mathematical objects overloaded onto `pi`—sub-family projection `O(S; -)`, primorial product `Pi_prod` (zero-collision where `Sigma_sum` collides), `PrimeCount(x)`, and circle constant—plus `U+03A0`'s binary carry jump `96` (`dependent_constants`).
-- **Misunderstanding Addressed**: People routinely conflate the four distinct meanings of `pi` (coordinate projection, finite product, prime counting, and circle ratio), or assume wave speed `c` fixes vacuum constants `(alpha, mu0, eps0)` without an independent impedance split.
-- **Space Bridged**: Bridges coordinate projection `O(S; -)` (`U = 7 -> 0` in `dependent_constants`), collision-free prime products `Pi_prod`, top-prime peeling of Euler reciprocal mass `M(S)`, and Cornacchia torus-lens prime splitting (`9,592 = 200 + 9,392`).
 - **7-Bit Complement & Parity Geometry**: `0x40` ('@') $\oplus \mathtt{0x7F} = \mathtt{0x3F}$ ('?'; `64 + 63 = 127`, bit-weights `1 + 6 = 7`) — distinct from carrier exclusion ($E = 8$).
 - **Concrete Picture (`CONCEPT-PI` on `dependent constants`)**: Across `dependent_constants` (`|K| = 16`) and coupled constant law `15*sigma*h^3*c^2 = 2*pi^5*k^4`, `pi` separates into four distinct objects: coordinate projection `O(S; -)`, collision-free prime product `Pi_prod`, prime count, and Euler's continuum product `Gamma(1/2)^2 = pi`.
-  - **Reason:** Keeping `Pi_prod` multiplicative preserves unique prime factorization (`U = 0`), and peeling `p_max` first from reduced `M(S) = N/D` recovers cancelled lower primes like `3` in `M({3, 7}) = 7/4`.
-  - **Failing Twin:** Replacing `Pi_prod` with `Sigma_sum` collides `{2, 3}` with `{5}` (`U = 1`), and peeling from the smallest prime fails because `3` cancelled against `7 - 1 = 6`.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Arithmetic · Logic · Description) |
 |---|---|---|

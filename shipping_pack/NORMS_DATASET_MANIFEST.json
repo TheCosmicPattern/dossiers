@@ -1,0 +1,1037 @@
+{
+  "schema": "norms-dataset-manifest/v1",
+  "engine": "norms_whole_exchange_closure.py",
+  "description": "Exact minimal file set required by norms_whole_exchange_closure.py (traced live across Layers 1-11 via sys.addaudithook plus transitive helper modules and Layer 11 NASA SPDF Ulysses rebuild provenance). Use --verify-manifest to validate any corpus directory byte-for-byte or --export-bundle DEST to build a portable ~360 MB bundle.",
+  "file_count": 113,
+  "total_bytes": 376999949,
+  "total_mib": 359.54,
+  "optional_layer11_reduced_tables": [
+    {
+      "path": "sources/heliosphere_reduced/many_directional_and_cores_results.json",
+      "status": "original_9840h_table_absent_spdf_rebuild_verified_separately"
+    },
+    {
+      "path": "sources/heliosphere_reduced/whole_system_exchange_public_test_results.json",
+      "status": "original_11_station_table_absent_spdf_rebuild_verified_separately"
+    }
+  ],
+  "files": [
+    {
+      "path": "SCIENTIFIC_DECISION.json",
+      "bytes": 29634,
+      "sha256": "7bd14e789f76461d545e577ba84b35881eeec0db66e1eabfa84944e1e7f76b86",
+      "used_by": [
+        "layer_07",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "affine_formation_compatibility_results.json",
+      "bytes": 599115,
+      "sha256": "2fa23218df7b37ee01ed2a3da481cf427dfc6c6744eac9df327afad455a41dba",
+      "used_by": [
+        "layer_07",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "barycenter_results.json",
+      "bytes": 6081,
+      "sha256": "dd11740e0cd74c25e5cdd051223953f62992c2048cf6d2a82deec660fac2324f",
+      "used_by": [
+        "layer_01",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "bosonic_gap_relation.py",
+      "bytes": 52215,
+      "sha256": "68a8be10723867c523903740384f784c41cf513badfa82b257fb6171503475e2",
+      "used_by": [
+        "layer_11",
+        "modules"
+      ]
+    },
+    {
+      "path": "center_definition_results.json",
+      "bytes": 9626658,
+      "sha256": "3d86d311ccd54ccc704ff24bec613e02a2ca0638388ef19694719aaa065b9f1d",
+      "used_by": [
+        "layer_01",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "firas_common_contrast_return_results.json",
+      "bytes": 4253,
+      "sha256": "4e00de074753208384c50da05ee3a021ca270c9f489e2f8b9c911dcc4d665f39",
+      "used_by": [
+        "layer_09",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "firas_physical_template_return_results.json",
+      "bytes": 11278,
+      "sha256": "08d17b55c1dfef30f9197459c1c2bbfd35ae4a8632ca0c210b435bad28f3ed15",
+      "used_by": [
+        "layer_09",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "formation_context_join_results.json",
+      "bytes": 93922,
+      "sha256": "be6fe6b8494b652cff245278b13a257e9418682ad66da847c1133f5d1281b9a0",
+      "used_by": [
+        "layer_08",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "io_jupiter_event_relations.py",
+      "bytes": 10772,
+      "sha256": "07bc8e209e8f63adb40a3a91d6ac0c3935c443a5919ed824cd8b5b2b9a4a25f2",
+      "used_by": [
+        "layer_11",
+        "modules"
+      ]
+    },
+    {
+      "path": "layer_flow_relation.py",
+      "bytes": 165415,
+      "sha256": "644b47fdbad8ece25d25902c8e1b8438a871d119d42dc14713796c877b1c5885",
+      "used_by": [
+        "layer_11",
+        "modules"
+      ]
+    },
+    {
+      "path": "observer.py",
+      "bytes": 25584,
+      "sha256": "adbcff69a22dd7f19619d5d7f2a671b79d20936800e3f1b389b14f3423d402a9",
+      "used_by": [
+        "layer_08",
+        "layer_11",
+        "modules"
+      ]
+    },
+    {
+      "path": "particle_current_exchange.py",
+      "bytes": 487255,
+      "sha256": "1075313d247b5917c76e9231a22cab1752d5502c90facb489698ea585827735b",
+      "used_by": [
+        "layer_11",
+        "modules"
+      ]
+    },
+    {
+      "path": "perspective_results.json",
+      "bytes": 13619630,
+      "sha256": "a73bda67a13e38b22dd1139ca6dca3bb1fc97dc6e52254caf4878354a82e4af0",
+      "used_by": [
+        "layer_01",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "read_cassini_mag.py",
+      "bytes": 130604,
+      "sha256": "e0464259329e22d8b792ececc53f643a68a9047c590acb835ee745c81e5303d7",
+      "used_by": [
+        "layer_11",
+        "modules"
+      ]
+    },
+    {
+      "path": "read_ice_shell_regimes.py",
+      "bytes": 32854,
+      "sha256": "19ac8fd81f8fd36071ae85857c1a2c4acb0fb33aee0718abcbc354963b431307",
+      "used_by": [
+        "layer_11",
+        "modules"
+      ]
+    },
+    {
+      "path": "read_induction_archive.py",
+      "bytes": 35135,
+      "sha256": "caaaa92d679d3bd269816086eec594c3c9730f027a525e07baf1bc3929670b8a",
+      "used_by": [
+        "layer_11",
+        "modules"
+      ]
+    },
+    {
+      "path": "read_titan_chemistry.py",
+      "bytes": 161330,
+      "sha256": "165b2a92e5e0e6f02ede8956d99ebf00ae228245fbf79841c7bc022514f14690",
+      "used_by": [
+        "layer_11",
+        "modules"
+      ]
+    },
+    {
+      "path": "sb441_n373_kbo_response.json",
+      "bytes": 51915,
+      "sha256": "5af5097e9b0326b1d03474c3571b576acfeb582fe70f8532afe6675bfca01982",
+      "used_by": [
+        "layer_07",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "situated_determination.py",
+      "bytes": 53427,
+      "sha256": "51c284b67a0467616ad7989a560f4c50c5884046422b8969a76b2e063677c054",
+      "used_by": [
+        "layer_11",
+        "modules"
+      ]
+    },
+    {
+      "path": "situated_sieve.py",
+      "bytes": 43961,
+      "sha256": "a535fd55d6ad6277be6c37942f0ccca94173392f0475badf8d993c628ea308a1",
+      "used_by": [
+        "layer_11",
+        "modules"
+      ]
+    },
+    {
+      "path": "solar_propagation.py",
+      "bytes": 14983,
+      "sha256": "3b88573852b637d3a9e1abe7172d488ce3b8077febfc7c005beb0afe08f74ff3",
+      "used_by": [
+        "layer_11",
+        "modules"
+      ]
+    },
+    {
+      "path": "solar_system_configuration.npz",
+      "bytes": 2369183,
+      "sha256": "2a3593a0df21bccae98ea4977902364a9d4bc021bae4c03d001667ca23a74d2c",
+      "used_by": [
+        "layer_10",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "solar_system_orientations.npz",
+      "bytes": 635780,
+      "sha256": "d95962dfb32693e735533e79f303202b450322e9c19df0ac506d8ee049b3912e",
+      "used_by": [
+        "layer_10",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "solar_system_orientations_results.json",
+      "bytes": 100713,
+      "sha256": "5efc19d44191c1a88e21dda3e6b4df7d399172d0d248806a4f452ae2d4a5518f",
+      "used_by": [
+        "layer_07",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "solar_system_propagation.npz",
+      "bytes": 52158008,
+      "sha256": "2b577a16b7f7114d37bd7c84355815e0e017b2e4959195625b874bc29c67424d",
+      "used_by": [
+        "layer_10",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "solar_system_results.json",
+      "bytes": 506361,
+      "sha256": "870679aa14942269acb74dbcbebd9251efbc988863b7ced85ef0412435d20981",
+      "used_by": [
+        "layer_10",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "solar_system_whole_vantage_interior_propagation_results.json",
+      "bytes": 70580,
+      "sha256": "a1fc3c6be29140fd86c69bfca3b914de108c5d9c562ef67ac7b98ee22185ae56",
+      "used_by": [
+        "layer_08",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "solar_weather_constellation_return_results.json",
+      "bytes": 22641389,
+      "sha256": "cd6e7f14d59294652fcea25e398937766a28a7fac1b2c3c3392f15b40d9f7a06",
+      "used_by": [
+        "layer_02",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/GRAYVER2026_MEMBER_2691126523.compressed",
+      "bytes": 944877,
+      "sha256": "978b69d5d3e1d13c030d89c4f67d4d785067811cff899780335991a56fb307f7",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/GRAYVER2026_MEMBER_2692071532.compressed",
+      "bytes": 1417839,
+      "sha256": "2fe9cf9df9f049af775d565cebd18295a0399ed55f025144c7423376477d6646",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/GRAYVER2026_MEMBER_2693489503.compressed",
+      "bytes": 1418557,
+      "sha256": "d998584eb964607f959760c31fb845bf0c1d0676b7bcbce2fb9dea1f19f79168",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/GRAYVER2026_MEMBER_3117430465.compressed",
+      "bytes": 945363,
+      "sha256": "6058256c88803d5506f1feaa5e2e5a162a182ec1aa66cfa398356edf5b36aba6",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/GRAYVER2026_MEMBER_3118375960.compressed",
+      "bytes": 1418808,
+      "sha256": "1ea85f6d68fa78928248a97ef0d4850d7300e0237a542fd9e3a9b8fcdb0d4175",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/GRAYVER2026_MEMBER_3119794900.compressed",
+      "bytes": 1419342,
+      "sha256": "c3d4b8e52cb1a28468f55885745e0dc13f2780b34e71ced2fb036f3396fb6c16",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/GRAYVER2026_MEMBER_3367845355.compressed",
+      "bytes": 945110,
+      "sha256": "d132d1ddfec4f57fee301277e9b5a7056e663493b55617569be60afc4d2a6584",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/GRAYVER2026_MEMBER_3368790597.compressed",
+      "bytes": 1417459,
+      "sha256": "bb2d55878f855119917f7020bce6e448e1dd63b62541c1dc28bcbf6d1342099e",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/GRAYVER2026_MEMBER_3370208188.compressed",
+      "bytes": 1417849,
+      "sha256": "b86a2924261b0068c9e019ccbbb1381851d1e9be66df6a235d5aafd842f56933",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/GRAYVER2026_MEMBER_35.compressed",
+      "bytes": 69,
+      "sha256": "6f93c764622dc781781fb35e22bf923187c8f9f3cae340ee246e50f2646db842",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/GRAYVER2026_MEMBER_3618485358.compressed",
+      "bytes": 944546,
+      "sha256": "5b456630cdb6847dcddf3fb4d08fb73b70b4e994224729f3002782862ac03314",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/GRAYVER2026_MEMBER_3619430036.compressed",
+      "bytes": 1415933,
+      "sha256": "a145795f8576837d593e3716ec095328c4f97c3823377d5b201ef1fd0241fe32",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/GRAYVER2026_MEMBER_3620846101.compressed",
+      "bytes": 1416041,
+      "sha256": "a612746966e5272e5c70eac0725cbb3e6de7519922de0bef86c8a3888ee49c85",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/GRAYVER2026_ZIP_DIRECTORY.bin",
+      "bytes": 304169,
+      "sha256": "4d776698ba13e1dfccb7c0f2b8fc2af1b3cc046b7acc033a321711727c68900f",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/KANG2020_palpha1.5.mat",
+      "bytes": 4145,
+      "sha256": "509b984400ad202736bc63519ec2c9e286e65b5fac32b293418b2a453ba39d2b",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/KANG2020_palpha2.0.mat",
+      "bytes": 4135,
+      "sha256": "011d93fdf4ea6b60c1d737d535a83a412a6f833490000c12e73b1c5b02068d67",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/KANG2020_palpha2.5.mat",
+      "bytes": 4129,
+      "sha256": "9a475b907957501f8fc0626c21f40de78e3bca8428a1940e8f7dcfdefb6f9506",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/WAHLUND2025_PROXIMAL.pdf",
+      "bytes": 17193761,
+      "sha256": "616963958b8777c9fc4279963b72613f66d824ff54a9bacff2366c7826c01348",
+      "used_by": [
+        "layer_09",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/5607_INDEX.TAB",
+      "bytes": 440044,
+      "sha256": "b9d146e94098763d712b924c698f23fe0a759e5a44395d1b2b337cb9bf0ff5f0",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/5610_INDEX.TAB",
+      "bytes": 510188,
+      "sha256": "4d91cfd65d4a3c85dcffb16714595d681bb46ae964c08c9ad3a39557e2163519",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/5612_INDEX.TAB",
+      "bytes": 529916,
+      "sha256": "e2b9da3e1620450421db06c6d43cf524e8141727f4b5ce4cb03097d03c600cd8",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/5701_INDEX.TAB",
+      "bytes": 654038,
+      "sha256": "b850b2c31ba8b031846ebada086c1911e54072ae1c5bb4895fc3070653c40dd3",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/5703_INDEX.TAB",
+      "bytes": 644996,
+      "sha256": "eb10fb360e0a9d89230c256e8fbef8c0164316f202a852d1251cbe0b073c2a34",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/5704_INDEX.TAB",
+      "bytes": 563344,
+      "sha256": "6fe6a7122df37efbea88c86aa25646937851c7eb1f7295c6943461a321e6ee64",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/5704_ISPMDATA.FMT",
+      "bytes": 14547,
+      "sha256": "54b555f2272d9ab08abff2aa695721441fcb9d93d1cca2cbaed1195a70e6b1bf",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/5704_POIDATA.FMT",
+      "bytes": 57257,
+      "sha256": "d76d91d43fef42af318829599e2a4678b90b33d1032178df00071261bdbae7ab",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/5712_INDEX.TAB",
+      "bytes": 685000,
+      "sha256": "8b885b1ea4cb65ec31440333b0e0f69df25a9305ef77fb143666f7b7483c3e10",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/ISPM0703251524_FP3.LBL",
+      "bytes": 7569,
+      "sha256": "44f41a31374422a067c108b565510b8dd5b33b4077afce0f95f07e22c2144a99",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/ISPM0703251524_FP3.TAB",
+      "bytes": 244816,
+      "sha256": "64f6f914f82131cab2838d394de7aef2bf400c08adca7e170579b653e919d1eb",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/ISPM0703251524_FP4.LBL",
+      "bytes": 7569,
+      "sha256": "de9bbea18d5b28d56531a69073f9b1cfc86921180784cbc01cc0eacb947f2ab7",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/ISPM0703251524_FP4.TAB",
+      "bytes": 245520,
+      "sha256": "f4ec822f25e5983e6292cfee47a89f610fb41f01c2ed5d5d7bb742fec62fa41e",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/ISPM0704110259_FP3.LBL",
+      "bytes": 7491,
+      "sha256": "694520648c7bf0ba62674a1accc37709476da3787750751efa0a6d0f1c121bd9",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/ISPM0704110259_FP3.TAB",
+      "bytes": 61600,
+      "sha256": "ae73308dea173037b40ffa65e79fc8307003007a45226c1dc237444408e29f90",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/ISPM0704110259_FP4.LBL",
+      "bytes": 7491,
+      "sha256": "48fe1462ed561cfd055ff340169660dfe2041f2b6f58edb43dc22d18ac64c639",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/ISPM0704110259_FP4.TAB",
+      "bytes": 61600,
+      "sha256": "480072bca52b9779df68caf13fd091a36d38dbd5e1cdc3b86bd49acdc8e0a6a7",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/ISPM0712201736_FP3.LBL",
+      "bytes": 7487,
+      "sha256": "a9b333466c88bf199fe9342c525a42017ca542636c527882d735ee3442ed2da5",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/ISPM0712201736_FP3.TAB",
+      "bytes": 11440,
+      "sha256": "d3dcbf3fc1cf7303998e6e534ea0ef6f00eedb8d25ad0ee1c4dfb142573297dc",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/ISPMDATA.FMT",
+      "bytes": 14547,
+      "sha256": "54b555f2272d9ab08abff2aa695721441fcb9d93d1cca2cbaed1195a70e6b1bf",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/POI0703251524_FP3.LBL",
+      "bytes": 5752,
+      "sha256": "f10fcd07e7c4d05e95d0398bbd33b4c566774e93d4702f8bf381add19a80b48d",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/POI0703251524_FP3.TAB",
+      "bytes": 1327014,
+      "sha256": "b42f98bfab4a54ec323cfce8ac1754ae67bf7de9b4a03d2e90020d78acaa490f",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/POI0703251524_FP4.LBL",
+      "bytes": 5752,
+      "sha256": "ba168881228af2878886fd89e6d0e14cdf5a65ea1a63498e65461c94e6bbd283",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/POI0703251524_FP4.TAB",
+      "bytes": 1330830,
+      "sha256": "37b13163bc6893c10d73ba1ac9f50c967c596d50f34a168807f0c70e9ed3edf2",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/POI0704110259_FP3.LBL",
+      "bytes": 5676,
+      "sha256": "daf3749d7640e7815c4d430e2ef8066fa53c0244c85202366f3dabedfe117f96",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/POI0704110259_FP3.TAB",
+      "bytes": 333900,
+      "sha256": "da4c0ef443343c887ce217dcea9933b6830c6187b44b24b705e8abec4f5c2a3b",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/POI0704110259_FP4.LBL",
+      "bytes": 5676,
+      "sha256": "5e2821a54a52ad65dd50d720d4f09e735785067533e6942f3afc2e5da27d4dcb",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/POI0704110259_FP4.TAB",
+      "bytes": 333900,
+      "sha256": "93847d7b00dd42cea3c0380d6e7d1619aa542d64ef97a7def88955584324963b",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/POIDATA.FMT",
+      "bytes": 57257,
+      "sha256": "d76d91d43fef42af318829599e2a4678b90b33d1032178df00071261bdbae7ab",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/SPEC0703251524_FP3.DAT",
+      "bytes": 12391028,
+      "sha256": "26d28720998d25f91da5e1e4ed5b68aa742bb6e6481554646429663a46ae5d7e",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/SPEC0703251524_FP3.LBL",
+      "bytes": 12310,
+      "sha256": "dd6b4cc3aba0e599da9f47af2d22a12a25405dcbf6e5a7892ef381cfdd29ce52",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/SPEC0703251524_FP4.DAT",
+      "bytes": 10529460,
+      "sha256": "170964054b998dc3b64bdc569d4bacc4db421207ea6598b24ebc844943d829c2",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/SPEC0703251524_FP4.LBL",
+      "bytes": 12310,
+      "sha256": "76c698b9fe430c6e53e2c7f6f25a905ee5a0c6dce043d9594e26728596214501",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/SPEC0704110259_FP3.DAT",
+      "bytes": 3117800,
+      "sha256": "5e3b45b767687d323446f0cc14403cc0c4ab6bcc5f2fe3707d0b3c79b6fa02d6",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/SPEC0704110259_FP3.LBL",
+      "bytes": 12232,
+      "sha256": "73668c7af8a3666ae5a7ea32223d470e5b0e447d22f0a61182d2d2293faabc4a",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/SPEC0704110259_FP4.DAT",
+      "bytes": 2641800,
+      "sha256": "05ac40e5d9b86f5ecba92be3d60e44cc759a5925252773d5977fa0dac780d594",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/SPEC0704110259_FP4.LBL",
+      "bytes": 12232,
+      "sha256": "bb8305f6857a3cce280e659ace97a5b49be1174a99bf726ea3990f822faec7b3",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/SPEC0712201358_FP3.LBL",
+      "bytes": 12305,
+      "sha256": "2c09ca4370ec33b2292b356208a8ffc984f7c7f662058c6e6b849c24a269986c",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/cirs_indices/SPEC0712201736_FP3.LBL",
+      "bytes": 12228,
+      "sha256": "1b6fc0b1f8d9dc04fced67a70d1cab9812b8b1f6f5f15134a31274b7eae779ab",
+      "used_by": [
+        "layer_04",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/wahlund2025/LP_sweep_288.dat",
+      "bytes": 2425,
+      "sha256": "49a99ba7307bde2e7a58bebc88fba3c5f854ce1b7214097394cd34bf27a5069a",
+      "used_by": [
+        "layer_09",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/wahlund2025/LP_sweep_289.dat",
+      "bytes": 2425,
+      "sha256": "7a627a7562ecfb23465a8ec7e3bfc98f42c6c0e2609912e7c26978448c45852a",
+      "used_by": [
+        "layer_09",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/wahlund2025/LP_sweep_290.dat",
+      "bytes": 2425,
+      "sha256": "7ed22da3f4858b002b244d6e68e59fa1ad0fa32d730975936e18cad312e2cbbf",
+      "used_by": [
+        "layer_09",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/wahlund2025/LP_sweep_291.dat",
+      "bytes": 2522,
+      "sha256": "2f879da8ecf641a90cb758dbcedfe62cc726a87c6d049409ba244e753e5af450",
+      "used_by": [
+        "layer_09",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/wahlund2025/LP_sweep_292.dat",
+      "bytes": 3492,
+      "sha256": "231a2ab89d6c33128676b327073f5d29f98757329ff3c0a1d1ef88eb11b1f5ab",
+      "used_by": [
+        "layer_09",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/wahlund2025/LP_sweep_293.dat",
+      "bytes": 1067,
+      "sha256": "68c88a2dd5f0899854749017afa3bd8cfc1ea208dbf2fdadcda0073bcb18b403",
+      "used_by": [
+        "layer_09",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/wahlund2025/Nef_291.dat",
+      "bytes": 6402,
+      "sha256": "d70cab352a1d0511132b403f55e6db9d923008cf95733a81af080b6f87d8b385",
+      "used_by": [
+        "layer_09",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/wahlund2025/Nitot_288.dat",
+      "bytes": 10593,
+      "sha256": "5bc41ae8409757fc4749b717b374f21a927ed45e9af0efb1843b25c3cef0e0c2",
+      "used_by": [
+        "layer_09",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/enceladus_titan/wahlund2025/Nitot_292.dat",
+      "bytes": 10593,
+      "sha256": "1982d4befbed71312d0bcf8527bda0a914835a436861d8bfa9a42d203901ecb1",
+      "used_by": [
+        "layer_09",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/eopc04_20u24.1962-now.txt",
+      "bytes": 5174823,
+      "sha256": "1f8ee7933c8104559bc07c1f202718bb40def4e9281d86ffac1fb5ffe3449f6c",
+      "used_by": [
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/heliosphere_reduced/LADDER_PROVENANCE.json",
+      "bytes": 1851,
+      "sha256": "af35b40dffe83666003c15caafdcb8ab24fec8012dd7669d281b7e4bbbfdad05",
+      "used_by": [
+        "layer_11",
+        "layer_11_spdf_rebuild"
+      ]
+    },
+    {
+      "path": "sources/heliosphere_reduced/LADDER_REPRODUCTION_REPORT.json",
+      "bytes": 2981,
+      "sha256": "36e24479591ee52c268be1bd0105e371ed3c8e2d5bc56ad4e722922cd7c7edcf",
+      "used_by": [
+        "layer_11",
+        "layer_11_spdf_rebuild"
+      ]
+    },
+    {
+      "path": "sources/heliosphere_reduced/LADDER_SPEC.frozen.json",
+      "bytes": 4117,
+      "sha256": "97d0a9bbd2d200ab9d44ea6dcbae5e2a98c5cf44877aa49be71fa97effc3c7fe",
+      "used_by": [
+        "layer_11",
+        "layer_11_spdf_rebuild"
+      ]
+    },
+    {
+      "path": "sources/heliosphere_reduced/PROVENANCE.json",
+      "bytes": 2005,
+      "sha256": "4e66e1e3663126b1d521d962d45f6a8d502f0c004e3b4df2594422968b121713",
+      "used_by": [
+        "layer_11",
+        "layer_11_spdf_rebuild"
+      ]
+    },
+    {
+      "path": "sources/heliosphere_reduced/REDUCTION_SPEC.frozen.json",
+      "bytes": 3820,
+      "sha256": "1b0f8875b0be8ac89597cb2ca095566f1b69d53a4c695bd89b83b56afa0133eb",
+      "used_by": [
+        "layer_11",
+        "layer_11_spdf_rebuild"
+      ]
+    },
+    {
+      "path": "sources/heliosphere_reduced/REPRODUCTION_REPORT.json",
+      "bytes": 3098,
+      "sha256": "4305d4c21a5f8fb3c68e8c8a9b26c5d09e1c2f6bcd184a958ddd90962c6ceaa9",
+      "used_by": [
+        "layer_11",
+        "layer_11_spdf_rebuild"
+      ]
+    },
+    {
+      "path": "sources/heliosphere_reduced/SCENE_AND_TRANSITIONS.json",
+      "bytes": 22950,
+      "sha256": "a132d0eb5202758bcd62e1ed282f1b14425cb3e932fa59be2fc02bb4298ba8cc",
+      "used_by": [
+        "layer_11",
+        "layer_11_spdf_rebuild"
+      ]
+    },
+    {
+      "path": "sources/heliosphere_reduced/many_directional_and_cores_results.rebuilt.json",
+      "bytes": 2311,
+      "sha256": "8bcca8bd680493d2c611264e47477802cb6aba9169fc132a4fdd38ddc53ab70e",
+      "used_by": [
+        "layer_11",
+        "layer_11_spdf_rebuild"
+      ]
+    },
+    {
+      "path": "sources/heliosphere_reduced/whole_system_exchange_public_test_results.rebuilt.json",
+      "bytes": 8854,
+      "sha256": "8976b0417abb5aa11738a8aa742d18df127094d4d3676f2d9883bac015fc9cf9",
+      "used_by": [
+        "layer_11",
+        "layer_11_spdf_rebuild"
+      ]
+    },
+    {
+      "path": "sources/particle_transport/nova_comparison_2019_2021/1904.12975v2.pdf",
+      "bytes": 518231,
+      "sha256": "99687e98e88a91a0a202a5ec5f67737918e881ef1d4c1b5c0cfbdaf32f0ae04c",
+      "used_by": [
+        "layer_06",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/particle_transport/nova_comparison_2019_2021/2105.03848v2.pdf",
+      "bytes": 540946,
+      "sha256": "d1222f939368d14b60930ef47c24db1719f914a4bf6320ccb2006ca2375a42af",
+      "used_by": [
+        "layer_06",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/particle_transport/nova_comparison_2019_2021/2106.12247v2.pdf",
+      "bytes": 754920,
+      "sha256": "a15c316e0a535295607c286d1504b6fa40d0e8fede2f19a1695ea9a04aeb1e77",
+      "used_by": [
+        "layer_06",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/particle_transport/nova_comparison_2019_2021/parameterization.py",
+      "bytes": 9121,
+      "sha256": "540ed3252988946a326b830feed9c8112f712c9b04b912674f48dd12d638b020",
+      "used_by": [
+        "layer_06",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/polar_event_windows/juno_io_residuals/paper/IO_JUPITER_POWER_SURFACE_READERS.json",
+      "bytes": 84953375,
+      "sha256": "d081a404675668b1020eb0e6d1bda201d01dab2f4f3f33b6bbe0360a60e864db",
+      "used_by": [
+        "layer_03",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/polar_event_windows/juno_io_residuals/paper/KOTSIAROS_ET_AL_2024.pdf",
+      "bytes": 3225776,
+      "sha256": "c1ecb2872e290fbddd339d2f294126848bb49b5d7163740d35605f2fd052d4f1",
+      "used_by": [
+        "layer_03",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/polar_event_windows/juno_io_residuals/waves/EUROPA2022_DENSITY_READINGS.json",
+      "bytes": 102828194,
+      "sha256": "a3ae894a2abe34c7462b704c81b34e6da5a91fde97dc21d4940169988a8207e5",
+      "used_by": [
+        "layer_03",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/polar_event_windows/juno_pj5_2017086/waves/WAVES_PJ5_EVENT_HOMING.json",
+      "bytes": 4619115,
+      "sha256": "7b1b002eaeed283b96169dedf4eedeeb02e698dad7896a4a6f355d94437d65e4",
+      "used_by": [
+        "layer_03",
+        "layer_11"
+      ]
+    },
+    {
+      "path": "sources/polar_event_windows/juno_pj5_2017086/waves/burst/WAVES_PJ5_BURST_EVENT_HOMING.json",
+      "bytes": 975428,
+      "sha256": "0a30dcdc645a3fd1ecc73dd4ecdc4055f117ccc04ffc446b2e21a3c894cbe2d4",
+      "used_by": [
+        "layer_03",
+        "layer_11"
+      ]
+    }
+  ]
+}

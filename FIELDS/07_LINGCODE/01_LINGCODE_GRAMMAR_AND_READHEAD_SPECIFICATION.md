@@ -5,7 +5,7 @@
 <!-- COSMIC-NAV-TOP -->
 
 > **Location**: `FIELDS/07_LINGCODE/01_LINGCODE_GRAMMAR_AND_READHEAD_SPECIFICATION.md` · **Companion Atlas**: **[`00_COMMON_LINGCODE_ATLAS.md`](00_COMMON_LINGCODE_ATLAS.md)** · **[Field of Fields Hub](../README.md)**  
-> **Executable Verification**: [`demonstrators/unicode_math_homograph_sanitizer.py`](../../demonstrators/unicode_math_homograph_sanitizer.py) & [`methodologies/functionality_fields_topos_data.py`](../../methodologies/functionality_fields_topos_data.py)
+> **Executable Verification**: [`demonstrators/unicode_math_homograph_sanitizer.py`](../../demonstrators/unicode_math_homograph_sanitizer.py) & [`methodologies/character_registry.py`](../../methodologies/character_registry.py)
 
 <details>
 <summary><strong>Mathematical Specification Summary for <code>SPEC-COMMON-LINGCODE-GRAMMAR-AND-READHEAD</code> (Click to Expand)</strong></summary>
@@ -18,7 +18,7 @@
 | **Evaluated Coordinate $O(x)$** | **State**: `4,309 situated relational occurrences across 59 fields` \| **Evaluation**: `4-layer pipeline 7D TOKEN -> 4D RELATION -> GEOMETRIC -> 3D PARITY (fold deltas [+3, -4, +4, -3] = 0)` \| **Difference**: `Stateless 1-char lookup blindness (WHO vs HOW, Ms vs m s, COSINE vs cosine, word! vs word?)` |
 | **Forward Projection ($q : K \twoheadrightarrow I_p$)** | 4-layer pipeline 7D TOKEN -> 4D RELATION -> GEOMETRIC -> 3D PARITY (fold deltas [+3, -4, +4, -3] = 0) & pure relational RECEIVE/THROUGH/YIELDS |
 | **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Bijective 4-lane step (F, L, S, R) -> (F', L', S', R') inverted via 11 * 163 === 1 (mod 256) + [8,4,4] high-vs-parity residual |
-| **Kernel Residual ($\ker(q; s)$)** | Stateless 1-char lookup blindness (`WHO` vs `HOW`, `Ms` vs `m s`, `COSINE` vs `cosine`, `word!` vs `word?`) & retracted early prototype space-collapse ghosts |
+| **Kernel Residual ($\ker(q; s)$)** | Stateless 1-char lookup blindness (`WHO` vs `HOW`, `Ms` vs `m s`, `COSINE` vs `cosine`, `word!` vs `word?`) & unverified uniform-`0x20` cross-script case assumptions |
 | **Annihilator ($C \cdot E = 0$) & Closure** | H_std('!' ^ '?') = H_std(0x1E) = 0 (terminal punctuation syndrome blindness resolved by lane R and scene-scope channel) \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=115$, $U+E=116$, forbidden joint pairs $\lvert N(R) \rvert = 7722$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: [7,4,3] weight enumerator 1 + 7z^3 + 7z^4 + z^7, 12-overtone cascade 1,5,10,12,15,21,21,15,12,10,5,1, \|GL(3,2)\| = 168 \| **Complementary**: Zero pipeline fold sum (+3 - 4 + 4 - 3 = 0) and zero single-byte syndrome delta across H_std-codeword suffixes (-ING ^ -ED ^ 0x20 = 0x61) \| `python3 methodologies/implicative_math_engine.py --lookup "SPEC-COMMON-LINGCODE-GRAMMAR-AND-READHEAD"` |
 
@@ -80,10 +80,10 @@ $$F' = F \oplus b, \quad L' = \mathrm{rotl}_8(L, 1) \oplus b, \quad S' = (S + b 
 
 ---
 
-## 4. Explicit Audit Boundaries: Retracted Early Prototypes vs. Certified Laws
+## 4. Explicit Scope Boundaries: Excluded Conflations vs. Verified Laws
 
-- **Retracted early prototypes**: Early space-collapse drafts (`WHO <-> WHOM` English case inflection treated as $\mathbb{F}_2^3$ symmetry, color/force labels, false `'zero-failure'` claims on weight-2 errors), an early uniform-`0x20` Greek case-toggle assumption (refuted at `Π..Ω`, where bit 5 carries into bit 6 to give `0x60`), and an ad hoc nonlinear `d_min = 1` basin list (superseded by linear `[7,4,3]` parity charts `standard_lsb`, `rx_cyclic_lsb`, and `sesscii_lsb`).
-- **Certified (Basis-Independent & Chart-Verified)**: All identities above execute deterministically with zero external dependencies in [`functionality_fields_topos_data.py --self-test`](../../methodologies/functionality_fields_topos_data.py) and [`unicode_math_homograph_sanitizer.py`](../../demonstrators/unicode_math_homograph_sanitizer.py).
+- **Excluded conflations**: Treating English inflection (`WHO` vs. `WHOM`) as $\mathbb{F}_2^3$ symmetry, claiming zero-failure decoding on weight-2 errors, assuming a uniform `0x20` Greek case-toggle across `Π..Ω` (where bit 5 carries into bit 6 to give `0x60`), or replacing linear `[7,4,3]` parity charts (`standard_lsb`, `rx_cyclic_lsb`, `sesscii_lsb`) with nonlinear $d_{\min} = 1$ basin tables.
+- **Certified (Basis-Independent & Chart-Verified)**: All identities above execute deterministically with zero external dependencies in [`character_registry.py --self-test`](../../methodologies/character_registry.py) and [`unicode_math_homograph_sanitizer.py`](../../demonstrators/unicode_math_homograph_sanitizer.py).
 
 <!-- COSMIC-NAV-BOTTOM -->
 ---

@@ -398,7 +398,7 @@ def build_hero_svg(light: bool = False) -> str:
     THE COSMIC PATTERN — Split-Exact Sequences, Co-Equal Parity Planes &amp; Active Residual Phase Portraits
   </text>
   <text x="28" y="53" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="{pal['muted']}">
-    0 → ker(q; s) → K ⇄ I → 0   |   x = s(q(x)) + (x − s(q(x)))   |   19 Demonstrators · 12 Continuum Pillars · 10 Benchmarks · Pure Python 3.9+
+    0 → ker(q; s) → K ⇄ I → 0   |   x = s(q(x)) + (x − s(q(x)))   |   21 Demonstrators · 12 Continuum Pillars · 10 Benchmarks · Pure Python 3.9+
   </text>
   <line x1="24" y1="65" x2="1256" y2="65" stroke="{pal['border']}" stroke-width="1.5"/>
 
@@ -464,13 +464,13 @@ def build_hero_svg(light: bool = False) -> str:
   <!-- QUADRANT III: WAY-Bit Folded RoPE & Conjugate Rotor -->
   <rect x="22" y="342" width="600" height="234" rx="10" fill="{pal['card']}" stroke="{pal['border']}" stroke-width="1.4"/>
   <text x="36" y="362" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="{pal['cyan']}">
-    III. 128K WAY-Bit Folded RoPE: Continuous Reflection vs. Mod-L₀ Wall Tear
+    III. Which positions coincide in a folded window?
   </text>
   <text x="36" y="378" font-family="ui-monospace, monospace" font-size="9.7" fill="{pal['muted']}">
-    0 OOD angles to 131,072 tokens · max step jump = 1 · cross-wall cocycle χ = (k₁ ⊕ k₂) &amp; 1
+    0 and 4096 share index 0 and orientation. Their separation is two windows of 2048.
   </text>
 
-  <text x="68" y="399" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="{pal['cyan']}">━━ WAY fold R(σ<tspan dy="2" font-size="76%">w</tspan><tspan dy="-2">·p</tspan><tspan dy="2" font-size="76%">f</tspan><tspan dy="-2">)</tspan></text>
+  <text x="68" y="399" font-family="ui-monospace, monospace" font-size="9.2" font-weight="700" fill="{pal['cyan']}">━━ Folded index</text>
   <text x="246" y="399" font-family="ui-monospace, monospace" font-size="9.2" fill="{pal['red']}">╌╌ Mod-L₀ sawtooth (2047 wall tear)</text>
 
   <line x1="{rx0}" y1="{ry0}" x2="{rx1}" y2="{ry0}" stroke="{pal['axis']}" stroke-width="1.4"/>
@@ -706,7 +706,7 @@ def build_bidirectional_architecture_svg(light: bool = False) -> str:
 
   <rect x="28" y="96" width="246" height="132" rx="10" fill="{pal['card']}" stroke="{pal['cyan']}" stroke-width="1.8"/>
   <text x="151" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="{pal['cyan']}">1. Executable Ground Truth</text>
-  <text x="42" y="144" font-family="ui-monospace, monospace" font-size="10" fill="{pal['ink']}">19 standalone demonstrators/*.py</text>
+  <text x="42" y="144" font-family="ui-monospace, monospace" font-size="10" fill="{pal['ink']}">21 standalone demonstrators/*.py</text>
   <text x="42" y="163" font-family="ui-monospace, monospace" font-size="10" fill="{pal['ink']}">12 parameter-free continuum pillars</text>
   <text x="42" y="182" font-family="ui-monospace, monospace" font-size="10" fill="{pal['ink']}">33 scenes · 21 Greek ops · 8 fields</text>
   <text x="42" y="201" font-family="ui-monospace, monospace" font-size="9.6" fill="{pal['cyan']}">cosmic_pattern typed library API</text>

@@ -9,12 +9,8 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`CONCEPT-LINEAR-ARITHMETIC`)**: Couples lattice divisibility invariants (`gcd, lcm, ord, phi, tau, rad`) with rank/nullity, unimodular matrix inversion (`H_{16}`, `H^T = Q K`), $K_6$ Hodge cuts/cycles (`5 + 10 = 15`), and Block Schur kernel lifts (`linear_elimination`).
-- **Misunderstanding Addressed**: People routinely assume an invertible integer matrix over $\mathbb{Q}$ (`det != 0`) is invertible over $\mathbb{Z}$, or assume potential reconstruction $\hat{p} = \frac{1}{6}D^* f$ on a graph captures the entire flow field.
-- **Space Bridged**: Bridges rational/integral saturation torsion (`Sat(im_Z(M)) / im_Z(M)`), $K_6$ Hodge cut-cycle orthogonality (`5 + 10 = 15`), and Block Schur elimination (`ker(B / B_JJ) ~= ker(B)`) into one finite exact-kernel framework.
 - **7-Bit Complement & Parity Geometry**: `0x67` ('g') $\oplus \mathtt{0x7F} = \mathtt{0x18}$ (CAN; `103 + 24 = 127`, bit-weights `5 + 2 = 7`) — distinct from carrier exclusion ($E = 20$).
 - **Concrete Picture (`CONCEPT-LINEAR-ARITHMETIC` on `linear elimination`)**: Over the rationals `Q`, an invertible integer matrix `M` (`det = 24`) looks bijective, yet over the integers `Z` vectors `(M*v)/p` for `v in ker_{F_p}(M)` land strictly inside `Z^n \ im_Z(M)` — exposing exact 2-torsion and 3-torsion invisible to floating-point linear algebra.
-  - **Reason:** Keeping `(M*v)/p` exact over $\mathbb{Z}$ preserves Bockstein torsion at `p = 2, 3` (`det = 24`), and keeping `f - D*p_hat = c` preserves all `10` cycle-circulation dimensions of $K_6$.
-  - **Failing Twin:** Inverting `M` in floating-point (`fp64`) erases `Sat(im_Z(M)) / im_Z(M)` torsion, and discarding `f - D*p_hat` erases the 10-dimensional cycle space `ker(D^*)`.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Arithmetic · Logic · Description) |
 |---|---|---|

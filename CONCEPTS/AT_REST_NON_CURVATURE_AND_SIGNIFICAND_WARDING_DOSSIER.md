@@ -1,7 +1,7 @@
 # `CONCEPT-AT-REST-WARDING` (`AT-REST / DELTA-CANCELLATION`) — Domain-Guarded Equations, Delta-Cancellation, Non-Curvature Proof & mod-Family Taxonomy
 
 <!-- COSMIC-NAV-TOP -->
-> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [DTT & Topos](DTT_TOPOS_AUGMENTATION_AND_OPERATOR_DISSOLUTION_DOSSIER.md) \| [Slice Lifecycle](SLICE_LIFECYCLE_OPENER_DEVOLVER_AND_MUTUAL_NOT_COVERS_DOSSIER.md) →
+> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [Topology, Residues, CFL & Rings](TOPOLOGY_RESIDUES_PDECFL_AND_GALOIS_RINGS_DOSSIER.md) \| [Slice Lifecycle](SLICE_LIFECYCLE_OPENER_DEVOLVER_AND_MUTUAL_NOT_COVERS_DOSSIER.md) →
 <!-- COSMIC-NAV-TOP -->
 
 > **Full Scope**: Domain-Guarded Equation Specification (`Core Equation + Common-Source Evaluation + Explicit Domain Guard + Residual Placement`), Delta-Cancellation ($\Gamma_m(u,v,h) = \kappa_m(v,h) - \kappa_m(v,\sigma_u(h))$), Non-Curvature Proof & `mod`-Family Taxonomy
@@ -9,12 +9,8 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`CONCEPT-AT-REST-WARDING`)**: Synthesizes Delta-Cancellation `Gamma(m; u, v, h) = kappa(v, h) - kappa(v, sigma_u(h))` (`sum = 0`, 60,516 tests) directly from boundary steps without importing curvature heuristics, pairing 29 modular step-balance templates with 5-tier derivation provenance (`section_independent_calibration`).
-- **Misunderstanding Addressed**: People routinely mistake discrete carry discrepancies `Gamma_m(u, v, h)` for manifold curvature, or evaluate floating-point differences `(x + eps) - x` without separating coarse scale from fine integer residual.
-- **Space Bridged**: Bridges exact finite phase-transport differences (`Gamma_m(u, v, h) in {-1, 0, +1}`, zero sum over `{1..m}`) to domain-guarded static equations (`LHS = RHS` on `D`, `unavailable` outside `D`) and 5-field Sylvester/Frobenius collision resolution (`30 -> 0`).
 - **7-Bit Complement & Parity Geometry**: `0x13` (DC3) $\oplus \mathtt{0x7F} = \mathtt{0x6C}$ ('l'; `19 + 108 = 127`, bit-weights `3 + 4 = 7`) — distinct from carrier exclusion ($E = 30$).
 - **Concrete Picture (`CONCEPT-AT-REST-WARDING` on `section independent calibration`)**: Adding `10^8 + 1` in low-precision float drops the `+1` significand into roundoff dust; splitting numbers into exact coarse exponent/quotient buckets plus an explicit integer residual keeps every standing conservation law `lhs - rhs = 0` exact.
-  - **Reason:** Expanding `kappa_m(u+v, h) = kappa_m(u, h) + kappa_m(v, sigma_u(h))` cancels `kappa_m(u, h)` identically so `Gamma_m` is purely a flat permutation difference on `{1..m}` with zero curvature needed, and separating `kappa_s` first keeps section transport exact.
-  - **Failing Twin:** Scaling by `a` before fixing the section shift `kappa_s` breaks the transported cocycle `O_s(m, au, ph)`, and omitting `g_NOT(m, b)` leaves `30` period-colliding decimal modulus groups unresolved across `m in {2..128}`.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Logic · Arithmetic · Description) |
 |---|---|---|
@@ -153,5 +149,5 @@ $$U(x; a) + E(x; a) = 1 + 30 = 31 = M(x), \qquad \frac{1}{31} + \frac{30}{31} = 
 <!-- COSMIC-NAV-BOTTOM -->
 ---
 
-**Navigate**: ← [DTT & Topos](DTT_TOPOS_AUGMENTATION_AND_OPERATOR_DISSOLUTION_DOSSIER.md) · **[Concepts & Continuum](README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Overview](../README.md)** · [Slice Lifecycle](SLICE_LIFECYCLE_OPENER_DEVOLVER_AND_MUTUAL_NOT_COVERS_DOSSIER.md) →
+**Navigate**: ← [Topology, Residues, CFL & Rings](TOPOLOGY_RESIDUES_PDECFL_AND_GALOIS_RINGS_DOSSIER.md) · **[Concepts & Continuum](README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Overview](../README.md)** · [Slice Lifecycle](SLICE_LIFECYCLE_OPENER_DEVOLVER_AND_MUTUAL_NOT_COVERS_DOSSIER.md) →
 <!-- COSMIC-NAV-BOTTOM -->

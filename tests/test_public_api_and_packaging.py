@@ -17,19 +17,11 @@ import cosmic_pattern
 
 
 class TestPublicApiAndGitHubStandards(unittest.TestCase):
-    def test_generated_concepts_index_lists_each_authored_guide_once(self):
-        from tempfile import TemporaryDirectory
-        from methodologies.navigation_and_linking import generate_missing_folder_readmes
-
+    def test_concepts_index_lists_each_authored_guide_once(self):
         concepts = REPO_ROOT / "CONCEPTS"
         expected = sorted(p.name for p in concepts.glob("*.md")
                           if p.name not in {"README.md", "00_SCENE_AND_INDEX_ATLAS.md"})
-        with TemporaryDirectory() as directory:
-            destination = Path(directory)
-            (destination / "CONCEPTS").mkdir()
-            (destination / "methodologies").mkdir()
-            generate_missing_folder_readmes(destination)
-            index = (destination / "CONCEPTS" / "README.md").read_text(encoding="utf-8")
+        index = (concepts / "README.md").read_text(encoding="utf-8")
         links = re.findall(r"^\| `\d+` \|.*?\]\(([^)]+)\) \|$", index, re.MULTILINE)
         self.assertCountEqual(links, expected)
         self.assertIn("#what-can-the-spaces-and-digits-discern-together)", index)
@@ -167,6 +159,16 @@ class TestPublicApiAndGitHubStandards(unittest.TestCase):
             k_oct, _w, p_f, _sig = cosmic_pattern.way_fold_position(pos, l0_window=2048)
             self.assertEqual(cosmic_pattern.way_unfold_position(k_oct, p_f, l0_window=2048), pos)
 
+        # Equal orientation and local index can hide any even window offset.
+        for width in (2, 7, 2048, 8192):
+            positions = [0, width-1, width, 2*width, 7*width+1]
+            for i in positions:
+                k, _, f, sign = cosmic_pattern.way_fold_position(i, width)
+                self.assertEqual(sign*f + cosmic_pattern.way_translation(k, width), i)
+                for j in positions:
+                    h, _, g, _ = cosmic_pattern.way_fold_position(j, width)
+                    self.assertEqual(cosmic_pattern.cross_octave_signed_displacement(k, f, h, g, width), j-i)
+
         # 4. Euler reciprocal mass peeling & Dedekind-Kummer essential index p=2:
         mass = cosmic_pattern.euler_reciprocal_mass((3, 7, 11, 13, 37))
         self.assertEqual(mass, Fraction(37037, 17280))
@@ -180,6 +182,18 @@ class TestPublicApiAndGitHubStandards(unittest.TestCase):
         self.assertEqual(cosmic_pattern.law10_column_carry_trace(-5, 6)[5][1:], (3, 1, 1))
         self.assertEqual(len(cosmic_pattern.hamming7_codewords()), 16)
         self.assertEqual(cosmic_pattern.hamming7_syn(ord("[")) ^ cosmic_pattern.hamming7_syn(ord(",")) ^ cosmic_pattern.hamming7_syn(ord("]")), 0)
+
+        # 6. Carrier-free (N, 4) inclusion kernels, signed S(3,4,8) flags & compensated Mobius regimes:
+        self.assertEqual([cosmic_pattern.inclusion_kernel_dimension(n, 4) for n in (7, 8, 9, 10)], [0, 14, 42, 90])
+        row30 = (-73, -63, -51, -33, 27, 57, 63, 73)
+        self.assertEqual(cosmic_pattern.exact_kstat_and_var2(row30)[4], Fraction(0))
+        tomo = cosmic_pattern.steiner_s348_signed_flag_tomography(row30)
+        self.assertEqual(tomo["distinct_score_count"], 30)
+        self.assertTrue(tomo["signed_flag_is_nonsymmetric"])
+        reg = cosmic_pattern.mobius_compensated_cumulant_regimes((-9, -9, -9, -4, 4, 9, 9, 9), pole=Fraction(0))
+        self.assertEqual(reg["whole_var_k2"], Fraction(-1251, 20))
+        self.assertEqual(reg["transformed_scaled_var_k2"], Fraction(11377341, 15680))
+        self.assertTrue(reg["gaps_preserved"])
 
     def test_github_community_and_joss_files_present(self) -> None:
         required_files = (

@@ -88,7 +88,7 @@ assert sum(x[k] * (0 if p[k] == 0 else w[p[k]]) for k in range(8)) == sum(
 
 ## Standalone Demonstrators & Benchmarks (`demonstrators/` · `benchmarks/`)
 
-Self-contained `Python 3.9+` scripts (`19` standalone reference modules, tested individually in empty temp directories via Gate `E6`; `10` synthetic and exact-arithmetic benchmarks in [`benchmarks/`](https://github.com/TheCosmicPattern/dossiers/blob/main/benchmarks/README.md)):
+Self-contained `Python 3.9+` scripts (`21` standalone reference modules, tested individually in empty temp directories via Gate `E6`; `10` synthetic and exact-arithmetic benchmarks in [`benchmarks/`](https://github.com/TheCosmicPattern/dossiers/blob/main/benchmarks/README.md)):
 
 - [`collatz_seam_carry_and_horizon_bit.py`](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/collatz_seam_carry_and_horizon_bit.py): Two's-complement parity transfer, $M(r)M(\bar{r})=3^L<4^L$, analytic $k=1,2$ exclusions, six-way equipoise collapse, Laws 9–11 (`+27/-5` fault; `3x+q` falsifiers), 47-odd-run floor, and conditional cycle bounds ($L \le 17{,}087{,}914$ pos; $L \le 10{,}444{,}046$ neg; global closure above $\lvert x\rvert \le 2^{40}$ open).
 - [`prime_constants_lenses_and_ideal_splitting.py`](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/prime_constants_lenses_and_ideal_splitting.py): Dedekind–Kummer `PrimeIdeal` splitting, Dedekind's 1878 essential index divisor $p=2$, cyclotomic valuations $v_p(\Phi_n(b))$, top-prime peeling of Euler's reciprocal mass, unit-order census $T(n,k)$, and Cornacchia $169x^2+9y^2=p$.
@@ -102,27 +102,29 @@ Self-contained `Python 3.9+` scripts (`19` standalone reference modules, tested 
 - [`lossless_bf16_weight_compression.py`](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/lossless_bf16_weight_compression.py): Fixed-stride `.rxp13` row winding (`13.125` bpw), headerless Fano-Octave `[8,4,4]` packing (`11.36` bpw on synthetic weights vs. `11.98` `lzma`), and 8-bit `pext`/`pdep` pair packing.
 - [`multiply_free_quantized_matmul.py`](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/multiply_free_quantized_matmul.py): Associative bitplane `popcount` dot products (`0.0` permutation drift), carry-save remainder recovery on `(1, 1, 2^-41)`, and 4-bit SwiGLU routing-sketch reuse.
 - [`rope_way_extrapolation_and_barycentric_kv.py`](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/rope_way_extrapolation_and_barycentric_kv.py): Flip-reverse `WAY`-bit `RoPE` folding (`0` wall jumps to `131,072` tokens), Bayes-reverse head ownership $Q_{h,s}$ from softmax LSE scalars, and `ResCarry` KV eviction.
-- [`spiked_casorati_svd_and_fd_epoch_sieve.py`](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/spiked_casorati_svd_and_fd_epoch_sieve.py): Rational rectangular BBP shrinkage $\eta_{\mathrm{GD}}(y)^2 = (y^2-\lambda_+^2)(y^2-\lambda_-^2)/y^2$ (`512x48` synthetic `NORDIC`/`VASO` patch benchmarks) and dual-plane `[8,4,4]` `FD` motion sieving.
+- [Rectangular shrinkage](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/spiked_casorati_svd_and_fd_epoch_sieve.py) compares both regression directions on synthetic 36 × 12 patches and separately checks the 512 × 48 edge ratio and framewise displacement.
 - [`nonabelian_gauge_holonomy_and_cographic_faults.py`](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/nonabelian_gauge_holonomy_and_cographic_faults.py): Rational Hodge–Helmholtz split, Stoer–Wagner cographic cut-distance sparse fault repair (`0` $L^2$ smearing), and rational Cayley $\mathrm{SO}(3,\mathbb{Q})$ loop holonomy.
 - [`relativistic_ephemeris_and_lensing_tomography.py`](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/relativistic_ephemeris_and_lensing_tomography.py): Voyager 1 `16.022 h` one-light-day endpoint split, $(\partial_\omega - \omega^{-1})$ GR/magnetized-plasma separation, two-plane lens Jacobian curl $b[U_2, U_1]$, and algebraic Tolman–Klein inversion.
 - [`boson_fermion_stabilizer_and_symplectic_pauli.py`](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/boson_fermion_stabilizer_and_symplectic_pauli.py): Order-6 symplectic 4-qubit `256 = 136 + 120` Pauli split, infinite-Fock Bose–Fermi syndrome equivalence, homodyne port-sum gain calibration, and Extended Binary Golay `[24,12,8]`.
 - [`integer_lattice_torsion_solver.py`](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/integer_lattice_torsion_solver.py): Five-class unimodular and Bockstein $p$-torsion solver ($\lvert\det L_{\mathrm{Fano}}\rvert = 24$), Composed Ambiguity Boundary, $16\times 16$ unimodular inverse, and singular $N=6k$ overlap inverse.
 - [`coalescing_nodes_divided_differences.py`](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/coalescing_nodes_divided_differences.py): Confluent Cauchy–Jacobi rational pole recovery at coalescing nodes (`0` error), `{0,1}` cyclotomic divided-difference classifier, and censored Beta-moment inversion.
 - [`unicode_math_homograph_sanitizer.py`](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/unicode_math_homograph_sanitizer.py): Lossless UTF-8 homograph separation (`P` vs. `Π` + PEP-3131 AST), unique cyclic-equivariant `[7,4,3]` section $q_{\mathrm{sec}}$, `ISO 80000-2` SI case-space disambiguation, and 4-lane `LingCode` parser.
+- [`hydrogen_embedded_lens_eversion.py`](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/hydrogen_embedded_lens_eversion.py): Opposite-pole $\mathrm{PGL}_2$ QED/QCD lenses, `S(3,4,8)` hydrogen eversion, `SO(10)` 16-plet & anomaly lock (`w = 3/8`), Nielsen vacuum magnetic lensing (`-12:1`), 2-loop `SYM/NONSYM/ASYM` metric flip, coupled Higgs/threshold/`N_g` scene, exact `D_tri` / `det[H_u, H_d]` / Georgi–Jarlskog / GST / $\nu^c$ seesaw relations, and 5-class `{SYM, ASYM, NONSYM, NONE, UNSYM}` differential tessellation.
+- [`projection_artifact_spectroscopy.py`](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/projection_artifact_spectroscopy.py): Reversible $(\Sigma, \Delta)$ dual-channel readout, $\mathbb{Z}/6\mathbb{Z}$ DFT mutually unbiased duality, Midy/Bézout restoration (`4 -> 6`), dual Fano Betti `(1,8,0)`, cold-plasma separator $H_\omega$, carry-cascade thresholds, Sylow-2 trichotomy, and bare-`137` CODATA separation.
 
 ---
 
-## Repository Map
+## Related studies and software
 
-| Repository | Scope |
+| Study or package | Scope |
 | :--- | :--- |
-| [`dossiers`](https://github.com/TheCosmicPattern/dossiers) | **The Residual Dossiers** — `cosmic_pattern` library, `19` standalone demonstrators (`demonstrators/`), `10` reference benchmarks (`benchmarks/`), MATLAB/Octave fMRI BBP drop-in, zero-setup notebooks, and `139`-role reference handbook across 8 topic fields. |
-| `axioms` *(companion)* | First-principles symmetric $K_6$ relational axioms, reversible terminology topology, and zero-float `pure_relations` verification package. |
-| [`the-cosmic-pattern`](https://github.com/TheCosmicPattern/the-cosmic-pattern) | Gateway overview, bit-level walkthroughs, and twelve parameter-free continuum verifiers. |
-| [`complement-and-carry`](https://github.com/TheCosmicPattern/complement-and-carry) | Focused monograph and verifier on $\sim z = -1 - z$, Zero-Mass Couple, all-splits seam carries, Laws 9–11, and conditional cycle bounds. |
-| [`ascii-hamming-silicon`](https://github.com/TheCosmicPattern/ascii-hamming-silicon) | Focused reference and verifier on `0x7F` mirrors, co-equal `[7,4,3]` / `[8,4,4]` parity sections, `16 x 8` periodic tiling, $S_7$ projector splits, and 0-multiply $\mathrm{GF}(2^3)$ kernels. |
+| [`dossiers`](https://github.com/TheCosmicPattern/dossiers) | **The Residual Dossiers** — `cosmic_pattern` library, `21` standalone demonstrators (`demonstrators/`), `10` reference benchmarks (`benchmarks/`), MATLAB/Octave fMRI BBP drop-in, zero-setup notebooks, and `139`-role reference handbook across 8 topic fields. |
+| [axioms](https://github.com/TheCosmicPattern/axioms) | First-principles symmetric $K_6$ relational axioms, reversible terminology topology, and zero-float `pure_relations` verification package. |
+| [`the-cosmic-pattern`](../../the-cosmic-pattern/README.md) | Gateway overview, bit-level walkthroughs, and twelve parameter-free continuum verifiers. |
+| [`complement-and-carry`](../../complement-and-carry/README.md) | Focused monograph and verifier on $\sim z = -1 - z$, Zero-Mass Couple, all-splits seam carries, Laws 9–11, and conditional cycle bounds. |
+| [`ascii-hamming-silicon`](../../ascii-hamming-silicon/README.md) | Focused reference and verifier on `0x7F` mirrors, co-equal `[7,4,3]` / `[8,4,4]` parity sections, `16 x 8` periodic tiling, $S_7$ projector splits, and 0-multiply $\mathrm{GF}(2^3)$ kernels. |
 
-*(Companion repositories on relational kernels, Collatz structural dynamics, and spectral inertia / Riemann–Laguerre bounds are staged to join this organization alongside `dossiers` and `axioms`.)*
+The [account profile](https://github.com/TheCosmicPattern/TheCosmicPattern) connects these studies with [Collatz](https://github.com/TheCosmicPattern/collatz), [Relational Distinction](https://github.com/TheCosmicPattern/relational-distinction) and [Kernels](https://github.com/TheCosmicPattern/kernels).
 
 ---
 

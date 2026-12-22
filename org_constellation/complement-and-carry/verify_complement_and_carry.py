@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Standalone Zero-Dependency Verifier for `TheCosmicPattern/complement-and-carry`.
+"""Standalone Zero-Dependency Verifier for `dossiers/org_constellation/complement-and-carry`.
 
 Verifies in pure standard-library Python (3.9+):
-  1. Two's-Complement Parity Transfer: ~z = -1 - z + divmod(x, 2) forces T(x) = q + r*(x + 1),
+  1. Two's-complement transfer: for (q, r) = divmod(x, 2), T(x) = q + r*(x + 1),
      deriving 3 = 2 - (-1), +1 = -(-1), and odd-preimage criterion 3 | (-1 - x).
   2. Zero-Mass Affine Run Couple: sum_{v in {0,1}^L} (2^L - 3^wt(v)) == 0 with positive net
      lever torque sum C(v) == L * 4^(L - 1).
@@ -35,6 +35,44 @@ def complement_step(x: int) -> Tuple[int, int]:
     q, r = divmod(x, 2)
     h = q if r == 0 else nx // 2
     return x - h, nx + h
+
+
+def starts_for_changes(d: int, e: int) -> Tuple[int, ...]:
+    """All integer starts for two consecutive signed changes."""
+    return tuple(x for x in (-2*d, 2*d-1) if x+d in (-2*e, 2*e-1))
+
+
+def check_changes() -> int:
+    def step(x: int) -> int:
+        return (3*x + 1)//2 if x % 2 else x//2
+
+    def record(x: int) -> Tuple[int, int]:
+        y = step(x)
+        return y-x, step(y)-y
+
+    assert complement_step(7) == (11, -12) and step(~7) == -4
+    assert starts_for_changes(4, 6) == (7,)
+    assert starts_for_changes(4, 2) == (-8,)
+    assert not starts_for_changes(4, 3)
+    assert starts_for_changes(0, 0) == (0, -1)
+    for a in range(-15, 16, 2):
+        for q in range(-15, 16, 2):
+            fixed = (-a+q)//2 == -1
+            reflected = (-3*a+q)//2 + 3 == -1
+            assert fixed == (q == a-2)
+            assert (fixed and reflected) == ((a, q) == (3, 1))
+    # Both possible starts for every |d| <= 100 are in this enumeration.
+    direct: Dict[Tuple[int, int], List[int]] = {}
+    for x in range(-201, 201):
+        pair = record(x)
+        assert pair[0] == record(~x)[0]
+        direct.setdefault(pair, []).append(x)
+    for d in range(-100, 101):
+        for e in range(-151, 152):
+            result = starts_for_changes(d, e)
+            assert sorted(result) == sorted(direct.get((d, e), []))
+            assert (len(result) == 2) == (d == e == 0)
+    return 201*303
 
 
 def run_class(bits: Tuple[int, ...]) -> Tuple[int, int, int, int, int]:
@@ -80,6 +118,7 @@ def first_crossings(L: int) -> List[Tuple[int, ...]]:
 
 
 def verify_all() -> Dict[str, object]:
+    checked_pairs = check_changes()
     # 1. Two's-complement transfer
     for x in range(-500, 501):
         tx, ntx = complement_step(x)
@@ -277,6 +316,7 @@ def verify_all() -> Dict[str, object]:
 
     return {
         "status": "PASS",
+        "signed_change_pairs_checked": checked_pairs,
         "three_rulers_runs_verified": three_rulers_checked,
         "first_crossings_m3_to_14": n_cross,
         "horizon_bit_and_placewise_xor_verified": horizon_checked,

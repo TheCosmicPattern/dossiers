@@ -1,7 +1,7 @@
 # `CONCEPT-GENERAL-CONTINUATION` ($(m, b, q, r, \Omega, \Phi_m, \kappa_s, \beta_f, D_r f)$) — Parameter-Free Mathematics of Symbols, Spaces Between, and Transition Residuals
 
 <!-- COSMIC-NAV-TOP -->
-> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [Concepts Atlas](00_SCENE_AND_INDEX_ATLAS.md) \| [4096 Lattice](IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md) →
+> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [Which observations can hold together?](ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md) \| [4096 Lattice](IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md) →
 <!-- COSMIC-NAV-TOP -->
 
 > **Full Scope**: Parameter-Free Mathematics of Symbols, Spaces Between, and Transition Residuals — Direct Continuation of Classical & Modern Mathematics
@@ -175,5 +175,5 @@ $$U(x; a) + E(x; a) = 4 + 20 = 24 = M(x), \qquad \frac{4}{24} + \frac{20}{24} = 
 <!-- COSMIC-NAV-BOTTOM -->
 ---
 
-**Navigate**: ← [Concepts Atlas](00_SCENE_AND_INDEX_ATLAS.md) · **[Concepts & Continuum](README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Overview](../README.md)** · [4096 Lattice](IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md) →
+**Navigate**: ← [Which observations can hold together?](ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md) · **[Concepts & Continuum](README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Overview](../README.md)** · [4096 Lattice](IMPLICATION_4096_AND_COMPLETION_OF_UNDERSTANDING_DOSSIER.md) →
 <!-- COSMIC-NAV-BOTTOM -->

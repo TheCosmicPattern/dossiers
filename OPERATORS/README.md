@@ -6,6 +6,12 @@
 
 **Comparative Atlas**: **[`OPERATORS/00_OPERATOR_SYMBOLOGY_ATLAS.md`](00_OPERATOR_SYMBOLOGY_ATLAS.md)**
 
+## What a blank permits
+
+An operation is determined by a report exactly when all its compatible occurrences agree on the result, including whether the operation applies. With no compatible occurrence the report is inconsistent. For real square roots, reciprocal and a positive input restriction, the same negative answer to “is a result present?” can mean no real solution, division by zero or exclusion by the domain. A zero root is an attained result. A blank leaves these alternatives open until the other conditions decide them.
+
+The [numeral atlas](../NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md) uses the same eight differences throughout. The eight differences alone leave four populations. Keeping the exclusions of the printed marks selects one. Writing out the counts at 0 and 6 in each population gives eight digits. Their relative placements depend on which observations must stay fixed. A vacancy leaves two. A single occurrence at zero selects one. A measured difference of zero excludes all four. The [nominal test](../NOMINAL/NOMINAL_DOSSIER.md) gives a family where every proper selection of zero reports is consistent.
+
 ## Key Identities & Structural Properties
 
 - Integer addition splits into carry-free XOR plus shifted overlap (`x + y = (x ^ y) + 2*(x & y)`), `%` and `/` decompose integers into remainder and quotient, and `!` acts relative to a declared carrier $K \setminus H$.
