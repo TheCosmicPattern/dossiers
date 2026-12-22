@@ -111,3 +111,4 @@ Take two triangles sharing one edge. That edge records the half-turn $\mathrm{di
 Repeating a circuit adds its weight to the weight already there. Starting with weights $(3,1)$, counting the second triangle once more at unit weight raises the bound from $32/9$ to $200/51$. It gives exactly the value for $(3,2)$ on the original two circuits. Thus duplication can change a particular calculation. Optimizing over all nonnegative weights gives the same best bound with or without the duplicate.
 
 In [Fourier reflection](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md#which-actual-fourier-phases-admit-one-reflection), the analogous compatibility concerns phases that commute. The proof above also covers rotations whose products depend on order.
+
