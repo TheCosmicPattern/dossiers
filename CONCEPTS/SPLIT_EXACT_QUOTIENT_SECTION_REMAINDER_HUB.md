@@ -1,7 +1,7 @@
 # `CONCEPT-SPLIT-EXACT-HUB` — Unified Quotient–Section–Remainder Architecture (`Q`, `MOD`, `R`, `RESIDUAL`, `/`, `%`, `.`)
 
 <!-- COSMIC-NAV-TOP -->
-> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [Concept Index](README.md) \| [Dual-Coordinate 7-Bit Atlas](DUAL_COORDINATE_7BIT_AND_SCRIPT_ATLAS.md) →
+> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [Concepts Atlas](00_SCENE_AND_INDEX_ATLAS.md) \| [Dual-Coordinate 7-Bit & Script Atlas](DUAL_COORDINATE_7BIT_AND_SCRIPT_ATLAS.md) →
 <!-- COSMIC-NAV-TOP -->
 
 [Quotient](../Q/Q_DOSSIER.md), [remainder](../MOD/MOD_DOSSIER.md), [local relation](../R/R_DOSSIER.md), and [residual](../RESIDUAL/RESIDUAL_DOSSIER.md) meet in exact arithmetic reconstruction. What is discernible from one reading, what remains in its fibre, and what operations the scene admits are distinct questions.
@@ -36,5 +36,5 @@ Before interpreting a terminal value as a fixed winding, check the [universal cy
 <!-- COSMIC-NAV-BOTTOM -->
 ---
 
-**Navigate**: ← [Concept Index](README.md) · **[Concepts & Continuum](README.md)** · **[Dual-Coordinate 7-Bit Atlas](DUAL_COORDINATE_7BIT_AND_SCRIPT_ATLAS.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)**
+**Navigate**: ← [Concepts Atlas](00_SCENE_AND_INDEX_ATLAS.md) · **[Concepts & Continuum](README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Overview](../README.md)** · [Dual-Coordinate 7-Bit & Script Atlas](DUAL_COORDINATE_7BIT_AND_SCRIPT_ATLAS.md) →
 <!-- COSMIC-NAV-BOTTOM -->

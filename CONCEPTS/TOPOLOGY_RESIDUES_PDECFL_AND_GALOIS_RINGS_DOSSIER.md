@@ -1,7 +1,7 @@
 # `CONCEPT-TOPOLOGY-RESIDUES-PDECFL-GALOIS` — Measure Decomposition, Laurent Jets, CFL & Galerkin Stability, Discrete Geometry, and Galois / Non-UFD Rings
 
 <!-- COSMIC-NAV-TOP -->
-> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [Spectral Inertia & Laguerre-Hankel](SPECTRAL_INERTIA_SACHS_HOLONOMY_AND_LAGUERRE_HANKEL_DOSSIER.md) \| [Collatz Structural & Carry](COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md) →
+> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [Spectral Inertia & Holonomy](SPECTRAL_INERTIA_SACHS_HOLONOMY_AND_LAGUERRE_HANKEL_DOSSIER.md) \| [At-Rest Warding](AT_REST_NON_CURVATURE_AND_SIGNIFICAND_WARDING_DOSSIER.md) →
 <!-- COSMIC-NAV-TOP -->
 
 > **Standalone Standard**: Every definition, calculation, and failing twin in this dossier is **self-contained inline** over exact $\mathbb{Z}$ and $\mathbb{Q}$. It requires no external files on disk to follow or verify.
@@ -66,7 +66,9 @@ $$\lvert \mathrm{supp}(x) \rvert + \lvert \mathrm{supp}(\hat{x}) \rvert \ge p + 
 ### 4.1 Upwind Advection & the Exact CFL Wall ($\nu \le 1$ vs. $\nu = 3/2$)
 
 For linear advection $u_t + c u_x = 0$ ($c > 0$) on a uniform grid with Courant number $\nu = \frac{c \Delta t}{\Delta x} > 0$, the upwind step is:
+
 $$u_j^{n+1} = (1 - \nu) u_j^n + \nu u_{j-1}^n.$$
+
 - **Stable Regime ($0 < \nu \le 1$)**: Every coefficient $1 - \nu \ge 0$ and $\nu > 0$ is non-negative and sums to $1$, so $\max_j \lvert u_j^{n+1} \rvert \le \max_j \lvert u_j^n \rvert$ (exact $L^\infty$ contraction).
 - **Failing Twin ($\nu = 3/2 > 1$)**: At $\nu = 3/2$, $u_j^{n+1} = -\frac{1}{2} u_j^n + \frac{3}{2} u_{j-1}^n$. Feeding the alternating mode $u_j^0 = (-1)^j$ gives $u_j^1 = \left(-\frac{1}{2} - \frac{3}{2}\right)(-1)^j = -2(-1)^j$, doubling amplitude $\lvert u_j^n \rvert = 2^n \to \infty$ at every time step.
 
@@ -82,6 +84,7 @@ $$u_j^{n+1} = (1 - \nu) u_j^n + \nu u_{j-1}^n.$$
 ### 5.1 Rational Christoffel Symbols $\Gamma^k_{ij}$ Without Square Roots
 
 Given a symmetric metric tensor $g_{ij}(x)$ over $\mathbb{Q}(x_1, \dots, x_d)$ with exact adjugate inverse $g^{kl}$, the Levi-Civita connection symbols:
+
 $$\Gamma^k_{ij} = \frac{1}{2} \sum_l g^{kl} \left( \partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij} \right)$$
 are pure rational functions requiring zero square roots. In polar coordinates $g = \mathrm{diag}(1, r^2)$, $\Gamma^r_{\theta\theta} = -r$ and $\Gamma^\theta_{r\theta} = \Gamma^\theta_{\theta r} = \frac{1}{r}$ while all others vanish.
 - **Failing Twin**: Dropping $\partial_l g_{ij}$ from $\Gamma^k_{ij}$ makes $\Gamma^r_{\theta\theta} = 0$, erasing centripetal acceleration on flat $\mathbb{R}^2$.
@@ -89,7 +92,9 @@ are pure rational functions requiring zero square roots. In polar coordinates $g
 ### 5.2 Descartes Discrete Gauss–Bonnet Defect
 
 On any closed triangulated polyhedron with $V$ vertices, $E$ edges, and $F$ triangular faces, define the angle defect at vertex $v$ as $\delta_v = 2\pi - \sum_{f \ni v} \theta_{v, f}$ (where $\sum \theta$ sums face angles around $v$, or in rational half-turn units $\tilde{\delta}_v = 2 - \sum_{f \ni v} \tilde{\theta}_{v, f}$ with $\pi \leftrightarrow 1$). Summing over all vertices gives:
+
 $$\sum_{v \in V} \delta_v = 2\pi \bigl(V - E + F\bigr) = 2\pi \chi(M).$$
+
 - **Witness**: On a regular tetrahedron ($V=4, E=6, F=4$, three $60^\circ$ triangles per vertex), each vertex has defect $2\pi - 3(\pi/3) = \pi$, summing to $4\pi = 2\pi \cdot 2$ ($\chi(S^2) = 2$).
 - **Failing Twin**: On a flat torus ($V - E + F = 0$), local positive and negative defects cancel identically to $\sum \delta_v = 0$.
 
@@ -106,9 +111,13 @@ $$\sum_{v \in V} \delta_v = 2\pi \bigl(V - E + F\bigr) = 2\pi \chi(M).$$
 
 - **Lie Killing Form**: For $\mathfrak{sl}_2(\mathbb{Q})$ with basis $(e, h, f)$ ($[h, e] = 2e$, $[h, f] = -2f$, $[e, f] = h$), the Killing matrix $K(X, Y) = \mathrm{tr}(\mathrm{ad}_X\, \mathrm{ad}_Y)$ has $\det K = -128 \ne 0$ (semisimple), whereas the 3D Heisenberg algebra ($[x, y] = z$, $[x, z] = [y, z] = 0$) has $K \equiv 0$ (`det K = 0`, nilpotent).
 - **$\mathbb{Z}[\sqrt{-5}]$ Non-UFD vs. Unique Ideal Factorization**: In $\mathbb{Z}[\sqrt{-5}]$, norm $N(a + b\sqrt{-5}) = a^2 + 5b^2$ shows $2, 3, 1 \pm \sqrt{-5}$ are all **irreducible** (no element has norm $2$ or $3$ since $a^2 + 5b^2 \in \{2, 3\}$ has no integer solutions), yet:
+
   $$6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5}).$$
+
   Lifting to prime ideals $\mathfrak{p}_2 = (2, 1 + \sqrt{-5})$, $\mathfrak{p}_3 = (3, 1 + \sqrt{-5})$, $\mathfrak{p}_3' = (3, 1 - \sqrt{-5})$ restores unique factorization:
+
   $$(6) = \mathfrak{p}_2^2 \, \mathfrak{p}_3 \, \mathfrak{p}_3'.$$
+
 - **Failing Twin**: Attempting to prove unique element factorization by checking $N(x y) = N(x) N(y)$ misses that irreducibility does not imply primality in non-PIDs like $\mathbb{Z}[\sqrt{-5}]$.
 
 ---
@@ -141,5 +150,5 @@ $$\sum_{v \in V} \delta_v = 2\pi \bigl(V - E + F\bigr) = 2\pi \chi(M).$$
 <!-- COSMIC-NAV-BOTTOM -->
 ---
 
-**Navigate**: ← [Spectral Inertia & Laguerre-Hankel](SPECTRAL_INERTIA_SACHS_HOLONOMY_AND_LAGUERRE_HANKEL_DOSSIER.md) · **[Concepts & Continuum](README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Overview](../README.md)** · [Collatz Structural & Carry](COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md) →
+**Navigate**: ← [Spectral Inertia & Holonomy](SPECTRAL_INERTIA_SACHS_HOLONOMY_AND_LAGUERRE_HANKEL_DOSSIER.md) · **[Concepts & Continuum](README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Overview](../README.md)** · [At-Rest Warding](AT_REST_NON_CURVATURE_AND_SIGNIFICAND_WARDING_DOSSIER.md) →
 <!-- COSMIC-NAV-BOTTOM -->

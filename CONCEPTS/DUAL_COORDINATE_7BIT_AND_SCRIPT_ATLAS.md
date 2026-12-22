@@ -1,7 +1,7 @@
 # `CONCEPT-DUAL-COORDINATE-ATLAS` — 2D Atlas of 7-Bit Complements (`0x7F ^ c`), `[7,4,3]`/`[8,4,4]` Codewords & Script Seams
 
 <!-- COSMIC-NAV-TOP -->
-> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [Split-Exact Hub](SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md) \| [Syntax, Order & Equilibrium](NOTATION_SYNTAX_ORDER_AND_EQUILIBRIUM_GUIDE.md) →
+> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [Split-Exact Hub (Q / MOD / R / RESIDUAL)](SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md) \| [2D Syntax, Order & Equilibrium Guide](NOTATION_SYNTAX_ORDER_AND_EQUILIBRIUM_GUIDE.md) →
 <!-- COSMIC-NAV-TOP -->
 
 > **Why This Hub Exists**: Instead of hunting across 83 separate character dossiers (`FIELDS/`, `OPERATORS/`, `NUMERALS/`), this 2D atlas places all 7-bit complement pairs (`0x7F ^ c`), `[7,4,3]` codewords, and script seams side by side so every adjacency is visible at once.
@@ -41,5 +41,5 @@ The [general rotation and carry proof](https://github.com/TheCosmicPattern/axiom
 <!-- COSMIC-NAV-BOTTOM -->
 ---
 
-**Navigate**: ← [Split-Exact Hub](SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md) · **[Concepts & Continuum](README.md)** · **[Syntax, Order & Equilibrium](NOTATION_SYNTAX_ORDER_AND_EQUILIBRIUM_GUIDE.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)**
+**Navigate**: ← [Split-Exact Hub (Q / MOD / R / RESIDUAL)](SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md) · **[Concepts & Continuum](README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Overview](../README.md)** · [2D Syntax, Order & Equilibrium Guide](NOTATION_SYNTAX_ORDER_AND_EQUILIBRIUM_GUIDE.md) →
 <!-- COSMIC-NAV-BOTTOM -->

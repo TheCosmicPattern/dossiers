@@ -1,7 +1,7 @@
 # Spectral Inertia, Complex Sachs–Harary Holonomy, Laguerre–Hankel Blindness, and Cup-Product Separation
 
 <!-- COSMIC-NAV-TOP -->
-> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [Certified Intervals & Arrow](CERTIFIED_INTERVALS_CAUSAL_DO_AND_ARROW_KKT_DOSSIER.md) \| [General Continuation](GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md) →
+> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [Certified Intervals & Arrow](CERTIFIED_INTERVALS_CAUSAL_DO_AND_ARROW_KKT_DOSSIER.md) \| [Topology, Residues, CFL & Rings](TOPOLOGY_RESIDUES_PDECFL_AND_GALOIS_RINGS_DOSSIER.md) →
 <!-- COSMIC-NAV-TOP -->
 
 > **Standalone Standard:** Every definition, matrix, polynomial countermodel, proof, and failing twin in this dossier is self-contained inline, with zero reliance on external theorem labels or sibling files.
@@ -42,7 +42,9 @@
 
 1. **Asymptotic Spectral Inertia & Cross-Coupling Trap:**
    For any conjugation-invariant atomic measure with countable compact support accumulating solely at $0$ and $\sum |w_j| < \infty$, the asymptotic negative Sylvester index of the Hankel moment matrices $H_N = (m_{i+j})_{0 \le i,j < N}$ satisfies:
+
    $$\sup_N n_-(H_N) = \#\{\text{negative-weight real atoms}\} + \#\{\text{non-real conjugate pairs}\}.$$
+
    Even when diagonal sub-blocks look semidefinite, cross-coupling touching $\ker H_k$ forces indefiniteness: for $\nu = -2\delta_1 + \delta_2 + \delta_3$ (total mass $m_0 = -2 + 1 + 1 = 0$, $m_1 = -2 + 2 + 3 = 3$, $m_2 = -2 + 4 + 9 = 11$), $H_1 = [0] \succeq 0$ and the shifted block $H_1^{(z^2)} = [11] \succ 0$ are both nonnegative, yet $\det H_2 = 0 \cdot 11 - 3^2 = -9 < 0$.
 
 2. **Exact Laguerre–Hankel Newton Bridge & Infinite Blindness Ladder:**
@@ -88,5 +90,5 @@ Rational Betti numbers $\beta = (\beta_0, \beta_1, \beta_2)$ erase both integral
 <!-- COSMIC-NAV-BOTTOM -->
 ---
 
-**Navigate**: ← [Certified Intervals & Arrow](CERTIFIED_INTERVALS_CAUSAL_DO_AND_ARROW_KKT_DOSSIER.md) · **[Concepts & Continuum](README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Overview](../README.md)** · [General Continuation](GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md) →
+**Navigate**: ← [Certified Intervals & Arrow](CERTIFIED_INTERVALS_CAUSAL_DO_AND_ARROW_KKT_DOSSIER.md) · **[Concepts & Continuum](README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Overview](../README.md)** · [Topology, Residues, CFL & Rings](TOPOLOGY_RESIDUES_PDECFL_AND_GALOIS_RINGS_DOSSIER.md) →
 <!-- COSMIC-NAV-BOTTOM -->

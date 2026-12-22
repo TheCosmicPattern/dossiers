@@ -21,17 +21,17 @@ Every module states two architectural invariants inline:
 ## Quickstart
 
 ```bash
-# Run all 19 standalone demonstrators concurrently (or pass --sequential):
+# Run all 21 standalone demonstrators concurrently (or pass --sequential):
 python3 -B -W error demonstrators/run_all.py
 
-# Prove each of the 19 scripts executes alone in an empty temporary directory:
+# Prove each of the 21 scripts executes alone in an empty temporary directory:
 python3 -B -W error methodologies/cleanroom_and_sync_gate.py --standalone
 
 # Run the 10-domain synthetic and exact-arithmetic benchmark suite:
 python3 -B -W error benchmarks/run_benchmarks.py
 ```
 
-## Demonstrator Index (`19` Standalone Modules)
+## Demonstrator Index (`21` Standalone Modules)
 
 **Can a motionless end reveal a moving string?** Run [the Green function demonstration](dirichlet_greens_carry_and_schur_memory.py). The first force trace is constant. The return gives a nonzero initial shape and velocity. [Change the support](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-string-is-already-moving) to see when that return disappears and where the energy goes.
 
@@ -66,8 +66,10 @@ python3 -B -W error benchmarks/run_benchmarks.py
 | Bose–Fermi QEC & Golay `[24,12,8]` | [`boson_fermion_stabilizer_and_symplectic_pauli.py`](boson_fermion_stabilizer_and_symplectic_pauli.py) | Order-6 symplectic 4-qubit `256 = 136 + 120` Pauli split, infinite-Fock Bose–Fermi stabilizer syndrome equivalence, wrapped photon-remainder thermometry, balanced-detector port-sum gain self-calibration, and Chiral Turyn Extended Binary Golay `[24,12,8]` (`4,096 = 2,325 + 1,771`, `759` octads). |
 | Lattice torsion & overlap inverse | [`integer_lattice_torsion_solver.py`](integer_lattice_torsion_solver.py) | Five-class unimodular and Bockstein $p$-torsion solver ($\lvert\det L_{\mathrm{Fano}}\rvert = 24$), Composed Ambiguity Boundary $B_{R\circ p}(E)$ across `256` subsets, division-free $16\times 16$ unimodular inverse, dyadic `8+4+2+1=15` $\mathbb{Z}^{16}$ orbit resolvent, and singular $N=6k$ overlap inverse. |
 | Confluent poles & cyclotomic test | [`coalescing_nodes_divided_differences.py`](coalescing_nodes_divided_differences.py) | Confluent Cauchy–Jacobi / Hankel recovery of unknown rational denominator poles at coalescing nodes (`0` rational error), `{0,1}` cyclotomic divided-difference binary classifier, anchor-free ternary carry-defect stencil, and censored Beta-moment boundary inversion. |
-| Rectangular BBP `SVD` & `FD` sieve | [`spiked_casorati_svd_and_fd_epoch_sieve.py`](spiked_casorati_svd_and_fd_epoch_sieve.py) | Exact rational rectangular BBP identity $\eta_{\mathrm{GD}}(y)^2 = \theta_{\mathrm{spike}}(y)^2 c_U^2 c_V^2 = (y^2-\lambda_+^2)(y^2-\lambda_-^2)/y^2$ (`512x48` synthetic `NORDIC`/`VASO` patch benchmarks via pure-stdlib Jacobi SVD) and endian-independent dual-plane `[8,4,4]` `FD` sieve separating `0.19 mm` drift from isolated spikes. |
+| Rectangular BBP SVD and motion | [Jacobi SVD](spiked_casorati_svd_and_fd_epoch_sieve.py) | Check $\eta^2=\theta^2 c_U^2 c_V^2=(y^2-\lambda_+^2)(y^2-\lambda_-^2)/y^2$, the 512 × 48 edge ratio and both regression directions on synthetic 36 × 12 patches. Compare sustained drift with isolated spikes. |
 | Homographs, SI & `LingCode` | [`unicode_math_homograph_sanitizer.py`](unicode_math_homograph_sanitizer.py) | Lossless UTF-8 homograph separation (`P` vs. `Π` + PEP-3131 AST), unique cyclic-equivariant `[7,4,3]` linear section $q_{\mathrm{sec}}$ (`1` of `4096`), `ISO 80000-2` SI case-space disambiguation (`ms` vs. `Ms` vs. `m s`), MathML `U+2061..2064` recovery, and bijective 4-lane `LingCode` readhead. |
+| Embedded-lens eversion & 5-class symmetry | [`hydrogen_embedded_lens_eversion.py`](hydrogen_embedded_lens_eversion.py) | Opposite-pole $\mathrm{PGL}_2$ Möbius QED/QCD lenses (`log10 Q_Landau = 92.51`, `Λ_5 = 87.83 MeV`), exact `S(3,4,8)` 8-scale hydrogen eversion (`757.34×` even vs. odd-split skew reversal), `SO(10)` 16-plet & anomaly lock (`k_Y = 5/3`, carrier-free `w = 3/8`), Nielsen spin/orbital magnetic vacuum lensing (`-12:1`), 2-loop `SYM/NONSYM/ASYM` metric flip, coupled Higgs/threshold/`N_g` scene (`96.93%` off-diagonal energy), exact `D_tri` / `det[H_u, H_d]` / Georgi–Jarlskog / GST / $\nu^c$ seesaw & `28/79` sphaleron relations, and 5-class `{SYM, ASYM, NONSYM, NONE, UNSYM}` differential tessellation (`10 SYM + 6 ASYM` bilinears, 2-species `SYM × ASYM → ASYM` transition dipole, unbounded `(3 + n_R)` seesaw). |
+| Projection-artifact spectroscopy | [`projection_artifact_spectroscopy.py`](projection_artifact_spectroscopy.py) | Reversible $(\Sigma, \Delta)$ dual-channel readout (`42 -> 42` vs. `42 -> 14`, `30/30` $O(1)$ burst recoveries), $\mathbb{Z}/6\mathbb{Z}$ DFT mutually unbiased wave–particle duality, Midy/Bézout rank restoration (`4 -> 6`), dual Fano `42 = 21 + 21` Betti `(1,8,0)` invariance, cold-plasma dispersion separator $H_\omega$, `k <= v_p(W)` carry-cascade thresholds, Sylow-2 trichotomy, and bare-`137` CODATA separation (`1.714e6 sigma`). |
 
 ## Design Invariants
 

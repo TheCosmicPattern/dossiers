@@ -9,7 +9,7 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`DIGIT-5`)**: ASCII `'5'` (`0x35 = 0b0110101`) complements `'J'` (`74`, the `J_5` reversal & `5` coupled constant laws) via `0x7F`, sitting at the exact Midy complement pivot (`4 + 5 = 9`) and `5/2` equipotential midpoint.
-- **Misunderstanding Addressed**: People routinely treat `5` as just half of base `10`, missing that `5 * 10 === 1 (mod 7)` is the exact CRT inverse (`e_7 = 50 mod 70`) and that `5` is the rank of both the `J_5` complement intertwiner and the 5-equation SI constant system.
+- **Misunderstanding Addressed**: A possible error is to treat `5` as just half of base `10`, missing that `5 * 10 === 1 (mod 7)` is the exact CRT inverse (`e_7 = 50 mod 70`) and that `5` is the rank of both the `J_5` complement intertwiner and the 5-equation SI constant system.
 - **Space Bridged**: Bridges `empty_source_not_zero` (`|K| = 5` typed outcome separation) with `5 * 10 === 1 (mod 7)` on `Z/70Z`, rank-5 `J_5` eigenpair intertwiner `W*c <-> G*c`, and the `5` coupled SI constant equations.
 - **7-Bit Complement & Parity Geometry**: `0x35` ('5') $\oplus \mathtt{0x7F} = \mathtt{0x4A}$ ('J'; `53 + 74 = 127`, bit-weights `4 + 3 = 7`) — distinct from carrier exclusion ($E = 2$).
 - **Concrete Picture (`DIGIT-5` on `empty source not zero`)**: Across the 5-state domain `empty_source_not_zero` (`|K| = 5`), raw boolean solvability splits the 5 inputs into `2` inhabited cases (`x^2 = 0`, `x^2 = 1`) and `3` distinct non-attained cases (`()`, `undefined`, `outside-domain`), while modulo `7` multiplication by `5` inverts decimal scaling by `10` (`10 * 5 === 1 mod 7`).

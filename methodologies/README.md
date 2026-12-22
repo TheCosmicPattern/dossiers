@@ -4,7 +4,7 @@
 > **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Bit-by-Bit Guide](../BIT_BY_BIT_GUIDE.md)** · **[Methods](../METHODS.md)**
 <!-- COSMIC-NAV-TOP -->
 
-All mathematical identities, finite-domain scene checks, and lattice certificates in this repository execute deterministically in **Python `3.9+` using the standard library only** (`0` third-party dependencies), released under the **`Apache-2.0` license**. For all **19** standalone reference modules across number theory, Dedekind–Kummer prime ideals, physical `[7,4,3]` presentation instruments, discrete Green's kernels, stream journaling, lossless weight compression, quantized linear algebra, medical imaging SVD, relativistic radio science, quantum error correction, and computer algebra, see **[`../demonstrators/README.md`](../demonstrators/README.md)**.
+All mathematical identities, finite-domain scene checks, and lattice certificates in this repository execute deterministically in **Python `3.9+` using the standard library only** (`0` third-party dependencies), released under the **`Apache-2.0` license**. For all **21** standalone reference modules across number theory, Dedekind–Kummer prime ideals, physical `[7,4,3]` presentation instruments, discrete Green's kernels, stream journaling, lossless weight compression, quantized linear algebra, medical imaging SVD, relativistic radio science, quantum error correction, embedded-lens eversion, 5-class symmetry tessellation, projection-artifact spectroscopy, and computer algebra, see **[`../demonstrators/README.md`](../demonstrators/README.md)**.
 
 ## Verification & CLI Entry Points
 
@@ -12,7 +12,7 @@ All mathematical identities, finite-domain scene checks, and lattice certificate
 # 1. Run all 10 bit-level & physics mathematical traces:
 python3 methodologies/explore.py --all
 
-# 2. Run all 19 standalone domain demonstrators & 10 benchmarks:
+# 2. Run all 21 standalone domain demonstrators & 10 benchmarks:
 python3 demonstrators/run_all.py
 python3 benchmarks/run_benchmarks.py
 
@@ -33,16 +33,14 @@ python3 methodologies/cleanroom_and_sync_gate.py --sync-check --cleanroom
 
 | Module | Responsibility |
 |---|---|
-| [`../demonstrators/README.md`](../demonstrators/README.md) | **19** standalone domain demonstrators (`Apache-2.0`). |
+| [`../demonstrators/README.md`](../demonstrators/README.md) | **21** standalone domain demonstrators (`Apache-2.0`). |
 | [`explore.py`](explore.py) | CLI mathematical tracers (`add-xor`, `ascii`, `division`, `fano`, `dot-product`, `three-rulers`, `all-splits`, `horizon-bit`, `epoch-stream`, `physics-quantum`). |
 | [`word_implication_scene_immune.py`](word_implication_scene_immune.py) | **20-Term Disjoint Terminology Ledger** & automated witness-count consistency verifier against `IMPLICATIVE_DOSSIER_ATLAS.json`. |
 | [`general_mathematics_continuum.py`](general_mathematics_continuum.py) | Exact integer & `Fraction` verifiers for all **12 Parameter-Free Continuum Pillars**. |
-| [`functionality_fields_topos_data.py`](functionality_fields_topos_data.py) | Eight Hamming-right-scoped **Functionality Fields (`FIELDS/01..08`)**, Vieta Galois trace (`=32`), SI case-space squares, `16`-codeword cross-script case-center partition, and Common `LingCode` 4-lane readhead. |
-| [`implicative_math_engine.py`](implicative_math_engine.py) | Finite-relation implication engine ($D(J; q) = E(J) \setminus E(\{q\})$), 33-scene & 21-Greek-op evaluator, and CLI lookup. |
-| [`role_coordinates_and_null_places.py`](role_coordinates_and_null_places.py) | Coordinate projections $O(\text{role}; x)$, isolated-projection vs. split-exact contrasts, and Null-Place classifiers across all 139 roles & 33 scenes. |
+| [`character_registry.py`](character_registry.py) | Metamathematics Character Registry & Living-Dossier Contract API (`139` characters, `8` Hamming-right-scoped Functionality Fields, Vieta Galois trace `=32`, SI case-space squares, Common `LingCode` 4-lane readhead, 16-seat cascade, link inventory, and `--character` lookup). |
+| [`implicative_math_engine.py`](implicative_math_engine.py) | Finite-relation implication engine ($D(J; q) = E(J) \setminus E(\{q\})$), 33-scene & 21-Greek-op evaluator, and CLI lookup (`--lookup`, `--intertwine`, `--imply`). |
 | [`completion_of_understanding.py`](completion_of_understanding.py) | 12-attribute (`4096`) Duquenne-Guigues implication basis, witness microtable extractor, and whole-repository Markdown/GFM/link/math auditor. |
-| [`navigation_and_linking.py`](navigation_and_linking.py) | Relative role auto-linking, sequential `<- Prev \| Next ->` navigation bars, folder `README.md` builder, and MathJax block-spacing guard. |
-| [`verify_and_build_dossiers.py`](verify_and_build_dossiers.py) | Deterministic builder synchronizing all standalone dossiers, atlases, and JSON certificates. |
+| [`cleanroom_and_sync_gate.py`](cleanroom_and_sync_gate.py) | Bidirectional live-count sync (`M6`/`M10`) and isolated stranger clean-room export verifier (`E1`–`E7`, incl. `21/21` standalone demonstrators and living-dossier checks). |
 | [`toybox/`](toybox/tb09_mod_dossier.py) | Self-contained verification scripts (`tb09`..`tb12`) testing individual dossier identities. |
 
 <!-- COSMIC-NAV-BOTTOM -->

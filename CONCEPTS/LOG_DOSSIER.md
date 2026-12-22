@@ -9,12 +9,8 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`CONCEPT-LOG`)**: Separates continuous `ln`, discrete `ind`, `p`-adic `nu_p(n)`, and `ln 2` (`thermochemical_sign`), and projects constants onto the 7-axis SI dimensional lattice `(s, m, kg, A, K, mol, cd)` to isolate the exact Planck-eliminating loop `15*sigma_SB*e^4*m_e*c = 16*pi^5*k_B^4*eps_0^2*R_inf`.
-- **Misunderstanding Addressed**: People routinely run floating-point regression on physical constant ratios before extracting their exact integer exponent lattice `Z^7`, or report unsigned dissipation without retaining reaction affinity sign `fwd - bwd`.
-- **Space Bridged**: Bridges positive-cone continuous `ln(fwd/bwd)`, discrete primitive-root index `ind_g`, $p$-adic valuation `nu_p(n)`, and 7-axis SI dimensional kernel reduction `(1, 4, 1, 1, -4, -2, -1)` in `Z^7`.
 - **7-Bit Complement & Parity Geometry**: `0x6C` ('l') $\oplus \mathtt{0x7F} = \mathtt{0x13}$ (DC3; `108 + 19 = 127`, bit-weights `4 + 3 = 7`) — distinct from carrier exclusion ($E = 220$).
 - **Concrete Picture (`CONCEPT-LOG` on `thermochemical sign`)**: Logarithms linearize multiplicative ratios: `(fwd - bwd)*ln(fwd/bwd) >= 0` certifies chemical dissipation, continued-fraction convergents of `log_2(3)` characterize closest approaches of `2^L` to `3^k`, and projecting onto the 7-axis SI exponent lattice `Z^7` **first** isolates the exact Planck-eliminating identity `15*sigma_SB*e^4*m_e*c = 16*pi^5*k_B^4*eps_0^2*R_inf`.
-  - **Reason:** Reducing integer exponents in `Z^7` first isolates the exact `h^(-3)`-cancelling loop `(1, 4, 1, 1, -4, -2, -1)` cleanly separated from `16*pi^5/15`, and retaining `fwd - bwd` resolves `U = 18 -> 0` up to the equilibrium scale fiber `|H(Omega)| in [1, 14]`.
-  - **Failing Twin:** Applying floating-point regression before integer `Z^7` kernel extraction mixes `pi^5` with integer powers, and dropping `fwd - bwd` merges forward and reverse reactions sharing the same unsigned dissipation.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Arithmetic · Logic · Description) |
 |---|---|---|

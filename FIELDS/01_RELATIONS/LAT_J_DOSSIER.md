@@ -4,14 +4,11 @@
 > **[Overview](../../README.md)** · **[Demonstrators](../../demonstrators/README.md)** · **[Master Index](../../ALPHABET_DOSSIER_INDEX.md)** · **[Field 01 · Relations](README.md)** · ← [LAT-I (i/I)](LAT_I_DOSSIER.md) \| [LAT-K (k/K)](LAT_K_DOSSIER.md) →
 <!-- COSMIC-NAV-TOP -->
 
-## 1. Misunderstanding Addressed, Intuition & Concrete Witness
+## 1. Overview, Intuition & Concrete Witness
 
-- **Misunderstanding Addressed:** Treating projection and join as commuting operations—assuming that projecting each table onto its output columns *first* (`SELECT DISTINCT a`, `SELECT DISTINCT b`) and then combining them gives the same relation as joining on the shared key `k` *first* and then projecting.
-- **Space Bridged:** Between a coupled 3-column table `(k, a, b)` and its two 1-column marginals `a` and `b`. Dropping the linking key `k` before intersecting erases which `a` values co-occur with which `b` values, fabricating phantom pairs.
-- **Concrete Picture (`5` Real Rows vs. `9` Cartesian Pairs):** Suppose a `5`-row table records which `(k, a, b)` triples actually occur: `(0,0,0), (1,0,1), (2,1,1), (3,2,0), (4,2,2)`. Here `a` takes `3` values `{0, 1, 2}` and `b` takes `3` values `{0, 1, 2}`. If you query `a` and `b` separately and take their Cartesian product `{0,1,2} x {0,1,2}`, you get **`9` pairs**—fabricating **`4` phantom pairs** `(0, 2), (1, 0), (1, 2), (2, 1)` that never occurred together on any row `k`.
-- **Reason:** Projecting onto `a` merges `(0,0,0)` with `(1,0,1)` (hiding `b in {0,1}`) and merges `(3,2,0)` with `(4,2,2)` (hiding `b in {0,2}`). Once those fibers are collapsed, no downstream join can tell which `(a, b)` pairs were witnessed together.
-- **Failing Twin:** Reversing the stage order (`(project R) join (project S)` instead of `project(R join S)`) fabricates `4` inadmissible pairs (`9 - 5 = 4`) and misclassifies `(0, 2)` as a valid state.
-- **7-Bit Complement & Parity Geometry:** `0x6A` (`'j'`) $\oplus \mathtt{0x7F} = \mathtt{0x15}$ (`NAK`; `106 + 21 = 127`, bit-weights `4 + 3 = 7`) — fixed-width bitwise duality, distinct from domain exclusion ($E = 3$).
+- **Mathematical Insight (`LAT-J`)**: Projection `project_then_join` diverges from `join_then_project` whenever reading subset `J` drops cross-term witnesses, while `'J'` (`74`) maps under `0x7F` onto `'5'` (`53`), locking the 5-row junction and `5x5` order-reversal matrix `J_5`.
+- **7-Bit Complement & Parity Geometry**: `0x6A` ('j') $\oplus \mathtt{0x7F} = \mathtt{0x15}$ (NAK; `106 + 21 = 127`, bit-weights `4 + 3 = 7`) — distinct from carrier exclusion ($E = 3$).
+- **Concrete Picture (`LAT-J` on `join projection order`)**: In a 5-row relational table `(k, a, b)`, taking separate `SELECT DISTINCT a` (`3` values) and `SELECT DISTINCT b` (`3` values) and crossing them fabricates `|N(R)| = 4` phantom pairs like `(0, 2)` and `(1, 0)` that never existed on any actual row `k`.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Description · Logic · Arithmetic) |
 |---|---|---|
@@ -36,7 +33,7 @@
 | **Evaluated Coordinate $O(x)$** | **State**: `(k, a, b) in {(0,0,0), (1,0,1), (2,1,1), (3,2,0), (4,2,2)} (\|K\| = 5)` \| **Evaluation**: `O(J; k, a, b) = (a, b) vs marginal projections q_a(x) = a, q_b(x) = b` \| **Difference**: `B(R o p, E): projecting before joining creates 9 - 5 = 4 phantom Cartesian pairs absent from K` |
 | **Forward Projection ($q : K \twoheadrightarrow I_p$)** | Partitions `interaction_constitution:join_projection_order` into `3` primary classes ($\lvert H(p)\rvert \in [1, 2]$). Join port relations and carry timing and branch compatibility through the junction. |
 | **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Role-anchored section $s('0') = (0, 0, 0)$ ($q \circ s = \mathrm{id}$ across `3` classes of `interaction_constitution:join_projection_order`). |
-| **Kernel Residual ($\ker(q; s)$)** | The linking key `k` and paired value `b` dropped when projecting onto `a` alone (`U in [0, 1]` aliases). Once `k` is discarded before joining, `(0, 0, 0)` and `(1, 0, 1)` merge onto `a = 0`, fabricating `4` phantom `(a, b)` pairs. |
+| **Kernel Residual ($\ker(q; s)$)** | Kernel fiber $x - s(q(x)) \in \ker(q; s)$ ($U \in [0, 1]$ aliases, complementary reading `'0'`); Jitter calls for a timing model; it does not rule out smooth continuous-time dynamics. |
 | **Annihilator ($C \cdot E = 0$) & Closure** | Projecting onto the left port $a$ merges the pairs $\{(0,0,0),(1,0,1)\}$ and $\{(3,2,0),(4,2,2)\}$ ($C_a B_b = 0$), whereas projecting onto the right port $b$ merges $\{(0,0,0),(3,2,0)\}$ and $\{(1,0,1),(2,1,1)\}$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`False`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=3$, $U+E=4$, forbidden joint pairs $\lvert N(R) \rvert = 4$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Triangular junction offsets $\binom{n+1}{2}$, modular carry-jump indicator $J_h = [\rho_h = m - 1]$, Pascal binomial array \| **Complementary**: Quiescent non-jump remainder phases $\rho_h < m - 1$ \| `python3 methodologies/implicative_math_engine.py --lookup "LAT-J"` |
 

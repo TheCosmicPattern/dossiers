@@ -4,14 +4,11 @@
 > **[Overview](../../README.md)** · **[Demonstrators](../../demonstrators/README.md)** · **[Master Index](../../ALPHABET_DOSSIER_INDEX.md)** · **[Field 01 · Relations](README.md)** · ← [LAT-J (j/J)](LAT_J_DOSSIER.md) \| [LAT-O (o/O)](LAT_O_DOSSIER.md) →
 <!-- COSMIC-NAV-TOP -->
 
-## 1. Misunderstanding Addressed, Intuition & Concrete Witness
+## 1. Overview, Intuition & Concrete Witness
 
-- **Misunderstanding Addressed:** Reading only the net port sum `z1 + z2` and concluding that a reading of `0` means the internal branches are idle or uniquely fixed at `(0, 0)`.
-- **Space Bridged:** Between the 1-dimensional exterior sum `z1 + z2` and the 2-dimensional internal state `(z1, z2) in {-2..2}^2`, linked by the antisymmetric kernel coordinate `z1 - z2`.
-- **Concrete Picture (`5` Hidden Counter-Flowing States at Sum `0`):** When an external bridge reads `z1 + z2 = 0`, five distinct internal counter-coupled states `(-2, 2), (-1, 1), (0, 0), (1, -1), (2, -2)` all produce the exact same `0` sum (`U = 4` aliases). Measuring the difference `z1 - z2` (`-4, -2, 0, +2, +4`) separates all five states cleanly.
-- **Reason:** The sum operator `C = (1, 1)` annihilates the antisymmetric vector `B = (1, -1)^T` (`C * B = 0`), leaving `ker(z1 + z2)` 1-dimensional (`5` states on `{-2..2}^2`).
-- **Failing Twin:** Reporting `z1 = z2 = 0` whenever `z1 + z2 = 0` collapses `(-2, 2)` and `(2, -2)` onto `(0, 0)` and hides the entire internal stress/flow.
-- **7-Bit Complement & Parity Geometry:** `0x6B` (`'k'`) $\oplus \mathtt{0x7F} = \mathtt{0x14}$ (`DC4`; `107 + 20 = 127`, bit-weights `5 + 2 = 7`) — fixed-width bitwise duality, distinct from carrier exclusion ($E = 20$).
+- **Mathematical Insight (`LAT-K`)**: State carrier `'K'` and quadratic coupling key `k` set the resolvable ambiguity capacity `M(x) = |K| - |H(Omega; x)|` outside irredeemable symmetry fibers, while `'K'` (`75`) pairs under `0x7F` with `'4'` (`52`) inside the shared `[7,3,3]` subcode `(0, 25, 45, 52, 75, 82, 102, 127)` to pin the 4 information bits of `[7,4,3]`.
+- **7-Bit Complement & Parity Geometry**: `0x6B` ('k') $\oplus \mathtt{0x7F} = \mathtt{0x14}$ (DC4; `107 + 20 = 127`, bit-weights `5 + 2 = 7`) — distinct from carrier exclusion ($E = 20$).
+- **Concrete Picture (`LAT-K` on `linear elimination`)**: When external bridge output `z1 + z2 = 0` looks completely idle, five internal counter-coupled states `(-2,2), (-1,1), (0,0), (1,-1), (2,-2)` remain live along `ker(z1 + z2)`; coupling coordinate `K` (`z1 - z2`) pins that hidden internal degree of freedom.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Description · Logic · Arithmetic) |
 |---|---|---|
@@ -36,7 +33,7 @@
 | **Evaluated Coordinate $O(x)$** | **State**: `(z1, z2) in {-2..2}^2 (\|K\| = 25)` \| **Evaluation**: `O(K; z1, z2) = z1 - z2 (internal antisymmetric coupling fiber ker(z1 + z2))` \| **Difference**: `Delta(K; (z1, z2), (d, -d)) = 2*d along the 5-state zero-sum kernel z1 + z2 = 0` |
 | **Forward Projection ($q : K \twoheadrightarrow I_p$)** | Partitions `interaction_constitution:linear_elimination` into `9` primary classes ($\lvert H(p)\rvert \in [1, 5]$). A supplied coupling or constraint with rank, domain and calibration stated. |
 | **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Role-anchored section $s('0') = (-2, 2)$ ($q \circ s = \mathrm{id}$ across `9` classes of `interaction_constitution:linear_elimination`). |
-| **Kernel Residual ($\ker(q; s)$)** | The antisymmetric difference `z1 - z2` annihilated by `z1 + z2` (`U in [0, 4]` aliases, peaking at `U = 4` on `z1 + z2 = 0` where `(-2,2), (-1,1), (0,0), (1,-1), (2,-2)` all collide). |
+| **Kernel Residual ($\ker(q; s)$)** | Kernel fiber $x - s(q(x)) \in \ker(q; s)$ ($U \in [0, 4]$ aliases, complementary reading `(-2, 2)`); Loss of rank changes the return fiber; a key does not guarantee invertibility. |
 | **Annihilator ($C \cdot E = 0$) & Closure** | On $(z(1), z(2))^T$, the coupling observation $C_{\mathrm{LAT\text{-}K}} = \begin{pmatrix} 1 & 1 \end{pmatrix}$ annihilates $B_{\mathrm{LAT\text{-}K}} = \begin{pmatrix} 1 \\ -1 \end{pmatrix}$ ($C B = 0$), requiring the complementary coordinate $z(1)$ (or $(z(1), z(2))$ in Observation 2) to shrink the fiber from size $5$ (at sum $0$) to $1$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=4$, excluded $E=20$, $U+E=24$, forbidden joint pairs $\lvert N(R) \rvert = 200$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Floor-step incidence $\kappa(m; u, h) = \lfloor(u+h-1)/m\rfloor$, Kummer base-$p$ binomial carry count, Pascal binomial array $\binom{n}{k}$ \| **Complementary**: Attained intra-block remainder $a_m(u,h) - 1$, inverse floor-quotient array \| `python3 methodologies/implicative_math_engine.py --lookup "LAT-K"` |
 

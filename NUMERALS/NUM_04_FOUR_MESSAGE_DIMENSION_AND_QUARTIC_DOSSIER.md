@@ -9,7 +9,7 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`DIGIT-4`)**: ASCII `'4'` (`0x34`) complements `'K'` (`75`) inside the shared `[7,3,3]` subcode `(0, 25, 45, 52, 75, 82, 102, 127)`, setting the 4 information message bits of both `[7,4,3]` and `[8,4,4]`, the 4 Klein-Four complement symmetries `(V, C, R, N)`, and four-way joint compatibility (`admission_joint_parameters`).
-- **Misunderstanding Addressed**: People routinely treat `4` as an ordinary composite integer, missing that `4^L = (1 + 3)^L` is the exact zero-net-mass couple scale (`sum (2^L - 3^wt(v)) = 0`) and `4 = 7 - 3` is the exact message dimension of `[7,4,3]` and `[8,4,4]`.
+- **Misunderstanding Addressed**: A possible error is to treat `4` as an ordinary composite integer, missing that `4^L = (1 + 3)^L` is the exact zero-net-mass couple scale (`sum (2^L - 3^wt(v)) = 0`) and `4 = 7 - 3` is the exact message dimension of `[7,4,3]` and `[8,4,4]`.
 - **Space Bridged**: Bridges `2 x 2 = 4` free Cartesian independence (`|N(R)| = 0` on `admission_joint_parameters`), `[7,4,3]` message seats `(3, 5, 6, 7)`, and pure couple base `4^L = (1 + 3)^L` (`torque L * 4^{L-1}`).
 - **7-Bit Complement & Parity Geometry**: `0x34` ('4') $\oplus \mathtt{0x7F} = \mathtt{0x4B}$ ('K'; `52 + 75 = 127`, bit-weights `3 + 4 = 7`) — distinct from carrier exclusion ($E = 2$).
 - **Concrete Picture (`DIGIT-4` on `admission joint parameters`)**: `4 = 2 x 2` is the smallest composite square (`admission_joint_parameters`, `|K| = 4, |N(R)| = 0`), the 4-bit message dimension generating `2^4 = 16` Hamming codewords, and the exact base `4^L = (1 + 3)^L` balancing binary `2^(2L)` against ternary sums `sum 3^wt(v)`.

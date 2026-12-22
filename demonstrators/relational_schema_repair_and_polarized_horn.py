@@ -16,7 +16,7 @@ causal conditioning minors, and adaptive diagnostic probing (standard library on
        words on `[8,4,4]` (`52 - 16 = 36`).
      - Complement-Polarized Exactness: doubling each row with its bitwise complement
        `iota(x) = (x, 1_n ^ x) in {0,1}^(2n)` FIRST and intersecting `H_+(iota(R))` with the
-       polarized locus `u ^ v = 1_n` yields `0` false hallucinations on EVERY binary relation
+       polarized locus `u ^ v = 1_n` yields `0` false hallucinations on every positive-width binary relation
        `R <= {0,1}^n`, enabling simultaneous 3-way law decomposition (Duquenne-Guigues Horn rules +
        `F_2` affine parity conservation + asymmetric minimal forbidden partial tuples).
 
@@ -267,6 +267,14 @@ def verify_polarized_horn_and_cocircuit_laws() -> Dict[str, object]:
 
     # Complement-polarized Horn closure achieves ZERO hallucination on [7,4,3], [8,4,4],
     # odd-parity affine cosets, and arbitrary nonlinear asymmetric relations:
+    # The empty meet is the all-ones word. Only at width zero can that
+    # lie in the polarized locus, even if the input is empty.
+    assert complement_polarized_horn_closure(0, []) == {0}
+    assert complement_polarized_horn_closure(0, [0]) == {0}
+    for width in range(1, 4):
+        for mask in range(1 << (1 << width)):
+            relation = [w for w in range(1 << width) if mask & (1 << w)]
+            assert complement_polarized_horn_closure(width, relation) == set(relation)
     assert complement_polarized_horn_closure(7, c743) == set(c743)
     assert complement_polarized_horn_closure(8, c844) == set(c844)
     odd_coset_5 = [x for x in range(32) if (_popcount(x) & 1) == 1]
