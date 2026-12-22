@@ -86,7 +86,19 @@ $$\mathrm{divmod}\bigl((b x)(b y),\, p\bigr) \;=\; \Bigl(p q_x q_y + q_x r_y + q
 
 - **Uncentered / Unscaled Product Defect (`880 / 1023` Nonzero Pairs)**: Under any affine coding $R(x) = \alpha x + \beta$ ($\alpha \ne 1$ or $\beta \ne 0$, such as $R(x) = b x$ with $b \ge 2$), multiplying encoded records directly gives $R(x)R(y) - R(xy) = \alpha(\alpha - 1)xy + \alpha\beta(x + y) + \beta(\beta - 1)$, failing on all $\sum (p - 1)^2 = \mathbf{880 / 1023}$ nonzero pairs (`0` failures only on the `143` zero-absorber pairs where $x = 0$ or $y = 0$ at $\beta = 0$).
 - **`7,680`-Pair Cyclotomic Bitmask Overlap (`b = 2..31`)**: Over the 4-atom cyclotomic tuple $A(b) = (b - 1,\, b + 1,\, b^2 + b + 1,\, b^2 - b + 1)$, additive subset sums collide in **every** base ($A_0 + A_1 + A_3 = A_2$, corresponding to mask `11 = 0b1011` colliding with `4 = 0b0100`, while $A_1 A_3 - A_0 A_2 = 2$), whereas subset products satisfy $P(u)P(v) = P(u \oplus v)P(u \mathbin{\&} v)^2$ across all `30 x 256 = 7,680` pairs—separating `P(11) = 9009 != 111 = P(4)` at $b = 10$ while collapsing to `6` distinct values at $b = 2$ where $A_0(2) = 1$ is a multiplicative unit.
-- **Evaluation Precedence (`evaluation order`) & Minimal Interface (`minimal interface`)**: Center by subtracting $\beta$ and rescaling by $\alpha^{-1}$ **first** before multiplying ($\alpha^{-1}(R(x)-\beta)(R(y)-\beta) + \beta$), or carry the exact bilinear quotient-remainder cross-terms $q_x r_y + q_y r_x + \lfloor r_x r_y / p \rfloor$; multiplying before uncentering corrupts `880 / 1,023` pairs. For subset products, the minimal lossless pair interface is `(u ^ v, u & v)`.
+- **Which products need separate names?** The encoded product is $\alpha^{-1}(R(x)-\beta)(R(y)-\beta)+\beta$ for invertible $\alpha$. The quotient calculation instead retains $q_x r_y + q_y r_x + \lfloor r_x r_y / p \rfloor$. For masks the minimum depends on the radix and the information requested.
+
+Allow any $n\ge1$ labelled masks with all four positions independently available. Write $k_i$ for the number containing position $i$. The product is $\prod_i A_i^{k_i}$. All count vectors in $0,\ldots,n$ per position occur. For two masks, XOR marks count one and intersection marks count two. Across all masks, the number of distinct products, hence the smallest alphabet for the product alone, is
+
+| Radix | Independent exponents | Products | At two masks |
+|---|---|---:|---:|
+| 2 | $k_1+k_3,k_2$ | $(2n+1)(n+1)$ | 15 |
+| 3 | $k_0+2k_1,k_2,k_3$ | $(3n+1)(n+1)^2$ | 63 |
+| Every integer $b\ge4$ | All four counts | $(n+1)^4$ | 81 |
+
+At two the factors are 1,3,7,3. At three they are 2,4,13,7. The combined exponents fill their indicated ranges without gaps. For $b\ge4$ the quadratic factors are odd and coprime since their difference is $2b$ and each is prime to $b$. Substitution at $b=1,-1$ shows that each shares with either linear factor at most a divisor of 3. When divisible by 3 it equals 3 modulo 9 by expansion at the corresponding sign. Each exceeds 3, so it has a prime absent from all other factors. Its exponent is forced. The remaining factors differ by two. Equality of positive powers would require identical prime supports contained in $\{2\}$, and the only powers of two differing by two are 2 and 4. Thus all four counts are necessary.
+
+Even when the counts are unique, $\prod_i\binom{n}{k_i}$ assignments of positions to labelled masks remain. At two masks, moving a singly present bit to the other mask preserves every product in every radix. Requiring those same masks again in another operation can distinguish the assignments.
 
 ## 5. Ambiguity Resolution, Null-Place Structure & Boundary Limits
 

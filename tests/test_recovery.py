@@ -11,6 +11,8 @@ import unicode_math_homograph_sanitizer as demo
 import collatz_seam_carry_and_horizon_bit as collatz
 import dirichlet_greens_carry_and_schur_memory as string
 import non_von_neumann_epoch_and_untime_control as timing
+import projective_mobius_tropical_and_cyclic_fixpoint as proj_mobius
+import sensor_calibration_permutation_tomography as cal_tomo
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "methodologies"))
 import general_mathematics_continuum as continuum
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] /
@@ -1667,17 +1669,13 @@ class Recovery(unittest.TestCase):
     def test_published_port_examples(self):
         import json
         import internal_relations_and_registry as laws
-        from role_coordinates_and_null_places import ROLE_SPECIFICATIONS_139
 
         root = Path(__file__).resolve().parents[1]
         page = (root / "FIELDS/03_ARITHMETIC/LAT_P_DOSSIER.md").read_text(encoding="utf-8")
         atlas = json.loads((root / "methodologies/norms_methods/IMPLICATIVE_DOSSIER_ATLAS.json")
                            .read_text(encoding="utf-8"))
-        section = ROLE_SPECIFICATIONS_139["LAT-P"]
-        self.assertIn(section["concrete_picture"], page)
-        self.assertIn(section["kernel_residual"], page)
         self.assertIn(atlas["roles"]["LAT-P"]["selective_null"], page)
-        self.assertIn("Dedekind's 1878 cubic", section["concrete_picture"])
+        self.assertIn("Dedekind's 1878 cubic", page)
 
         rows = laws.law_scene_rows("interaction_constitution:port_dual_transport")
         self.assertEqual(sum(record[0] == 1 for _, record in rows), 6)
@@ -2146,7 +2144,7 @@ class Recovery(unittest.TestCase):
 
     def test_shared_labels(self):
         import internal_relations_and_registry as laws
-        import verify_and_build_dossiers as builder
+        import character_registry as registry
         from itertools import product
 
         def recover(rows):
@@ -2180,7 +2178,7 @@ class Recovery(unittest.TestCase):
             distinct += len(records)
             for family in (records, rows):
                 self.assertEqual(recover(family), recover(family[::-1]))
-            metrics = builder.compute_scene_metrics(laws, name)
+            metrics = registry.compute_scene_metrics(laws, name)
             self.assertEqual(metrics["record_degrees"], recover(records), name)
             if name.endswith(":port_dual_transport"):
                 self.assertEqual(Counter(Counter(rows).values()), {1:56,2:8,3:1})
@@ -2372,9 +2370,9 @@ class Recovery(unittest.TestCase):
 
     def test_current_inventory(self):
         import tempfile
-        import verify_and_build_dossiers as builder
+        import character_registry as registry
         import internal_relations_and_registry as laws
-        builder.current_inventory()
+        registry.current_inventory()
         # Native order: role, inscription, code point, parity, flags, case.
         # Compare actual partitions, without choosing representatives.
         def classes(rows, columns):
@@ -2434,7 +2432,7 @@ class Recovery(unittest.TestCase):
         self.assertEqual({mask for mask in range(8) if len({
             (v[0], v[3], bin(mask & v[6]).count("1") % 2)
             for _, v in extended}) == 117}, {3, 5})
-        scene = builder.DOSSIERS_ROOT/"CONCEPTS/SCENE_DOSSIER.md"
+        scene = registry.DOSSIERS_ROOT/"CONCEPTS/SCENE_DOSSIER.md"
         self.assertIn("All 54 retain", scene.read_text(encoding="utf-8"))
         # Compare the whole native record at every occurrence. The builder
         # instead reads the declared local columns and counts record classes.
@@ -2478,7 +2476,7 @@ class Recovery(unittest.TestCase):
                                                  (a*i+i**3)*di+F(5*i*i,2)+7)
         self.assertEqual((len(laws.ALPHABET_SCENE_REFS),mixed),(33,11))
         self.assertEqual(totals,{1:1205,2:114,3:24,4:56,6:12,8:16,12:12,14:14,16:48})
-        ledger = builder.DOSSIERS_ROOT/"CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md"
+        ledger = registry.DOSSIERS_ROOT/"CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md"
         self.assertIn("1,501 occurrences occupy 1,293",ledger.read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder).resolve()
@@ -2486,11 +2484,11 @@ class Recovery(unittest.TestCase):
             a.write_text("[B](b.md) [B again](b.md#x)",encoding="utf-8")
             b.write_text("[A](a.md) [C](c.md)",encoding="utf-8")
             c.write_text("",encoding="utf-8")
-            with patch.object(builder,"DOSSIERS_ROOT",root):
-                first = builder.link_readings([a,b,c])
+            with patch.object(registry,"DOSSIERS_ROOT",root):
+                first = registry.link_readings([a,b,c])
                 b.write_text("[A](a.md)",encoding="utf-8")
                 c.write_text("[B](b.md)",encoding="utf-8")
-                last = builder.link_readings([c,b,a])
+                last = registry.link_readings([c,b,a])
             self.assertEqual(first.pop("one_way_inline_links"),[["b.md","c.md"]])
             self.assertEqual(last.pop("one_way_inline_links"),[["c.md","b.md"]])
             self.assertEqual(first,last)
@@ -2498,16 +2496,11 @@ class Recovery(unittest.TestCase):
             self.assertEqual(first["inline_link_directions"],3)
 
     def test_compatible_references(self):
-        from ten_level_and_construct_data import FOUNDATIONAL_R_AND_RESIDUAL_SPECS
         from internal_relations_and_registry import hamming7_return
-        spec = next(s for s in FOUNDATIONAL_R_AND_RESIDUAL_SPECS
-                    if s["id"]=="FOUNDATIONAL-RESIDUAL")
-        page = (Path(__file__).resolve().parents[1]/spec["subpath"]).read_text(encoding="utf8")
-        law = spec["countercorollary_law"]
-        self.assertIn(law,page)
-        for marker in ("Three distinct complements","Q^2(x)=Q(x)-s(0)",
-                       "what-if-the-recording-reference-moves","22}{7}", "u(h)-u(r)"):
-            self.assertIn(marker,law)
+        page = (Path(__file__).resolve().parents[1] / "RESIDUAL/RESIDUAL_DOSSIER.md").read_text(encoding="utf8")
+        for marker in ("Three distinct complements", "Q^2(x)=Q(x)-s(0)",
+                       "what-if-the-recording-reference-moves", "22}{7}", "u(h)-u(r)"):
+            self.assertIn(marker, page)
         for w in range(128):
             c,s,e = hamming7_return(w)
             self.assertEqual(hamming7_return(w^127),(c^127,s,e))
@@ -3098,6 +3091,64 @@ class Recovery(unittest.TestCase):
         for field in range(3):
             reduced = {r[:field] + r[field + 1:] for r in records}
             self.assertLess(len(reduced), len(records))
+
+    def test_cumulant_inclusion_chirality_and_projective_inversion(self):
+        # Carrier-free (N, 4) inclusion kernel growth and N = 2r Catalan threshold slice.
+        self.assertEqual([cal_tomo.inclusion_kernel_dimension(n, 4) for n in range(5, 11)],
+                         [0, 0, 0, 14, 42, 90])
+        self.assertEqual([cal_tomo.inclusion_kernel_dimension(2 * r, r) for r in range(1, 5)],
+                         [1, 2, 5, 14])
+
+        # Delayed-observation congruence failure: rounding (k1..k4) first hides the sign of var_hat(k2).
+        t32 = F(1 << 32)
+        r_step8 = F(105, 1 << 96)
+        base8 = [F(v + 71) * t32 for v in (-71, -65, -59, -51, 43, 43, 69, 91)]
+        seen_cum, seen_var = [], []
+        for sgn in (-1, 0, 1):
+            k1, k2, k3, k4, vk2 = cal_tomo.exact_kstat_and_var2([base8[0] + sgn * r_step8] + base8[1:])
+            seen_cum.append((float(k1), float(k2), float(k3), float(k4)))
+            seen_var.append(float(vk2))
+        self.assertEqual(seen_cum[0], seen_cum[1])
+        self.assertEqual(seen_cum[1], seen_cum[2])
+        self.assertEqual(seen_var, [520852.0, 0.0, -520852.0])
+
+        # Declared N = 8 S(3,4,8) carrier: signed 105-flag chirality is genuinely nonsymmetric.
+        row30 = (-73, -63, -51, -33, 27, 57, 63, 73)
+        tomo = cal_tomo.steiner_s348_signed_flag_tomography(row30)
+        self.assertEqual(tomo["whole_var_k2"], 0)
+        self.assertEqual(tomo["distinct_score_count"], 30)
+        self.assertEqual(tomo["matching_count"], 105)
+        self.assertTrue(tomo["reconstructed_from_14_gaps"])
+        self.assertNotEqual(tomo["signed_flag_row_sums"], [7] * 15,
+                            "signed flag chirality erased")
+        self.assertTrue(tomo["signed_flag_is_nonsymmetric"],
+                        "signed flag chirality erased")
+
+        # Global mirror-symmetric rational inversion preserves all 435 gaps while reversing sign of V.
+        sym_x = (-9, -9, -9, -4, 4, 9, 9, 9)
+        inv_reg = proj_mobius.mobius_compensated_cumulant_regimes(sym_x, pole=F(0))
+        self.assertEqual(inv_reg["whole_var_k2"], F(-1251, 20))
+        self.assertEqual(inv_reg["transformed_scaled_var_k2"], F(11377341, 15680))
+        self.assertTrue(inv_reg["gaps_preserved"])
+        self.assertEqual(inv_reg["cocycle_sign"], 1)
+
+        # Nonsymmetric local linear crossing (even-split poles) vs. odd-split pure skew-reversal.
+        base_reg = proj_mobius.mobius_compensated_cumulant_regimes(row30)
+        self.assertEqual(base_reg["local_mobius_slope_v_prime_0"], F(4741632))
+        self.assertEqual(base_reg["normalized_separation"], 1)
+        neg_reg = proj_mobius.mobius_compensated_cumulant_regimes(row30, pole=F(10000))
+        pos_reg = proj_mobius.mobius_compensated_cumulant_regimes(row30, pole=F(-10000))
+        self.assertTrue(neg_reg["gaps_preserved"] and pos_reg["gaps_preserved"])
+        self.assertLess(neg_reg["transformed_scaled_var_k2"], 0)
+        self.assertGreater(pos_reg["transformed_scaled_var_k2"], 0)
+
+        skew_reg = proj_mobius.mobius_compensated_cumulant_regimes(row30, pole=F(68))
+        self.assertEqual(skew_reg["cocycle_sign"], -1,
+                         "odd-pole cocycle sign reversal lost")
+        self.assertEqual(skew_reg["regime"], "skew_reverse_all_435_gaps",
+                         "odd-pole cocycle sign reversal lost")
+        self.assertTrue(skew_reg["gaps_skew_reversed"])
+        self.assertFalse(skew_reg["gaps_preserved"])
 
 
 if __name__ == "__main__":

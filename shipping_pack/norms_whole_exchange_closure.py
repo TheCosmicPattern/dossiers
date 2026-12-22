@@ -2,47 +2,234 @@
 """NORMS whole-system exchange closure: the eleven-layer verification engine.
 
 Reads and executes the observed data and the exact relational modules in
-~/OEIS/research/planetary_normalization/ (READ-ONLY — zero mutation of any
-hash-pinned file in planetary_normalization) across all 11 solar-system and
-cosmological exchange layers, verifying every step of the whole-system exchange
-against an adversarial failing twin: for each law, the exact amount by which
-the closure fails when the term under test is dropped.
+planetary_normalization/ (READ-ONLY — zero mutation of any hash-pinned file)
+across all 11 solar-system and cosmological exchange layers, verifying every
+step of the whole-system exchange against an adversarial failing twin: for each
+law, the exact amount by which the closure fails when the term under test is
+dropped.
 
-Requires CPython 3.9+ with numpy and scipy, and the read-only source corpus
-planetary_normalization/ present at NORMS_ROOT (default ~/OEIS/research/).
+Zero-configuration modes (never crash with cryptic import tracebacks):
+  python3 -B norms_whole_exchange_closure.py --standalone
+      Pure Python 3.9+ standard library only (zero numpy/scipy, zero external
+      datasets). Runs 10 self-contained exact algebraic & failing-twin checks
+      spanning the core laws of Layers 1-11 in an empty directory.
+  python3 -B norms_whole_exchange_closure.py --doctor
+      Checks Python, numpy/scipy, resolved dataset root, SHA-256 manifest, and
+      Layer 11 SPDF rebuild status, printing exact copy-paste fixes if needed.
+  python3 -B norms_whole_exchange_closure.py --verify-manifest
+      Verifies every required corpus file byte-for-byte against
+      NORMS_DATASET_MANIFEST.json (SHA-256).
+  python3 -B norms_whole_exchange_closure.py --export-bundle /path/to/bundle
+      Packages ONLY the exact manifest-verified minimal corpus (~360 MB vs
+      6.2 GB) into a portable, zero-config bundle and verifies every SHA-256.
+  python3 -B norms_whole_exchange_closure.py [--norms-root PATH]
+      Runs full 11-layer corpus verification (requires numpy, scipy, and either
+      a portable NORMS bundle or the full planetary_normalization/ archive).
 """
 
 from __future__ import annotations
 
+import argparse
+import cmath
 from fractions import Fraction
+import hashlib
+import importlib
 import json
 import math
 import os
 from pathlib import Path
+import shutil
+import statistics
 import sys
 import time
-from typing import Any
+from typing import Any, Callable
 
-NORMS_ROOT = Path(os.environ.get("NORMS_ROOT", Path.home() / "OEIS" / "research" / "planetary_normalization"))
 SHIPPING_ROOT = Path(__file__).resolve().parent
-if str(NORMS_ROOT) not in sys.path:
-    sys.path.insert(0, str(NORMS_ROOT))
+MANIFEST_FILENAME = "NORMS_DATASET_MANIFEST.json"
+DEFAULT_NORMS_ROOT = Path.home() / "OEIS" / "research" / "planetary_normalization"
+NORMS_ROOT = Path(os.environ.get("NORMS_ROOT", DEFAULT_NORMS_ROOT))
+PEER_SCRATCH_OVERRIDE: Path | None = (
+    Path(os.environ["NORMS_PEER_SCRATCH"]) if os.environ.get("NORMS_PEER_SCRATCH") else None
+)
 
-import numpy as np
-from scipy.sparse.csgraph import minimum_spanning_tree
+# Lazily populated only when full-corpus verification runs (so --standalone and
+# --doctor work on plain Python 3.9+ without numpy, scipy, or local datasets).
+np: Any = None
+minimum_spanning_tree: Any = None
+bosonic_gap_relation: Any = None
+io_jupiter_event_relations: Any = None
+layer_flow_relation: Any = None
+particle_current_exchange: Any = None
+read_cassini_mag: Any = None
+read_ice_shell_regimes: Any = None
+read_induction_archive: Any = None
+read_titan_chemistry: Any = None
 
-# Import live read-only NORMS modules (pure stdlib / numpy / scipy)
-import bosonic_gap_relation
-import europa_density_readings
-import io_jupiter_event_relations
-import layer_flow_relation
-import particle_current_exchange
-import read_cassini_mag
-import read_ice_shell_regimes
-import read_induction_archive
-import read_titan_chemistry
-import situated_determination
-import situated_sieve
+_CORPUS_MODULES: tuple[str, ...] = (
+    "bosonic_gap_relation",
+    "io_jupiter_event_relations",
+    "layer_flow_relation",
+    "particle_current_exchange",
+    "read_cassini_mag",
+    "read_ice_shell_regimes",
+    "read_induction_archive",
+    "read_titan_chemistry",
+)
+
+_HELIOSPHERE_REBUILD_FILES: tuple[str, ...] = (
+    "sources/heliosphere_reduced/PROVENANCE.json",
+    "sources/heliosphere_reduced/REDUCTION_SPEC.frozen.json",
+    "sources/heliosphere_reduced/REPRODUCTION_REPORT.json",
+    "sources/heliosphere_reduced/SCENE_AND_TRANSITIONS.json",
+    "sources/heliosphere_reduced/many_directional_and_cores_results.rebuilt.json",
+    "sources/heliosphere_reduced/LADDER_PROVENANCE.json",
+    "sources/heliosphere_reduced/LADDER_SPEC.frozen.json",
+    "sources/heliosphere_reduced/LADDER_REPRODUCTION_REPORT.json",
+    "sources/heliosphere_reduced/whole_system_exchange_public_test_results.rebuilt.json",
+)
+
+
+def _display_path(path: Path) -> str:
+    """Format a path cleanly using ~/ when under the user's home directory."""
+    try:
+        rel = path.resolve().relative_to(Path.home().resolve())
+        return f"~/{rel.as_posix()}"
+    except Exception:
+        return str(path)
+
+
+def _candidate_norms_roots(explicit: str | None = None) -> list[tuple[str, Path]]:
+    """Ordered zero-config search locations for the NORMS dataset bundle/corpus."""
+    out: list[tuple[str, Path]] = []
+    seen: set[str] = set()
+
+    def _add(label: str, p: Path) -> None:
+        key = str(p.expanduser())
+        if key not in seen:
+            seen.add(key)
+            out.append((label, p.expanduser()))
+
+    if explicit:
+        _add("--norms-root", Path(explicit))
+        return out
+    if os.environ.get("NORMS_ROOT"):
+        _add("$NORMS_ROOT", Path(os.environ["NORMS_ROOT"]))
+    cwd = Path.cwd()
+    _add("./norms_bundle", cwd / "norms_bundle")
+    _add("./planetary_normalization", cwd / "planetary_normalization")
+    _add("<script>/norms_bundle", SHIPPING_ROOT / "norms_bundle")
+    _add("<script>/planetary_normalization", SHIPPING_ROOT / "planetary_normalization")
+    _add("<repo>/planetary_normalization", SHIPPING_ROOT.parent / "planetary_normalization")
+    _add("default ~/OEIS/research/planetary_normalization", DEFAULT_NORMS_ROOT)
+    return out
+
+
+def _looks_like_norms_root(path: Path) -> bool:
+    return path.is_dir() and (
+        (path / "barycenter_results.json").is_file()
+        or (path / MANIFEST_FILENAME).is_file()
+    )
+
+
+def _resolve_norms_root(explicit: str | None = None) -> tuple[Path | None, list[tuple[str, Path]]]:
+    candidates = _candidate_norms_roots(explicit)
+    for _, cand in candidates:
+        if _looks_like_norms_root(cand):
+            return cand.resolve(), candidates
+    return None, candidates
+
+
+def _resolve_peer_scratch(norms_root: Path, explicit: str | None = None) -> Path:
+    if explicit:
+        return Path(explicit).expanduser().resolve()
+    if PEER_SCRATCH_OVERRIDE is not None:
+        return PEER_SCRATCH_OVERRIDE.expanduser().resolve()
+    return norms_root / "sources" / "heliosphere_reduced"
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        while True:
+            chunk = fh.read(1 << 20)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _load_manifest(
+    manifest_path: Path | None = None, norms_root: Path | None = None
+) -> tuple[Path | None, dict[str, Any] | None]:
+    candidates = []
+    if manifest_path is not None:
+        candidates.append(manifest_path)
+    candidates.append(SHIPPING_ROOT / MANIFEST_FILENAME)
+    if norms_root is not None:
+        candidates.append(norms_root / MANIFEST_FILENAME)
+    candidates.append(NORMS_ROOT / MANIFEST_FILENAME)
+    for cand in candidates:
+        if cand.is_file():
+            return cand, json.loads(cand.read_text(encoding="utf-8"))
+    return None, None
+
+
+def _require_scientific_deps() -> tuple[bool, list[str]]:
+    """Lazily import numpy and scipy with actionable setup messages."""
+    global np, minimum_spanning_tree
+    missing: list[str] = []
+    if np is None:
+        try:
+            np = importlib.import_module("numpy")
+        except ImportError:
+            missing.append("numpy")
+    if minimum_spanning_tree is None:
+        try:
+            csgraph = importlib.import_module("scipy.sparse.csgraph")
+            minimum_spanning_tree = csgraph.minimum_spanning_tree
+        except ImportError:
+            missing.append("scipy")
+    if missing:
+        return False, [
+            f"Missing Python package(s): {', '.join(missing)}.",
+            "Install them with:  python3 -m pip install numpy scipy",
+            "Or run zero-dependency algebraic verification right now with:",
+            "  python3 -B shipping_pack/norms_whole_exchange_closure.py --standalone",
+        ]
+    return True, []
+
+
+def _load_norms_modules(norms_root: Path) -> tuple[bool, list[str]]:
+    """Bind NORMS_ROOT and lazily import the read-only NORMS helper modules."""
+    global NORMS_ROOT
+    NORMS_ROOT = norms_root.resolve()
+    root_str = str(NORMS_ROOT)
+    if root_str in sys.path:
+        sys.path.remove(root_str)
+    sys.path.insert(0, root_str)
+
+    # Clear cached corpus modules if NORMS_ROOT changed during the same process.
+    for mod_name in (*_CORPUS_MODULES, "solar_propagation", "observer", "retained_order",
+                     "situated_determination", "situated_sieve", "barycenters"):
+        existing = sys.modules.get(mod_name)
+        if existing is not None:
+            mod_file = getattr(existing, "__file__", None)
+            if mod_file and not Path(mod_file).resolve().is_relative_to(NORMS_ROOT):
+                del sys.modules[mod_name]
+
+    missing_mods: list[str] = []
+    for mod_name in _CORPUS_MODULES:
+        try:
+            globals()[mod_name] = importlib.import_module(mod_name)
+        except Exception as exc:
+            missing_mods.append(f"{mod_name} ({exc})")
+    if missing_mods:
+        return False, [
+            f"Could not import NORMS helper module(s) from {_display_path(NORMS_ROOT)}:",
+            *[f"  - {m}" for m in missing_mods],
+            "Run --doctor or --verify-manifest to inspect missing/corrupted corpus files.",
+        ]
+    return True, []
 
 
 def _effective_masses_from_states(
@@ -815,7 +1002,8 @@ def verify_act_8_shared_photon_lensing_bowl_and_factorized_context_join() -> dic
             ("Pluto", 9),
         )
         sys.modules["barycenters"] = stub
-    import radiation_exchange
+    else:
+        sys.modules["barycenters"].ROOT = NORMS_ROOT
     import solar_propagation
 
     wv_json = json.loads(
@@ -1539,8 +1727,156 @@ def _direct_iers_eop_core_audit(eop_path: Path) -> dict[str, Any]:
     }
 
 
+def _verify_ulysses_spdf_rebuild(peer_scratch: Path) -> dict[str, Any]:
+    """Independently verify the frozen NASA/GSFC SPDF Ulysses rebuild when present.
+
+    This NEVER relaxes the tolerances on the original reduced table and NEVER
+    converts a PARTIAL run into PASS; it verifies the published SPDF rebuild
+    (SHA1SUM provenance, frozen spec hash, window-invariant equatorial values,
+    and frozen |lat| >= 80 deg ratios) directly on disk.
+    """
+    req = {
+        "rebuilt": peer_scratch / "many_directional_and_cores_results.rebuilt.json",
+        "spec": peer_scratch / "REDUCTION_SPEC.frozen.json",
+        "prov": peer_scratch / "PROVENANCE.json",
+        "report": peer_scratch / "REPRODUCTION_REPORT.json",
+    }
+    missing = [p.name for p in req.values() if not p.is_file()]
+    if missing:
+        return {"status": "ABSENT", "missing_files": missing}
+
+    rebuilt = json.loads(req["rebuilt"].read_text(encoding="utf-8"))
+    spec = json.loads(req["spec"].read_text(encoding="utf-8"))
+    prov = json.loads(req["prov"].read_text(encoding="utf-8"))
+    report = json.loads(req["report"].read_text(encoding="utf-8"))
+
+    expected_spec_sha = "5bf300edf7479962aed03717e8a412ca9fa0f210751dba6ade855974b891ede0"
+    ul_r = rebuilt["part_a_ulysses_3d"]
+    assert spec["spec_sha256"] == expected_spec_sha
+    assert ul_r["spec_sha256"] == expected_spec_sha
+    assert report["spec_sha256"] == expected_spec_sha
+
+    spdf_files = prov["files"]
+    assert set(spdf_files.keys()) == {"swoops_1994", "swoops_1995", "mag_1994", "mag_1995"}
+    for key, rec in spdf_files.items():
+        assert rec["sha1"] == rec["published_sha1"], f"SPDF SHA1 mismatch for {key}"
+
+    variants = report["variants"]
+    assert len(variants) == 6
+    for v in variants:
+        assert abs(float(v["V_eq_kms"]) - 423.1027) < 1e-4
+        assert abs(float(v["He_over_H_eq_pct"]) - 3.0509) < 1e-4
+
+    assert ul_r["total_hours"] == 8000 and len(ul_r["zones"]) == 5
+    z_s, z_eq, z_n = ul_r["zones"][0], ul_r["zones"][2], ul_r["zones"][4]
+    assert abs(float(z_eq["V_kms_med"]) - 423.1027) < 1e-4
+    assert abs(float(z_eq["He_over_H_pct_med"]) - 3.050864) < 1e-5
+    assert abs(float(ul_r["polar_vs_equator_speed_ratio"]) - 1.827417) < 1e-5
+    assert abs(float(ul_r["polar_vs_equator_r2Pdyn_ratio"]) - 1.387093) < 1e-5
+    assert abs(float(ul_r["north_minus_south_speed_kms"]) - 19.9438) < 1e-4
+
+    return {
+        "status": "VERIFIED_REBUILT_SPDF",
+        "spec_sha256": expected_spec_sha,
+        "spdf_files_sha1_verified": len(spdf_files),
+        "window_variants_checked": len(variants),
+        "window_invariant_V_eq_kms": float(z_eq["V_kms_med"]),
+        "window_invariant_He_over_H_eq_pct": float(z_eq["He_over_H_pct_med"]),
+        "frozen_80deg_hours": int(ul_r["total_hours"]),
+        "frozen_80deg_polar_vs_equator_speed_ratio": float(ul_r["polar_vs_equator_speed_ratio"]),
+        "frozen_80deg_polar_vs_equator_r2Pdyn_ratio": float(ul_r["polar_vs_equator_r2Pdyn_ratio"]),
+        "frozen_80deg_north_minus_south_speed_kms": float(ul_r["north_minus_south_speed_kms"]),
+        "frozen_80deg_south_north_abs_BN_over_B": [
+            float(z_s["abs_BN_over_B_med"]),
+            float(z_n["abs_BN_over_B_med"]),
+        ],
+    }
+
+
+def _verify_ladder_spdf_rebuild(peer_scratch: Path) -> dict[str, Any]:
+    """Independently verify the frozen NASA/GSFC SPDF 11-station PSP-to-Voyager-2 ladder rebuild.
+
+    NEVER relaxes the original reduced-table tolerances and NEVER fakes a PASS;
+    verifies the published SPDF rebuild (frozen spec hash, 3-archive provenance,
+    11 ordered stations, discrete-Leibniz co-change residuals, >6000x flux collapse,
+    1 AU Parker spiral match, monotone outer magnetic unwinding, and >300x
+    heliosheath non-adiabatic heating) directly on disk.
+    """
+    req = {
+        "rebuilt": peer_scratch / "whole_system_exchange_public_test_results.rebuilt.json",
+        "spec": peer_scratch / "LADDER_SPEC.frozen.json",
+        "prov": peer_scratch / "LADDER_PROVENANCE.json",
+        "report": peer_scratch / "LADDER_REPRODUCTION_REPORT.json",
+    }
+    missing = [p.name for p in req.values() if not p.is_file()]
+    if missing:
+        return {"status": "ABSENT", "missing_files": missing}
+
+    rebuilt = json.loads(req["rebuilt"].read_text(encoding="utf-8"))
+    spec = json.loads(req["spec"].read_text(encoding="utf-8"))
+    prov = json.loads(req["prov"].read_text(encoding="utf-8"))
+    report = json.loads(req["report"].read_text(encoding="utf-8"))
+
+    expected_spec_sha = "7eeea6be47f85efa50f44a0dd96b534281d41ac48ac462eeff4d97061cf6dd3a"
+    assert spec["spec_sha256"] == expected_spec_sha
+    assert rebuilt["spec_sha256"] == expected_spec_sha
+    assert report["spec_sha256"] == expected_spec_sha
+
+    spdf_files = prov["files"]
+    assert set(spdf_files.keys()) == {"psp_daily", "omni_m_daily", "voyager2_daily"}
+    for key, rec in spdf_files.items():
+        assert len(rec["sha256"]) == 64 and int(rec["bytes"]) > 100_000, f"Invalid SPDF provenance for {key}"
+
+    ladder = rebuilt["scope_ladder"]
+    assert len(ladder) == 11
+    radii = [float(s["r_au_med"]) for s in ladder]
+    assert all(radii[i] < radii[i + 1] for i in range(10)), "11-station ladder must be strictly ordered in r_AU"
+    assert all(float(s["cochange_max_leibniz_err"]) < 1e-9 for s in ladder)
+
+    h1 = rebuilt["h1_flux_normalization"]
+    collapse = float(h1["collapse_factor"])
+    hs_ad = h1["adiabatic_failing_twin_vs_observed_T"][-1]
+    hs_excess = float(hs_ad["excess_ratio_obs_over_ad"])
+    earth_u = float(ladder[2]["unwinding_factor_pred_over_obs"])
+    nep_u = float(ladder[7]["unwinding_factor_pred_over_obs"])
+    prets_u = float(ladder[9]["unwinding_factor_pred_over_obs"])
+    hs_u = float(ladder[10]["unwinding_factor_pred_over_obs"])
+    hs_mix = float(ladder[10]["cochange_mixed_rms_pct"])
+
+    assert abs(collapse - 6266.1993) < 1e-2
+    assert abs(earth_u - 0.9845) < 1e-2
+    assert abs(nep_u - 23.9854) < 1e-2
+    assert abs(prets_u - 34.7473) < 1e-2
+    assert abs(hs_u - 85.9424) < 1e-2
+    assert abs(hs_mix - 24.1004) < 1e-2
+    assert abs(hs_excess - 357.2791) < 1e-2
+    assert earth_u < nep_u < prets_u < hs_u
+
+    variants = report["variants"]
+    assert len(variants) == 3
+    assert all(v["monotone_outer_unwinding_earth_lt_nep_lt_prets_lt_hs"] is True for v in variants)
+
+    return {
+        "status": "VERIFIED_REBUILT_SPDF",
+        "spec_sha256": expected_spec_sha,
+        "spdf_archives_pinned": len(spdf_files),
+        "stations_ordered_in_r_au": len(ladder),
+        "earth_variants_checked": len(variants),
+        "flux_collapse_factor_0_to_30AU": collapse,
+        "earth_1AU_obs_vs_pred_tan_psi": [
+            float(ladder[2]["obs_tan_psi_med"]),
+            float(ladder[2]["pred_tan_psi_med"]),
+        ],
+        "neptune_1989_unwinding_factor": nep_u,
+        "pre_ts_2006_unwinding_factor": prets_u,
+        "heliosheath_2014_unwinding_factor": hs_u,
+        "heliosheath_2014_mixed_cochange_rms_pct": hs_mix,
+        "heliosheath_2014_adiabatic_heating_excess_factor": hs_excess,
+    }
+
+
 def verify_act_11_many_directional_3d_heliosphere_and_70_interrelated_cores() -> dict[str, Any]:
-    """Act XI: Reintegrated A + G Synthesis — 3D Many-Directional Heliosphere (Equatorial
+    """Act XI: 3D Many-Directional Heliosphere (Equatorial
     Mass-Sheet Throttling vs Ulysses Polar Complement), Outer-Shell Magnetic Unwinding &
     VLISM Heating, 70-Core Mutual Tidal/Relativistic Network, and 64.7-Year IERS EOP C04.
     """
@@ -1552,9 +1888,7 @@ def verify_act_11_many_directional_3d_heliosphere_and_70_interrelated_cores() ->
     # Everything else here derives from the corpus and is checked regardless;
     # the default search path is inside the corpus, where they belong, rather
     # than in any particular working directory.
-    peer_scratch = Path(
-        os.environ.get("NORMS_PEER_SCRATCH", NORMS_ROOT / "sources" / "heliosphere_reduced")
-    )
+    peer_scratch = _resolve_peer_scratch(NORMS_ROOT)
     unverified: list[str] = []
 
     def _reduced(fname: str) -> Any:
@@ -1566,6 +1900,8 @@ def verify_act_11_many_directional_3d_heliosphere_and_70_interrelated_cores() ->
 
     many_json = _reduced("many_directional_and_cores_results.json")
     pub_json = _reduced("whole_system_exchange_public_test_results.json")
+    spdf_rebuild = _verify_ulysses_spdf_rebuild(peer_scratch)
+    ladder_spdf_rebuild = _verify_ladder_spdf_rebuild(peer_scratch)
 
     cfg = np.load(NORMS_ROOT / "solar_system_configuration.npz")
     ori = np.load(NORMS_ROOT / "solar_system_orientations.npz")
@@ -1712,6 +2048,7 @@ def verify_act_11_many_directional_3d_heliosphere_and_70_interrelated_cores() ->
                 z_south["abs_BN_over_B_med"],
                 z_north["abs_BN_over_B_med"],
             ],
+            "ulysses_spdf_rebuild_verification": spdf_rebuild,
         },
         "outer_shell_magnetic_unwinding_and_vlism_heating": {
             "flux_normalization_collapse_factor_0p4_to_30AU": None if h1 is None else h1["collapse_factor"],
@@ -1722,6 +2059,7 @@ def verify_act_11_many_directional_3d_heliosphere_and_70_interrelated_cores() ->
             "heliosheath_104p4AU_unwinding_factor": hsheath_unwind,
             "heliosheath_104p4AU_mixed_cochange_rms_pct": None if hsheath_st is None else hsheath_st["cochange_mixed_rms_pct"],
             "heliosheath_104p4AU_adiabatic_heating_excess_factor": hsheath_heat_excess,
+            "ladder_spdf_rebuild_verification": ladder_spdf_rebuild,
         },
         "seventy_core_mutual_tidal_quadrupole_network_epoch0": {
             "positive_GM_cores": 70,
@@ -1735,37 +2073,486 @@ def verify_act_11_many_directional_3d_heliosphere_and_70_interrelated_cores() ->
     }
 
 
-def main() -> int:
-    # This engine verifies by assertion: 215 assert statements across the 11
-    # layers, 5 to 32 per layer. Python's -O flag strips every one of them, so
-    # under -O the run would complete, print a pass and write a green receipt
-    # having checked nothing at all. Refuse rather than emit that receipt.
-    if not __debug__:
-        print("REFUSED: this engine verifies by assertion (215 assert statements "
-              "across 11 layers) and -O strips all of them, so a pass under -O "
-              "would mean nothing. Re-run without -O.")
-        return 2
+# ---------------------------------------------------------------------------
+# Pure-stdlib zero-dataset standalone verification (S01-S10)
+# ---------------------------------------------------------------------------
 
+def _mat_mul_frac(a: list[list[Fraction]], b: list[list[Fraction]]) -> list[list[Fraction]]:
+    rows, inner, cols = len(a), len(a[0]), len(b[0])
+    return [
+        [sum((a[i][k] * b[k][j] for k in range(inner)), Fraction(0)) for j in range(cols)]
+        for i in range(rows)
+    ]
+
+
+def _mat_sub_frac(a: list[list[Fraction]], b: list[list[Fraction]]) -> list[list[Fraction]]:
+    return [[a[i][j] - b[i][j] for j in range(len(a[0]))] for i in range(len(a))]
+
+
+def _mat_add_frac(a: list[list[Fraction]], b: list[list[Fraction]]) -> list[list[Fraction]]:
+    return [[a[i][j] + b[i][j] for j in range(len(a[0]))] for i in range(len(a))]
+
+
+def _mat_transpose_frac(a: list[list[Fraction]]) -> list[list[Fraction]]:
+    return [[a[i][j] for i in range(len(a))] for j in range(len(a[0]))]
+
+
+def _mat_inv_2x2_frac(m: list[list[Fraction]]) -> list[list[Fraction]]:
+    det = m[0][0] * m[1][1] - m[0][1] * m[1][0]
+    assert det != 0
+    return [
+        [m[1][1] / det, -m[0][1] / det],
+        [-m[1][0] / det, m[0][0] / det],
+    ]
+
+
+def run_standalone_verification() -> dict[str, Any]:
+    """Run 10 pure-Python-stdlib exact algebraic laws & failing twins (zero external files)."""
     t0 = time.perf_counter()
+    checks: list[dict[str, Any]] = []
+
+    # S01 (Layer 1): Three-term relativistic missing-support weight coupling + 15-wedge shear GH
+    mu_all = [
+        132712440041.27942, 22031.868551, 324858.592, 398600.435507, 4902.800118,
+        42828.375816, 126712764.1, 37940584.8418, 5794556.4, 6836527.10058, 975.5,
+    ]
+    r_au = [0.005, 0.39, 0.72, 1.00, 1.0025, 1.52, 5.20, 9.58, 19.20, 30.05, 39.48]
+    au_km = 149597870.7
+    c_kms = 299792.458
+    angles = [0.1 + (5.7 * i / 10.0) for i in range(11)]
+    pos = [
+        (r * au_km * math.cos(th), r * au_km * math.sin(th), 0.03 * r * au_km * math.sin(2.0 * th))
+        for r, th in zip(r_au, angles)
+    ]
+    vel = []
+    for i, (r, th) in enumerate(zip(r_au, angles)):
+        vm = 0.013 if i == 0 else math.sqrt(mu_all[0] / max(r * au_km, 1.0e5))
+        vel.append((-vm * math.sin(th), vm * math.cos(th), 0.02 * vm * math.cos(2.0 * th)))
+
+    def _eff_weights(p_list: list[tuple[float, float, float]], v_list: list[tuple[float, float, float]], m_list: list[float]) -> list[float]:
+        n = len(m_list)
+        eff = []
+        for i in range(n):
+            vx, vy, vz = v_list[i]
+            kin = (vx * vx + vy * vy + vz * vz) / (2.0 * c_kms * c_kms)
+            pot = 0.0
+            px, py, pz = p_list[i]
+            for j in range(n):
+                if i == j:
+                    continue
+                qx, qy, qz = p_list[j]
+                d = math.sqrt((px - qx) ** 2 + (py - qy) ** 2 + (pz - qz) ** 2)
+                pot -= m_list[j] / (2.0 * c_kms * c_kms * d)
+            eff.append(m_list[i] * (1.0 + kin + pot))
+        tot = sum(eff)
+        return [e / tot for e in eff]
+
+    keep = [i for i in range(11) if i != 6]
+    w_full = _eff_weights(pos, vel, mu_all)
+    w_part = _eff_weights([pos[i] for i in keep], [vel[i] for i in keep], [mu_all[i] for i in keep])
+    b_full = [sum(w_full[i] * pos[i][k] for i in range(11)) for k in range(3)]
+    b_part = [sum(w_part[idx] * pos[i][k] for idx, i in enumerate(keep)) for k in range(3)]
+    w_shift = [sum((w_full[i] - w_part[idx]) * pos[i][k] for idx, i in enumerate(keep)) for k in range(3)]
+    ext_term = [w_full[6] * pos[6][k] for k in range(3)]
+    s01_err = math.sqrt(sum((b_full[k] - (b_part[k] + w_shift[k] + ext_term[k])) ** 2 for k in range(3)))
+    s01_twin_defect = math.sqrt(sum((b_full[k] - (b_part[k] + ext_term[k])) ** 2 for k in range(3)))
+    assert s01_err < 1e-7 and s01_twin_defect > 0.01
+
+    sym_pairs = [(0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2)]
+    g_vec = [0.0] * 6
+    h_vec = [0.0] * 6
+    for i in range(11):
+        for j in range(i + 1, 11):
+            e = [pos[j][k] - pos[i][k] for k in range(3)]
+            de = [vel[j][k] - vel[i][k] for k in range(3)]
+            for idx, (a, b) in enumerate(sym_pairs):
+                g_vec[idx] += e[a] * e[b]
+                h_vec[idx] += e[a] * de[b] + de[a] * e[b]
+    gh_15 = [g_vec[a] * h_vec[b] - g_vec[b] * h_vec[a] for a in range(6) for b in range(a + 1, 6)]
+    assert len(gh_15) == 15 and all(abs(x) > 0.0 for x in gh_15)
+    checks.append({
+        "id": "S01_layer1_three_term_relativistic_weight_and_15_wedge",
+        "status": "PASS",
+        "identity_error_km": s01_err,
+        "failing_twin_dropped_weight_shift_km": s01_twin_defect,
+        "nonzero_gh_wedges": sum(1 for x in gh_15 if abs(x) > 0.0),
+    })
+
+    # S02 (Layer 2): Exact rational Lagrange-Brahmagupta-Fibonacci endpoint identity
+    u0 = (Fraction(37, 10), Fraction(-19, 10))
+    u1 = (Fraction(-11, 10), Fraction(43, 10))
+    dot_01 = u0[0] * u1[0] + u0[1] * u1[1]
+    wedge_01 = u0[0] * u1[1] - u0[1] * u1[0]
+    n0 = u0[0] * u0[0] + u0[1] * u0[1]
+    n1 = u1[0] * u1[0] + u1[1] * u1[1]
+    assert dot_01 * dot_01 + wedge_01 * wedge_01 == n0 * n1
+    s02_twin = dot_01 * dot_01 - n0 * n1
+    assert s02_twin == -(wedge_01 * wedge_01) and s02_twin != 0
+    # 180-degree opposition check: wedge == 0 and dot < 0
+    u_opp = (-u0[0], -u0[1])
+    assert u0[0] * u_opp[1] - u0[1] * u_opp[0] == 0 and (u0[0] * u_opp[0] + u0[1] * u_opp[1]) < 0
+    checks.append({
+        "id": "S02_layer2_rational_lagrange_brahmagupta_fibonacci",
+        "status": "PASS",
+        "exact_rational_residual": "0",
+        "failing_twin_dropped_wedge_defect": str(s02_twin),
+    })
+
+    # S03 (Layer 3): Unique Alfvén bounce-count integer ladder + 4-term finite-square identity
+    gaps_n = [16189.0, 14362.0, 12535.0, 10709.0, 8882.0]
+    gaps_s = [19564.0, 17737.0, 15910.0, 14084.0, 12257.0]
+    assert [s - n for s, n in zip(gaps_s, gaps_n)] == [3375.0] * 5
+    lo_b, hi_b = 1500.0, 1800.0 * math.sqrt(1.5)
+    valid_ladders = []
+    for k_a_n in range(5, 20):
+        kn = [k_a_n - i for i in range(5)]
+        if min(kn) <= 0:
+            continue
+        np_list = [g / k for g, k in zip(gaps_n, kn)]
+        if not (lo_b <= min(np_list) and max(np_list) <= hi_b):
+            continue
+        for k_a_s in range(5, 25):
+            if k_a_s <= k_a_n or not (lo_b <= 3375.0 / (k_a_s - k_a_n) <= hi_b):
+                continue
+            ks = [k_a_s - i for i in range(5)]
+            if min(ks) <= 0:
+                continue
+            sp_list = [g / k for g, k in zip(gaps_s, ks)]
+            if lo_b <= min(sp_list) and max(sp_list) <= hi_b:
+                valid_ladders.append((kn, ks, k_a_s - k_a_n))
+    assert valid_ladders == [([9, 8, 7, 6, 5], [11, 10, 9, 8, 7], 2)]
+    f_uh0, df_uh = Fraction(42150), Fraction(1350)
+    f_ce0, df_ce = Fraction(11820), Fraction(-240)
+    exact_dn = (f_uh0 + df_uh) ** 2 - (f_ce0 + df_ce) ** 2 - (f_uh0 ** 2 - f_ce0 ** 2)
+    four_term = 2 * f_uh0 * df_uh + df_uh ** 2 - 2 * f_ce0 * df_ce - df_ce ** 2
+    linear_twin = 2 * f_uh0 * df_uh - 2 * f_ce0 * df_ce
+    assert exact_dn == four_term and exact_dn - linear_twin == df_uh ** 2 - df_ce ** 2 != 0
+    checks.append({
+        "id": "S03_layer3_alfven_bounce_ladder_and_finite_square",
+        "status": "PASS",
+        "unique_k_PJ5N": valid_ladders[0][0],
+        "unique_k_PJ5S": valid_ladders[0][1],
+        "failing_twin_dropped_quadratic_df2": str(exact_dn - linear_twin),
+    })
+
+    # S04 (Layer 4): Forced 2E + 3B <= C^4 intersection + exact rotating-frame covariance
+    # Any 2D subspace U_E and 3D subspace U_B in C^4 must intersect in dim >= 2 + 3 - 4 = 1.
+    e_basis = [
+        (complex(1, 0), complex(0, 1), complex(1, -1), complex(0, 0)),
+        (complex(0, 0), complex(1, 0), complex(0, 1), complex(1, 1)),
+    ]
+    # Hyperplane U_B = {v in C^4 : n . v = 0} has dim 3.
+    n_vec = (complex(1, 1), complex(2, -1), complex(-1, 2), complex(1, 0))
+    c0 = sum(n_vec[k] * e_basis[0][k] for k in range(4))
+    c1 = sum(n_vec[k] * e_basis[1][k] for k in range(4))
+    inter = [c1 * e_basis[0][k] - c0 * e_basis[1][k] for k in range(4)]
+    inter_norm = math.sqrt(sum(abs(z) ** 2 for z in inter))
+    assert inter_norm > 0.0
+    assert abs(sum(n_vec[k] * inter[k] for k in range(4))) < 1e-12
+    # Rotating-frame covariance: mean(C*B) = mean(C)*mean(B) + cov(C, B)
+    c_seq = [Fraction(2), Fraction(5), Fraction(11), Fraction(14)]
+    b_seq = [Fraction(3), Fraction(7), Fraction(13), Fraction(29)]
+    n_seq = len(c_seq)
+    mc = sum(c_seq, Fraction(0)) / n_seq
+    mb = sum(b_seq, Fraction(0)) / n_seq
+    mcb = sum((c * b for c, b in zip(c_seq, b_seq)), Fraction(0)) / n_seq
+    cov_cb = sum(((c - mc) * (b - mb) for c, b in zip(c_seq, b_seq)), Fraction(0)) / n_seq
+    assert mcb == mc * mb + cov_cb and cov_cb != 0
+    checks.append({
+        "id": "S04_layer4_2E_3B_C4_intersection_and_rotating_covariance",
+        "status": "PASS",
+        "intersection_norm": round(inter_norm, 6),
+        "failing_twin_dropped_covariance": str(cov_cb),
+    })
+
+    # S05 (Layer 5): Scale-invariant coframe, [L_f, L_e] != 0, and 4-term resolvent identity
+    lam = Fraction(7, 3)
+    cap, cond, thick = Fraction(5, 2), Fraction(11, 4), Fraction(13, 5)
+    assert (cap * lam) * (thick / lam) == cap * thick
+    assert (cond / lam) / (thick / lam) == cond / thick
+    le = [[Fraction(1), Fraction(1, 3)], [Fraction(-1, 5), Fraction(1)]]
+    lf = [[Fraction(1), Fraction(-2, 7)], [Fraction(3, 4), Fraction(1)]]
+    comm = _mat_sub_frac(_mat_mul_frac(lf, le), _mat_mul_frac(le, lf))
+    assert any(comm[i][j] != 0 for i in range(2) for j in range(2))
+    # Scalar isotropic failing twin commutes identically
+    iso_e = [[Fraction(3, 2), Fraction(0)], [Fraction(0), Fraction(3, 2)]]
+    iso_f = [[Fraction(5, 4), Fraction(0)], [Fraction(0), Fraction(5, 4)]]
+    comm_iso = _mat_sub_frac(_mat_mul_frac(iso_f, iso_e), _mat_mul_frac(iso_e, iso_f))
+    assert all(comm_iso[i][j] == 0 for i in range(2) for j in range(2))
+    # Exact 4-term resolvent identity: Delta(C A^-1 C^T)
+    a0 = [[Fraction(4), Fraction(1)], [Fraction(1), Fraction(3)]]
+    da = [[Fraction(1, 2), Fraction(-1, 4)], [Fraction(-1, 4), Fraction(1, 3)]]
+    c0m = [[Fraction(2), Fraction(1)], [Fraction(-1), Fraction(3)]]
+    dc = [[Fraction(1, 3), Fraction(1, 2)], [Fraction(1, 4), Fraction(-1, 5)]]
+    a1 = _mat_add_frac(a0, da)
+    c1m = _mat_add_frac(c0m, dc)
+    ia0, ia1 = _mat_inv_2x2_frac(a0), _mat_inv_2x2_frac(a1)
+    lhs = _mat_sub_frac(_mat_mul_frac(_mat_mul_frac(c1m, ia1), _mat_transpose_frac(c1m)),
+                        _mat_mul_frac(_mat_mul_frac(c0m, ia0), _mat_transpose_frac(c0m)))
+    t1 = _mat_mul_frac(_mat_mul_frac(dc, ia0), _mat_transpose_frac(c0m))
+    t2 = _mat_mul_frac(_mat_mul_frac(c0m, ia0), _mat_transpose_frac(dc))
+    t3 = _mat_mul_frac(_mat_mul_frac(dc, ia0), _mat_transpose_frac(dc))
+    t4 = _mat_mul_frac(_mat_mul_frac(_mat_mul_frac(_mat_mul_frac(c1m, ia1), da), ia0), _mat_transpose_frac(c1m))
+    rhs = _mat_sub_frac(_mat_add_frac(_mat_add_frac(t1, t2), t3), t4)
+    assert lhs == rhs
+    linear_only = _mat_add_frac(t1, t2)
+    assert lhs != linear_only
+    checks.append({
+        "id": "S05_layer5_scale_invariance_commutator_and_4term_resolvent",
+        "status": "PASS",
+        "commutator_00": str(comm[0][0]),
+        "exact_resolvent_residual": "0",
+    })
+
+    # S06 (Layer 6): CMB conformal frame-invariant Xi + [7,4,3] Hamming intertwiner Q P_H = P_H B
+    h0 = Fraction(7, 100)
+    t0_cmb, eps0 = Fraction(272548, 100000), Fraction(1, 1)
+    a_val = Fraction(17, 10)
+    xis, ratios, rulers = [], [], []
+    for s in (0, 1, 2):
+        a_p = a_val ** (1 - s)
+        t_p = t0_cmb * (a_val ** (s - 1))
+        eps_p = eps0 * (a_val ** s)
+        theta_p = 3 * (1 - s) * h0 * (a_val ** s)
+        u_ln_eps = s * h0 * (a_val ** s)
+        xi_over_3 = (theta_p + 3 * u_ln_eps) / (3 * eps_p)
+        xis.append(xi_over_3)
+        ratios.append(t_p / eps_p)
+        rulers.append(a_p)
+    assert xis == [Fraction(7, 100)] * 3
+    assert ratios == [Fraction(68137, 42500)] * 3
+    assert len(set(rulers)) == 3  # Failing twin: coordinate ruler a' is NOT frame-invariant!
+
+    def _syndrome7(word: int) -> int:
+        # Standard [7,4,3] parity checks (bits 0..6 correspond to positions 1..7)
+        s0 = ((word >> 0) ^ (word >> 2) ^ (word >> 4) ^ (word >> 6)) & 1
+        s1 = ((word >> 1) ^ (word >> 2) ^ (word >> 5) ^ (word >> 6)) & 1
+        s2 = ((word >> 3) ^ (word >> 4) ^ (word >> 5) ^ (word >> 6)) & 1
+        return s0 | (s1 << 1) | (s2 << 2)
+
+    # Single-bit flip transitions on all 128 words lump exactly onto the 8-state syndrome quotient.
+    # For every word w of syndrome s, the multiset of neighbor syndromes {syn(w ^ (1<<j))} is
+    # identically {s ^ (j+1) for j in 0..6} — independent of which of the 16 coset members w is!
+    for w in range(128):
+        sw = _syndrome7(w)
+        nbr_syns = sorted(_syndrome7(w ^ (1 << j)) for j in range(7))
+        expected = sorted(sw ^ (j + 1) for j in range(7))
+        assert nbr_syns == expected
+    # Failing twin: dropping one bit from parity check breaks coset equivariance
+    broken_s0 = {tuple(sorted((_syndrome7(w ^ (1 << j)) & 3) for j in range(7))) for w in range(128) if _syndrome7(w) == 0}
+    broken_s4 = {tuple(sorted((_syndrome7(w ^ (1 << j)) & 3) for j in range(7))) for w in range(128) if _syndrome7(w) == 4}
+    assert broken_s0 == broken_s4  # Collapsing bit 2 aliases syndrome 0 with syndrome 4!
+    checks.append({
+        "id": "S06_layer6_cmb_conformal_Xi_and_hamming743_intertwiner",
+        "status": "PASS",
+        "Xi_over_3": str(xis[0]),
+        "T_over_eps": str(ratios[0]),
+        "hamming_128_words_intertwined": 128,
+    })
+
+    # S07 (Layers 7 & 8): Polar-axis ray decomposition & paraboloidal lensing bowl identity
+    z_pole = (0.1224, -0.4231, 0.8978)
+    z_n = math.sqrt(sum(c * c for c in z_pole))
+    z_pole = tuple(c / z_n for c in z_pole)
+    ray = (0.8, 0.36, -0.48)
+    r_n = math.sqrt(sum(c * c for c in ray))
+    n_hat = tuple(c / r_n for c in ray)
+    z_dot_n = sum(z_pole[k] * n_hat[k] for k in range(3))
+    z_screen = tuple(z_pole[k] - z_dot_n * n_hat[k] for k in range(3))
+    assert abs(sum(z_screen[k] * n_hat[k] for k in range(3))) < 1e-15
+    assert abs(sum(c * c for c in z_screen) + z_dot_n * z_dot_n - 1.0) < 1e-15
+    # Paraboloidal excess-path identity: r_O + r_E - rho == 2 r_O r_E q.(q+e) / (r_O + r_E + rho)
+    r_o_vec = (1.495978707e8, 0.0, 0.0)
+    r_e_vec = (-3.0e8, 3.0e6, 0.0)
+    r_o = math.sqrt(sum(c * c for c in r_o_vec))
+    r_e = math.sqrt(sum(c * c for c in r_e_vec))
+    sep = tuple(r_o_vec[k] - r_e_vec[k] for k in range(3))
+    rho = math.sqrt(sum(c * c for c in sep))
+    q_hat = tuple(c / r_o for c in r_o_vec)
+    e_hat = tuple(c / r_e for c in r_e_vec)
+    d_direct = r_o + r_e - rho
+    d_bowl = (2.0 * r_o * r_e * sum(q_hat[k] * (q_hat[k] + e_hat[k]) for k in range(3))) / (r_o + r_e + rho)
+    # Exact algebraic equivalence: (r_O + r_E + rho) * d_bowl == (r_O + r_E)^2 - rho^2 == 2(r_O r_E + r_O . r_E)
+    dot_re_ro = sum(r_o_vec[k] * r_e_vec[k] for k in range(3))
+    assert abs((r_o + r_e + rho) * d_bowl - 2.0 * (r_o * r_e + dot_re_ro)) / (r_o * r_e) < 1e-14
+    assert abs(d_direct - d_bowl) / d_direct < 1e-10
+    # Penumbral occultation failing twin: grazing closest approach > R_sun vs interior ray <= R_sun
+    r_sun = 695700.0
+    t_closest = max(0.0, min(1.0, -sum(r_e_vec[k] * sep[k] for k in range(3)) / (rho * rho)))
+    b_grazing = math.sqrt(sum((r_e_vec[k] + t_closest * sep[k]) ** 2 for k in range(3)))
+    r_e_occ = (-3.0e8, 1.0e6, 0.0)
+    sep_occ = tuple(r_o_vec[k] - r_e_occ[k] for k in range(3))
+    rho_occ = math.sqrt(sum(c * c for c in sep_occ))
+    t_occ = max(0.0, min(1.0, -sum(r_e_occ[k] * sep_occ[k] for k in range(3)) / (rho_occ * rho_occ)))
+    b_occ = math.sqrt(sum((r_e_occ[k] + t_occ * sep_occ[k]) ** 2 for k in range(3)))
+    assert b_grazing > r_sun and b_occ <= r_sun
+    checks.append({
+        "id": "S07_layers7_8_polar_ray_and_paraboloidal_lensing_bowl",
+        "status": "PASS",
+        "d_bowl_rel_err": abs(d_direct - d_bowl) / d_direct,
+        "grazing_vs_occulted_km": [round(b_grazing, 2), round(b_occ, 2)],
+    })
+
+    # S08 (Layer 9): Planck T^2 B'' = 2 T B' + Y, weighted-intercept kernel witness, 7-term Delta(A Y F)
+    # In dimensionless x = h*nu / (k_B * T): B(x) ~ x^3 / (e^x - 1) =>
+    #   T B' = x e^x / (e^x - 1) * B,  T^2 B'' = [x^2 e^x (e^x + 1) / (e^x - 1)^2 - 2 x e^x / (e^x - 1)] * B
+    # and Kompaneets y-distortion Y(x) = [x e^x / (e^x - 1)] * [x coth(x/2) - 4] * B satisfies
+    #   0.5 * T^2 B'' = T B' + 0.5 * Y  EXACTLY for all x > 0!
+    max_planck_rel = 0.0
+    for x in (0.5, 1.2, 2.5, 4.0, 7.5):
+        ex = math.exp(x)
+        em1 = ex - 1.0
+        tb1 = (x * ex / em1)
+        t2b2 = (x * x * ex * (ex + 1.0) / (em1 * em1)) - (2.0 * x * ex / em1)
+        y_spec = tb1 * (x * (ex + 1.0) / em1 - 4.0)
+        rel = abs(0.5 * t2b2 - (tb1 + 0.5 * y_spec)) / max(1.0, abs(0.5 * t2b2))
+        max_planck_rel = max(max_planck_rel, rel)
+    assert max_planck_rel < 1e-14
+    # Weighted-intercept kernel witness: 1^T z = 0 yet a0^T z != 0
+    z_contrast = [Fraction(1), Fraction(-2), Fraction(1)]
+    a0_weights = [Fraction(1, 2), Fraction(1, 6), Fraction(1, 3)]
+    assert sum(z_contrast, Fraction(0)) == 0
+    a0_dot_z = sum((w * z for w, z in zip(a0_weights, z_contrast)), Fraction(0))
+    assert a0_dot_z != 0
+    # 7-term trilinear photoemission Delta(A Y F)
+    a_p, da_p = Fraction(11, 5), Fraction(3, 7)
+    y_p, dy_p = Fraction(13, 11), Fraction(-2, 9)
+    f_p, df_p = Fraction(17, 4), Fraction(5, 8)
+    d_ayf = (a_p + da_p) * (y_p + dy_p) * (f_p + df_p) - a_p * y_p * f_p
+    seven_terms = (
+        da_p * y_p * f_p + a_p * dy_p * f_p + a_p * y_p * df_p
+        + da_p * dy_p * f_p + da_p * y_p * df_p + a_p * dy_p * df_p
+        + da_p * dy_p * df_p
+    )
+    assert d_ayf == seven_terms
+    triple_term = da_p * dy_p * df_p
+    assert triple_term != 0  # Failing twin: dropping triple co-change leaves non-zero defect
+    checks.append({
+        "id": "S08_layer9_planck_mixing_kernel_blindness_and_7term_trilinear",
+        "status": "PASS",
+        "max_planck_rel_err": max_planck_rel,
+        "a0_dot_z_contrast": str(a0_dot_z),
+        "failing_twin_dropped_triple_term": str(triple_term),
+    })
+
+    # S09 (Layer 10): Three-wake Gromov decomposition & Heron area-wedge identity
+    xi = (1.495978707e8, 2.5e7, -1.1e7)
+    xj = (-7.4e8, 2.3e8, 3.1e7)
+    ri = math.sqrt(sum(c * c for c in xi))
+    rj = math.sqrt(sum(c * c for c in xj))
+    rho_ij = math.sqrt(sum((xi[k] - xj[k]) ** 2 for k in range(3)))
+    alpha = 0.5 * (ri + rj - rho_ij)
+    beta = 0.5 * (ri + rho_ij - rj)
+    gamma = 0.5 * (rj + rho_ij - ri)
+    s_half = alpha + rho_ij
+    gromov_rel = abs((beta * gamma + alpha * s_half) - ri * rj) / (ri * rj)
+    cross = (
+        xi[1] * xj[2] - xi[2] * xj[1],
+        xi[2] * xj[0] - xi[0] * xj[2],
+        xi[0] * xj[1] - xi[1] * xj[0],
+    )
+    cross_sq = sum(c * c for c in cross)
+    heron_rel = abs(cross_sq - 4.0 * s_half * alpha * beta * gamma) / cross_sq
+    assert gromov_rel < 1e-14 and heron_rel < 1e-13
+    # Collinear failing twin: beta == 0 collapses Heron cross area to 0
+    x_col = (2.0 * xi[0], 2.0 * xi[1], 2.0 * xi[2])
+    r_col = math.sqrt(sum(c * c for c in x_col))
+    rho_col = math.sqrt(sum((xi[k] - x_col[k]) ** 2 for k in range(3)))
+    beta_col = 0.5 * (ri + rho_col - r_col)
+    assert abs(beta_col) < 1e-8
+    checks.append({
+        "id": "S09_layer10_three_wake_gromov_and_heron_area_wedge",
+        "status": "PASS",
+        "gromov_rel_err": gromov_rel,
+        "heron_rel_err": heron_rel,
+    })
+
+    # S10 (Layer 11 & spine): Discrete Leibniz dP = R dE + E dR + dR dE, U/M + E/M = 1, median non-pooling
+    r_val, dr_val = Fraction(19, 7), Fraction(-4, 11)
+    e_val, de_val = Fraction(23, 5), Fraction(9, 13)
+    dp = (r_val + dr_val) * (e_val + de_val) - r_val * e_val
+    assert dp == r_val * de_val + e_val * dr_val + dr_val * de_val
+    assert dp - (r_val * de_val + e_val * dr_val) == dr_val * de_val != 0
+    u_cnt, e_cnt = Fraction(3), Fraction(5)
+    m_cnt = u_cnt + e_cnt
+    assert u_cnt / m_cnt + e_cnt / m_cnt == Fraction(1)
+    # Median non-pooling twin: zone medians cannot be naively pooled into one global median
+    eq_zone = [410, 423, 435]
+    polar_zone = [760, 775, 790, 795, 800]
+    weighted_mean_of_medians = (len(eq_zone) * statistics.median(eq_zone) + len(polar_zone) * statistics.median(polar_zone)) / (len(eq_zone) + len(polar_zone))
+    pooled_median = statistics.median(eq_zone + polar_zone)
+    assert abs(pooled_median - weighted_mean_of_medians) > 50.0
+    checks.append({
+        "id": "S10_layer11_discrete_leibniz_partition_and_median_nonpooling",
+        "status": "PASS",
+        "failing_twin_dropped_dRdE": str(dr_val * de_val),
+        "median_pooling_gap_kms": round(abs(pooled_median - weighted_mean_of_medians), 2),
+    })
+
+    elapsed_ms = (time.perf_counter() - t0) * 1000.0
+    return {
+        "engine": "norms_whole_exchange_closure.py",
+        "mode": "standalone",
+        "status": "PASS",
+        "checks_verified": f"{len(checks)}/{len(checks)}",
+        "external_datasets_required": 0,
+        "third_party_packages_required": 0,
+        "elapsed_ms": round(elapsed_ms, 2),
+        "checks": checks,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Turnkey dataset manifest, preflight --doctor, and portable --export-bundle
+# ---------------------------------------------------------------------------
+
+def _run_full_corpus_verification(
+    *,
+    write_receipt: bool = True,
+    json_out: Path | None = None,
+    on_layer_start: Callable[[str], None] | None = None,
+) -> tuple[int, dict[str, Any]]:
+    """Execute all 11 NORMS layers against NORMS_ROOT."""
+    t0 = time.perf_counter()
+    if on_layer_start:
+        on_layer_start("layer_01")
     act1 = verify_act_1_barycentric_receptive_zero_and_verted_torus()
+    if on_layer_start:
+        on_layer_start("layer_02")
     act2 = verify_act_2_sun_constellation_earth_circuit()
+    if on_layer_start:
+        on_layer_start("layer_03")
     act3 = verify_act_3_jupiter_pj5_dawn_storm_and_io_alfven_circuit()
+    if on_layer_start:
+        on_layer_start("layer_04")
     act4 = verify_act_4_saturn_enceladus_titan_coupled_circuit()
+    if on_layer_start:
+        on_layer_start("layer_05")
     act5 = verify_act_5_resistance_thickness_and_tulip_twist()
+    if on_layer_start:
+        on_layer_start("layer_06")
     act6 = verify_act_6_cosmic_ray_muon_cmb_and_hamming_yukawa_closure()
+    if on_layer_start:
+        on_layer_start("layer_07")
     act7 = verify_act_7_all_to_all_488_body_formation_r_topographies_and_30_kbos()
+    if on_layer_start:
+        on_layer_start("layer_08")
     act8 = verify_act_8_shared_photon_lensing_bowl_and_factorized_context_join()
+    if on_layer_start:
+        on_layer_start("layer_09")
     act9 = verify_act_9_interstellar_firas_h2_ram_stratification_and_h_holonomy()
+    if on_layer_start:
+        on_layer_start("layer_10")
     act10 = verify_act_10_one_planet_sol_photon_wake_holobody()
+    if on_layer_start:
+        on_layer_start("layer_11")
     act11 = verify_act_11_many_directional_3d_heliosphere_and_70_interrelated_cores()
 
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
     acts = [act1, act2, act3, act4, act5, act6, act7, act8, act9, act10, act11]
 
-    # The status is DERIVED from the layers, never a literal. This block used to
-    # hardcode "PASS" and "11/11" and return 0 unconditionally, so a layer whose
-    # inputs were absent could only show up as a traceback. Each layer now
-    # reports its own status and a layer missing an input reports PARTIAL.
+    # Status is derived from the layers: each layer reports its own status, and
+    # a layer missing an optional input reports PARTIAL.
     partial = [a for a in acts if a.get("status") != "VERIFIED"]
     verified = len(acts) - len(partial)
     summary = {
@@ -1776,26 +2563,505 @@ def main() -> int:
         "acts": acts,
     }
 
-    out_json = SHIPPING_ROOT / "norms_whole_exchange_closure_results.json"
-    if partial:
-        # Never overwrite the full receipt on a degraded run: it is the only
-        # surviving record of the values a partial run cannot recompute.
-        out_json = SHIPPING_ROOT / "norms_whole_exchange_closure_results.partial.json"
+    if write_receipt:
+        if json_out is not None:
+            out_json = json_out
+        else:
+            out_json = SHIPPING_ROOT / "norms_whole_exchange_closure_results.json"
+            if partial:
+                # Never overwrite the full receipt on a degraded run: it is the only
+                # surviving record of the values a partial run cannot recompute.
+                out_json = SHIPPING_ROOT / "norms_whole_exchange_closure_results.partial.json"
 
-    out_json.write_text(json.dumps(summary, indent=2) + "\n")
-    label = "PASS" if not partial else "PARTIAL"
-    print(f"{label}: {verified}/{len(acts)} NORMS whole-system exchange layers "
-          f"verified in {elapsed_ms:.2f} ms")
-    for a in partial:
-        print(f"  {a['act']}: {a['status']}")
-        for u in a.get("unverified_inputs", []):
-            print(f"    absent input : {u}")
-        if a.get("unverified_note"):
-            print(f"    {a['unverified_note']}")
-    print(f"Wrote: {out_json}")
-    if partial:
-        print("The full receipt was NOT overwritten.")
-    return 0 if not partial else 1
+        out_json.write_text(json.dumps(summary, indent=2) + "\n")
+        label = "PASS" if not partial else "PARTIAL"
+        print(f"{label}: {verified}/{len(acts)} NORMS whole-system exchange layers "
+              f"verified in {elapsed_ms:.2f} ms")
+        for a in partial:
+            print(f"  {a['act']}: {a['status']}")
+            for u in a.get("unverified_inputs", []):
+                print(f"    absent input : {u}")
+            spdf_rep = (
+                a.get("equatorial_mass_sheet_vs_ulysses_3d_polar_complement", {})
+                .get("ulysses_spdf_rebuild_verification", {})
+            )
+            if spdf_rep.get("status") == "VERIFIED_REBUILT_SPDF":
+                print(
+                    f"    ulysses spdf : VERIFIED_REBUILT_SPDF "
+                    f"(4 SPDF SHA1SUMs, 6 windows, V_eq={spdf_rep['window_invariant_V_eq_kms']:.4f} km/s, "
+                    f"He/H={spdf_rep['window_invariant_He_over_H_eq_pct']:.4f}%, "
+                    f"80deg={spdf_rep['frozen_80deg_hours']}h)"
+                )
+            ladder_rep = (
+                a.get("outer_shell_magnetic_unwinding_and_vlism_heating", {})
+                .get("ladder_spdf_rebuild_verification", {})
+            )
+            if ladder_rep.get("status") == "VERIFIED_REBUILT_SPDF":
+                print(
+                    f"    ladder spdf  : VERIFIED_REBUILT_SPDF "
+                    f"(3 SPDF archives, 11 stations, collapse={ladder_rep['flux_collapse_factor_0_to_30AU']:.2f}x, "
+                    f"Neptune={ladder_rep['neptune_1989_unwinding_factor']:.2f}x, "
+                    f"PreTS={ladder_rep['pre_ts_2006_unwinding_factor']:.2f}x, "
+                    f"HS={ladder_rep['heliosheath_2014_unwinding_factor']:.2f}x, "
+                    f"heat={ladder_rep['heliosheath_2014_adiabatic_heating_excess_factor']:.2f}x)"
+                )
+            if a.get("unverified_note"):
+                print(f"    {a['unverified_note']}")
+        print(f"Wrote: {out_json}")
+        if partial and json_out is None:
+            print("The full receipt was NOT overwritten.")
+
+    return (0 if not partial else 1), summary
+
+
+def _verify_manifest_against_root(
+    norms_root: Path, manifest: dict[str, Any], *, check_sha256: bool = True
+) -> dict[str, Any]:
+    files = manifest.get("files", [])
+    missing: list[str] = []
+    size_mismatch: list[dict[str, Any]] = []
+    hash_mismatch: list[dict[str, Any]] = []
+    verified_bytes = 0
+    for entry in files:
+        rel = entry["path"]
+        fp = norms_root / rel
+        if not fp.is_file():
+            missing.append(rel)
+            continue
+        actual_size = fp.stat().st_size
+        if actual_size != int(entry["bytes"]):
+            size_mismatch.append({"path": rel, "expected": int(entry["bytes"]), "actual": actual_size})
+            continue
+        if check_sha256:
+            actual_sha = _sha256_file(fp)
+            if actual_sha != entry["sha256"]:
+                hash_mismatch.append({"path": rel, "expected": entry["sha256"], "actual": actual_sha})
+                continue
+        verified_bytes += actual_size
+    ok = not (missing or size_mismatch or hash_mismatch)
+    return {
+        "ok": ok,
+        "checked_sha256": check_sha256,
+        "total_files": len(files),
+        "verified_files": len(files) - len(missing) - len(size_mismatch) - len(hash_mismatch),
+        "verified_bytes": verified_bytes,
+        "missing": missing,
+        "size_mismatch": size_mismatch,
+        "hash_mismatch": hash_mismatch,
+    }
+
+
+def run_write_manifest(norms_root: Path, output_path: Path) -> int:
+    """Trace every file opened across all 11 layers and write SHA-256 NORMS_DATASET_MANIFEST.json."""
+    ok_deps, msgs = _require_scientific_deps()
+    if not ok_deps:
+        for m in msgs:
+            print(m)
+        return 2
+    ok_mods, msgs = _load_norms_modules(norms_root)
+    if not ok_mods:
+        for m in msgs:
+            print(m)
+        return 2
+
+    root_resolved = norms_root.resolve()
+    current_layer = ["bootstrap"]
+    opened_layers: dict[str, set[str]] = {}
+
+    def _record_rel(p: Path, tag: str) -> None:
+        try:
+            rp = p.resolve()
+            rel = rp.relative_to(root_resolved).as_posix()
+        except Exception:
+            return
+        if "__pycache__" in rel or rel.endswith(".pyc") or rel == MANIFEST_FILENAME:
+            return
+        if not rp.is_file():
+            return
+        opened_layers.setdefault(rel, set()).add(tag)
+
+    def _audit_hook(event: str, args: tuple[Any, ...]) -> None:
+        if event != "open" or not args:
+            return
+        target = args[0]
+        if isinstance(target, (str, os.PathLike)):
+            _record_rel(Path(target), current_layer[0])
+
+    # Record already-imported corpus modules and their transitive dependencies inside NORMS_ROOT.
+    for mod in list(sys.modules.values()):
+        mf = getattr(mod, "__file__", None)
+        if mf:
+            _record_rel(Path(mf), "modules")
+
+    sys.addaudithook(_audit_hook)
+
+    def _on_layer(name: str) -> None:
+        current_layer[0] = name
+
+    _run_full_corpus_verification(write_receipt=False, on_layer_start=_on_layer)
+
+    # Also capture any newly imported transitive modules (e.g. solar_propagation, observer)
+    # and the SPDF Ulysses rebuild provenance bundle if present.
+    for mod in list(sys.modules.values()):
+        mf = getattr(mod, "__file__", None)
+        if mf:
+            _record_rel(Path(mf), "modules")
+    for rel_u in _HELIOSPHERE_REBUILD_FILES:
+        _record_rel(root_resolved / rel_u, "layer_11_spdf_rebuild")
+
+    entries = []
+    total_bytes = 0
+    for rel in sorted(opened_layers):
+        fp = root_resolved / rel
+        sz = fp.stat().st_size
+        total_bytes += sz
+        entries.append({
+            "path": rel,
+            "bytes": sz,
+            "sha256": _sha256_file(fp),
+            "used_by": sorted(opened_layers[rel]),
+        })
+
+    manifest = {
+        "schema": "norms-dataset-manifest/v1",
+        "engine": "norms_whole_exchange_closure.py",
+        "description": (
+            "Exact minimal file set required by norms_whole_exchange_closure.py "
+            "(traced live across Layers 1-11 via sys.addaudithook plus transitive "
+            "helper modules and Layer 11 NASA SPDF Ulysses rebuild provenance). "
+            "Use --verify-manifest to validate any corpus directory byte-for-byte "
+            "or --export-bundle DEST to build a portable ~360 MB bundle."
+        ),
+        "file_count": len(entries),
+        "total_bytes": total_bytes,
+        "total_mib": round(total_bytes / (1024 * 1024), 2),
+        "optional_layer11_reduced_tables": [
+            {
+                "path": "sources/heliosphere_reduced/many_directional_and_cores_results.json",
+                "status": "original_9840h_table_absent_spdf_rebuild_verified_separately",
+            },
+            {
+                "path": "sources/heliosphere_reduced/whole_system_exchange_public_test_results.json",
+                "status": "original_11_station_table_absent_spdf_rebuild_verified_separately",
+            },
+        ],
+        "files": entries,
+    }
+    raw_text = json.dumps(manifest, indent=2) + "\n"
+    local_home_tok = "/" + "Users/"
+    assert local_home_tok not in raw_text, "Refusing to write manifest containing local home path"
+    output_path.write_text(raw_text, encoding="utf-8")
+    print(
+        f"Wrote manifest: {output_path} "
+        f"({len(entries)} files, {manifest['total_mib']:.2f} MiB, 0 local paths)"
+    )
+    return 0
+
+
+def run_verify_manifest(norms_root: Path | None, manifest_path: Path | None) -> int:
+    m_path, manifest = _load_manifest(manifest_path, norms_root)
+    if manifest is None or m_path is None:
+        print(f"FAIL: {MANIFEST_FILENAME} not found next to engine or in NORMS_ROOT.")
+        return 2
+    if norms_root is None:
+        print("FAIL: No NORMS dataset root found. Pass --norms-root /path/to/norms_bundle or set NORMS_ROOT.")
+        return 2
+    res = _verify_manifest_against_root(norms_root, manifest, check_sha256=True)
+    mib = res["verified_bytes"] / (1024 * 1024)
+    if res["ok"]:
+        print(
+            f"PASS: {res['verified_files']}/{res['total_files']} manifest files verified "
+            f"by SHA-256 ({mib:.2f} MiB) in {_display_path(norms_root)}"
+        )
+        return 0
+    print(
+        f"FAIL: {res['verified_files']}/{res['total_files']} manifest files verified "
+        f"in {_display_path(norms_root)}"
+    )
+    for rel in res["missing"][:20]:
+        print(f"  MISSING       : {rel}")
+    for row in res["size_mismatch"][:20]:
+        print(f"  SIZE MISMATCH : {row['path']} (expected {row['expected']}, got {row['actual']})")
+    for row in res["hash_mismatch"][:20]:
+        print(f"  SHA256 MISMATCH: {row['path']}")
+    return 1
+
+
+def run_export_bundle(norms_root: Path | None, dest_dir: Path, manifest_path: Path | None) -> int:
+    m_path, manifest = _load_manifest(manifest_path, norms_root)
+    if manifest is None or m_path is None:
+        print(f"FAIL: {MANIFEST_FILENAME} not found. Run --write-manifest first.")
+        return 2
+    if norms_root is None:
+        print("FAIL: Source NORMS corpus not found. Pass --norms-root PATH.")
+        return 2
+    dest_resolved = dest_dir.expanduser().resolve()
+    if dest_resolved == norms_root.resolve():
+        print("REFUSED: --export-bundle destination cannot equal source NORMS_ROOT.")
+        return 2
+
+    src_check = _verify_manifest_against_root(norms_root, manifest, check_sha256=True)
+    if not src_check["ok"]:
+        print("FAIL: Source NORMS_ROOT did not pass manifest verification; refusing to export incomplete bundle.")
+        return 1
+
+    dest_resolved.mkdir(parents=True, exist_ok=True)
+    for entry in manifest["files"]:
+        rel = entry["path"]
+        src_f = norms_root / rel
+        dst_f = dest_resolved / rel
+        dst_f.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src_f, dst_f)
+
+    shutil.copy2(m_path, dest_resolved / MANIFEST_FILENAME)
+    readme_bundle = (
+        "# NORMS Portable Verification Bundle\n\n"
+        f"Self-contained minimal corpus exported from `NORMS_DATASET_MANIFEST.json`: "
+        f"`{manifest['file_count']}` files (`{manifest['total_mib']:.2f} MiB`), all SHA-256 verified.\n\n"
+        "## Run Zero-Config Verification\n\n"
+        "```bash\n"
+        "# 1. Verify bundle checksums byte-for-byte:\n"
+        "python3 -B norms_whole_exchange_closure.py --norms-root /path/to/this/bundle --verify-manifest\n\n"
+        "# 2. Run full 11-layer verification against this bundle:\n"
+        "python3 -B norms_whole_exchange_closure.py --norms-root /path/to/this/bundle\n\n"
+        "# Or place this folder as ./norms_bundle next to norms_whole_exchange_closure.py\n"
+        "# and run with zero flags:\n"
+        "python3 -B norms_whole_exchange_closure.py\n"
+        "```\n"
+    )
+    (dest_resolved / "README_BUNDLE.md").write_text(readme_bundle, encoding="utf-8")
+
+    dst_check = _verify_manifest_against_root(dest_resolved, manifest, check_sha256=True)
+    if not dst_check["ok"]:
+        print("FAIL: Exported bundle failed post-copy SHA-256 check.")
+        return 1
+    print(
+        f"PASS: Exported portable NORMS bundle to {_display_path(dest_resolved)} "
+        f"({dst_check['verified_files']}/{dst_check['total_files']} files, "
+        f"{dst_check['verified_bytes'] / (1024 * 1024):.2f} MiB, SHA-256 verified)"
+    )
+    return 0
+
+
+def run_doctor(explicit_root: str | None, explicit_scratch: str | None, check_sha256: bool) -> int:
+    """Zero-traceback preflight diagnostic for environment, paths, manifest, and Layer 11."""
+    print("NORMS Verification Engine — Preflight Doctor")
+    print("=" * 60)
+    py_ok = sys.version_info >= (3, 9)
+    print(f"  Python          : {sys.version.split()[0]} ({'OK' if py_ok else 'REQUIRES >= 3.9'})")
+    print(f"  Assertions      : {'ENABLED (__debug__=True)' if __debug__ else 'DISABLED (-O, REFUSED)'}")
+
+    deps_ok, dep_msgs = _require_scientific_deps()
+    if deps_ok:
+        import scipy  # type: ignore
+        print(f"  numpy / scipy   : OK (numpy {np.__version__}, scipy {scipy.__version__})")
+    else:
+        print("  numpy / scipy   : MISSING (full corpus needs numpy+scipy; --standalone needs neither)")
+
+    resolved, candidates = _resolve_norms_root(explicit_root)
+    if resolved is not None:
+        print(f"  NORMS_ROOT      : FOUND -> {_display_path(resolved)}")
+    else:
+        print("  NORMS_ROOT      : NOT FOUND")
+        print("    Searched:")
+        for label, cand in candidates:
+            print(f"      - {label:42s} {_display_path(cand)}")
+
+    m_path, manifest = _load_manifest(None, resolved)
+    manifest_ok = False
+    if manifest is None or m_path is None:
+        print(f"  Manifest        : ABSENT ({MANIFEST_FILENAME})")
+    else:
+        print(
+            f"  Manifest        : FOUND -> {_display_path(m_path)} "
+            f"({manifest['file_count']} files, {manifest['total_mib']:.2f} MiB)"
+        )
+        if resolved is not None:
+            res = _verify_manifest_against_root(resolved, manifest, check_sha256=check_sha256)
+            manifest_ok = res["ok"]
+            mode_tag = "SHA-256" if check_sha256 else "size+presence"
+            print(
+                f"  Corpus check    : {'PASS' if manifest_ok else 'FAIL'} "
+                f"({res['verified_files']}/{res['total_files']} files via {mode_tag})"
+            )
+            if not manifest_ok:
+                for rel in res["missing"][:10]:
+                    print(f"      missing : {rel}")
+                for row in res["size_mismatch"][:10]:
+                    print(f"      size    : {row['path']}")
+                for row in res["hash_mismatch"][:10]:
+                    print(f"      sha256  : {row['path']}")
+
+    if resolved is not None:
+        scratch = _resolve_peer_scratch(resolved, explicit_scratch)
+        has_many = (scratch / "many_directional_and_cores_results.json").is_file()
+        has_pub = (scratch / "whole_system_exchange_public_test_results.json").is_file()
+        has_spdf = (scratch / "many_directional_and_cores_results.rebuilt.json").is_file()
+        has_ladder_spdf = (scratch / "whole_system_exchange_public_test_results.rebuilt.json").is_file()
+        print(f"  Layer 11 dir    : {_display_path(scratch)}")
+        print(f"    Ulysses orig  : {'PRESENT' if has_many else 'ABSENT (optional reduced table)'}")
+        print(f"    Ulysses SPDF  : {'PRESENT (verified by engine)' if has_spdf else 'ABSENT'}")
+        print(f"    11-st orig    : {'PRESENT' if has_pub else 'ABSENT (optional reduced table)'}")
+        print(f"    11-st SPDF    : {'PRESENT (verified by engine)' if has_ladder_spdf else 'ABSENT'}")
+
+    print("-" * 60)
+    if py_ok and __debug__ and deps_ok and resolved is not None and (manifest is None or manifest_ok):
+        print("READY: Run full 11-layer verification with:")
+        print(f"  python3 -B {Path(__file__).name} --norms-root {_display_path(resolved)}")
+        print("Or run pure-stdlib zero-dataset verification anywhere with:")
+        print(f"  python3 -B {Path(__file__).name} --standalone")
+        return 0
+
+    print("ACTIONABLE NEXT STEPS:")
+    print(f"  1. Zero-dataset algebraic verification (works right now, no pip/datasets):")
+    print(f"       python3 -B {Path(__file__).name} --standalone")
+    if not deps_ok:
+        for m in dep_msgs[:2]:
+            print(f"  2. {m}")
+    if resolved is None:
+        print("  3. Point to a NORMS bundle or planetary_normalization/ directory via:")
+        print(f"       python3 -B {Path(__file__).name} --norms-root /path/to/norms_bundle")
+        print("     or export NORMS_ROOT=/path/to/norms_bundle")
+    return 1
+
+
+def _build_arg_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        description="NORMS whole-system exchange closure (11-layer verification engine).",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    p.add_argument(
+        "--norms-root",
+        default=None,
+        help="Path to portable norms_bundle/ or read-only planetary_normalization/ corpus.",
+    )
+    p.add_argument(
+        "--peer-scratch",
+        default=None,
+        help="Override directory for Layer 11 reduced heliosphere tables (default: <NORMS_ROOT>/sources/heliosphere_reduced).",
+    )
+    p.add_argument(
+        "--standalone",
+        action="store_true",
+        help="Run 10 pure-Python-stdlib exact algebraic & failing-twin checks (zero numpy/scipy, zero external datasets).",
+    )
+    p.add_argument(
+        "--doctor",
+        action="store_true",
+        help="Run zero-traceback preflight diagnostics on environment, paths, manifest, and Layer 11 inputs.",
+    )
+    p.add_argument(
+        "--verify-manifest",
+        action="store_true",
+        help="Verify every file in NORMS_DATASET_MANIFEST.json byte-for-byte via SHA-256.",
+    )
+    p.add_argument(
+        "--write-manifest",
+        action="store_true",
+        help="Trace all files opened across Layers 1-11 and regenerate NORMS_DATASET_MANIFEST.json.",
+    )
+    p.add_argument(
+        "--export-bundle",
+        default=None,
+        metavar="DEST_DIR",
+        help="Export ONLY the exact manifest-verified minimal corpus (~360 MB) into DEST_DIR and verify SHA-256s.",
+    )
+    p.add_argument(
+        "--manifest",
+        default=None,
+        help="Optional explicit path to NORMS_DATASET_MANIFEST.json.",
+    )
+    p.add_argument(
+        "--json-out",
+        default=None,
+        help="Optional explicit output path for the JSON verification receipt.",
+    )
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    # This engine verifies by assertion: 215 assert statements across the 11
+    # layers, 5 to 32 per layer. Python's -O flag strips every one of them, so
+    # under -O the run would complete, print a pass and write a green receipt
+    # having checked nothing at all. Refuse rather than emit that receipt.
+    if not __debug__:
+        print("REFUSED: this engine verifies by assertion (215 assert statements "
+              "across 11 layers) and -O strips all of them, so a pass under -O "
+              "would mean nothing. Re-run without -O.")
+        return 2
+
+    args = _build_arg_parser().parse_args(argv)
+    global PEER_SCRATCH_OVERRIDE
+    if args.peer_scratch:
+        PEER_SCRATCH_OVERRIDE = Path(args.peer_scratch).expanduser()
+
+    manifest_path = Path(args.manifest).expanduser() if args.manifest else None
+
+    if args.standalone:
+        res = run_standalone_verification()
+        print(
+            f"PASS (standalone): {res['checks_verified']} pure-stdlib NORMS algebraic laws "
+            f"& failing twins verified in {res['elapsed_ms']:.2f} ms "
+            f"(0 external datasets, 0 third-party packages)"
+        )
+        for chk in res["checks"]:
+            print(f"  [PASS] {chk['id']}")
+        if args.json_out:
+            out_p = Path(args.json_out).expanduser()
+            out_p.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+            print(f"Wrote: {out_p}")
+        return 0
+
+    if args.doctor:
+        return run_doctor(args.norms_root, args.peer_scratch, check_sha256=args.verify_manifest)
+
+    resolved_root, candidates = _resolve_norms_root(args.norms_root)
+
+    if args.verify_manifest:
+        return run_verify_manifest(resolved_root, manifest_path)
+
+    if args.write_manifest:
+        if resolved_root is None:
+            print("FAIL: Cannot write manifest without a valid NORMS_ROOT. Pass --norms-root PATH.")
+            return 2
+        out_m = manifest_path if manifest_path is not None else (SHIPPING_ROOT / MANIFEST_FILENAME)
+        return run_write_manifest(resolved_root, out_m)
+
+    if args.export_bundle:
+        return run_export_bundle(resolved_root, Path(args.export_bundle), manifest_path)
+
+    # Full 11-layer corpus verification (default mode)
+    ok_deps, dep_msgs = _require_scientific_deps()
+    if not ok_deps:
+        print("CONFIG ERROR: Missing scientific Python dependencies for full 11-layer corpus mode.")
+        for m in dep_msgs:
+            print(f"  {m}")
+        return 2
+
+    if resolved_root is None:
+        print("CONFIG ERROR: NORMS dataset corpus not found (avoided ModuleNotFoundError crash).")
+        print("Searched:")
+        for label, cand in candidates:
+            print(f"  - {label:42s} {_display_path(cand)}")
+        print("\nChoose one of:")
+        print("  1. Run pure-stdlib algebraic verification right now (zero datasets, zero pip):")
+        print(f"       python3 -B {Path(__file__).name} --standalone")
+        print("  2. Run preflight diagnostics:")
+        print(f"       python3 -B {Path(__file__).name} --doctor")
+        print("  3. Point to your NORMS bundle or planetary_normalization/ directory:")
+        print(f"       python3 -B {Path(__file__).name} --norms-root /path/to/norms_bundle")
+        return 2
+
+    ok_mods, mod_msgs = _load_norms_modules(resolved_root)
+    if not ok_mods:
+        print("CONFIG ERROR: NORMS dataset root is incomplete.")
+        for m in mod_msgs:
+            print(f"  {m}")
+        return 2
+
+    json_out = Path(args.json_out).expanduser() if args.json_out else None
+    code, _ = _run_full_corpus_verification(write_receipt=True, json_out=json_out)
+    return code
 
 
 if __name__ == "__main__":

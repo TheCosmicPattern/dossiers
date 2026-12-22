@@ -9,12 +9,8 @@
 ## 1. Overview, Intuition & Concrete Witness for `+4 PRCT & Scope`
 
 - **Mathematical Insight (`PRES-18-CONTINUATION-AND-SCOPE-PLUS4-PRCT`)**: Scope-extension axis `11` (lifting from `11^2 = 121` to `11^3 = 1331` and larger carriers): requires explicit hypothesis re-verification whenever extending finite models onto larger state spaces `K' > K` (`quantum_channel_admission`).
-- **Misunderstanding Addressed**: People routinely extrapolate a theorem verified on a finite lattice (`|K| <= 4096`) to larger or unbounded domains `K' > K` without re-checking rank constancy, in-bounds leaders, or pre-channel anchors.
-- **Space Bridged**: Bridges the 10 interrogative self-return diagonals `(D_1, D_1)..(D_10, D_10)` with the 4 PRCT axes `(S, D, R = D - S, K -> K')` and Kraus channel admission (`|K| = 21`, `U = 8 -> 0`, `|H(Omega)| = 1..3`).
 - **7-Bit Complement & Parity Geometry**: `0x50` ('P') $\oplus \mathtt{0x7F} = \mathtt{0x2F}$ ('/'; `80 + 47 = 127`, bit-weights `2 + 5 = 7`) — distinct from carrier exclusion ($E = 12$).
-- **Concrete Picture (`PRES-18-CONTINUATION-AND-SCOPE-PLUS4-PRCT` on `quantum channel admission`)**: Beyond the 10 interrogative axes, `PRES-18` binds the 4-cell PRCT disagreement-signature partition and explicit `K -> K'` scope guard so theorems verified on finite carriers carry exact hypotheses when lifted to unbounded domains.
-  - **Reason:** Checking `K -> K'` rank constancy and in-bounds section hypotheses catches `[15,11,3]` syndrome `13` (`2^{12} = 4096 >= 1024`) exiting a 10-bit slice, and retaining pre-channel `r` separates all `7` Bloch inputs at `s = 0`.
-  - **Failing Twin:** In the seven-position code each nonzero syndrome labels an available position. In the fifteen-position code restricted to positions 1–10, positions 1, 4 and 8 still have syndrome 13, but the single correction at position 13 is unavailable. In the channel example, reading only the damped `(0, 0, 1)` loses the pre-channel history.
+- **Concrete Picture (`PRES-18-CONTINUATION-AND-SCOPE-PLUS4-PRCT` on `quantum channel admission`)**: At zero survival the damped output admits all seven input preparations. Restricting the fifteen-position code to positions 1–10 changes a different question: positions 1, 4 and 8 still give syndrome 13, but its single-position correction lies outside the restriction. Apply the four-cell PRCT comparison to the observations available on each domain.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Description · Logic · Arithmetic) |
 |---|---|---|

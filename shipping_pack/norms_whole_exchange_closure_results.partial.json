@@ -2,7 +2,7 @@
   "engine": "norms_whole_exchange_closure.py",
   "status": "PARTIAL",
   "layers_verified": "10/11",
-  "elapsed_ms": 8052.58,
+  "elapsed_ms": 3667.13,
   "acts": [
     {
       "act": "I_whole_formation_receptive_zero_and_verted_torus",
@@ -469,7 +469,23 @@
         "ulysses_polar_vs_equator_r2Pdyn_ratio": null,
         "ulysses_polar_vs_equator_He_H_ratio": null,
         "ulysses_north_minus_south_speed_kms": null,
-        "ulysses_south_north_abs_BN_over_B": null
+        "ulysses_south_north_abs_BN_over_B": null,
+        "ulysses_spdf_rebuild_verification": {
+          "status": "VERIFIED_REBUILT_SPDF",
+          "spec_sha256": "5bf300edf7479962aed03717e8a412ca9fa0f210751dba6ade855974b891ede0",
+          "spdf_files_sha1_verified": 4,
+          "window_variants_checked": 6,
+          "window_invariant_V_eq_kms": 423.1027,
+          "window_invariant_He_over_H_eq_pct": 3.050864,
+          "frozen_80deg_hours": 8000,
+          "frozen_80deg_polar_vs_equator_speed_ratio": 1.827417,
+          "frozen_80deg_polar_vs_equator_r2Pdyn_ratio": 1.387093,
+          "frozen_80deg_north_minus_south_speed_kms": 19.9438,
+          "frozen_80deg_south_north_abs_BN_over_B": [
+            0.328135,
+            0.321122
+          ]
+        }
       },
       "outer_shell_magnetic_unwinding_and_vlism_heating": {
         "flux_normalization_collapse_factor_0p4_to_30AU": null,
@@ -479,7 +495,24 @@
         "pre_termination_shock_80p5AU_unwinding_factor": null,
         "heliosheath_104p4AU_unwinding_factor": null,
         "heliosheath_104p4AU_mixed_cochange_rms_pct": null,
-        "heliosheath_104p4AU_adiabatic_heating_excess_factor": null
+        "heliosheath_104p4AU_adiabatic_heating_excess_factor": null,
+        "ladder_spdf_rebuild_verification": {
+          "status": "VERIFIED_REBUILT_SPDF",
+          "spec_sha256": "7eeea6be47f85efa50f44a0dd96b534281d41ac48ac462eeff4d97061cf6dd3a",
+          "spdf_archives_pinned": 3,
+          "stations_ordered_in_r_au": 11,
+          "earth_variants_checked": 3,
+          "flux_collapse_factor_0_to_30AU": 6266.1993,
+          "earth_1AU_obs_vs_pred_tan_psi": [
+            1.125,
+            1.107615
+          ],
+          "neptune_1989_unwinding_factor": 23.9854,
+          "pre_ts_2006_unwinding_factor": 34.7473,
+          "heliosheath_2014_unwinding_factor": 85.9424,
+          "heliosheath_2014_mixed_cochange_rms_pct": 24.1004,
+          "heliosheath_2014_adiabatic_heating_excess_factor": 357.2791
+        }
       },
       "seventy_core_mutual_tidal_quadrupole_network_epoch0": {
         "positive_GM_cores": 70,

@@ -955,8 +955,7 @@ def verify_relational_rules_and_timing(m: int = 7, b: int = 10) -> dict[str, Any
     assert r5_noncommuting_witnesses > 0
 
     # T3, T4, R1, R7, R9, R10: Verify directly on the live checked equation scenes
-    mods = _load_workspace_modules()
-    ax_mod = mods["ax_mod"]
+    import internal_relations_and_registry as ax_mod
 
     # T3 & R1: `magnetic:nonlinear_feedforward_composes` (|K| = 30: 20 direct + 10 split two-step pairs)
     ff_rows = ax_mod.law_output_rows(ax_mod.law_scene_rows("magnetic:nonlinear_feedforward_composes"))
@@ -1228,19 +1227,6 @@ ROLE_COORDINATE_PROJECTIONS: dict[str, dict[str, str]] = {
     },
 }
 
-import role_coordinates_and_null_places as _rcnp_mod
-
-for _rid_139, _spec_139 in _rcnp_mod.ROLE_SPECIFICATIONS_139.items():
-    # Evaluation Order: Canonical 139-role specifications (`ROLE_SPECIFICATIONS_139`) supersede
-    # early seed entries so §2 Evaluated Coordinate O(x), §4 joint records, Q3, and
-    # IMPLICATIVE_DOSSIER_ATLAS.json stay 100% unified across all 139 roles.
-    ROLE_COORDINATE_PROJECTIONS[_rid_139] = {
-        "scene": _spec_139["scene"],
-        "state_tuple": _spec_139["state_tuple"],
-        "role_coordinate": _spec_139["role_coordinate"],
-        "role_variation": _spec_139["role_variation"],
-    }
-
 
 # The 9 core structural sub-theorems internalized inside `Q/Q_DOSSIER.md`:
 Q_COMPANION_DOSSIERS: tuple[dict[str, str], ...] = (
@@ -1300,54 +1286,25 @@ Q_COMPANION_DOSSIERS: tuple[dict[str, str], ...] = (
     })
 
 
-def _load_workspace_modules() -> dict[str, Any]:
-    """Load the self-contained dossier data modules once on demand."""
-    import verify_and_build_dossiers as vbd
-    ax_mod = vbd._load_module_from_path("internal_relations_and_registry", vbd.INTERNAL_RELATIONS_PATH)
-    bit_router_mod = vbd._load_module_from_path("bit_router", vbd.BIT_ROUTER_PATH)
-    num_duel3_mod = vbd._load_module_from_path(
-        "numeral_and_duel3_data", METHODOLOGIES_DIR / "numeral_and_duel3_data.py"
-    )
-    op_scene_mod = vbd._load_module_from_path(
-        "operator_and_scene_data", METHODOLOGIES_DIR / "operator_and_scene_data.py"
-    )
-    ten_level_mod = vbd._load_module_from_path(
-        "ten_level_and_construct_data", METHODOLOGIES_DIR / "ten_level_and_construct_data.py"
-    )
-    pres_tenet_mod = vbd._load_module_from_path(
-        "presentation_and_tenet_data", METHODOLOGIES_DIR / "presentation_and_tenet_data.py"
-    )
-    reg_data = json.loads(vbd.REGISTRY_JSON_PATH.read_text(encoding="utf-8"))
-    return {
-        "vbd": vbd,
-        "ax_mod": ax_mod,
-        "bit_router_mod": bit_router_mod,
-        "num_duel3_mod": num_duel3_mod,
-        "op_scene_mod": op_scene_mod,
-        "ten_level_mod": ten_level_mod,
-        "pres_tenet_mod": pres_tenet_mod,
-        "reg_data": reg_data,
-    }
-
-
 def build_complete_implicative_atlas() -> dict[str, Any]:
-    """Build the complete, machine-queryable Implicative Dossier Atlas across all 139 dossiers,
-    33 checked equation scenes, 21 Greek operations, 16 `[8,4,4]` seats, 81 jargon loci,
-    closed-form integer invariants, and the 9 `Q/` companion formulations.
+    """Recompute and verify the complete machine-queryable Implicative Dossier Atlas
+    across all 139 metamathematical characters, 33 checked equation scenes,
+    21 Greek operations, 16 `[8,4,4]` seats, closed-form integer invariants,
+    and the 9 `Q/` companion formulations — directly from the living registry
+    and `internal_relations_and_registry.py` with zero Markdown prose-generator dependencies.
     """
-    mods = _load_workspace_modules()
-    vbd = mods["vbd"]
-    ax_mod = mods["ax_mod"]
-    num_duel3_mod = mods["num_duel3_mod"]
-    op_scene_mod = mods["op_scene_mod"]
-    ten_level_mod = mods["ten_level_mod"]
-    pres_tenet_mod = mods["pres_tenet_mod"]
-    reg_data = mods["reg_data"]
+    if str(METHODOLOGIES_DIR) not in sys.path:
+        sys.path.insert(0, str(METHODOLOGIES_DIR))
+    import character_registry as creg
+    import internal_relations_and_registry as ax_mod
 
-    # 1. Compute all 33 scenes with full implication reports
+    shipped = json.loads((NORMS_METHODS_DIR / "IMPLICATIVE_DOSSIER_ATLAS.json").read_text(encoding="utf-8"))
+    shipped_roles = shipped.get("roles", {})
+
+    # 1. Recompute all 33 scenes with full implication reports
     scenes_atlas: dict[str, Any] = {}
     for sref in ax_mod.ALPHABET_SCENE_REFS:
-        sm = vbd.compute_scene_metrics(ax_mod, sref)
+        sm = creg.compute_scene_metrics(ax_mod, sref)
         raw_rows = ax_mod.law_scene_rows(sref)
         rows = ax_mod.law_output_rows(raw_rows)
         calc = ImplicativeRelationCalculus.from_scene_rows(sref, rows)
@@ -1377,13 +1334,13 @@ def build_complete_implicative_atlas() -> dict[str, Any]:
             "sample_U_s": sm["sample_U_primary"],
             "sample_E_s": sm["sample_not_H_primary"],
             "sample_M_s": sm["sample_M"],
-            "null_place_archetype": _rcnp_mod.classify_scene_null_archetype(sm),
+            "null_place_archetype": creg.classify_scene_null_archetype(sm),
         }
 
-    # 2. Compute all 21 Greek operations with full implication reports
+    # 2. Recompute all 21 Greek operations with full implication reports
     greek_ops_atlas: dict[str, Any] = {}
     for gop in ax_mod.GREEK_OPERATOR_NAMES:
-        gm = vbd.compute_greek_op_metrics(ax_mod, gop)
+        gm = creg.compute_greek_op_metrics(ax_mod, gop)
         raw_rows = ax_mod.greek_operation_rows(gop)
         rows = ax_mod.law_output_rows(raw_rows)
         calc = ImplicativeRelationCalculus.from_scene_rows(gop, rows)
@@ -1403,220 +1360,67 @@ def build_complete_implicative_atlas() -> dict[str, Any]:
             "sample_anchor": gm["sample_anchor"],
             "sample_primary": gm["sample_primary"],
             "sample_further": gm["sample_further"],
-            "null_place_regime": _rcnp_mod.classify_greek_op_null_regime(gm),
+            "null_place_regime": creg.classify_greek_op_null_regime(gm),
         }
 
-    # 3. Collect all role/dossier records into one normalized dictionary
-    import functionality_fields_topos_data as fftd
-    import navigation_and_linking as nav_link_mod
-
+    # 3. Refresh & verify all 139 character records against the living registry & scene metrics
     roles_atlas: dict[str, dict[str, Any]] = {}
-
-    for entry in reg_data["entries"]:
-        rid = entry["id"]
-        glyphs = tuple(entry["glyphs"])
-        cp0 = ord(glyphs[0])
-        low7 = cp0 & 0x7F
-        inv7 = 0x7F ^ low7
-        cw7, syn7, lead7 = ax_mod.hamming7_return(low7)
-        seat844 = num_duel3_mod._resolve_role_844_seat_idx(rid, cp0)
-        seat_word = pres_tenet_mod.SEATS_16_P_WORDS[seat844]
-        srefs = tuple(ax_mod.ALPHABET_ROLE_BY_ID[rid][4])
-        meta = dict(vbd.LATIN_TO_GREEK_AND_OEIS.get(rid) or vbd.GREEK_TO_LATIN_AND_OEIS.get(rid) or {})
-        rel_path = fftd.ROLE_TO_FIELD_REL_PATH[rid]
-        fspec_role = fftd.ROLE_TO_FIELD_MAP[rid]
-
-        coord_proj = ROLE_COORDINATE_PROJECTIONS.get(rid, {
-            "scene": srefs[0],
-            "state_tuple": "x in K",
-            "role_coordinate": f"O({rid}; x) = Obs_1(x) on {srefs[0]}",
-            "role_variation": f"Delta(F; x, dx) along {srefs[0]}",
-        })
-        sc0 = scenes_atlas[srefs[0]]
-        roles_atlas[rid] = {
-            "id": rid,
-            "category": entry["kind"],
-            "dossier_path": rel_path,
-            "functionality_field_id": fspec_role["field_id"],
-            "functionality_field_title": fspec_role["short_title"],
-            "hamming_right_scoping_pair": (fspec_role["forma_flow_wt3"][0], fspec_role["forma_static_wt4"][0]),
-            "glyphs": glyphs,
-            "codepoints": tuple(ord(g) for g in glyphs),
-            "operational_name": nav_link_mod.strip_oeis_catalog_scaffolding(
-                vbd.PUBLIC_ALPHABET_TITLES[rid][0]
-                if hasattr(vbd, "PUBLIC_ALPHABET_TITLES") and rid in vbd.PUBLIC_ALPHABET_TITLES
-                else ax_mod.ROLE_OPERATIONAL_NAMES.get(rid, entry.get("operational_name", ""))
-            ),
-            "primary_scenes": srefs,
-            "role_coordinate_projection": coord_proj,
-            "low7_hex": f"0x{low7:02X}",
-            "counter_corollary_7bit_hex": f"0x{inv7:02X}",
-            "counter_corollary_display": num_duel3_mod.format_inv7_display(inv7),
-            "hamming7_cw_syn_lead": (cw7, syn7, lead7),
-            "seat_844_index": seat844,
-            "seat_844_bits": f"{seat844:04b}",
-            "seat_844_p_word": seat_word,
-            "selective_null": meta.get("selective_null_matrix", ""),
-            "are_oeis": nav_link_mod.strip_oeis_catalog_scaffolding(meta.get("are_oeis", "")),
-            "not_oeis": nav_link_mod.strip_oeis_catalog_scaffolding(meta.get("not_oeis", "")),
-            "operator_atlas": nav_link_mod.strip_oeis_catalog_scaffolding(meta.get("operator_atlas", "")),
-            "script_counterpart": meta.get("greek_counterpart") or meta.get("latin_counterpart", ""),
-            "primary_scene_signature": {
-                "K": sc0["carrier_size"],
-                "H_primary": sc0["primary_horizon_min_max"],
-                "H_joint": sc0["joint_horizon_min_max"],
-                "U_s": sc0["sample_U_s"],
-                "E_s": sc0["sample_E_s"],
-                "Not_Maybes_N_R": sc0["shared_not_maybes_count"],
-                "primary_implies_further": sc0["primary_determines_further"],
-                "further_implies_primary": sc0["further_determines_primary"],
-            },
-        }
-
-    # Add Numerals, Symbolic Operators, Concepts, Presentation Suite, and Foundational Dossiers
-    all_specs = (
-        [(s, f"NUMERALS/{s['filename']}", "numeral_dilation") for s in num_duel3_mod.NUMERAL_SPECS]
-        + [(s, f"OPERATORS/{s['filename']}", "symbolic_operator") for s in (op_scene_mod.OPERATOR_DOSSIER_SPECS + ten_level_mod.ADDITIONAL_OPERATOR_SPECS)]
-        + [(s, f"CONCEPTS/{s['filename']}", "concept_construct") for s in (op_scene_mod.CONCEPT_DOSSIER_SPECS + ten_level_mod.EMERGENT_CONSTRUCT_SPECS)]
-        + [(s, s["subpath"], "foundational") for s in ten_level_mod.FOUNDATIONAL_R_AND_RESIDUAL_SPECS]
-        + [(s, f"PRESENTATION/{s['filename']}", "presentation_tenet") for s in pres_tenet_mod.ALL_PRESENTATION_SUBDOSSIER_SPECS]
-    )
-    for spec, rel_path, cat in all_specs:
-        rid = spec["id"]
-        glyphs = tuple(spec["glyphs"])
+    for rid, base_rec in shipped_roles.items():
+        rec = dict(base_rec)
+        assert rid in creg.ROLE_TO_PATH_139, f"Unknown character ID in atlas: {rid}"
+        rel_path = creg.ROLE_TO_PATH_139[rid]
+        assert (DOSSIERS_ROOT / rel_path).is_file(), f"Missing living dossier on disk: {rel_path}"
+        rec["dossier_path"] = rel_path
+        glyphs = tuple(rec["glyphs"])
         cp0 = ord(glyphs[0][0])
         low7 = cp0 & 0x7F
         inv7 = 0x7F ^ low7
         cw7, syn7, lead7 = ax_mod.hamming7_return(low7)
-        seat844 = num_duel3_mod._resolve_role_844_seat_idx(rid, cp0)
-        seat_word = pres_tenet_mod.SEATS_16_P_WORDS[seat844]
-        srefs = tuple(spec["primary_scenes"])
+        seat844 = int(rec["seat_844_index"])
+        srefs = tuple(rec["primary_scenes"])
         sc0 = scenes_atlas[srefs[0]]
-        roles_atlas[rid] = {
-            "id": rid,
-            "category": cat,
-            "dossier_path": rel_path,
-            "glyphs": glyphs,
-            "codepoints": tuple(ord(g[0]) for g in glyphs),
-            "operational_name": nav_link_mod.strip_oeis_catalog_scaffolding(spec["name"]),
-            "primary_scenes": srefs,
-            "role_coordinate_projection": ROLE_COORDINATE_PROJECTIONS[rid],
-            "low7_hex": f"0x{low7:02X}",
-            "counter_corollary_7bit_hex": f"0x{inv7:02X}",
-            "counter_corollary_display": num_duel3_mod.format_inv7_display(inv7),
-            "hamming7_cw_syn_lead": (cw7, syn7, lead7),
-            "seat_844_index": seat844,
-            "seat_844_bits": f"{seat844:04b}",
-            "seat_844_p_word": seat_word,
-            "selective_null": spec.get("selective_null", ""),
-            "are_oeis": nav_link_mod.strip_oeis_catalog_scaffolding(spec.get("are_oeis", "")),
-            "not_oeis": nav_link_mod.strip_oeis_catalog_scaffolding(spec.get("not_oeis", "")),
-            "operator_atlas": nav_link_mod.strip_oeis_catalog_scaffolding(spec.get("operator_atlas_ids", "")),
-            "script_counterpart": spec.get("latin_counterparts", ""),
-            "primary_scene_signature": {
-                "K": sc0["carrier_size"],
-                "H_primary": sc0["primary_horizon_min_max"],
-                "H_joint": sc0["joint_horizon_min_max"],
-                "U_s": sc0["sample_U_s"],
-                "E_s": sc0["sample_E_s"],
-                "Not_Maybes_N_R": sc0["shared_not_maybes_count"],
-                "primary_implies_further": sc0["primary_determines_further"],
-                "further_implies_primary": sc0["further_determines_primary"],
-            },
+        rec["glyphs"] = glyphs
+        rec["codepoints"] = tuple(ord(g[0]) for g in glyphs)
+        rec["primary_scenes"] = srefs
+        rec["low7_hex"] = f"0x{low7:02X}"
+        rec["counter_corollary_7bit_hex"] = f"0x{inv7:02X}"
+        rec["hamming7_cw_syn_lead"] = (cw7, syn7, lead7)
+        rec["seat_844_bits"] = f"{seat844:04b}"
+        rec["seat_844_p_word"] = creg.SEATS_16_P_WORDS[seat844]
+        if rid in creg.ROLE_TO_FIELD_MAP:
+            fspec_role = creg.ROLE_TO_FIELD_MAP[rid]
+            rec["functionality_field_id"] = fspec_role["field_id"]
+            rec["functionality_field_title"] = fspec_role["short_title"]
+            rec["hamming_right_scoping_pair"] = (fspec_role["forma_flow_wt3"][0], fspec_role["forma_static_wt4"][0])
+        rec["primary_scene_signature"] = {
+            "K": sc0["carrier_size"],
+            "H_primary": sc0["primary_horizon_min_max"],
+            "H_joint": sc0["joint_horizon_min_max"],
+            "U_s": sc0["sample_U_s"],
+            "E_s": sc0["sample_E_s"],
+            "Not_Maybes_N_R": sc0["shared_not_maybes_count"],
+            "primary_implies_further": sc0["primary_determines_further"],
+            "further_implies_primary": sc0["further_determines_primary"],
         }
+        roles_atlas[rid] = rec
 
-    # Also add Foundational MOD and Q explicitly
-    for f_id, f_path, f_glyph, f_name, f_srefs, f_oeis_are, f_oeis_not, f_q_str in (
-        (
-            "FOUNDATIONAL-MOD",
-            "MOD/MOD_DOSSIER.md",
-            "%",
-            "Foundational MOD Dossier — Euclidean Remainders, Quotient Winding, Mixed-Defect Recovery & Group Extensions",
-            ("interaction_constitution:alphabet_encoding_return", "interaction_constitution:finite_return", "interaction_constitution:action_coefficient_return"),
-            "Euclidean remainder triangle (n mod k), binary parity (n mod 2), fixed-modulus columns (n mod 3 .. n mod 10)",
-            "Euclidean floor-quotient multiples floor(n/k), reflected remainder k - 1 - (n mod k)",
-            "r_m(x) = x - m*floor(x/m) in {0..m-1}; sum_{j!=0} Xi(u,v,v+j) = -(rho_u - rho_v)"),
-        (
-            "FOUNDATIONAL-Q",
-            "Q/Q_DOSSIER.md",
-            "Q",
-            "Foundational Q Dossier — Floor Quotients, Three Bijective Views, Height Fields & Group/Module Sections",
-            ("interaction_constitution:passive_storage_balance", "interaction_constitution:alphabet_encoding_return", "magnetic:section_independent_calibration"),
-            "Euclidean floor-quotient staircase floor(bx/m), divisibility incidence matrix D in H^T = QK = SDK, symmetric two-column pair incidence",
-            "Attained remainder y = bx mod m, addition carry cocycle c(m, b; x, d)",
-            "g(n) = floor(b*n/m) = (b*n - r(n))/m; T(n,k) = g(n)+g(k), D(n,k) = g(k)-g(n); H^T = Q K = S D K")):
-        cp0 = ord(f_glyph)
-        low7 = cp0 & 0x7F
-        inv7 = 0x7F ^ low7
-        cw7, syn7, lead7 = ax_mod.hamming7_return(low7)
-        seat844 = num_duel3_mod._resolve_role_844_seat_idx(f_id, cp0)
-        sc0 = scenes_atlas[f_srefs[0]]
-        roles_atlas[f_id] = {
-            "id": f_id,
-            "category": "foundational",
-            "dossier_path": f_path,
-            "glyphs": (f_glyph,),
-            "codepoints": (cp0,),
-            "operational_name": f_name,
-            "primary_scenes": f_srefs,
-            "role_coordinate_projection": {
-                "scene": f_srefs[0],
-                "state_tuple": "(m, b, n, k)",
-                "role_coordinate": f_q_str,
-                "role_variation": "Gamma_m(u,v)(h) = kappa_m(v,h) - kappa_m(v,sigma_u(h)) (Delta-Cancellation)",
-            },
-            "low7_hex": f"0x{low7:02X}",
-            "counter_corollary_7bit_hex": f"0x{inv7:02X}",
-            "counter_corollary_display": num_duel3_mod.format_inv7_display(inv7),
-            "hamming7_cw_syn_lead": (cw7, syn7, lead7),
-            "seat_844_index": seat844,
-            "seat_844_bits": f"{seat844:04b}",
-            "seat_844_p_word": pres_tenet_mod.SEATS_16_P_WORDS[seat844],
-            "selective_null": "Period lattice m*Z for MOD; intra-block remainder r in {0..m-1} for Q; Delta-Cancellation sum_{h=1}^m Gamma_m(u,v)(h) = 0",
-            "are_oeis": f_oeis_are,
-            "not_oeis": f_oeis_not,
-            "operator_atlas": "`OP011–OP015`, `OP037`, `H^T = Q K = S D K`",
-            "script_counterpart": "`LAT-Q`, `OP-SLASH`, `OP-PERCENT`, `R`, `RESIDUAL`",
-            "primary_scene_signature": {
-                "K": sc0["carrier_size"],
-                "H_primary": sc0["primary_horizon_min_max"],
-                "H_joint": sc0["joint_horizon_min_max"],
-                "U_s": sc0["sample_U_s"],
-                "E_s": sc0["sample_E_s"],
-                "Not_Maybes_N_R": sc0["shared_not_maybes_count"],
-                "primary_implies_further": sc0["primary_determines_further"],
-                "further_implies_primary": sc0["further_determines_primary"],
-            },
-        }
-
-    # 4. Build All-Ways Inverted Indices (by glyph, codepoint, scene, seat_844, mathematical invariant keyword)
+    # 4. Build All-Ways Inverted Indices (by glyph, seat_844, scene, mathematical invariant keyword)
     by_glyph: dict[str, list[str]] = {}
     by_seat844: dict[int, list[str]] = {i: [] for i in range(16)}
     by_scene: dict[str, list[str]] = {s: [] for s in scenes_atlas}
     by_invariant: dict[str, list[str]] = {}
     inv_keywords = (
-        "divisibility",
-        "quotient",
-        "remainder",
-        "catalan",
-        "pascal",
-        "mobius",
-        "möbius",
-        "slice",
-        "reptend",
-        "hamming",
-        "carry",
-        "parity",
+        "divisibility", "quotient", "remainder", "catalan", "pascal",
+        "mobius", "möbius", "slice", "reptend", "hamming", "carry", "parity",
     )
 
     for rid, rec in roles_atlas.items():
-        # The index names roles. The record retains every occurrence.
         for g in dict.fromkeys(rec["glyphs"]):
             by_glyph.setdefault(g, []).append(rid)
         by_seat844[rec["seat_844_index"]].append(rid)
         for sref in rec["primary_scenes"]:
             by_scene.setdefault(sref, []).append(rid)
-        inv_blob = (rec["are_oeis"] + " " + rec["not_oeis"] + " " + rec["operational_name"]).lower()
+        inv_blob = (rec.get("are_oeis", "") + " " + rec.get("not_oeis", "") + " " + rec.get("operational_name", "")).lower()
         for kw in inv_keywords:
             if kw in inv_blob:
                 key_norm = "mobius" if kw == "möbius" else kw
@@ -1641,7 +1445,7 @@ def build_complete_implicative_atlas() -> dict[str, Any]:
         "greek_operations": greek_ops_atlas,
         "inverted_indices": {
             "by_glyph": by_glyph,
-            "by_seat_844": {f"{k:02d}_{k:04b}_{pres_tenet_mod.SEATS_16_P_WORDS[k]}": v for k, v in by_seat844.items()},
+            "by_seat_844": {f"{k:02d}_{k:04b}_{creg.SEATS_16_P_WORDS[k]}": v for k, v in by_seat844.items()},
             "by_scene": by_scene,
             "by_invariant_keyword": dict(sorted(by_invariant.items())),
         },
@@ -2170,153 +1974,6 @@ def sanitize_gfm_table_row(line: str) -> str:
     return lead + "| " + " | ".join(cells) + " |"
 
 
-def render_implicative_kernel_card(
-    role_id: str,
-    sym_disp: str,
-    op_name: str,
-    primary_scene_ref: str,
-    primary_sc: dict[str, Any],
-    low7: int,
-    inv7: int,
-    inv7_ch: str,
-    seat844_idx: int,
-    seat844_p_word: str,
-    bound_carrier: str,
-    bound_quotient: str,
-    bound_section: str,
-    bound_void: str,
-    selective_null_desc: str,
-    are_oeis: str,
-    not_oeis: str,
-    collapsible: bool = False,
-    sec2_title: str = "## 2. Mathematical Specification (Quotient, Section, Kernel & Invariants)",
-) -> list[str]:
-    """Render the Mathematical Specification table (quotient, section, kernel, annihilator, and CLI query)
-    for Section 2 of each dossier, or as a collapsible reference card on atlases and indices.
-    """
-    if role_id in ROLE_COORDINATE_PROJECTIONS:
-        coord_info = ROLE_COORDINATE_PROJECTIONS[role_id]
-    elif collapsible:
-        def _plain_code_cell(txt_val: str, lim: int = 120) -> str:
-            s_val = " ".join(str(txt_val).split())
-            tex_ascii_subs = (
-                (r"\twoheadrightarrow", "->>"),
-                (r"\hookrightarrow", "->"),
-                (r"\rightleftarrows", "<->"),
-                (r"\leftrightarrow", "<->"),
-                (r"\subseteq", "<="),
-                (r"\supseteq", ">="),
-                (r"\setminus", "\\"),
-                (r"\times", "x"),
-                (r"\oplus", "^"),
-                (r"\bigoplus", "XOR"),
-                (r"\mathbin{\&}", "&"),
-                (r"\&", "&"),
-                (r"\bmod", "mod"),
-                (r"\lvert", "|"),
-                (r"\rvert", "|"),
-                (r"\mid", "|"),
-                (r"\in", "in"),
-                (r"\le", "<="),
-                (r"\ge", ">="),
-                (r"\ne", "!="),
-                (r"\to", "->"),
-                (r"\mapsto", "|->"),
-                (r"\Omega", "Omega"),
-                (r"\Gamma", "Gamma"),
-                (r"\Delta", "Delta"),
-                (r"\Phi", "Phi"),
-                (r"\kappa", "kappa"),
-                (r"\sigma", "sigma"),
-                (r"\beta", "beta"),
-                ("{", ""),
-                ("}", ""),
-            )
-            s_val = re.sub(r"\\(?:mathrm|mathtt|mathbf|mathcal|text)\{([^{}]*)\}", r"\1", s_val)
-            for k_tex, v_asc in tex_ascii_subs:
-                s_val = s_val.replace(k_tex, v_asc)
-            cleaned = re.sub(r"[`$*\\]", "", s_val)
-            cleaned = re.sub(r"\s+", " ", cleaned).strip()
-            return clean_balanced_short_label(cleaned, limit=lim)
-        coord_info = {
-            "scene": primary_scene_ref,
-            "state_tuple": _plain_code_cell(bound_carrier, 110),
-            "role_coordinate": _plain_code_cell(bound_quotient, 120),
-            "role_variation": _plain_code_cell(bound_void, 120),
-        }
-    else:
-        raise KeyError(f"Missing bespoke coordinate projection in ROLE_COORDINATE_PROJECTIONS for {role_id!r}")
-    p_det_f = primary_sc.get("primary_determines_further", False)
-    f_det_p = primary_sc.get("further_determines_primary", False)
-    u_s = primary_sc["sample_U_primary"]
-    e_s = primary_sc["sample_not_H_primary"]
-    m_s = primary_sc["sample_M"]
-    n_r = primary_sc.get("shared_not_maybes_count", 0)
-    k_s = primary_sc["carrier_size"]
-    h_p = primary_sc["primary_horizon_min_max"]
-    h_j = primary_sc["joint_horizon_min_max"]
-    if p_det_f:
-        det_desc = "Obs 1 alone suffices globally ($U = 0$)"
-    elif u_s == 0:
-        det_desc = "$U = 0$ here because all matches on 1 also agree on 2"
-    else:
-        det_desc = "joint agreement has $U = 0$"
-    if h_j[1] > 1:
-        det_desc += f", with {h_j[0]} to {h_j[1]} occurrences per joint record"
-    excl_badge = f"excluded $E={e_s}$ (null boundary exclusion)" if e_s == 0 else f"excluded $E={e_s}$"
-    nr_badge = (
-        f"forbidden joint pairs $\\lvert N(R) \\rvert = {n_r}$ (free direct product)"
-        if n_r == 0
-        else f"forbidden joint pairs $\\lvert N(R) \\rvert = {n_r}$"
-    )
-
-    import navigation_and_linking as nav_link_mod
-
-    short_sym = sanitize_gfm_table_cell(extract_concise_symbol_badge(role_id, sym_disp, limit=56))
-    short_op = sanitize_gfm_table_cell(clean_balanced_short_label(nav_link_mod.strip_oeis_catalog_scaffolding(op_name), limit=105))
-    q_line = sanitize_gfm_table_cell(_single_line_table_summary(nav_link_mod.strip_oeis_catalog_scaffolding(bound_quotient), limit=440))
-    s_line = sanitize_gfm_table_cell(_single_line_table_summary(nav_link_mod.strip_oeis_catalog_scaffolding(bound_section), limit=440))
-    ker_line = sanitize_gfm_table_cell(_single_line_table_summary(nav_link_mod.strip_oeis_catalog_scaffolding(bound_void), limit=440))
-    null_line = sanitize_gfm_table_cell(_single_line_table_summary(nav_link_mod.strip_oeis_catalog_scaffolding(selective_null_desc), limit=440))
-    are_cell = sanitize_gfm_table_cell(nav_link_mod.strip_oeis_catalog_scaffolding(are_oeis))
-    not_cell = sanitize_gfm_table_cell(nav_link_mod.strip_oeis_catalog_scaffolding(not_oeis))
-    state_cell = sanitize_gfm_table_cell(str(coord_info["state_tuple"]))
-    coord_cell = sanitize_gfm_table_cell(str(coord_info["role_coordinate"]))
-    var_cell = sanitize_gfm_table_cell(str(coord_info["role_variation"]))
-
-    table_lines = [
-        "| Mathematical Dimension | Exact Specification (`" + role_id + "`) |",
-        "|---|---|",
-        f"| **Identifier & Notation** | `{role_id}` ({short_sym}) — **{short_op}** |",
-        f"| **7-Bit Code & XOR Mirror** | `low7 = 0x{low7:02X}` (`{low7}`, `0b{low7:07b}`, 4-bit codeword `{seat844_idx:04b}`) $\\leftrightarrow$ `0x{inv7:02X}` (`{inv7}` = `{inv7_ch}`; `{low7} + {inv7} = 127`, bit weight `{_popcount(low7)} + {_popcount(inv7)} = 7`) |",
-        f"| **Verification Domain ($K$)** | `{primary_scene_ref}` ($\\lvert K \\rvert = {k_s}$, $\\lvert H(p) \\rvert \\in [{h_p[0]}, {h_p[1]}]$, $\\lvert H(\\Omega) \\rvert \\in [{h_j[0]}, {h_j[1]}]$; anchor `{primary_sc['sample_anchor']}`) |",
-        f"| **Evaluated Coordinate $O(x)$** | **State**: `{state_cell}` \\| **Evaluation**: `{coord_cell}` \\| **Difference**: `{var_cell}` |",
-        f"| **Forward Projection ($q : K \\twoheadrightarrow I_p$)** | {q_line} |",
-        f"| **Right-Inverse Section ($s : I_p \\hookrightarrow K$)** | {s_line} |",
-        f"| **Kernel Residual ($\\ker(q; s)$)** | {ker_line} |",
-        f"| **Annihilator ($C \\cdot E = 0$) & Closure** | {null_line} \\| `Obs 1 => Obs 2`: **`{p_det_f}`**, `Obs 2 => Obs 1`: **`{f_det_p}`** ({det_desc}; aliases $U={u_s}$, {excl_badge}, $U+E={m_s}$, {nr_badge}) |",
-        f"| **Closed-Form Invariants & Live CLI** | **Primary**: {are_cell} \\| **Complementary**: {not_cell} \\| `python3 methodologies/implicative_math_engine.py --lookup \"{role_id}\"` |",
-    ]
-    if collapsible:
-        return [
-            "<details>",
-            f"<summary><strong>Mathematical Specification Summary for <code>{role_id}</code> (Click to Expand)</strong></summary>",
-            "",
-            *table_lines,
-            "",
-            "</details>",
-            "",
-        ]
-    return [
-        sec2_title,
-        "",
-        *table_lines,
-        "",
-        "An additive quotient with a section gives [exact residual reconstruction](dossier://RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.",
-        "",
-    ]
-
-
 # =============================================================================
 # PART VI. SELF-TEST & CLI ENTRY POINT
 # =============================================================================
@@ -2357,11 +2014,12 @@ def run_self_test() -> dict[str, Any]:
     assert (h_rec["reconstructed_u"], h_rec["reconstructed_v"]) == (11, 14)
 
     # 4. Build Complete Implicative Atlas and test lookup + intertwine
+    import character_registry as creg
     atlas = build_complete_implicative_atlas()
     assert atlas["total_checked_scenes"] == 33
     assert atlas["total_greek_operations"] == 21
     assert len(atlas["q_companion_dossiers"]) == 9
-    assert set(atlas["roles"].keys()) == set(ROLE_COORDINATE_PROJECTIONS.keys())
+    assert set(atlas["roles"].keys()) == set(creg.ROLE_TO_PATH_139.keys())
     sc_arch_counts: dict[str, int] = {}
     for srec in atlas["scenes"].values():
         aid = srec["null_place_archetype"]["archetype_id"]
@@ -2469,8 +2127,9 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.imply is not None:
         q_scene = args.imply.strip()
-        mods = _load_workspace_modules()
-        ax_mod = mods["ax_mod"]
+        if str(METHODOLOGIES_DIR) not in sys.path:
+            sys.path.insert(0, str(METHODOLOGIES_DIR))
+        import internal_relations_and_registry as ax_mod
         if q_scene in ax_mod.GREEK_OPERATOR_NAMES:
             rows = ax_mod.law_output_rows(ax_mod.greek_operation_rows(q_scene))
         else:

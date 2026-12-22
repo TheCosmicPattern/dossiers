@@ -1,5 +1,9 @@
 # Self-Contained Mathematical Proofs & Drop-In Verification Witnesses
 
+<!-- COSMIC-NAV-TOP -->
+> **[Overview](README.md)** · **[Demonstrators](demonstrators/README.md)** · **[Master Index](ALPHABET_DOSSIER_INDEX.md)** · **[Bit-by-Bit Guide](BIT_BY_BIT_GUIDE.md)** · **[Methods](METHODS.md)**
+<!-- COSMIC-NAV-TOP -->
+
 > **Note on this file's name (2026-11-29).** The filename says outreach
 > playbook; the contents are six self-contained derivations with executable
 > exact-arithmetic witnesses. The name is kept because seven documents link to
@@ -7,10 +11,6 @@
 > packaging material lives in `shipping_pack/OUTREACH_LAUNCH_KIT.md`,
 > which is held in the author's working tree and is not part of this
 > published export, so the name is given here rather than a link.
-
-<!-- COSMIC-NAV-TOP -->
-> **[Overview](README.md)** · **[Demonstrators](demonstrators/README.md)** · **[Master Index](ALPHABET_DOSSIER_INDEX.md)** · **[Bit-by-Bit Guide](BIT_BY_BIT_GUIDE.md)** · **[Methods](METHODS.md)**
-<!-- COSMIC-NAV-TOP -->
 
 ![Reference Benchmark Visuals: Lossless BF16 Packing, Real-Time FD Motion Sieving, and Cographic Fault Repair](assets/benchmark_dominance_and_phase.svg)
 
@@ -22,9 +22,9 @@ Each section below gives a self-contained mathematical derivation and an executa
 
 ## 1. Rectangular Spiked-Matrix BBP Shrinkage & Motion Epoch Sieving (`NORDIC` / `FIRMM`)
 
-- **Problem Statement**: Local low-rank fMRI denoisers (`Vizioli, Moeller et al., Nature Commun. 2021`) decompose rectangular $M \times N$ Casorati patches ($M \ne N$, e.g., $512 \times 48$), calibrate the Marchenko–Pastur upper noise edge $\lambda_+ = \sigma(\sqrt{M}+\sqrt{N})$, and apply hard truncation `S(S < lambda_+) = 0` while leaving $S \ge \lambda_+$ at its noise-inflated magnitude. Hard truncation produces a step discontinuity and retains singular-vector rotation error, linked to single-voxel regression-to-zero slope attenuation on 7T `VASO` data (`Knudsen, Huber et al., Front. Neurosci. 2024`). Applying square-matrix shrinkage ($\lambda_- = 0$) to rectangular patches leaves a positive bias $+\lambda_-^2(y^2-\lambda_+^2)/y^2 > 0$. Separately, fixed scalar framewise-displacement (`FD`) thresholds (`< 0.20 mm`, `Power 2012`; `Dosenbach 2017`) classify sustained `0.19 mm/frame` drift identically to `0.01 mm/frame` stillness.
+- **Which error matters?** On rectangular patches, hard truncation retains surviving singular values. Square-matrix shrinkage overstates the squared rectangular weight by $\lambda_-^2(y^2-\lambda_+^2)/y^2$ above the edge. Compare both regression directions and reconstruction loss in [BM-04](benchmarks/README.md). Keep the [2023 discussion](https://layerfmri.com/2023/07/10/nordic/) and [2025 VASO study](https://doi.org/10.3389/fnins.2024.1499762) distinct from the synthetic calculation. A separate per-frame cutoff of 0.20 mm accepts both sustained 0.19 mm drift and 0.01 mm motion.
 - **Derivation**:
-  Under the rectangular spiked model $Y = X + Z$, a clean spike $\theta > (\sigma^2\sqrt{MN})^{1/4}$ maps to observed singular value $y^2 = \theta^{-2}(\theta^2 + \sigma^2 M)(\theta^2 + \sigma^2 N)$ and noisy singular vectors $(\tilde{u}, \tilde{v})$ with squared clean overlaps (Benaych-Georges & Nadakuditi 2012):
+  In the asymptotic rectangular spiked model $Y = X + Z$ with entry noise RMS $\sigma$, a clean spike $\theta>\sigma(MN)^{1/4}$ has predicted squared singular value $y^2 = \theta^{-2}(\theta^2 + \sigma^2 M)(\theta^2 + \sigma^2 N)$. The noisy singular vectors $(\tilde{u}, \tilde{v})$ have squared clean overlaps (Benaych-Georges & Nadakuditi 2012)
 
 $$c_U(\theta)^2 \;=\; \frac{\theta^4 - \sigma^4 M N}{\theta^2(\theta^2 + \sigma^2 N)}, \qquad c_V(\theta)^2 \;=\; \frac{\theta^4 - \sigma^4 M N}{\theta^2(\theta^2 + \sigma^2 M)}.$$
 
@@ -32,7 +32,7 @@ $$c_U(\theta)^2 \;=\; \frac{\theta^4 - \sigma^4 M N}{\theta^2(\theta^2 + \sigma^
 
 $$\eta_{\mathrm{GD}}(y)^2 \;=\; \theta_{\mathrm{spike}}(y)^2\,c_U^2\,c_V^2 \;=\; \theta^2 \cdot \frac{\theta^4 D(y)}{\theta^4(\theta^2+\sigma^2 M)(\theta^2+\sigma^2 N)} \;=\; \frac{(y^2 - \lambda_+^2)(y^2 - \lambda_-^2)}{y^2}.$$
 
-  The resulting Frobenius-optimal estimator $\hat{X}_{\mathrm{GD}}$ satisfies $\langle X - \hat{X}_{\mathrm{GD}}, \hat{X}_{\mathrm{GD}}\rangle_F = 0$.
+  In that rank-one limit $\langle X - \hat{X}_{\mathrm{GD}}, \hat{X}_{\mathrm{GD}}\rangle_F = 0$. The estimate on truth has slope $c_U^2 c_V^2$, even though truth on the estimate has slope one.
 - **Exact Rational Witness**:
   ```python
   from fractions import Fraction

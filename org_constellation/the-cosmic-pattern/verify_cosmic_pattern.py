@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone Zero-Dependency Gateway Verifier for `TheCosmicPattern/the-cosmic-pattern`.
+"""Standalone Zero-Dependency Gateway Verifier for `dossiers/org_constellation/the-cosmic-pattern`.
 
 Verifies in pure standard-library Python (3.9+) with zero external imports:
   1. Split-Exact Quotient-Section-Residual Decomposition & 7-Bit `0x7F` Involution Mirrors.

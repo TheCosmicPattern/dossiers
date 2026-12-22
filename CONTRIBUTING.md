@@ -4,11 +4,11 @@
 
 An example is enough to start. In the issue chooser, use **Mathematical question or proposal** for a proof step you cannot follow, a benchmark comparison or an integration. Use **Bug or Counterexample Report** when a stated result disagrees with a calculation or run. For a fix, link the issue in your pull request and include a case that would fail without the change.
 
-## Changing a generated argument
+## Changing a dossier or argument
 
-Find the heading in [the generators](methodologies/). Numeral proofs live in `numeral_and_duel3_data.py`, presentation proofs in `presentation_and_tenet_data.py` and operator proofs in `operator_and_scene_data.py` or `ten_level_and_construct_data.py`. Rebuild in a disposable copy and compare each affected page with the published text. Preserve any independent edits. Include the source and reviewed pages together.
+The `165` Markdown dossiers on disk are directly authored first-class documents — edit the affected dossier directly, along with any matching executable witness or test in `methodologies/` or `tests/`.
 
-Run `python3 -B methodologies/verify_and_build_dossiers.py --check-inventory`. If links changed, use `--refresh-inventory`, inspect the diff and check again. Run `make verify`. The inventory checks links. The clean-room check withholds selected pages and requires their exact reconstruction. [See a case where these checks diverged](https://github.com/TheCosmicPattern/dossiers/issues/3).
+Run `python3 -B methodologies/character_registry.py --check-inventory` and `python3 -B methodologies/character_registry.py --self-test`. If inline cross-links changed, run `--refresh-inventory`, inspect the diff, and check again. Run `make verify`. The inventory checks links and directions, and the clean-room gate verifies every living dossier, comparison passage, terminology invariant, and standalone demonstrator in isolation. [See a case where these checks diverged](https://github.com/TheCosmicPattern/dossiers/issues/3).
 
 ## Design Requirements
 
@@ -40,7 +40,7 @@ python3 -m pip install .
 # Run unit tests and API doctests:
 make test
 
-# Run all 19 standalone demonstrators (plus E6 per-file isolation) and 10 reference benchmarks:
+# Run all 21 standalone demonstrators (plus E6 per-file isolation) and 10 reference benchmarks:
 make demonstrators
 make standalone
 make bench

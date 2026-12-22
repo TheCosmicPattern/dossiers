@@ -9,12 +9,8 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`CONCEPT-EXP-ZETA-MU`)**: Couples forward matrix propagators `exp(t*A)` and flat smooth barriers `exp(-1/t^2)` with poset accumulation `y = P*f` and exact Möbius inversion `f = P^{-1}*y` across divisive lattices (`regular_lift_counterexample`).
-- **Misunderstanding Addressed**: People routinely assume a smooth function with zero Taylor series at `t = 0` must be identically zero, or assume forward exponential decay `exp(t*A)` preserves skew-symmetric circulation `J` without asymmetric derivative tomography.
-- **Space Bridged**: Bridges flat non-analytic barriers (`exp(-1/t^2)` on `regular_lift_counterexample`), divisor-poset accumulation (`zeta`) and exact Möbius inversion (`mu`), and matrix propagator split `(Q, J)` into one unified inversion framework.
 - **7-Bit Complement & Parity Geometry**: `0x65` ('e') $\oplus \mathtt{0x7F} = \mathtt{0x1A}$ (SUB; `101 + 26 = 127`, bit-weights `4 + 3 = 7`) — distinct from carrier exclusion ($E = 7$).
 - **Concrete Picture (`CONCEPT-EXP-ZETA-MU` on `regular lift counterexample`)**: In `regular_lift_counterexample` (`|K| = 9`), `exp(-1/t^2)` has identically zero Taylor jet at `t = 0` and merges `+-t` off-origin (`U = 1`), while on finite divisibility posets `(N_+, |)`, `zeta` cumulates divisors and Möbius `mu` inverts `zeta` with zero series truncation.
-  - **Reason:** Pairing `exp(-1/t^2)` with branch orientation `('unique', +-1)` separates symmetric `+-t` pairs (`U = 1 -> 0`), and `mu(n/d)` cancels over-counted divisors cleanly by nulling squareful quotients `p^2 | (n/d)`.
-  - **Failing Twin:** Extrapolating from the `t = 0` Taylor jet predicts `0` for all `t != 0`, and truncating `zeta` inversion instead of applying exact `mu(n/d)` leaves divisor aliasing intact.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Arithmetic · Logic · Description) |
 |---|---|---|

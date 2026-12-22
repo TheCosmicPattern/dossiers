@@ -9,7 +9,7 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`DIGIT-9`)**: ASCII `'9'` (`0x39`) complements hex ceiling `'F'` (`70`) via `0x7F`, closing `{3,6,9}` at cut `1`, defining 9's-complement `C9(x) = 9 - x` and seam `999999 = 7*142857`, and entering as `9 = 3^2`, the **first composite** requiring a dedicated residual row in unimodular `H_{16}` (`regular_lift_counterexample`).
-- **Misunderstanding Addressed**: People routinely assume binary bits plus prime valuations `p = 2, 3, 5, 7, 11, 13` suffice for unimodular (`|det| = 1`) integer inversion on `0..15`, or assume `x mod 9` preserves wrap carry `c_0` at `999999`.
+- **Misunderstanding Addressed**: A possible error is to assume binary bits plus prime valuations `p = 2, 3, 5, 7, 11, 13` suffice for unimodular (`|det| = 1`) integer inversion on `0..15`, or assume `x mod 9` preserves wrap carry `c_0` at `999999`.
 - **Space Bridged**: Bridges `9 = 3^2` as the first residual row (`row 10`) in `H_{16}`, decimal nine's-complement `C_9(x) = 9 - x` (`'9' ^ 'F' = 0x7F`), and `regular_lift_counterexample` (`|K| = 9`, `U = 1 -> 0`).
 - **7-Bit Complement & Parity Geometry**: `0x39` ('9') $\oplus \mathtt{0x7F} = \mathtt{0x46}$ ('F'; `57 + 70 = 127`, bit-weights `4 + 3 = 7`) — distinct from carrier exclusion ($E = 7$).
 - **Concrete Picture (`DIGIT-9` on `regular lift counterexample`)**: Decimal ceiling `'9'` (`0x39`) pairs under 7-bit complement `0x7F` directly with hexadecimal ceiling `'F'` (`0x46`), while cyclic reptend `142857` splits into half-period complements `142 + 857 = 999` against the all-nines wall `10^3 - 1`.

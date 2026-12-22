@@ -1,5 +1,9 @@
 # Residual transport between decimal gaps, parity checks and the eight fields
 
+<!-- COSMIC-NAV-TOP -->
+> **[Overview](README.md)** · **[Demonstrators](demonstrators/README.md)** · **[Master Index](ALPHABET_DOSSIER_INDEX.md)** · **[Bit-by-Bit Guide](BIT_BY_BIT_GUIDE.md)** · **[Methods](METHODS.md)**
+<!-- COSMIC-NAV-TOP -->
+
 ## 0. Which reading has a return?
 
 In [the eight fields](FIELDS/README.md) the adjoint identity $\epsilon_2(Tx,c')=\epsilon_1(x,T^\sharp c')$ transports a test back to the source. For an additive split projection, $x-s(qx)$ records what the projection lost. A nonzero syndrome certifies failure of a specified check. These play different roles in the proposed comparison between $E_F=\mathrm{Sh}(C_F,J_F)$ and “When Positivity Cannot Survive Arithmetic Quotients”. To transfer a failure one must specify the source, the test and the pullback identity. No equivalence of sheaf categories follows from the shared notation.
@@ -236,7 +240,9 @@ Intersect each family with the same ten loads. At $k=2$ and $(a,b)=(2,2)$ odd va
 The binary Hamming check uses the seven nonzero triples. Append seat zero and a row of ones for overall parity. This gives the self-dual binary $[8,4,4]$ since the four independent rows are mutually orthogonal, three columns are independent and columns 0 through 3 sum to zero. Puncturing seat zero returns $[7,4,3]$. The proposed $[10,6,4]$ cannot be binary, even without linearity. Puncturing once would give 64 length-nine words at distance at least three. Their disjoint radius-one balls would require $64\cdot10>512$ positions. With binary columns $(1,x)$ for four-bit $x=0,\ldots,9$ one obtains $[10,5,4]$, and adding $x=10$ gives $[11,6,4]$. Rank five follows from zero and the four unit vectors. The same parity and square argument gives distance four.
 
 **Keeping all ten decimal positions and the original checks.** Work over $\mathbf F_4=\mathbf F_2[a]/(a^2+a+1)$. Assign columns $(1,x_0,x_1,x_2)$ of binary labels $x=x_0+2x_1+4x_2$ in order to decimal positions $(9,0,1,2,4,5,7,8)$. At decimal positions 3 and 6 add
+
 $$P=(0,1,a,0),\qquad Q=(0,0,1,a).$$
+
 The first eight retain rank four. Three affine columns cannot be dependent because distinct nonzero binary differences cannot be proportional over this field. Neither added column is proportional to a binary difference. Together they are independent, and their first entries vanish, so they cannot span an affine column. The old square remains. This proves $[10,6,4]_4$.
 
 Choose symbols freely at labels 3,5,6,7 and at $P,Q$. Solve rows 1,2,3 for labels 1,2,4, then row 0 for label 0. Reading back the free entries gives the inverse. Writing each as $u+av$ gives a specified twelve-bit address for $4^6=4096$ words. For a binary word the coefficients of $a$ in the last two rows force both added symbols to vanish. Removing those zeros returns exactly the original sixteen extended words. Mere puncture of unrestricted quaternary words would lose this guarantee.
@@ -265,9 +271,9 @@ Take the 25 lowercase code points U+03B1 through U+03C9 once each, including bot
 
 At the actual change of case, final sigma goes from the low word 66 to 35 with no change of syndrome. Ordinary sigma goes from 67 to the same 35 with a syndrome change of 1. Counting only the uppercase destinations would identify these different occurrences. Keeping only the change in syndrome would identify the first change with no change at all.
 
-## 4. Transfer obligations in the residual-transport draft
+## 4. Transfer obligations across the component lemmas
 
-The earlier scratchpad reported the following comparisons. Each requires its own hypotheses and witness. Lemma 2.1 (Hankel-PSD ⟺ real/positive atoms), Lemma 2.2 (the exact
+Each of the following comparisons requires its own hypotheses and witness. Lemma 2.1 (Hankel-PSD ⟺ real/positive atoms), Lemma 2.2 (the exact
 inverse-congruence bridge `H_N(a)=Σ d(k)k⁻² D_k H_N(b) D_k`, confirmed with rational arithmetic),
 Theorem 3.1 (conjugate-pair inertia ±2|w|), Section 6 Gram det `1−|a|²−|b|²−|c|²+2Re(abc)`, Section 6
 Hamming pin `s_a+s_b=(a+b)p`, Prop 4.1 (Schur site-cut inertia, under the paper's negative-counting
@@ -531,9 +537,9 @@ If $F_t=0$ the equation requires $F_u=0$ and leaves every initial heat possible 
 
 For example $F_t=1$, $F_u=-1/2$, $E_t=0$, $E_u=3/4$ require $x=1/2,y=1$. A linear force over $3/2$ time units has exactly this integral. The [calculation](demonstrators/dirichlet_greens_carry_and_schur_memory.py) `initial_heat_square` encloses $z$ with rational bounds. It checks the sign before squaring. The complete branch equations remain necessary even at the unique candidate.
 
-**Which speeds need to be measured?** With known positive damping ratio $d_t$, force balance already requires $V_t=\sum_i Z_i f_{ti}/(d_t\sum_i Z_i)$. Substitute that expression for each unread speed in the return equation $f_{ti}-f_{ui}=V_t+V_u$. Every admissible force assignment supplies its speed by the same formula, so the substitution preserves the whole family. In the four equal branches above the two incoming and two outgoing records cancel the unknown level in the weighted mean at each contact. Both speeds are fixed even before the returns fix the two recording levels.
+**Which speeds need to be measured?** With known positive damping ratio $d_t$, force balance already requires $V_t=\sum_i Z_i f_{ti}/(d_t\sum_i Z_i)$. Substitute that expression for each unread speed in the return equation $f_{ti}-f_{ui}=V_t+V_u$. Every admissible force assignment determines its speed by the same formula, so the substitution preserves the whole family. In the four equal branches above the two incoming and two outgoing records cancel the unknown level in the weighted mean at each contact. Both speeds are fixed even before the returns fix the two recording levels.
 
-With one branch the return can supply information missing at the later contact itself. Incoming 5 and outgoing 1 at the first contact give force 2 and, at ratio 2, speed 1. Leave both later channels unread with ratio 3. The return requires $2-f=1+f/3$, hence $f=3/4$ and speed $1/4$. Every later recording level is still possible. Without the return, every later force is possible too. The function `reference_levels` accepts an unread speed or a specified value, including zero. A specified zero conflicts with this return. These statements concern the named contacts in the model. Thermal evolution and propagation between them require their own evidence.
+With one branch the return can determine information missing at the later contact itself. Incoming 5 and outgoing 1 at the first contact give force 2 and, at ratio 2, speed 1. Leave both later channels unread with ratio 3. The return requires $2-f=1+f/3$, hence $f=3/4$ and speed $1/4$. Every later recording level is still possible. Without the return, every later force is possible too. The function `reference_levels` accepts an unread speed or a specified value, including zero. A specified zero conflicts with this return. These statements concern the named contacts in the model. Thermal evolution and propagation between them require their own evidence.
 
 ### When do unequal rates leave the same heat?
 
@@ -602,3 +608,9 @@ No. Replace 3 and 6 by 8 and 1, retaining 9. Both residues modulo five persist. 
 
 All eight lanes arriving one tick late and all arriving on time have zero syndrome. The affected masks distinguish these windows. All eight arriving one tick early leave the late mask unchanged. The [signed arrival tests](tests/test_recovery.py) keep the next tick on each lane as an independent check.
 </details>
+
+<!-- COSMIC-NAV-BOTTOM -->
+---
+
+**Navigate**: **[Overview](README.md)** · **[Demonstrators](demonstrators/README.md)** · **[Master Index](ALPHABET_DOSSIER_INDEX.md)** · **[Bit-by-Bit Guide](BIT_BY_BIT_GUIDE.md)** · **[Continuum Pillars](CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md)**
+<!-- COSMIC-NAV-BOTTOM -->

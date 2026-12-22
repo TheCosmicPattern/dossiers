@@ -7,12 +7,8 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`CONCEPT-INDEX`)**: Unifies 5 indexing strata (normalized scene-fraction indexing `U/M + E/M = 1`, `encode/decode` bijective bar-rank `D(h) = s+k-2b_{k-h}-2h`, `V(m,B;x) = x + beta`, hex slot `15`, and least-base sequence `a(n)`), proving ordinal slot never determines value while `V(x) - x` counts exact omitted gaps below `x`.
-- **Misunderstanding Addressed**: People routinely conflate a storage slot or ordinal address (`k`) with the value stored inside it (`O(k)`), or assume an indexing key can be included inside the tested observation set without trivializing fiber size.
-- **Space Bridged**: Bridges ordinal combinadic addressing (`encode/decode`), floor-gap counting (`V(m,B;x) - x = beta(m,B;x)`), and prime-to-least-base indexing (`a(n)`) into one non-circular coordinate system.
 - **7-Bit Complement & Parity Geometry**: `0x69` ('i') $\oplus \mathtt{0x7F} = \mathtt{0x16}$ (SYN; `105 + 22 = 127`, bit-weights `4 + 3 = 7`) — distinct from carrier exclusion ($E = 2$).
 - **Concrete Picture (`CONCEPT-INDEX` on `admission joint parameters`)**: An array index `k` is the mailbox number, not the letter inside: two distinct mailboxes `k = 2` and `k = 3` can share channel `a = 1`, and across prime moduli `p_n`, the index sequence `a(n)` pins the smallest base `b` whose `1/p_n` reptend achieves full length `p_n - 1`.
-  - **Reason:** Keeping the ordinal slot `k` outside the observation tuple lets `Obs 1` and `Obs 2` test genuine structural separation (`|H(p)| = 2, U = 1, |N(R)| = 0`) while `V(m, B; x) - x` counts exact omitted gap slots below `V(m, B; x)`.
-  - **Failing Twin:** Feeding the raw state identifier `k` into `Obs 1` collapses every fiber to `|H(p)| = 1` by tautology, and assuming slot `15` fixes value confuses `'0'` (`0`) with `'G'` (`not-a-hexadecimal-digit`).
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Logic · Arithmetic · Description) |
 |---|---|---|

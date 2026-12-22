@@ -1,10 +1,10 @@
 # `CONCEPT-SYNTAX-ORDER-EQUILIBRIUM` — 2D Mathematical Syntax, Evaluation Order & Equilibrium-vs.-Transition Guide
 
 <!-- COSMIC-NAV-TOP -->
-> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [Dual-Coordinate 7-Bit Atlas](DUAL_COORDINATE_7BIT_AND_SCRIPT_ATLAS.md) \| [Which observations can hold together?](ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md) →
+> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [Dual-Coordinate 7-Bit & Script Atlas](DUAL_COORDINATE_7BIT_AND_SCRIPT_ATLAS.md) \| [Which observations can hold together?](ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md) →
 <!-- COSMIC-NAV-TOP -->
 
-> **What this guide relates:** the top-level layout and grammar folders (`PRES_01..05`, [`UNDERSCORE/`](../UNDERSCORE/UNDERSCORE_DOSSIER.md), [`VINCULUM/`](../VINCULUM/VINCULUM_DOSSIER.md), [`OFFSET/`](../OFFSET/OFFSET_DOSSIER.md), [`ORDER/`](../ORDER/ORDER_DOSSIER.md), and [`NOMINAL/`](../NOMINAL/NOMINAL_DOSSIER.md)) using clear standard terminology: **Step-Reversal Symmetry** (for `OFFSET`) and **Equilibrium Form (`lhs - rhs = 0`)** (for `NOMINAL`).
+> **What this guide relates:** the top-level layout and grammar folders (`PRES_01..05`, [`UNDERSCORE/`](../UNDERSCORE/UNDERSCORE_DOSSIER.md), [`VINCULUM/`](../VINCULUM/VINCULUM_DOSSIER.md), [`OFFSET/`](../OFFSET/OFFSET_DOSSIER.md), [`ORDER/`](../ORDER/ORDER_DOSSIER.md), and [`NOMINAL/`](../NOMINAL/NOMINAL_DOSSIER.md)) using clear standard terminology: **Step-Reversal Symmetry** (for [`OFFSET`](../OFFSET/OFFSET_DOSSIER.md)) and **Equilibrium Form (`lhs - rhs = 0`)** (for [`NOMINAL`](../NOMINAL/NOMINAL_DOSSIER.md)).
 
 ## 1. Overview & Misunderstanding Addressed
 
@@ -33,5 +33,5 @@
 <!-- COSMIC-NAV-BOTTOM -->
 ---
 
-**Navigate**: ← [Dual-Coordinate 7-Bit Atlas](DUAL_COORDINATE_7BIT_AND_SCRIPT_ATLAS.md) · **[Concepts & Continuum](README.md)** · **[Which observations can hold together?](ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)**
+**Navigate**: ← [Dual-Coordinate 7-Bit & Script Atlas](DUAL_COORDINATE_7BIT_AND_SCRIPT_ATLAS.md) · **[Concepts & Continuum](README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Overview](../README.md)** · [Which observations can hold together?](ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md) →
 <!-- COSMIC-NAV-BOTTOM -->

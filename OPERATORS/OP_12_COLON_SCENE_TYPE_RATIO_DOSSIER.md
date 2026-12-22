@@ -7,12 +7,8 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`OP-COLON`)**: `':'` (`58`) complements `'E'` (`69`) inside `[7,4,3]` codewords via `0x7F`, cleaving histogram rows `nu[m-h:]` vs `nu[:m-h]` (`D(h) - D(h-1) = 2*nu_{m-h}`) and binding typed namespaces `domain:scene_name` (`admission_joint_parameters`).
-- **Misunderstanding Addressed**: People routinely drop the `domain:` qualifier or cut-prefix `nu[:m-h]` as syntactic clutter, forgetting that bare symbol names (`C`, `S`, `E`) collide across carriers and `nu[m-h:]` alone loses total mass `N` without `nu[:m-h]`.
-- **Space Bridged**: Bridges `domain:scene_name` namespace binding (`|N(R)| = 0` on `admission_joint_parameters` vs `7722` on `alphabet_encoding_return`) with suffix/prefix slice partition `D(h) = sum nu[m-h:] - sum nu[:m-h]` and projective ratio `[a : b]`.
 - **7-Bit Complement & Parity Geometry**: `0x3A` (':') $\oplus \mathtt{0x7F} = \mathtt{0x45}$ ('E'; `58 + 69 = 127`, bit-weights `4 + 3 = 7`) — distinct from carrier exclusion ($E = 2$).
 - **Concrete Picture (`OP-COLON` on `admission joint parameters`)**: In `interaction_constitution:admission_joint_parameters` or `q : K -> I_p`, the colon `:` binds an expression to its declared domain and codomain up front so two identically spelled letters (`C` capacitance vs `C` binomial) never collide.
-  - **Reason:** Pairing suffix `nu[m-h:]` with prefix `nu[:m-h]` makes `D(h) - D(h-1) = 2*nu_{m-h}` invertible (`|det T_m| = 2^{m-1}`), and binding `domain:scene_name` keeps `alphabet_encoding_return` (`|N(R)| = 7722`) separate from free product `admission_joint_parameters` (`|N(R)| = 0`).
-  - **Failing Twin:** Omitting the `domain:` qualifier lets homographs (`O`, `0`, `Omicron`) or bare symbols (`C`) float across incompatible carriers, and reading `nu[m-h:]` without `nu[:m-h]` drops the prefix mass.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Description · Logic · Arithmetic) |
 |---|---|---|

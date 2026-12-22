@@ -16,7 +16,8 @@ decompositions implemented across ``demonstrators/``:
 
 3. **Long-Context Rotary Position Extrapolation (RoPE)**:
    - :func:`way_fold_position`, :func:`way_unfold_position`,
-     :func:`chirality_cocycle`, :func:`rope_rotate_way`
+     :func:`chirality_cocycle`, :func:`rope_rotate_way`,
+     :func:`way_translation`, :func:`cross_octave_signed_displacement`
 
 4. **Graph Fault Localization, Gauge Holonomy & Relational Closure**:
    - :func:`stoer_wagner_edge_connectivity`, :func:`cographic_sparse_fault_decode`,
@@ -26,7 +27,8 @@ decompositions implemented across ``demonstrators/``:
 5. **Stateless [8,4,4] Stream Journaling & Projective / Tropical Solvers**:
    - :func:`epoch_inverse_encode`, :func:`epoch_inverse_decode_slice`,
      :func:`solve_mobius_3trial_cross_ratio`, :func:`solve_tropical_min_plus_roots`,
-     :func:`cyclic_constraint_fixpoint`, :func:`division_free_divided_difference`
+     :func:`cyclic_constraint_fixpoint`, :func:`division_free_divided_difference`,
+     :func:`mobius_compensated_cumulant_regimes`
 
 6. **Prime Constants, Dedekind-Kummer Ideal Splitting, Valuations & Torus Lenses**:
    - :func:`dedekind_kummer_split_unobstructed`, :func:`resolve_dedekind_1878_cubic_essential_index_p2`,
@@ -38,6 +40,10 @@ decompositions implemented across ``demonstrators/``:
    - :func:`step_collatz`, :func:`word_invariants`, :func:`start_and_arrival`,
      :func:`zero_winding_delta_q`, :func:`law10_column_carry_trace`
    - :func:`hamming7_syn`, :func:`hamming7_basin`, :func:`hamming7_codewords`
+
+8. **Higher-Order Inclusion Kernels & Signed Cumulant Flag Tomography**:
+   - :func:`inclusion_kernel_dimension`, :func:`exact_kstat_and_var2`,
+     :func:`steiner_s348_signed_flag_tomography`
 
 Examples
 --------
@@ -92,6 +98,14 @@ Collatz Law-11 zero-winding separation on ``'1100'`` and ``[7,4,3]`` Fano delimi
 (0, 0, 1)
 >>> hamming7_syn(ord('[')) ^ hamming7_syn(ord(',')) ^ hamming7_syn(ord(']'))
 0
+
+Carrier-free ``(N, 4)`` inclusion kernel dimension and exact cumulant variance:
+
+>>> from cosmic_pattern import inclusion_kernel_dimension, exact_kstat_and_var2
+>>> [inclusion_kernel_dimension(n, 4) for n in (7, 8, 9, 10)]
+[0, 14, 42, 90]
+>>> exact_kstat_and_var2((-73, -63, -51, -33, 27, 57, 63, 73))[4]
+Fraction(0, 1)
 """
 from __future__ import annotations
 
@@ -157,6 +171,7 @@ from demonstrators.prime_constants_lenses_and_ideal_splitting import (
 )
 from demonstrators.projective_mobius_tropical_and_cyclic_fixpoint import (
     cyclic_constraint_fixpoint,
+    mobius_compensated_cumulant_regimes,
     solve_mobius_3trial_cross_ratio,
     solve_tropical_min_plus_roots,
 )
@@ -166,9 +181,16 @@ from demonstrators.relational_schema_repair_and_polarized_horn import (
 )
 from demonstrators.rope_way_extrapolation_and_barycentric_kv import (
     chirality_cocycle,
+    cross_octave_signed_displacement,
+    way_translation,
     rope_rotate_way,
     way_fold_position,
     way_unfold_position,
+)
+from demonstrators.sensor_calibration_permutation_tomography import (
+    exact_kstat_and_var2,
+    inclusion_kernel_dimension,
+    steiner_s348_signed_flag_tomography,
 )
 from demonstrators.spiked_casorati_svd_and_fd_epoch_sieve import (
     bbp_discriminant_rational,
@@ -209,13 +231,16 @@ __all__ = [
     "epoch_inverse_encode",
     "euler_reciprocal_mass",
     "exact_fraction_dot",
+    "exact_kstat_and_var2",
     "float_to_bf16_u16",
     "hamming7_basin",
     "hamming7_codewords",
     "hamming7_syn",
+    "inclusion_kernel_dimension",
     "invert_rational_poles_from_confluent_jet",
     "jewel_winding_dot_exact",
     "law10_column_carry_trace",
+    "mobius_compensated_cumulant_regimes",
     "pack_rxp13_matrix",
     "pdep8",
     "peel_prime_set_from_euler_mass",
@@ -230,12 +255,15 @@ __all__ = [
     "solve_mobius_3trial_cross_ratio",
     "solve_tropical_min_plus_roots",
     "start_and_arrival",
+    "steiner_s348_signed_flag_tomography",
     "step_collatz",
     "stoer_wagner_edge_connectivity",
     "svd_tall_jacobi_stdlib",
     "unit_order_census",
     "unpack_rxp13_row",
     "way_fold_position",
+    "way_translation",
+    "cross_octave_signed_displacement",
     "way_unfold_position",
     "word_invariants",
     "zero_winding_delta_q",

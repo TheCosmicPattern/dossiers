@@ -4,14 +4,11 @@
 > **[Overview](../../README.md)** · **[Demonstrators](../../demonstrators/README.md)** · **[Master Index](../../ALPHABET_DOSSIER_INDEX.md)** · **[Field 02 · Logic & Composition](README.md)** · ← [Field 02 Atlas](00_LOGIC_AND_COMPOSITION_ATLAS.md) \| [LAT-N (n/N)](LAT_N_DOSSIER.md) →
 <!-- COSMIC-NAV-TOP -->
 
-## 1. Misunderstanding Addressed, Intuition & Concrete Witness
+## 1. Overview, Intuition & Concrete Witness
 
-- **Misunderstanding Addressed:** Assuming that the summed output `z1 + z2` of a two-branch bridge captures the internal state of both branches, or treating base-`b` digit representations as independent of whether `b` is prime or composite.
-- **Space Bridged:** Between symmetric external port sum `z1 + z2` and internal counter-flow `(z, -z)`, and between prime-base vs. composite-base terminal digit distribution.
-- **Concrete Picture (`Two-Pipe Manifold` & `Base-13 Democracy`):** A flowmeter reading only `z1 + z2` on a two-pipe manifold sees `0` across five distinct internal counter-flows `(-2,2), (-1,1), (0,0), (1,-1), (2,-2)` until individual branch telemetry is checked. Similarly, in positional arithmetic, primes $> b$ hit all $b - 1$ nonzero terminal digits **if and only if** $b$ is prime (`12/12` in Base `13`, vs. composite `10` where `2, 4, 5, 6, 8` are excluded).
-- **Reason:** Symmetric projection `z1 + z2` kills `ker(1, 1) = span((1, -1))`, while composite bases $b$ trap primes $> b$ inside $(\mathbb{Z}/b\mathbb{Z})^\times$ (`varphi(b) < b - 1`).
-- **Failing Twin:** Treating `z1 + z2 = 0` as zero internal flow erases `(2, -2)`, and checking only terminal digits in base `10` misses primes outside `{1, 3, 7, 9}`.
-- **7-Bit Complement & Parity Geometry:** `0x62` (`'b'`) $\oplus \mathtt{0x7F} = \mathtt{0x1D}$ (`GS`; `98 + 29 = 127`, bit-weights `3 + 4 = 7`) — fixed-width bitwise duality, distinct from carrier exclusion ($E = 20$).
+- **Mathematical Insight (`LAT-B`)**: The symmetric bridge `z1 + z2` in `linear_elimination` annihilates antisymmetric internal flow `(1, -1)` (`|H(p)| <= 5`), while `'B'` (`66`) maps under 7-bit bitwise complement `0x7F` directly to `'='` (`61`) as the equality/balance datum between `A` and `C`.
+- **7-Bit Complement & Parity Geometry**: `0x62` ('b') $\oplus \mathtt{0x7F} = \mathtt{0x1D}$ (GS; `98 + 29 = 127`, bit-weights `3 + 4 = 7`) — distinct from carrier exclusion ($E = 20$).
+- **Concrete Picture (`LAT-B` on `linear elimination`)**: Think of a two-pipe manifold whose external flowmeter reads only `z1 + z2`: equal-and-opposite internal recirculation `(z, -z)` produces `0` net external flow across 5 distinct internal states until individual branch telemetry is checked.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Description · Logic · Arithmetic) |
 |---|---|---|
@@ -36,7 +33,7 @@
 | **Evaluated Coordinate $O(x)$** | **State**: `(z1, z2) in {-2..2}^2` \| **Evaluation**: `O(B; z1, z2) = z1 + z2 (symmetric port-bridge sum)` \| **Difference**: `Delta(B; (z1, z2), (dz1, dz2)) = dz1 + dz2 (vanishing along counter-flow dz1 + dz2 = 0)` |
 | **Forward Projection ($q : K \twoheadrightarrow I_p$)** | Partitions `interaction_constitution:linear_elimination` into `9` primary classes ($\lvert H(p)\rvert \in [1, 5]$). Compose two relations by their actual shared port/state variables; retain transport and domain. |
 | **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Role-anchored section $s('0') = (-2, 2)$ ($q \circ s = \mathrm{id}$ across `9` classes of `interaction_constitution:linear_elimination`). |
-| **Kernel Residual ($\ker(q; s)$)** | The counter-circulating difference `z1 - z2` dropped by `z1 + z2` (`U in [0, 4]` aliases, peaking at `z1 + z2 = 0` where 5 states share sum `0`). |
+| **Kernel Residual ($\ker(q; s)$)** | Kernel fiber $x - s(q(x)) \in \ker(q; s)$ ($U \in [0, 4]$ aliases, complementary reading `(-2, 2)`); An eliminated internal trace must have a regular joint lift, not only a pointwise witness. |
 | **Annihilator ($C \cdot E = 0$) & Closure** | On the state vector $z = \begin{pmatrix} z(1) \\ z(2) \end{pmatrix}$, `LAT-B` applies $C_{\mathrm{LAT\text{-}B}} = \begin{pmatrix} 1 & 1 \end{pmatrix}$, selectively annihilating the zero-sum counter-flow direction $B_{\mathrm{LAT\text{-}B}} = \begin{pmatrix} 1 \\ -1 \end{pmatrix}$ ($C B = 0$). \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=4$, excluded $E=20$, $U+E=24$, forbidden joint pairs $\lvert N(R) \rvert = 200$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Binomial multisection sums $B_k(n) = \sum_{j \equiv r \pmod k} \binom{n}{j}$, Pascal binomial coefficients $\binom{n}{k}$, cyclotomic factor walls $b^N - 1 = \prod_{d\mid N}\Phi_d(b)$ \| **Complementary**: Complementary row sum $2^{n-1}$, base-$b$ addition carry cocycle, composite-radix terminal-digit exclusions \| `python3 methodologies/implicative_math_engine.py --lookup "LAT-B"` |
 

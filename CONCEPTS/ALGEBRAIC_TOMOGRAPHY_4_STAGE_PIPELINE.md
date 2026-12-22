@@ -4,7 +4,7 @@
 > **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [2D Syntax, Order & Equilibrium Guide](NOTATION_SYNTAX_ORDER_AND_EQUILIBRIUM_GUIDE.md) \| [Continuum Pillars](GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md) →
 <!-- COSMIC-NAV-TOP -->
 
-The [presentation dossiers](../PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md) ask what each observation supplies and which observations can be realized together. In the five recorded rows of `join_projection_order`, each column takes the values 0, 1 and 2. The joint readings are (0,0), (0,1), (1,1), (2,0) and (2,2). A first reading of 1 and a second reading of 2 are each possible. None of the five rows realizes them together.
+The [presentation dossiers](../PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md) ask what each observation records and which observations can be realized together. In the five recorded rows of `join_projection_order`, each column takes the values 0, 1 and 2. The joint readings are (0,0), (0,1), (1,1), (2,0) and (2,2). A first reading of 1 and a second reading of 2 are each possible. None of the five rows realizes them together.
 
 ## What remains possible after every reading?
 

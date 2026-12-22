@@ -1,5 +1,9 @@
 # AI use in this repository
 
+<!-- COSMIC-NAV-TOP -->
+> **[Overview](README.md)** · **[Demonstrators](demonstrators/README.md)** · **[Master Index](ALPHABET_DOSSIER_INDEX.md)** · **[Bit-by-Bit Guide](BIT_BY_BIT_GUIDE.md)** · **[Methods](METHODS.md)**
+<!-- COSMIC-NAV-TOP -->
+
 **AI use.** There is one author, who is solely responsible for
 all content, including any errors. AI tools, principally Anthropic Claude, were
 used as assistive technology — for retrieval, drafting, and implementing and
@@ -39,3 +43,9 @@ out of agreement with the code that generated it. Both are recorded with their
 grounds rather than quietly corrected.
 
 *One author, named on approved print editions of the papers and not in this repository.*
+
+<!-- COSMIC-NAV-BOTTOM -->
+---
+
+**Navigate**: **[Overview](README.md)** · **[Demonstrators](demonstrators/README.md)** · **[Master Index](ALPHABET_DOSSIER_INDEX.md)** · **[Bit-by-Bit Guide](BIT_BY_BIT_GUIDE.md)** · **[Continuum Pillars](CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md)**
+<!-- COSMIC-NAV-BOTTOM -->

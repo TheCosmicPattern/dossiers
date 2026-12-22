@@ -4,20 +4,11 @@
 > **[Overview](../../README.md)** · **[Demonstrators](../../demonstrators/README.md)** · **[Master Index](../../ALPHABET_DOSSIER_INDEX.md)** · **[Field 02 · Logic & Composition](README.md)** · ← [LAT-B (b/B)](LAT_B_DOSSIER.md) \| [GR-03 (γ/Γ)](GR_03_GAMMA_DOSSIER.md) →
 <!-- COSMIC-NAV-TOP -->
 
-## 1. Misunderstanding Addressed, Intuition & Concrete Witness
+## 1. Overview, Intuition & Concrete Witness
 
-- **Misunderstanding Addressed:** Collapsing empty solution sets `()`, division-by-zero singularities (`undefined`), out-of-domain inputs (`outside-domain`), and numeric `0` into one untyped `False` or `0` sentinel.
-- **Space Bridged:** Between a coarse boolean admissibility check (`True` / `False`) and the five distinct typed outcomes of partial algebraic and analytic equations.
-- **Concrete Picture (`5` Equations, `5` Distinct Outcomes):** Ask five basic equations for a real solution:
-  1. `x^2 = -1` -> real solution set is empty `()` (well-defined question, zero real roots);
-  2. `1 / 0` -> `undefined` (division by zero has no value);
-  3. `log(0)` on `x > 0` -> `outside-domain` (argument violates the domain constraint `x > 0`);
-  4. `x^2 = 0` -> valid balanced zero `(0,)` (an actual root, not absence);
-  5. `x^2 = 1` -> valid pair `(-1, 1)`.
-  A single `False` merges cases 1–3 (`U = 2` aliases); coercing "no answer" to `0` merges cases 1–3 with case 4.
-- **Reason:** Emptiness (`()`), undefinedness, domain violation, and zero (`(0,)`) sit in distinct fibers of the outcome space; only retaining the typed tag separates them cleanly.
-- **Failing Twin:** Returning `0` or untyped `False` for `x^2 = -1` and `1/0` makes `1/0 == (x^2 = -1)` and risks downstream division or averaging with `x^2 = 0`.
-- **7-Bit Complement & Parity Geometry:** `0x6E` (`'n'`) $\oplus \mathtt{0x7F} = \mathtt{0x11}$ (`DC1`; `110 + 17 = 127`, bit-weights `5 + 2 = 7`) — fixed-width bitwise duality, distinct from carrier exclusion ($E = 2$).
+- **Mathematical Insight (`LAT-N`)**: `empty_source_not_zero` proves that `'N'` (`78`, complementing unit `'1'` (`49`) via `0x7F`) must separate four distinct states: empty solution sets `()`, out-of-domain / undefined values, valid balanced zero `(0)`, and carrier-relative set exclusions `K \ H(x; J)`.
+- **7-Bit Complement & Parity Geometry**: `0x6E` ('n') $\oplus \mathtt{0x7F} = \mathtt{0x11}$ (DC1; `110 + 17 = 127`, bit-weights `5 + 2 = 7`) — distinct from carrier exclusion ($E = 2$).
+- **Concrete Picture (`LAT-N` on `empty source not zero`)**: Ask five basic equations for a real answer: `x^2 = -1` (no real roots `()`), `1/0` (`undefined`), `log(0)` on `x > 0` (`outside-domain`), `x^2 = 0` (valid root `0`), and `x^2 = 1` (`(-1, 1)`). A crude boolean `False` collapses the first three into one error bucket and risks confusing them with `0`.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Description · Logic · Arithmetic) |
 |---|---|---|
@@ -41,7 +32,7 @@
 | **Evaluated Coordinate $O(x)$** | **State**: `(kind, x) in {('real-square',-1), ('real-square',0), ('real-square',1), ('reciprocal',0), ('positive-domain',0)}` \| **Evaluation**: `O(N; kind, x) = (admissible_bool, exact_fiber_or_domain_tag)` \| **Difference**: `Separates ('solutions', ()), ('undefined', 'nonzero-domain'), ('outside-domain', 'positive-real'), and ('solutions', (0,))` |
 | **Forward Projection ($q : K \twoheadrightarrow I_p$)** | Partitions `interaction_constitution:empty_source_not_zero` into `2` primary classes ($\lvert H(p)\rvert \in [2, 3]$). Distinguish attained zero, admissible unobserved, excluded support, and undefined operation. |
 | **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Role-anchored section $s('False') = ('real-square', -1)$ ($q \circ s = \mathrm{id}$ across `2` classes of `interaction_constitution:empty_source_not_zero`). |
-| **Kernel Residual ($\ker(q; s)$)** | The typed failure/root tag dropped by a boolean `True`/`False` check (`U in [1, 2]` aliases): `False` hides whether the equation had zero real roots `()`, divided by zero `undefined`, or left its domain `outside-domain`. |
+| **Kernel Residual ($\ker(q; s)$)** | Kernel fiber $x - s(q(x)) \in \ker(q; s)$ ($U \in [1, 2]$ aliases, complementary reading `('solutions', ())`); A reset of a visible register need not erase environment history or physical entropy. |
 | **Annihilator ($C \cdot E = 0$) & Closure** | In `empty_source_not_zero` ($\lvert K\rvert=5$), the coarse boolean admissibility gate (Observation 1) merges all three negative or inadmissible states ($\lvert H_{\mathrm{False}}\rvert = 3$, $\lvert H_{\mathrm{True}}\rvert = 2$, $U = 2$ or $1$); adjoining Observation 2 resolves all 5 states into singletons ($\lvert H(\Omega)\rvert = 1, U = 0$). \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=2$, excluded $E=2$, $U+E=4$, forbidden joint pairs $\lvert N(R) \rvert = 5$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Total histogram weight $N = \sum \nu$, non-divisor complement $n - d(n)$, fixed-point-free derangements $!n$ \| **Complementary**: Positive divisor count $d(n)$, full binary hypercube cardinality $2^n$ \| `python3 methodologies/implicative_math_engine.py --lookup "LAT-N"` |
 

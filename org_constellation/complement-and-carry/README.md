@@ -1,7 +1,30 @@
-# Complement & Carry (`TheCosmicPattern/complement-and-carry`)
+# Complement & Carry
 
-> **Spotlight Repository of [`TheCosmicPattern`](https://github.com/TheCosmicPattern)** · **Pure `Python 3.9+` Standard Library** · **License**: **[Apache-2.0](https://github.com/TheCosmicPattern/dossiers/blob/main/LICENSE)**  
+> **[Dossiers study](../README.md)** · **Pure `Python 3.9+` Standard Library** · **License**: **[Apache-2.0](https://github.com/TheCosmicPattern/dossiers/blob/main/LICENSE)**
+>
 > **Run Verifier**: `python3 verify_complement_and_carry.py` · **Full Demonstrator**: [`collatz_seam_carry_and_horizon_bit.py`](https://github.com/TheCosmicPattern/dossiers/blob/main/demonstrators/collatz_seam_carry_and_horizon_bit.py)
+
+## How far did it move?
+
+The integer 7 moves to 11. Its complement −8 moves to −4. Both move by **+4**. If the instrument reports only the change, which integer did we start from?
+
+Use the shortcut map $T(x)=x/2$ for even integers and $T(x)=(3x+1)/2$ for odd integers. Write $V(x)=-1-x$ and $d(x)=T(x)-x$. Every integer $d$ occurs **exactly twice** as a displacement. Solving on the even and odd branches gives
+
+$$x=-2d \quad\text{or}\quad x=2d-1.$$
+
+These alternatives sum to −1. Knowing the parity selects the starting value. There is another way to separate them. **Keep the next displacement as well.** The two possible first arrivals are $-d$ and $3d-1$. They cannot coincide since $4d=1$ has no integer solution. They give the same next displacement exactly when they are complements, hence when their sum $2d-1$ equals $-1$. That happens precisely at $d=0$.
+
+For a reported pair $(d,e)$, keep each of the two candidate starts whose first arrival belongs to $\{-2e,2e-1\}$. An empty result rejects the record. The pair $(4,6)$ recovers 7, $(4,2)$ recovers −8, and $(4,3)$ has no source. Only $(0,0)$ keeps two possibilities. Those starts, 0 and −1, stay fixed. No longer record of changes can distinguish them. The [verifier](verify_complement_and_carry.py) checks this inverse against direct iteration.
+
+### Why does the rule select 3 and 1?
+
+Keep halving on even inputs. On odd inputs allow $(ax+q)/2$ for odd integers $a,q$. Fixing −1 forces $q=a-2$, so the two fixed points alone permit, for example, $(a,q)=(5,3)$. Now require **equal displacement from complementary starts**. The even input 2 moves by −1, so −3 must move by −1 too. Substitution gives $-3a+q=-8$. Together these conditions give $a=3$ and $q=1$. The two-source formula proves the converse on every integer.
+
+Applying the rule to both starts is different from transporting their pairing. At 7, $T(V(7))=-4$ while $V(T(7))=-12$. The function `complement_step(7)` returns the paired values 11 and −12. It preserves their sum. Applying $T$ independently to 7 and −8 preserves their displacement instead. Bitwise complement is XOR with an all-ones mask. Ordinary addition of −1 sends 7 to 6.
+
+Recovering the start from two changes leaves the long-run question intact. The [Collatz paper](https://github.com/TheCosmicPattern/collatz) follows the same positive start over arbitrarily many steps.
+
+## From one step to a parity word
 
 For an $L$-step affine parity run taking $u + Wq$ to $v + Mq$ with binary scale $W = 2^L$, ternary scale $M = 3^k$, mass $\mu = W - M$, path offset $C = Wv - Mu$, and complement offset $Z = C + \mu$, every coordinate pairs with its bitwise or semigroup complement across a common whole:
 

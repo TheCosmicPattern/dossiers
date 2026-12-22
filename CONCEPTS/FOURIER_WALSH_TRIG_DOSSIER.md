@@ -9,12 +9,8 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`CONCEPT-FOURIER-WALSH-TRIG`)**: Explains why Half-Turn symmetry (`f_{j+L/2} = b - 1 - f_j` on `142857`) annihilates even DFT modes (until reciprocal mask `280/d` restores rank `4 -> 6`, `det = 295,421,079,335,031 (= 9^3 * 405,241,535,439)`) and how Boolean Walsh transforms separate affine `RM(1,3)` codewords from nonlinear `ANF` synergy (`grounded_harmonic_offset`).
-- **Misunderstanding Addressed**: People routinely take first differences `y_{n+1} - y_n` to extract frequency `chi` and forget that the DC ground offset `g` was annihilated, or mistake zero even DFT modes under half-turn symmetry for missing information.
-- **Space Bridged**: Bridges grounded Chebyshev recurrence (`y_n = g + v_n` on `grounded_harmonic_offset`), half-turn DFT mode annihilation (`142857`), and 3-input Boolean `ANF`/`Walsh` decomposition (`16` affine vs `240` nonlinear functions).
 - **7-Bit Complement & Parity Geometry**: `0x46` ('F') $\oplus \mathtt{0x7F} = \mathtt{0x39}$ ('9'; `70 + 57 = 127`, bit-weights `3 + 4 = 7`) — distinct from carrier exclusion ($E = 102$).
 - **Concrete Picture (`CONCEPT-FOURIER-WALSH-TRIG` on `grounded harmonic offset`)**: In `grounded_harmonic_offset` (`|K| = 108`), harmonic samples `y_n = g + v_n` (`v_{n+1} + v_{n-1} = 2*chi*v_n`) mix DC ground `g` with cosine parameter `chi` until paired recovery separates `(g, chi)`, while Walsh signs `(-1)^popcount(w & x)` diagonalize XOR shifts without complex arithmetic.
-  - **Reason:** Computing `chi = (d_2 + d_0)/(2*d_1)` from differences first and then recovering `g = (y_2 + y_0 - 2*chi*y_1)/(2*(1 - chi))` resolves all `U = 5` aliases (`|H(Omega)| = 1`).
-  - **Failing Twin:** Stopping after difference-only `chi` leaves all `g`-shifted trajectories (`(-1, 1)` vs `(0, -1)`) indistinguishable (`|H(p)| = 6`), and dropping nonlinear ANF synergy `(anf[3], anf[5], anf[6], anf[7])` collapses `256` Boolean functions onto `16` affine functions.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Arithmetic · Logic · Description) |
 |---|---|---|

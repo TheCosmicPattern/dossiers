@@ -4,16 +4,11 @@
 > **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Operators & Punctuation](README.md)** · ← [OP-02 -](OP_02_MINUS_SUB_DIFF_DOSSIER.md) \| [OP-04 *](OP_04_STAR_MULT_CONVOLVE_DOSSIER.md) →
 <!-- COSMIC-NAV-TOP -->
 
-## 1. Misunderstanding Addressed, Intuition & Concrete Witness
+## 1. Overview, Intuition & Concrete Witness
 
-- **Misunderstanding Addressed:** Treating integer addition `u + v` as carry-free bitwise `XOR` (`u ^ v`), or assuming a summed port reading `z1 + z2 = 0` pins `(z1, z2) = (0, 0)`.
-- **Space Bridged:** Between carry-free `u ^ v` and full integer addition `u + v = (u ^ v) + 2*(u & v)`, and between scalar sum `z1 + z2` and internal counter-flow `z1 - z2`.
-- **Concrete Picture (`Carry Overlap 2(u & v)` & `wt(u ^ v)` Orientation Bits):**
-  1. Knowing both the bitwise meet `h = u & v` and symmetric difference `k = u ^ v` fixes `u + v = 2h + k` completely, and recovering the ordered pair `(u, v)` needs **only** `wt(k)` orientation bits `s = u & k` (`u = h ^ s, v = h ^ (k ^ s)`), with zero bits spent on bits where `u` and `v` agree.
-  2. On `{-2..2}^2`, five distinct counter-flows `(-2,2), (-1,1), (0,0), (1,-1), (2,-2)` all sum to `z1 + z2 = 0` (`U = 4` aliases) until `z1 - z2` is retained.
-- **Reason:** Addition differs from `XOR` by the doubled carry `2*(u & v)`, and `z1 + z2` annihilates `(1, -1)`.
-- **Failing Twin:** Replacing `u + v` with `u ^ v` drops `2*(u & v)` whenever `u & v != 0`; masking carry before Kogge–Stone propagation breaks multi-bit addition.
-- **7-Bit Complement & Parity Geometry:** `0x2B` (`'+'`) $\oplus \mathtt{0x7F} = \mathtt{0x54}$ (`'T'`; `43 + 84 = 127`, bit-weights `4 + 3 = 7`) — fixed-width bitwise duality, distinct from carrier exclusion ($E = 20$).
+- **Mathematical Insight (`OP-PLUS`)**: `'+'` (`43`) complements `'T'` (`84`) via `0x7F`: `u + v = 2*(u & v) + (u ^ v)` unifies with all Boolean gates via `CROSS(Lp, Lg, Lc, Ln)` (`(M, 0, M, 0)`), while ordered-pair recovery from `(u & v, u ^ v)` needs only `wt(u ^ v)` orientation bits `s = u & (u ^ v)` (`linear_elimination`).
+- **7-Bit Complement & Parity Geometry**: `0x2B` ('+') $\oplus \mathtt{0x7F} = \mathtt{0x54}$ ('T'; `43 + 84 = 127`, bit-weights `4 + 3 = 7`) — distinct from carrier exclusion ($E = 20$).
+- **Concrete Picture (`OP-PLUS` on `linear elimination`)**: Adding `z1 + z2 = 0` on `{-2..2}^2` pools five counter-flowing pairs (`U = 4`) until `z1 - z2` is read; in binary, propagating prefix carry `C` **first** unifies modular addition `CROSS(M, 0, M, 0)` with all Boolean gates, and ordered-pair recovery from `(u & v, u ^ v)` needs only `wt(u ^ v)` bits.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Arithmetic · Logic · Description) |
 |---|---|---|

@@ -4,14 +4,11 @@
 > **[Overview](../../README.md)** · **[Demonstrators](../../demonstrators/README.md)** · **[Master Index](../../ALPHABET_DOSSIER_INDEX.md)** · **[Field 01 · Relations](README.md)** · ← [LAT-O (o/O)](LAT_O_DOSSIER.md) \| [LAT-Y (y/Y)](LAT_Y_DOSSIER.md) →
 <!-- COSMIC-NAV-TOP -->
 
-## 1. Misunderstanding Addressed, Intuition & Concrete Witness
+## 1. Overview, Intuition & Concrete Witness
 
-- **Misunderstanding Addressed:** Treating a direct endpoint difference $s(2) - s(0)$ as if it captured intermediate waypoint states, or discarding the remainder $r = x - s(q(x))$ after quotienting.
-- **Space Bridged:** Between a coarse 2-step endpoint increment $(s_2 - s_0)$ and the full composed path $(s_2 - s_1, s_1 - s_0)$ via the noncommuting Duhamel zipper $R_{u \gg v} = R_v D_u + S_v R_u$.
-- **Concrete Picture (`5-Step Relay` & `3-Station Drift`):** In the 5-step return relay `(0,0)->(0,1)->(1,1)->(1,2)->(2,0)`, neither forward yield `a` nor return `b` alone pins step `k`, yet their intersection $H_a \cap H_b$ locks every step uniquely. Across three sensor stations $s_0, s_1, s_2$, subtracting $(s_2 - s_1) + (s_1 - s_0) = s_2 - s_0$ cancels intermediate drift $s_1$ (`U = 1` alias between direct and split routes) until the midpoint is retained.
-- **Reason:** Composing two stages `u >> v` transports the first stage's residual `R_1` forward through `S_2 R_1` (`R_21 = R_2 D_1 + S_2 R_1`); endpoint equality `D_2 D_1 - S_2 S_1 = 0` can hide nonzero interior discrepancy.
-- **Failing Twin:** Reading only `(s_2 - s_0)` on `section_independent_calibration` (`|K|=32`) or `nonlinear_feedforward_composes` (`|K|=30`) merges `'direct'` and `'split'` routes (`U = 1`).
-- **7-Bit Complement & Parity Geometry:** `0x72` (`'r'`) $\oplus \mathtt{0x7F} = \mathtt{0x0D}$ (`CR`; `114 + 13 = 127`, bit-weights `4 + 3 = 7`) — fixed-width bitwise duality, distinct from carrier exclusion ($E = 3$).
+- **Mathematical Insight (`LAT-R`)**: `'R'` (`82`) complements `'-'` (`45`) via `0x7F` inside the shared `[7,3,3]` subcode `(0, 25, 45, 52, 75, 82, 102, 127)`, functioning simultaneously as section-relative residual `r(x; s) = x - s(q(x))` and difference relation `R = D - S` (`finite_return`).
+- **7-Bit Complement & Parity Geometry**: `0x72` ('r') $\oplus \mathtt{0x7F} = \mathtt{0x0D}$ (CR; `114 + 13 = 127`, bit-weights `4 + 3 = 7`) — distinct from carrier exclusion ($E = 3$).
+- **Concrete Picture (`LAT-R` on `finite return`)**: In a 5-step staggered return relay `(0,0)->(0,1)->(1,1)->(1,2)->(2,0)`, neither forward yield `a` nor return `b` alone pins step `k`, yet their intersection `H_a intersect H_b` locks every step uniquely — while across 3 sensor stations `s0, s1, s2`, `s2 - s0` cancels intermediate drift `s1`.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Description · Logic · Arithmetic) |
 |---|---|---|
@@ -36,7 +33,7 @@
 | **Evaluated Coordinate $O(x)$** | **State**: `(k, a, b) in {(0,0,0),(1,0,1),(2,1,1),(3,1,2),(4,2,0)} & calibration (s0, s1, s2)` \| **Evaluation**: `O(R; k, a, b) = b (phase-shifted return coordinate); r(x; s) = x - s(q(x))` \| **Difference**: `Telescoping (s2 - s1) + (s1 - s0) = s2 - s0 cancels intermediate datum s1; H_a intersect H_b = {k}` |
 | **Forward Projection ($q : K \twoheadrightarrow I_p$)** | Partitions `interaction_constitution:finite_return` into `3` primary classes ($\lvert H(p)\rvert \in [1, 2]$). Voltage, magnetic acquisition and shared calibration return the required continued targets through their exact nonlinear increments. |
 | **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Role-anchored section $s('0') = ('return', 0, 0, 0)$ ($q \circ s = \mathrm{id}$ across `3` classes of `interaction_constitution:finite_return`). |
-| **Kernel Residual ($\ker(q; s)$)** | On `finite_return`, the paired yield `a` dropped by reading `b` alone (`U in [0, 1]` aliases); on `section_independent_calibration`, the intermediate datum `s(1)` cancelled by `s(2) - s(0)`; on `nonlinear_feedforward_composes`, the intermediate split waypoint. |
+| **Kernel Residual ($\ker(q; s)$)** | Kernel fiber $x - s(q(x)) \in \ker(q; s)$ ($U \in [0, 1]$ aliases, complementary reading `'0'`); The representative may change; the attained endpoint, joint calibration and storage reference do not. |
 | **Annihilator ($C \cdot E = 0$) & Closure** | In `section_independent_calibration` ($\lvert K\rvert=32$), the outer calibration difference $\Delta(s(0), s(2)) = s(2) - s(0)$ (Observation 1) applies the telescoping annihilator $C_{\mathrm{telescope}} = \begin{pmatrix} I & I \end{pmatrix}$ to the intermediate reference section $s(1)$ in $(\Delta(s(0), s(1)), \Delta(s(1), s(2)))$, annihilating the middle reference offset across each 2-state calibration fiber. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`False`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=3$, $U+E=4$, forbidden joint pairs $\lvert N(R) \rvert = 4$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Modular remainder table $n \bmod k$, cumulative remainder sum $\sum_{k=1}^n (n \bmod k)$, squarefree radical $\mathrm{rad}(n)$ \| **Complementary**: Floor quotient $\lfloor n/k \rfloor$, complementary remainder $k - 1 - (n \bmod k)$ \| `python3 methodologies/implicative_math_engine.py --lookup "LAT-R"` |
 

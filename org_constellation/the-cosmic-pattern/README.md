@@ -1,4 +1,4 @@
-# The Cosmic Pattern: Split-Exact Projections, De-Centered Parity Planes & Active Residual Inversion (`TheCosmicPattern/the-cosmic-pattern`)
+# The Cosmic Pattern: Split-Exact Projections, De-Centered Parity Planes & Active Residual Inversion
 
 <p align="center">
   <picture>
@@ -14,7 +14,8 @@
   <a href="https://mybinder.org/v2/gh/TheCosmicPattern/dossiers/main?filepath=notebooks%2F01_interactive_residual_tour.ipynb"><img src="https://mybinder.org/badge_logo.svg" alt="Launch Binder"></a>
 </p>
 
-> Standalone Gateway Repository of [`TheCosmicPattern`](https://github.com/TheCosmicPattern) · Pure `Python 3.9+` Standard Library (`0` External Dependencies) · License: **[Apache-2.0](https://github.com/TheCosmicPattern/dossiers/blob/main/LICENSE)**  
+> [Dossiers study](../README.md) · Pure `Python 3.9+` Standard Library (`0` External Dependencies) · License: **[Apache-2.0](https://github.com/TheCosmicPattern/dossiers/blob/main/LICENSE)**
+>
 > Run local self-contained verifier: `python3 -B -W error verify_cosmic_pattern.py` (`< 0.3s`)
 
 When a forward projection $q : K \twoheadrightarrow I$ stands paired with a right-inverse section $s : I \hookrightarrow K$ ($q \circ s = \mathrm{id}_I$), its complement, and its retained kernel residual $x - s(q(x))$, structures usually treated in separate fields (7-bit register encodings, two's-complement arithmetic, Euclidean division, co-equal projective parity planes, discrete Green's functions, rectangular spiked-matrix shrinkage, and two-dimensional mathematical notation) satisfy exact coupled equations:
@@ -85,8 +86,8 @@ $$\eta_{\mathrm{GD}}(y)^2 \;=\; \theta_{\mathrm{spike}}(y)^2\,c_U(y)^2\,c_V(y)^2
 
 ---
 
-## 4. Companion Constellation Repositories
+## 4. Related studies
 
-- [`TheCosmicPattern/dossiers`](https://github.com/TheCosmicPattern/dossiers): Full 139-role encyclopedia across 8 Functionality Fields (including Common `LingCode`), `19` standalone demonstrators (`demonstrators/`), `10` reference benchmarks (`benchmarks/`), and zero-setup notebooks (`notebooks/`).
-- [`TheCosmicPattern/complement-and-carry`](https://github.com/TheCosmicPattern/complement-and-carry): Standalone monograph and verifier on `~z = -1 - z`, Zero-Mass Couple, All-Splits seam carries, shared Bézout wrap, and horizon-bit selection.
-- [`TheCosmicPattern/ascii-hamming-silicon`](https://github.com/TheCosmicPattern/ascii-hamming-silicon): Standalone reference and verifier on `0x7F` mirrors, co-equal `[7,4,3]` / `[8,4,4]` planes, `77/140/168` sensor arbitrage, `1.000x` `EpochInverse` streams, and multiply-free $\mathrm{GF}(8)$ silicon.
+- [`TheCosmicPattern/dossiers`](https://github.com/TheCosmicPattern/dossiers): Full 139-role encyclopedia across 8 Functionality Fields (including Common `LingCode`), `21` standalone demonstrators (`demonstrators/`), `10` reference benchmarks (`benchmarks/`), and zero-setup notebooks (`notebooks/`).
+- [complement-and-carry](../complement-and-carry/README.md): Standalone monograph and verifier on `~z = -1 - z`, Zero-Mass Couple, All-Splits seam carries, shared Bézout wrap, and horizon-bit selection.
+- [ascii-hamming-silicon](../ascii-hamming-silicon/README.md): Standalone reference and verifier on `0x7F` mirrors, co-equal `[7,4,3]` / `[8,4,4]` planes, `77/140/168` sensor arbitrage, `1.000x` `EpochInverse` streams, and multiply-free $\mathrm{GF}(8)$ silicon.

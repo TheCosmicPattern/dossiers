@@ -268,9 +268,6 @@
     },
     "manual_jargon_dictionary_families": 81,
     "active_markdown_files_scanned": 165,
-    "at_rest_symmetric_co_incidence_pairs": 2019,
-    "non_coincident_file_pairs": 11511,
-    "radial_asymmetry_defects_I_minus_IT": 0,
     "indexed_markdown_paths": [
       "00_PROGRAM_PLAN.md",
       "ALPHABET_DOSSIER_INDEX.md",
@@ -438,8 +435,8 @@
       "VINCULUM/VINCULUM_DOSSIER.md",
       "WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md"
     ],
-    "inline_link_directions": 2764,
-    "mutual_inline_link_pairs": 745,
+    "inline_link_directions": 2773,
+    "mutual_inline_link_pairs": 752,
     "one_way_inline_links": [
       [
         "00_PROGRAM_PLAN.md",
@@ -543,6 +540,10 @@
       ],
       [
         "BIT_BY_BIT_GUIDE.md",
+        "CONCEPTS/COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md"
+      ],
+      [
+        "BIT_BY_BIT_GUIDE.md",
         "CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md"
       ],
       [
@@ -628,10 +629,6 @@
       [
         "CONCEPTS/ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md",
         "ALPHABET_DOSSIER_INDEX.md"
-      ],
-      [
-        "CONCEPTS/ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md",
-        "CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md"
       ],
       [
         "CONCEPTS/ALGEBRAIC_TOMOGRAPHY_4_STAGE_PIPELINE.md",
@@ -742,16 +739,8 @@
         "README.md"
       ],
       [
-        "CONCEPTS/AT_REST_NON_CURVATURE_AND_SIGNIFICAND_WARDING_DOSSIER.md",
-        "RESIDUAL/RESIDUAL_DOSSIER.md"
-      ],
-      [
         "CONCEPTS/CERTIFIED_INTERVALS_CAUSAL_DO_AND_ARROW_KKT_DOSSIER.md",
         "ALPHABET_DOSSIER_INDEX.md"
-      ],
-      [
-        "CONCEPTS/CERTIFIED_INTERVALS_CAUSAL_DO_AND_ARROW_KKT_DOSSIER.md",
-        "CONCEPTS/COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md"
       ],
       [
         "CONCEPTS/CERTIFIED_INTERVALS_CAUSAL_DO_AND_ARROW_KKT_DOSSIER.md",
@@ -760,14 +749,6 @@
       [
         "CONCEPTS/COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md",
         "ALPHABET_DOSSIER_INDEX.md"
-      ],
-      [
-        "CONCEPTS/COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md",
-        "CONCEPTS/EQUIPOISE_DOSSIER.md"
-      ],
-      [
-        "CONCEPTS/COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md",
-        "CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md"
       ],
       [
         "CONCEPTS/COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md",
@@ -1419,6 +1400,10 @@
       ],
       [
         "CONCEPTS/SCENE_DOSSIER.md",
+        "CONCEPTS/AT_REST_NON_CURVATURE_AND_SIGNIFICAND_WARDING_DOSSIER.md"
+      ],
+      [
+        "CONCEPTS/SCENE_DOSSIER.md",
         "FIELDS/02_LOGIC_AND_COMPOSITION/LAT_N_DOSSIER.md"
       ],
       [
@@ -1492,10 +1477,6 @@
       [
         "CONCEPTS/SPECTRAL_INERTIA_SACHS_HOLONOMY_AND_LAGUERRE_HANKEL_DOSSIER.md",
         "ALPHABET_DOSSIER_INDEX.md"
-      ],
-      [
-        "CONCEPTS/SPECTRAL_INERTIA_SACHS_HOLONOMY_AND_LAGUERRE_HANKEL_DOSSIER.md",
-        "CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md"
       ],
       [
         "CONCEPTS/SPECTRAL_INERTIA_SACHS_HOLONOMY_AND_LAGUERRE_HANKEL_DOSSIER.md",
@@ -1624,14 +1605,6 @@
       [
         "CONCEPTS/TOPOLOGY_RESIDUES_PDECFL_AND_GALOIS_RINGS_DOSSIER.md",
         "ALPHABET_DOSSIER_INDEX.md"
-      ],
-      [
-        "CONCEPTS/TOPOLOGY_RESIDUES_PDECFL_AND_GALOIS_RINGS_DOSSIER.md",
-        "CONCEPTS/COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md"
-      ],
-      [
-        "CONCEPTS/TOPOLOGY_RESIDUES_PDECFL_AND_GALOIS_RINGS_DOSSIER.md",
-        "CONCEPTS/SPECTRAL_INERTIA_SACHS_HOLONOMY_AND_LAGUERRE_HANKEL_DOSSIER.md"
       ],
       [
         "CONCEPTS/TOPOLOGY_RESIDUES_PDECFL_AND_GALOIS_RINGS_DOSSIER.md",
@@ -3547,6 +3520,10 @@
       ],
       [
         "METHODS.md",
+        "CONCEPTS/COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md"
+      ],
+      [
+        "METHODS.md",
         "FIELDS/07_LINGCODE/01_LINGCODE_GRAMMAR_AND_READHEAD_SPECIFICATION.md"
       ],
       [
@@ -3660,10 +3637,6 @@
       [
         "NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md",
         "FIELDS/08_PHYSICS/LAT_L_DOSSIER.md"
-      ],
-      [
-        "NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md",
-        "NOMINAL/NOMINAL_DOSSIER.md"
       ],
       [
         "NUMERALS/00_NUMERAL_PHASE_TIME_SPACE_DILATION_ATLAS.md",
@@ -5459,6 +5432,10 @@
       ],
       [
         "WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md",
+        "CONCEPTS/COLLATZ_STANDALONE_STRUCTURAL_AND_CARRY_DOSSIER.md"
+      ],
+      [
+        "WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md",
         "CONCEPTS/DTT_TOPOS_AUGMENTATION_AND_OPERATOR_DISSOLUTION_DOSSIER.md"
       ],
       [
@@ -5537,7 +5514,10 @@
         "WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md",
         "VINCULUM/VINCULUM_DOSSIER.md"
       ]
-    ]
+    ],
+    "at_rest_symmetric_co_incidence_pairs": 2021,
+    "non_coincident_file_pairs": 11509,
+    "radial_asymmetry_defects_I_minus_IT": 0
   },
   "iso_and_prct_construct_profiles": {
     "CONCEPT-ISO80000-TYPOGRAPHY": {

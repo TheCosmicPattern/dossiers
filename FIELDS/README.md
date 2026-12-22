@@ -4,7 +4,7 @@
 > **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Bit-by-Bit Guide](../BIT_BY_BIT_GUIDE.md)** · **[Methods](../METHODS.md)**
 <!-- COSMIC-NAV-TOP -->
 
-These 60 files include 51 role dossiers, eight atlases and one grammar. The index connects 139 roles, 33 equation scenes, 21 operations, 19 demonstrations and 12 collections of mathematical arguments.
+These 60 files include 51 role dossiers, eight atlases and one grammar. The index connects 139 roles, 33 equation scenes, 21 operations, 21 demonstrations and 12 collections of mathematical arguments.
 
 Why eight addresses? Complementing all seven bits preserves this code and fixes no word. The sixteen words therefore give eight orbits. Assigning topics to those orbits is an editorial choice. A topic may depend on several others. Each proposed projection, section and comparison below needs its own definitions and proof.
 
@@ -46,7 +46,7 @@ $$\mathcal{E}_F \;=\; \mathrm{Sh}(\mathcal{C}_F, J_F), \qquad 0 \longrightarrow 
 
 ```bash
 # Verify the eight field bijections, Vieta trace, SI case squares and the four reversible byte lanes for a known byte. The six-lane record also retains residual and previous.
-python3 -B -W error methodologies/functionality_fields_topos_data.py --self-test
+python3 -B -W error methodologies/character_registry.py --self-test
 
 # Run the standalone UTF-8 Homograph, SI Case-Space & LingCode Readhead Demonstrator:
 python3 -B -W error demonstrators/unicode_math_homograph_sanitizer.py

@@ -92,12 +92,14 @@ def run_ten_domain_benchmarks(quick: bool = False) -> Dict[str, object]:
     s_kv = rp_rep["relational_contrast_rescarry_and_clauseknot"]  # type: ignore[index]
     assert isinstance(s_rw, dict) and isinstance(s_kv, dict)
     assert s_rw["max_octave_wall_turnaround_jump"] == 0 and s_rw["ood_positions"] == 0
+    if (s_rw["sparse_lag_0_to_2L"], s_rw["sparse_lag_2L_to_0"]) != (4096, -4096):
+        raise ArithmeticError("local coordinates erased a two-window displacement")
     rows.append({
         "id": "BM-03",
         "domain": "128K RoPE Folding & KV Eviction",
         "baseline_method": f"Sawtooth mod-L0 jump ({s_rw['naive_modulo_sawtooth_wall_jump']}) & hard KV drop ({s_kv['rescarry_hard_eviction_hits']})",
         "residual_method": "WAY-bit conjugate reflection RoPE + discarded LSE Q_{h,s} + ResCarry",
-        "key_gain": f"0 OOD angles to {s_rw['total_positions_verified']}; ResCarry {s_kv['rescarry_connected_hits']} & 0 prism drift",
+        "key_gain": f"{s_rw['total_positions_verified']} bounded indices, two-window lags ±4096, synthetic ResCarry {s_kv['rescarry_connected_hits']}",
         "ms": round((time.perf_counter() - t0) * 1000.0, 1),
     })
 
@@ -148,7 +150,7 @@ def run_ten_domain_benchmarks(quick: bool = False) -> Dict[str, object]:
         "domain": "Relational & Parity Rule Synthesis",
         "baseline_method": f"Positive AND-Horn closure ({s_ph['c743_positive_horn_hallucinations']}/{s_ph['c844_positive_horn_hallucinations']} false words)",
         "residual_method": "Complement-polarized Horn lift iota(x) = (x, 1_n ^ x) + Berkson minor",
-        "key_gain": "0 hallucinated tuples across all binary relations; 16/16 Berkson det(H) exact",
+        "key_gain": "0 hallucinated tuples on positive-width relations tested; 16/16 Berkson det(H) exact",
         "ms": round((time.perf_counter() - t0) * 1000.0, 1),
     })
 

@@ -1,7 +1,7 @@
 # Shared Mathematical Concepts, Twelve-Pillar Continuum & 33 Verified Equation Domains Atlas
 
 <!-- COSMIC-NAV-TOP -->
-> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [ISO STEP B-Rep](STEP_BREP_TOPOLOGY_AND_DATUM_DOSSIER.md) \| [Continuum Pillars](GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md) →
+> **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Concepts & Continuum](README.md)** · ← [ISO STEP B-Rep](STEP_BREP_TOPOLOGY_AND_DATUM_DOSSIER.md) \| [Split-Exact Hub (Q / MOD / R / RESIDUAL)](SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md) →
 <!-- COSMIC-NAV-TOP -->
 
 > **Location**: `CONCEPTS/` · **22 Standalone Concept Dossiers + 33 Verified Equation Domains (`1 + 1 + 4 + 16 + 11 = 33`)**  
@@ -155,5 +155,5 @@ Across the `21` typed Greek operations (`methodologies/internal_relations_and_re
 <!-- COSMIC-NAV-BOTTOM -->
 ---
 
-**Navigate**: ← [ISO STEP B-Rep](STEP_BREP_TOPOLOGY_AND_DATUM_DOSSIER.md) · **[Concepts & Continuum](README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Overview](../README.md)** · [Continuum Pillars](GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md) →
+**Navigate**: ← [ISO STEP B-Rep](STEP_BREP_TOPOLOGY_AND_DATUM_DOSSIER.md) · **[Concepts & Continuum](README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Overview](../README.md)** · [Split-Exact Hub (Q / MOD / R / RESIDUAL)](SPLIT_EXACT_QUOTIENT_SECTION_REMAINDER_HUB.md) →
 <!-- COSMIC-NAV-BOTTOM -->

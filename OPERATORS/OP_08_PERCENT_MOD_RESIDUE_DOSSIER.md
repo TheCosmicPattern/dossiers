@@ -7,12 +7,8 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`OP-PERCENT`)**: `'%'` (`37`) complements `'Z'` (`90`) via `0x7F`: `x % m` executes cyclic remainder projection `r_m(x)`, routing completed quotient multiples `floor(x/m)` into the complementary quotient fiber (`alphabet_encoding_return`).
-- **Misunderstanding Addressed**: People routinely treat `x % m` as an invertible state or discard the winding quotient `floor(x/m)`, forgetting that `m*Z` collapses onto `0` modulo `m` and that format-channel `%` tags must stay separate from arithmetic residue.
-- **Space Bridged**: Bridges cyclic residue projection `r_m(x) in {0..m-1}` (`ker(mod m) = m*Z`, `U = 2..24` in `rho`) with its complementary floor quotient `floor(x/m)` and caseless `alphabet_encoding_return` parity mirror `'%' ^ 'Z' = 0x7F`.
 - **7-Bit Complement & Parity Geometry**: `0x25` ('%') $\oplus \mathtt{0x7F} = \mathtt{0x5A}$ ('Z'; `37 + 90 = 127`, bit-weights `3 + 4 = 7`) — distinct from carrier exclusion ($E = 115$).
 - **Concrete Picture (`OP-PERCENT` on `alphabet encoding return`)**: Modular reduction `x % m` projects integers onto the `m`-state cycle `{0..m-1}` while omitting winding count `floor(x/m)`; in `alphabet_encoding_return` (`|K| = 117`), `'%'` (`0x25`) occupies a caseless singleton fiber (`U = 0`) and pairs with `'Z'` (`0x5A`) under `0x7F` complementation.
-  - **Reason:** Pairing `(b * r) % m` with `floor((b * r) / m)` reconstructs `b * r = m * q + rem` without loss (`U = 0` on units), and keeping `'%'` (`0x25`) distinct from `'Z'` (`0x5A`) preserves exact `0x7F` complementation.
-  - **Failing Twin:** Reporting `x % m` alone erases `m * floor(x/m)` (`|H(p)| = 26` in `rho`), and naive case-folding collapses `'Z'` (`90`) onto `'z'` (`122`).
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Arithmetic · Logic · Description) |
 |---|---|---|
