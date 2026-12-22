@@ -18,7 +18,7 @@ For [marked erasures](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/
 
 ### Which observations have to stay together?
 
-The [attention test](test_public_api_and_packaging.py) exercises the weighted merge used by the demonstrator. Four keys and their two midpoints both give a response of 3/5. Adding one zero-valued entry of unit weight changes those answers to 15/29 and 1/2. The test checks the exact sums and compares the running implementation with each fraction. Run it on its own from the repository root with `PYTHONPATH=.:tests python3 -B -m unittest test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_memory_response_through_a_gap`. [Weights and derivation](https://github.com/TheCosmicPattern/dossiers/blob/ed15488/benchmarks/README.md#L60)
+The [attention test](test_public_api_and_packaging.py) exercises the weighted merge used by the demonstrator. Four keys and their two midpoints both give a response of 3/5. Adding one zero-valued entry of unit weight changes those answers to 15/29 and 1/2. The test checks the exact sums and compares the running implementation with each fraction. Run it on its own from the repository root with `PYTHONPATH=.:tests python3 -B -m unittest test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_memory_response_through_a_gap`. [Weights and derivation](../benchmarks/README.md)
 
 For the [72 addresses](../PRESENTATION/00_PRESENTATION_AND_10_PLUS_INTERROGATIVE_ATLAS.md#which-distinctions-persist-while-the-description-changes), the largest tie at each selection size shared by both descriptions stays the same. The test checks the actual members across all 5,120 selections. Exchanging 64 and 65 in the report for WHERE alone preserves all class sizes and the entire list of successful selections. It changes who shares the record of 13. Moving the NOT tie from 69 to 68 in the source columns changes which selections suffice. Both faults must be detected.
 
@@ -66,7 +66,7 @@ With [changing damping](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what
 
 For a [moving reference](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#what-if-the-recording-reference-moves), the observation patterns through six branches include records with no complete branch. The gate replaces a known collective force by an unresolved one when every midpoint is missing. The test must reject that substitution even though each individual force really is unresolved.
 
-At the [four returning waves](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#can-the-returning-waves-fix-a-moving-reference) removing the return equations preserves both local balances. The joint test must lose the unique solution. It also checks the free and inconsistent cases, an unrecorded channel, reordered contacts, the transposed carry differences and the generated [residual argument](../RESIDUAL/RESIDUAL_DOSSIER.md).
+At the [four returning waves](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#can-the-returning-waves-fix-a-moving-reference) removing the return equations preserves both local balances. The joint test must lose the unique solution. It also checks the free and inconsistent cases, an unrecorded channel, reordered contacts, the transposed carry differences and the [residual argument](../RESIDUAL/RESIDUAL_DOSSIER.md).
 
 The [thermal match](../RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-initial-heats-permit-the-recorded-motion) test keeps the entire power history and reverses the wave after its zero. The gate must catch acceptance of the resulting velocity jump. At a quiet interval it checks the slopes where the motion enters and leaves, including changes of clock.
 
@@ -80,9 +80,9 @@ The [alphabet comparison](../CONCEPTS/SCENE_DOSSIER.md#which-distinctions-depend
 
 Adding the three-bit syndrome of the seven-bit word leaves the full distinctions unchanged. The test checks all 128 selections of the enlarged family and every linear bit of the syndrome. In the separate oscillator calculation it verifies the signs and relative magnitudes at each energy, including all five accelerations compatible with zero instantaneous energy rate.
 
-In a disposable copy the check withholds every page in [`REBUILT_PAGES`](../methodologies/cleanroom_and_sync_gate.py), including the presentation atlas and the assignment and shared-contact arguments. The generator must reproduce each missing page byte for byte. It also compares the record passages on 132 pages with a fresh build. Other differences still need individual review.
+In the clean-room copy [`check_living_dossiers`](../methodologies/cleanroom_and_sync_gate.py) inspects every page in `LIVING_DOSSIER_CHECKS`, including the presentation atlas and the assignment and shared-contact arguments, alongside the record passages across 132 pages and the link inventory in [`character_registry.py`](../methodologies/character_registry.py). Other differences still need individual review.
 
-To run the 19 demonstrations, check the reported counts and test the exported files in isolation, use
+To run the 21 demonstrations, check the reported counts and test the exported files in isolation, use
 
 ```bash
 python3 -B -W error demonstrators/run_all.py

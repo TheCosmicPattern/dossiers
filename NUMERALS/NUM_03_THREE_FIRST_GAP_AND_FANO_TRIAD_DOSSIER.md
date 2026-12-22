@@ -9,7 +9,7 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`DIGIT-3`)**: ASCII `'3'` (`0x33`) complements `'L'` (`76`) via `0x7F`, acting as the 1st `{3,6,9}` omitted-digit partition cut at `1/3` (`[0,1,2]` vs `[4,5]`), Fano line weight `3`, and complementary indicator determinant `det(Y) = -3`.
-- **Misunderstanding Addressed**: People routinely treat `3` in `(3x+1)/2` as an arbitrary external slope or assume `Z/25Z` works like `F_25` in Hamming–divisor contact (`[26,24,3]_{25}`).
+- **Misunderstanding Addressed**: A possible error is to treat `3` in `(3x+1)/2` as an arbitrary external slope or assume `Z/25Z` works like `F_25` in Hamming–divisor contact (`[26,24,3]_{25}`).
 - **Space Bridged**: Bridges the first `(7, 10)` omitted gap `3` (`cut 1/3`), weight-3 Fano lines (`[7,4,3]` distance `3`), complement-transfer derivation `3 = 2 - (-1)` (`3 | (-1 - x)`), and five Diophantine locks selecting `D = r = 3`.
 - **7-Bit Complement & Parity Geometry**: `0x33` ('3') $\oplus \mathtt{0x7F} = \mathtt{0x4C}$ ('L'; `51 + 76 = 127`, bit-weights `4 + 3 = 7`) — distinct from carrier exclusion ($E = 116$).
 - **Concrete Picture (`DIGIT-3` on `alphabet encoding return`)**: Numeral `'3'` (`0x33`, singleton `U = 0` without case twins) marks both the minimum 3-point line of the Fano `[7,4,3]` code and the first skipped integer in `{floor(10*x/7) : x = 0..6} = {0, 1, 2, 4, 5, 7, 8}` (`3` and `6` are never hit).

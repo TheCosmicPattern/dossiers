@@ -7,12 +7,8 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`OP-CARET`)**: `'^'` (`94`) complements `'!'` (`33`) via `0x7F`: `a ^ b` defines propagate mask `P` in `CROSS(Lp, Lg, Lc, Ln)`, zips multi-hop `[2^r-1, 2^r-1-r, 3]` coset leaders via `kappa_r(s, t) = ell_r(s) ^ ell_r(t) ^ ell_r(s ^ t)` (`4,680 / 4,680` triples), and stays distinct from exponentiation (`alphabet_encoding_return`).
-- **Misunderstanding Addressed**: People routinely conflate bitwise `^` with exponentiation (`a^b`), or assume minimum-weight Hamming coset leaders `ell_r(s)` are linear under `^` without their cubic Fano-line associator `kappa_r(s, t)`.
-- **Space Bridged**: Bridges `F_2` propagate masks `P = a ^ b` in `CROSS`, `[7,4,3]` case-bit flips (`'a' ^ 'A' = 0x20`), and multi-hop Schreier Hamming coset zippers `kappa_r(s, t) in ker(H_r)`.
 - **7-Bit Complement & Parity Geometry**: `0x5E` ('^') $\oplus \mathtt{0x7F} = \mathtt{0x21}$ ('!'; `94 + 33 = 127`, bit-weights `5 + 2 = 7`) — distinct from carrier exclusion ($E = 115$).
 - **Concrete Picture (`OP-CARET` on `alphabet encoding return`)**: XOR `^` toggles bits reversibly (`'a' ^ 'A' = 0x20` on `alphabet_encoding_return` and `0x7F ^ '^' = '!'`), defines propagate mask `P = a ^ b` in `CROSS(Lp, Lg, Lc, Ln)`, and zips multi-hop Hamming coset leaders via `kappa_r(s, t) = ell_r(s) ^ ell_r(t) ^ ell_r(s ^ t)` when running syndrome `S_{i-1}` is accumulated first.
-  - **Reason:** Accumulating running syndrome `S_{i-1}` first lets `kappa_r(s, t)` close all `4,680 / 4,680` associator triples into `ker(H_r)`, and `CROSS` unifies `^`, `&`, `|`, `+`, `-` from one prefix carry tree `C`.
-  - **Failing Twin:** Applying `ell_r` without `kappa_r` breaks multi-hop syndrome linearity, and gating `C << 1` before prefix propagation severs multi-bit carry chains.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Arithmetic · Logic · Description) |
 |---|---|---|

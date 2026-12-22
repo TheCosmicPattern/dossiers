@@ -9,12 +9,8 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`OP-DOT`)**: `'.'` (`46`) complements `'Q'` (`81`) via `0x7F`: separating integer quotient `Q` before the dot from remainder sequence after it, carrying inner products, and emerging geometrically as the bottom vertex of `'V'` (`alphabet_encoding_return`).
-- **Misunderstanding Addressed**: People routinely treat `'.'` in decimal strings as a character to strip or assume inner product `u . v = 0` forces `v = 0` (forgetting the transverse wedge `u ^ v` and `det G = |u ^ v|^2`).
-- **Space Bridged**: Bridges the 0D radix seam `'.' ^ 'Q' = 0x7F` (`floor(b*x/m) . d_1 d_2 ...`), float-free Beatty–Wythoff floors (`(2k - n)^2 < 5n^2`), and Lagrange–Gram splitting `(u.u)(v.v) = (u.v)^2 + |u ^ v|^2`.
 - **7-Bit Complement & Parity Geometry**: `0x2E` ('.') $\oplus \mathtt{0x7F} = \mathtt{0x51}$ ('Q'; `46 + 81 = 127`, bit-weights `4 + 3 = 7`) — distinct from carrier exclusion ($E = 115$).
 - **Concrete Picture (`OP-DOT` on `alphabet encoding return`)**: In `alphabet_encoding_return` (`|K| = 117`), `'.'` (`0x2E`, singleton `U = 0`) is the exact 7-bit complement of `'Q'` (`0x51`): in `10/7 = 1.428571...`, the radix dot stands at the 0D seam between integer floor quotient `1 = floor(10/7)` on the left and the cycling remainder stream on the right.
-  - **Reason:** Keeping `'.'` position `p_.` scales significands by `10^{frac_len}` without floating-point rounding, and pairing `u . v` with `det G = |u ^ v|^2` preserves orthogonal Poynting flux `E x B` even when `E . J = 0`.
-  - **Failing Twin:** Stripping `'.'` from `6.62607015e-34` corrupts place value by `10^8`, and reading `E . J = 0` without `E x B` mistakes transverse electromagnetic flux for zero energy transport.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Description · Logic · Arithmetic) |
 |---|---|---|

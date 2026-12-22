@@ -4,16 +4,11 @@
 > **[Overview](../../README.md)** · **[Demonstrators](../../demonstrators/README.md)** · **[Master Index](../../ALPHABET_DOSSIER_INDEX.md)** · **[Field 05 · Notation](README.md)** · ← [LAT-D (d/D)](LAT_D_DOSSIER.md) \| [LAT-V (v/V)](LAT_V_DOSSIER.md) →
 <!-- COSMIC-NAV-TOP -->
 
-## 1. Misunderstanding Addressed, Intuition & Concrete Witness
+## 1. Overview, Intuition & Concrete Witness
 
-- **Misunderstanding Addressed:** Treating quadratic stored energy $\frac{1}{2}(C v^2 + L i^2)$ and voltage $v$ as if they determined current direction $i$ and drive/dissipation $(r, u)$, or folding SI unit prefixes (`ms` vs. `Ms` vs. `m s`) case- or space-insensitively.
-- **Space Bridged:** Between stored energy `(0.5*(C*v^2 + L*i^2), v)` and signed dynamical rates `(i/C, (u - v - r*i)/L, i)`, and across SI prefix/space boundaries (`ms`, `Ms`, `m s`, `M s`).
-- **Concrete Picture (`Sign-Blind Energy` & `SI Prefix Collision`):**
-  1. Knowing total RLC energy and capacitor voltage `v` isolates kinetic/inductive storage `0.5*L*i^2`, but leaves `i` vs. `-i` and `(r, u)` completely unresolved (`U = 15` aliases at anchor) until the signed rate `di/dt = (u - v - r*i)/L` breaks the symmetry (`|H(Omega)| = 1` for `i != 0`).
-  2. In SI metrology, `ms` (`10^-3 s`), `Ms` (`10^6 s`), and `m s` (meter-second) are distinct physical quantities, yet `Ms` and `m s` share the same unordered byte checksum (`'M' ^ 's' = 0x3E = 'm' ^ ' ' ^ 's'`), while `M s` is syntactically invalid.
-- **Reason:** Quadratic energy $i^2$ kills the sign $i \mapsto -i$ and omits $(r, u)$ dissipation, while unordered XOR collapses spacing/case swaps (`Ms` vs. `m s`).
-- **Failing Twin:** Inferring `i = +1` from `0.5*L*i^2 = 1/2` conflates `i = +1` with `i = -1`; folding case/spaces in SI units conflates `ms` (`10^-3 s`) with `Ms` (`10^6 s`).
-- **7-Bit Complement & Parity Geometry:** `0x6D` (`'m'`) $\oplus \mathtt{0x7F} = \mathtt{0x12}$ (`DC2`; `109 + 18 = 127`, bit-weights `5 + 2 = 7`) — fixed-width bitwise duality, distinct from carrier exclusion ($E = 128$).
+- **Mathematical Insight (`LAT-M`)**: Modulus `m` and maximum resolvable ambiguity span `M(x) = U(x; J) + E(x; J)` quantify full resolving capacity alongside `'2'` (`'M' ^ '2' = 0x7F`, `77 ^ 50 = 127`), turning raw candidate counts into the normalized ambiguity-plus-exclusion partition `U/M + E/M = 1`.
+- **7-Bit Complement & Parity Geometry**: `0x6D` ('m') $\oplus \mathtt{0x7F} = \mathtt{0x12}$ (DC2; `109 + 18 = 127`, bit-weights `5 + 2 = 7`) — distinct from carrier exclusion ($E = 128$).
+- **Concrete Picture (`LAT-M` on `rlc mechanical return`)**: Subtracting electrostatic energy `0.5*C*v^2` from total RLC energy isolates kinetic/inductive storage `0.5*L*i^2`, while rate `di/dt = (u - v - r*i)/L` breaks the `i <-> -i` sign ambiguity (`|H(Omega)|` drops from `16` to `1` whenever `i != 0`).
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Description · Logic · Arithmetic) |
 |---|---|---|
@@ -38,7 +33,7 @@
 | **Evaluated Coordinate $O(x)$** | **State**: `(C, L, r, v, i, u) in K_RLC (\|K\| = 144) & span M(x) = U + E` \| **Evaluation**: `O(M; C, L, r, v, i, u) = (L, L*i^2/2, (u - v - r*i)/L) (inductive inertia & ambiguity span M)` \| **Difference**: `L * (di/dt) = u - v - r*i; M(x) = \|K\| - \|H(Omega; x)\| normalizes U/M + E/M = 1` |
 | **Forward Projection ($q : K \twoheadrightarrow I_p$)** | Partitions `interaction_constitution:rlc_mechanical_return` into `11` primary classes ($\lvert H(p)\rvert \in [8, 16]$). Attach a recipient through its actual storage, inertia or impedance law. |
 | **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Role-anchored section $s((1, -1)) = ('rlc', 1, 1, 0, -1, -1, -1)$ ($q \circ s = \mathrm{id}$ across `11` classes of `interaction_constitution:rlc_mechanical_return`). |
-| **Kernel Residual ($\ker(q; s)$)** | The current sign $i \mapsto -i$ and drive/dissipation parameters $(r, u)$ annihilated by energy + voltage `(0.5*(C*v^2 + L*i^2), v)` (`U in [4, 15]` aliases across $\lvert K\rvert = 144$). |
+| **Kernel Residual ($\ker(q; s)$)** | Kernel fiber $x - s(q(x)) \in \ker(q; s)$ ($U \in [4, 15]$ aliases, complementary reading `(-1, 0, 1, -1)`); A mass or load is not determined by its label or by universal constants alone. |
 | **Annihilator ($C \cdot E = 0$) & Closure** | In `rlc_mechanical_return`, Observation 1 $(\frac{1}{2}(C v^2 + L i^2), v)$ annihilates the sign of current $i \mapsto -i$ and the $(r, u)$ dissipation and drive subspace ($C B = 0$); Observation 2 $(i/C, (u-v-r i)/L, u i - r i^2, i)$ records the complementary anchor that uniquely locks $(C, L, r, v, i, u)$ whenever $i \ne 0$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`False`** (joint agreement has $U = 0$, with 1 to 4 occurrences per joint record; aliases $U=15$, excluded $E=128$, $U+E=143$, forbidden joint pairs $\lvert N(R) \rvert = 757$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Integer division by modulus $m$, tetrahedral width coordinate $m$, Möbius sieve function $\mu(n)$ \| **Complementary**: Modular remainder $n \bmod m$, divisor-poset zeta matrix inverse to $\mu$ \| `python3 methodologies/implicative_math_engine.py --lookup "LAT-M"` |
 

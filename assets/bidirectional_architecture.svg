@@ -18,7 +18,7 @@
 
   <rect x="28" y="96" width="246" height="132" rx="10" fill="#0b1322" stroke="#38bdf8" stroke-width="1.8"/>
   <text x="151" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#38bdf8">1. Executable Ground Truth</text>
-  <text x="42" y="144" font-family="ui-monospace, monospace" font-size="10" fill="#f8fafc">19 standalone demonstrators/*.py</text>
+  <text x="42" y="144" font-family="ui-monospace, monospace" font-size="10" fill="#f8fafc">21 standalone demonstrators/*.py</text>
   <text x="42" y="163" font-family="ui-monospace, monospace" font-size="10" fill="#f8fafc">12 parameter-free continuum pillars</text>
   <text x="42" y="182" font-family="ui-monospace, monospace" font-size="10" fill="#f8fafc">33 scenes · 21 Greek ops · 8 fields</text>
   <text x="42" y="201" font-family="ui-monospace, monospace" font-size="9.6" fill="#38bdf8">cosmic_pattern typed library API</text>

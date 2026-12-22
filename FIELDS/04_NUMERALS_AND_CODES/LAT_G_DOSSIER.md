@@ -4,17 +4,11 @@
 > **[Overview](../../README.md)** · **[Demonstrators](../../demonstrators/README.md)** · **[Master Index](../../ALPHABET_DOSSIER_INDEX.md)** · **[Field 04 · Numerals & Codes](README.md)** · ← [LAT-F (f/F)](LAT_F_DOSSIER.md) \| [LAT-W (w/W)](LAT_W_DOSSIER.md) →
 <!-- COSMIC-NAV-TOP -->
 
-## 1. Misunderstanding Addressed, Intuition & Concrete Witness
+## 1. Overview, Intuition & Concrete Witness
 
-- **Misunderstanding Addressed:** Treating states on the same equal-energy shell $(q^2 + p^2)/2$ as identical dynamical states, treating gauge-dependent potentials as observables without closing the loop, or coercing out-of-radix slot `'G'` (`15`) in `123456789ABCDEFG` to numeric `0` or `16`.
-- **Space Bridged:** Between constant-energy shells $(q^2 + p^2)/2$ and velocity/dissipation `(p, -q - p)` (`dH/dt = -p^2 <= 0`), and between positional slot `15` (`'0'` vs. `'G'`) and typed radix validity.
-- **Concrete Picture (`Energy Shell`, `Gauge Loop`, & `Slot-15 Hex Ruler`):**
-  1. On `passive_storage_balance` (`|K| = 25`), `(-2, -1)` and `(-2, 1)` share identical stored energy `5/2` (`U = 7` aliases at anchor) yet have opposite velocities `p = -1` vs. `+1`.
-  2. In `electromagnetic_gauge_transport`, shifting potentials by $d_b - d_a$ cancels around closed loops against edge shifts $+(d_b - d_a)$ (`p'_b - p'_a + A'_{ab}` invariant).
-  3. On the 16-slot hex ruler `123456789ABCDEF{0|G}`, `'G'` sits at slot `15` alongside `'0'` yet evaluates to `('undefined', 'not-a-hexadecimal-digit')`.
-- **Reason:** Energy $(q^2+p^2)/2$ kills velocity sign, gauge shifts live in the coboundary kernel of closed loops, and ordinal position `15` does not imply hexadecimal membership.
-- **Failing Twin:** Reading only `(q^2+p^2)/2 = 5/2` merges `(-2, -1)` with `(-2, 1)` (`U = 7`); coercing `'G'` to `0` or `16` silently corrupts hex parsing.
-- **7-Bit Complement & Parity Geometry:** `0x67` (`'g'`) $\oplus \mathtt{0x7F} = \mathtt{0x18}$ (`CAN`; `103 + 24 = 127`, bit-weights `5 + 2 = 7`) — fixed-width bitwise duality, distinct from carrier exclusion ($E = 17$).
+- **Mathematical Insight (`LAT-G`)**: In the 16-character display `123456789ABCDEF{0|G}`, `'G'` occupies index `15` alongside `'0'` yet returns `('undefined', 'not-a-hexadecimal-digit')`, while `'G'` (`71`) maps under `0x7F` onto `'8'` (`56`, the `[8,4,4]` block width and `GF(8)` order).
+- **7-Bit Complement & Parity Geometry**: `0x67` ('g') $\oplus \mathtt{0x7F} = \mathtt{0x18}$ (CAN; `103 + 24 = 127`, bit-weights `5 + 2 = 7`) — distinct from carrier exclusion ($E = 17$).
+- **Concrete Picture (`LAT-G` on `passive storage balance`)**: Ground `G` simultaneously anchors passive energy dissipation `dH/dt = -p^2`, gauge-invariant loop holonomy where shifting reference ground cancels around closed paths, and slot `15` of `123456789ABCDEFG` where `'G'` marks out-of-radix overflow rather than numeric `0`.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Description · Logic · Arithmetic) |
 |---|---|---|
@@ -39,7 +33,7 @@
 | **Evaluated Coordinate $O(x)$** | **State**: `(q, p) in {-2..2}^2 (plus gauge loop A_ab and 16th slot 'G')` \| **Evaluation**: `O(G; q, p) = ((q^2 + p^2)/2, -p^2) (storage shell & ground conductance drain; slot 15 non-hex sentinel)` \| **Difference**: `dH/dt = -p^2 <= 0; coboundary shift p -> p - d, A -> A + partial(d) leaves loop phase invariant` |
 | **Forward Projection ($q : K \twoheadrightarrow I_p$)** | Partitions `interaction_constitution:passive_storage_balance` into `6` primary classes ($\lvert H(p)\rvert \in [1, 8]$). Ground as potential coordinate, physical return conductor, earth/chassis boundary, and energy reference have distinct returns. |
 | **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Role-anchored section $s('5/2') = (-2, -1)$ ($q \circ s = \mathrm{id}$ across `6` classes of `interaction_constitution:passive_storage_balance`). |
-| **Kernel Residual ($\ker(q; s)$)** | On `passive_storage_balance`, the velocity sign and distribution dropped by energy `(q^2+p^2)/2` (`U in [0, 7]` aliases); on `electromagnetic_gauge_transport`, the coboundary shift `(-d, partial d)` cancelled around closed loops; on `123456789ABCDEFG`, the out-of-domain tag `('undefined', 'not-a-hexadecimal-digit')`. |
+| **Kernel Residual ($\ker(q; s)$)** | Kernel fiber $x - s(q(x)) \in \ker(q; s)$ ($U \in [0, 7]$ aliases, complementary reading `((-1, 3), -1, -1)`); Common gauge cancels only with the whole field/path law; induction, relative drift and physical grounding changes remain. |
 | **Annihilator ($C \cdot E = 0$) & Closure** | In `electromagnetic_gauge_transport`, the coboundary-plus-path operator $C_{\mathrm{gauge}}$ satisfies $C_{\mathrm{gauge}} B_{\mathrm{shift}} = 0$ on all pure gauge shifts $B_{\mathrm{shift}} = (-d, \partial d)^T$; and in `123456789ABCDEFG`, `LAT-G` occupies ordinal slot 15 alongside `'0'` while carrying `('undefined', 'not-a-hexadecimal-digit')`, proving that ordinal slot equality never forces numeric identity. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=7$, excluded $E=17$, $U+E=24$, forbidden joint pairs $\lvert N(R) \rvert = 125$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Greatest common divisor array $\gcd(n,k)$, natural logarithm $\ln 2$, Catalan's alternating beta constant $G = \sum_{k \ge 0} (-1)^k / (2k+1)^2$ \| **Complementary**: Divisibility incidence $[k \mid n]$, reduced winding step $d / \gcd(m, d)$ \| `python3 methodologies/implicative_math_engine.py --lookup "LAT-G"` |
 

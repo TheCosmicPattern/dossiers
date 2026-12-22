@@ -45,6 +45,26 @@ class TestCosmicPatternCore(unittest.TestCase):
         self.assertEqual(res["balanced_sufficient_9_families"], 1232)
         self.assertEqual(res["uniform_reading_frequency_of_1232"], 792)
 
+    def test_cumulant_inclusion_chirality_and_mobius_regimes(self) -> None:
+        import projective_mobius_tropical_and_cyclic_fixpoint as proj
+        import sensor_calibration_permutation_tomography as cal
+
+        inc = cal.verify_carrier_free_inclusion_and_signed_cumulant_flags()
+        self.assertEqual(inc["general_r4_n5_to_10_dims"], [0, 0, 0, 14, 42, 90])
+        self.assertEqual(inc["catalan_n2r_dims"], [1, 2, 5, 14])
+        self.assertTrue(inc["n_tile_period6_seam_4_to_200"])
+        self.assertTrue(inc["two_level_noncollapse_4_to_200"])
+        self.assertEqual(inc["delayed_rounding_n8_var_k2"], [520852.0, 0.0, -520852.0])
+        self.assertEqual(inc["delayed_rounding_n15_var_k2"], [-1.0, 0.0, 1.0])
+        self.assertTrue(inc["signed_flag_nonsymmetric"])
+        self.assertTrue(inc["signed_105_to_14_reconstructed"])
+
+        mob = proj.verify_projective_cumulant_nonsymmetry_and_inversion()
+        self.assertEqual(mob["rational_mirror_inversion_v_pair"], ["-1251/20", "11377341/15680"])
+        self.assertEqual(mob["mirror_v2_ratio_bounds_over_B3"], ["1/4802", "15/4802"])
+        self.assertEqual(mob["nonsym_row30_slope_v_prime_0"], 4741632)
+        self.assertTrue(mob["skew_odd_pole_reversed_all_435_gaps"])
+
     def test_rectangular_bbp_spike_and_dual_plane_fd_sieve(self) -> None:
         import spiked_casorati_svd_and_fd_epoch_sieve as mri
 
@@ -92,6 +112,27 @@ class TestCosmicPatternCore(unittest.TestCase):
         self.assertTrue({nvn.rm13_encode_info4(i) for i in range(1, 16)} <= masks)
         self.assertEqual(rep["status"], "PASS")
         self.assertEqual(rep["domains_benchmarked"], 10)
+
+    def test_hydrogen_five_class_tessellation_and_spectroscopy(self) -> None:
+        import hydrogen_embedded_lens_eversion as hele
+        import projection_artifact_spectroscopy as pas
+
+        F = Fraction
+        self.assertEqual(hele.classify_5way([[F(0), F(0)], [F(0), F(0)]]), "NONE")
+        self.assertEqual(hele.classify_5way([[F(1), F(0)], [F(0), F(1)], [F(1), F(1)]]), "UNSYM")
+        self.assertEqual(hele.classify_5way([[F(2), F(1)], [F(1), F(3)]]), "SYM")
+        self.assertEqual(hele.classify_5way([[F(0), F(2)], [F(-2), F(0)]]), "ASYM")
+        self.assertEqual(hele.classify_5way([[F(1), F(2)], [F(0), F(3)]]), "NONSYM")
+
+        h13 = hele.verify_h13_ker_and_majorana_five_class_tessellation()
+        self.assertEqual(h13["majorana_16_dirac_bilinears"], {"SYM": 10, "ASYM": 6, "NONSYM": 0, "NONE": 0, "UNSYM": 0})
+        self.assertEqual(h13["two_species_majorana_tensor_8x8"]["SYM_dirac_x_ASYM_flavor_transition"], "ASYM")
+        self.assertEqual(h13["minimal_5x5_seesaw_schur_m_nu"]["guaranteed_massless_modes"], 1)
+
+        v1 = pas.verify_v1_reversible_readout_and_basis_duality()
+        self.assertEqual(v1["sigma_delta_recovered_states"], 42)
+        v7 = pas.verify_v7_discrete_continuum_scale_separation()
+        self.assertEqual(v7["desarguesian_saturation_unique_d"], [3])
 
     def test_svg_visual_assets_in_sync(self) -> None:
         proc = subprocess.run(

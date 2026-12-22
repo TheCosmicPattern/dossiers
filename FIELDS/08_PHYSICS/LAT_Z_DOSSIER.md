@@ -4,14 +4,11 @@
 > **[Overview](../../README.md)** · **[Demonstrators](../../demonstrators/README.md)** · **[Master Index](../../ALPHABET_DOSSIER_INDEX.md)** · **[Field 08 · Physics](README.md)** · ← [LAT-S (s/S)](LAT_S_DOSSIER.md) \| [GR-02 (β/Β)](GR_02_BETA_DOSSIER.md) →
 <!-- COSMIC-NAV-TOP -->
 
-## 1. Misunderstanding Addressed, Intuition & Concrete Witness
+## 1. Overview, Intuition & Concrete Witness
 
-- **Misunderstanding Addressed:** Inferring that the interior electric/magnetic field or radiative Poynting flux $E \times B$ is zero merely because the closed-loop boundary circulation $(\oint E \cdot \mathrm{d}l, \oint B \cdot \mathrm{d}l)$ vanishes.
-- **Space Bridged:** Between a closed-loop boundary integral (`0` on every constant field) and interior field energy / Poynting flux `(E x B, (|E|^2 + |B|^2)/2)`.
-- **Concrete Picture (`Zero Loop Integral, Nonzero Poynting Flux`):** Sum any constant field $(E, B)$ around the closed triangle with edge vectors `(2, 0), (-1, 1), (-1, -1)`: because the edge vectors sum to `(0, 0)`, the loop circulation is `(0, 0)` on **all 4 states** (`E = 0` excluded, `U = 3` unresolved aliases). Yet the interior Poynting flux and energy density `(E x B, (|E|^2 + |B|^2)/2)` take four distinct values `(0, 1/2), (1, 1), (2, 5/2), (0, 0)`, separating all four states completely.
-- **Reason:** A closed polygon boundary operator annihilates every constant field identically ($\sum e_i = 0 \implies \sum E \cdot e_i = 0$), so vanishing holonomy puts all constant fields in $\ker(C_{\mathrm{loop}})$.
-- **Failing Twin:** Concluding `E = B = 0` from `oint E . dl = 0` collapses `((2, 0), (0, 1))` (flux `2`, energy `5/2`) onto the vacuum `((0, 0), (0, 0))`.
-- **7-Bit Complement & Parity Geometry:** `0x7A` (`'z'`) $\oplus \mathtt{0x7F} = \mathtt{0x05}$ (`ENQ`; `122 + 5 = 127`, bit-weights `5 + 2 = 7`) — fixed-width bitwise duality, distinct from carrier exclusion ($E = 0$).
+- **Mathematical Insight (`LAT-Z`)**: `'Z'` (`90`) complements `'%'` (`37`) via `0x7F`, uniting modular zero closure `0 mod m`, boundary-vanishing electrostatic loops (`holonomy_not_emission`, `|K| = 4`), and the integer ring `Z`.
+- **7-Bit Complement & Parity Geometry**: `0x7A` ('z') $\oplus \mathtt{0x7F} = \mathtt{0x05}$ (ENQ; `122 + 5 = 127`, bit-weights `5 + 2 = 7`) — distinct from carrier exclusion ($E = 0$).
+- **Concrete Picture (`LAT-Z` on `holonomy not emission`)**: Integrate any uniform `(E, B)` field around a closed triangle: because the edge vectors sum to `(0, 0)`, loop circulation is identically `(0, 0)` on all 4 states (`E = 0` excluded). Zero boundary circulation never implies zero interior Poynting radiation `E x B`.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Description · Logic · Arithmetic) |
 |---|---|---|
@@ -36,7 +33,7 @@
 | **Evaluated Coordinate $O(x)$** | **State**: `(E, B) over closed triangle edges ((2,0), (-1,1), (-1,-1)) (\|K\| = 4)` \| **Evaluation**: `O(Z; E, B) = (sum E . dl, sum B . dl) = (0, 0) (closed-loop zero circulation)` \| **Difference**: `Total boundary annihilator E = 0, \|H(p)\| = 4, U = 3; interior (E x B, (\|E\|^2+\|B\|^2)/2) separates all 4 states` |
 | **Forward Projection ($q : K \twoheadrightarrow I_p$)** | Partitions `interaction_constitution:holonomy_not_emission` into `1` primary classes ($\lvert H(p)\rvert \in [4, 4]$). Decide compatibility of the attained source and close only distinctions inert under continuations. |
 | **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Role-anchored section $s((0, 0)) = ('constant-field', (1 ... 1), (-1, -1)))$ ($q \circ s = \mathrm{id}$ across `1` classes of `interaction_constitution:holonomy_not_emission`). |
-| **Kernel Residual ($\ker(q; s)$)** | The constant interior field $(E, B)$ annihilated by closed-triangle circulation (`U = 3` aliases, `E = 0` excluded): all 4 states yield `(0, 0)` around the boundary while differing in interior Poynting flux $E \times B$ and energy $(\lVert E\rVert^2 + \lVert B\rVert^2)/2$. |
+| **Kernel Residual ($\ker(q; s)$)** | Kernel fiber $x - s(q(x)) \in \ker(q; s)$ ($U \in [3, 3]$ aliases, complementary reading `(0, 1/2)`); Zero residual in one comparison does not imply global disappearance or zero field. |
 | **Annihilator ($C \cdot E = 0$) & Closure** | In `holonomy_not_emission` ($\lvert K\rvert=4$), the closed-polygon integral $C_{\mathrm{loop}}(E, B) = (\sum E \cdot e, \sum B \cdot e)$ applies a **total annihilator** ($C_{\mathrm{loop}} = 0$ on all constant fields) so $\lvert H(x; p)\rvert = 4$ and $U = 3, E = 0$; adjoining Observation 2 $(E \times B, \frac{1}{2}(\lvert E\rvert^2+\lvert B\rvert^2))$ resolves all 4 states to singletons ($\lvert H(\Omega)\rvert = 1, U = 0$). \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=3$, excluded $E=0$ (null boundary exclusion), $U+E=3$, forbidden joint pairs $\lvert N(R) \rvert = 0$ (free direct product)) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Third tetrahedral phase coordinate $Z$, identically zero holonomy sequence $0$, modular quadratic residue roots \| **Complementary**: Constant unit sequence $1$, Möbius poset inverse $\mu(n/d)[d \mid n]$ \| `python3 methodologies/implicative_math_engine.py --lookup "LAT-Z"` |
 

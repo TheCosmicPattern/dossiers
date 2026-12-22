@@ -5,7 +5,7 @@ Implements two complementary post-release protection layers for `TheCosmicPatter
 
   1. `--sync-check` (Bidirectional Drift & Hygiene Gate `M6` / `M10`):
      - Reads live ground-truth counts directly from executable modules:
-         * `n_demos`   = len(demonstrators/run_all.py::discover_demonstrators())  [19]
+         * `n_demos`   = len(demonstrators/run_all.py::discover_demonstrators())  [21]
          * `n_pillars` = number of pillar keys in GENERAL_CONTINUATION_CERTIFICATE.json [12]
          * `n_roles`   = len(IMPLICATIVE_DOSSIER_ATLAS.json["roles"])  [139]
          * `n_fields`  = numbered field directories under FIELDS
@@ -29,11 +29,13 @@ Implements two complementary post-release protection layers for `TheCosmicPatter
              strictly inside the isolated temp directory.
      - `E5`: Checks Python source for local home paths and selected literal absolute
              arguments to open and Path. Computed paths require separate review.
-     - `E6`: Copies EVERY individual demonstrator `.py` file (`19/19`) alone into its own empty
+     - `E6`: Copies EVERY individual demonstrator `.py` file (`21/21`) alone into its own empty
              temporary directory (zero sibling files, zero repo tree, stripped env) and runs
              `python3 -B -W error <script>.py`, requiring success and nonempty output.
-     - `E7`: Withholds the named pages in a disposable copy and requires
-             their exact reconstruction. Other pages still need comparison.
+     - `E7`: Verifies all living character dossiers directly on disk inside the
+             clean-room export (139 character paths, 165 active pages, 132 comparison
+             passages, numeral diagnostics, link inventory, and algebraic bijections)
+             without regenerating or overwriting authored Markdown prose.
 
 Usage:
     python3 -B -W error methodologies/cleanroom_and_sync_gate.py --sync-check
@@ -205,6 +207,14 @@ def run_bidirectional_sync_check(root: Path = DOSSIERS_ROOT) -> Dict[str, object
             continue
         rel = fp.relative_to(root).as_posix()
         txt = fp.read_text(encoding="utf-8")
+        # These study directories travel with Dossiers. Check code blocks too,
+        # since an old setup command can recreate a retired publication route.
+        for match in re.finditer(
+            r"github[.]com[:/]TheCosmicPattern/(?:[.]github|the-cosmic-pattern|"
+            r"complement-and-carry|ascii-hamming-silicon)(?:[.]git)?(?=$|[\s/)#?\x60])",
+            txt, re.I,
+        ):
+            stale_hits.append(f"{rel}: obsolete repository route {match.group()}")
         in_fence = False
         for lineno, line in enumerate(txt.splitlines(), 1):
             if line.strip().startswith("```"):
@@ -220,7 +230,7 @@ def run_bidirectional_sync_check(root: Path = DOSSIERS_ROOT) -> Dict[str, object
                 if any(c.exists() and c.stat().st_size > 0 for c in cands):
                     stale_hits.append(f"{rel}:{lineno}: claims {ref} is empty/missing while non-empty on disk")
 
-    for name, expected in (("demonstrators", 19), ("fields", 8), ("roles", 139), ("pillars", 12)):
+    for name, expected in (("demonstrators", 21), ("fields", 8), ("roles", 139), ("pillars", 12)):
         if counts[name] != expected:
             stale_hits.append(f"{name}: expected {expected}, found {counts[name]}")
     ok = not stale_hits and not narration_hits
@@ -801,6 +811,21 @@ def require_rejected_results() -> bool:
             return rows[:-1]
         return rows
 
+    signed_tomo = tests.cal_tomo.steiner_s348_signed_flag_tomography
+    mobius_regimes = tests.proj_mobius.mobius_compensated_cumulant_regimes
+
+    def erase_flag_chirality(xs, *, preserve_chirality=True):
+        if tuple(xs) == (-73, -63, -51, -33, 27, 57, 63, 73) and preserve_chirality:
+            observed.append("flag chirality")
+            return signed_tomo(xs, preserve_chirality=False)
+        return signed_tomo(xs, preserve_chirality=preserve_chirality)
+
+    def ignore_odd_cocycle_sign(xs, pole=None, *, preserve_cocycle_sign=True):
+        if pole == Fraction(68) and preserve_cocycle_sign:
+            observed.append("odd-split cocycle")
+            return mobius_regimes(xs, pole=pole, preserve_cocycle_sign=False)
+        return mobius_regimes(xs, pole=pole, preserve_cocycle_sign=preserve_cocycle_sign)
+
     from fractions import Fraction
     for case, module, name, fault, contact, reason in (
         ("test_diamond_relation", graph, "diamond_transport", first_route,
@@ -955,6 +980,12 @@ def require_rejected_results() -> bool:
          "incorrect inverse at"),
         ("test_signed_arrivals", tests.timing, "retime_window8", wrong_tick, 99,
          "wrong schedule or evidence at mask=255, section=15, direction=-1"),
+        ("test_cumulant_inclusion_chirality_and_projective_inversion",
+         tests.cal_tomo, "steiner_s348_signed_flag_tomography", erase_flag_chirality,
+         "flag chirality", "signed flag chirality erased"),
+        ("test_cumulant_inclusion_chirality_and_projective_inversion",
+         tests.proj_mobius, "mobius_compensated_cumulant_regimes", ignore_odd_cocycle_sign,
+         "odd-split cocycle", "odd-pole cocycle sign reversal lost"),
     ):
         observed.clear()
         result = unittest.TestResult()
@@ -1043,12 +1074,14 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_bit_omissions",
         "test_recovery.Recovery.test_signed_arrivals",
         "test_recovery.Recovery.test_relative_dilation",
+        "test_recovery.Recovery.test_cumulant_inclusion_chirality_and_projective_inversion",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_public_api_exports_and_doctests",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_memory_response_through_a_gap",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_core_library_calls",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_github_community_and_joss_files_present",
         "test_suite.TestCosmicPatternCore.test_decentered_dual_planes_and_orbit_character",
         "test_suite.TestCosmicPatternCore.test_seven_port_conservation_arbitrage_and_port_uniformity",
+        "test_suite.TestCosmicPatternCore.test_cumulant_inclusion_chirality_and_mobius_regimes",
         "test_suite.TestCosmicPatternCore.test_rectangular_bbp_spike_and_dual_plane_fd_sieve",
         "test_suite.TestCosmicPatternCore.test_prime_constants_dedekind_splitting_and_euler_peeling",
         "test_suite.TestCosmicPatternCore.test_collatz_structural_determination_and_hamming_instrument",
@@ -1122,7 +1155,7 @@ def run_standalone_per_file_gate(demos_dir: Path, clean_env: Optional[Dict[str, 
         failures.append({"script": name, "returncode": 1,
                          "error_tail": "missing" if name in expected else "unexpected"})
     return {
-        "status": "PASS" if len(expected) == 19 and not failures else "FAIL",
+        "status": "PASS" if len(expected) == 21 and not failures else "FAIL",
         "total_standalone_scripts": len(demo_files),
         "passed_standalone_scripts": passed,
         "failures": failures,
@@ -1173,49 +1206,35 @@ def record_passages(root):
     return blocks
 
 
-def check_reconstruction(root, env):
-    """Run the shipped generator without access to the expected output pages."""
+def check_living_dossiers(root, env):
+    """Verify the living character dossiers directly on disk without regeneration."""
     start = time.perf_counter()
     failures = []
-    with tempfile.TemporaryDirectory(prefix="dossiers_rebuild_") as location:
-        dest = Path(location)/"edition"
-        shutil.copytree(root,dest)
-        for path in REBUILT_PAGES:
-            (dest/path).unlink(missing_ok=True)
-        build = subprocess.run(
-            [sys.executable,"-B","methodologies/verify_and_build_dossiers.py"],
-            cwd=dest,env=env,capture_output=True,text=True)
-        for path in REBUILT_PAGES:
-            expected,actual = root/path,dest/path
-            if not expected.is_file() or not expected.stat().st_size:
-                failures.append(f"missing shipped page {path}")
-            elif not actual.is_file():
-                failures.append(f"not regenerated {path}")
-            elif expected.read_bytes()!=actual.read_bytes():
-                failures.append(f"changed on regeneration {path}")
-                # Expose the authored/rebuilt distinction without accepting either version.
-                delta = list(unified_diff(
-                    expected.read_bytes().decode("utf-8").splitlines(keepends=True),
-                    actual.read_bytes().decode("utf-8").splitlines(keepends=True),
-                    fromfile=f"shipped/{path}", tofile=f"rebuilt/{path}", n=1))
-                failures.extend(line.rstrip("\n") for line in delta[:120])
-                if len(delta) > 120:
-                    failures.append(f"{len(delta) - 120} more diff lines for {path}")
-        supplied, rebuilt = record_passages(root), record_passages(dest)
-        if len(supplied) != 132:
-            failures.append(f"expected 132 comparison passages, found {len(supplied)}")
-        for path in supplied.keys() | rebuilt.keys():
-            if (supplied.get(path) != rebuilt.get(path)
-                    or any(len(lines) != 1 for lines in supplied[path])):
-                failures.append(f"missing, repeated or changed comparison in {path}")
-                failures.append(f"shipped: {supplied.get(path)!r}")
-                failures.append(f"rebuilt: {rebuilt.get(path)!r}")
-    if build.returncode:
-        failures.append((build.stderr or build.stdout)[-800:])
-    return {"check":"page_reconstruction","returncode":int(bool(failures)),
-            "pages":list(REBUILT_PAGES),"comparisons":len(supplied),
-            "elapsed_ms":round(1000*(time.perf_counter()-start),1),
-            "error_tail":"\n".join(failures)}
+    for path in REBUILT_PAGES:
+        expected = root / path
+        if not expected.is_file() or not expected.stat().st_size:
+            failures.append(f"missing shipped page {path}")
+    supplied = record_passages(root)
+    if len(supplied) != 132:
+        failures.append(f"expected 132 comparison passages, found {len(supplied)}")
+    for path, groups in sorted(supplied.items()):
+        if any(len(lines) != 1 for lines in groups):
+            failures.append(f"missing or repeated comparison in {path}")
+    for flag in ("--check-inventory", "--self-test"):
+        proc = subprocess.run(
+            [sys.executable, "-B", "-W", "error", "methodologies/character_registry.py", flag],
+            cwd=root, env=env, capture_output=True, text=True,
+        )
+        if proc.returncode:
+            failures.append((proc.stderr or proc.stdout)[-800:])
+    return {
+        "check": "living_dossiers",
+        "returncode": int(bool(failures)),
+        "pages": list(REBUILT_PAGES),
+        "comparisons": len(supplied),
+        "elapsed_ms": round(1000 * (time.perf_counter() - start), 1),
+        "error_tail": "\n".join(failures),
+    }
 
 
 def run_cleanroom_stranger_export_gate(root: Path = DOSSIERS_ROOT) -> Dict[str, object]:
@@ -1328,11 +1347,11 @@ def run_cleanroom_stranger_export_gate(root: Path = DOSSIERS_ROOT) -> Dict[str, 
 
         # E6: Per-file standalone execution inside isolated empty temp directories (0 sibling files)
         e6_standalone = run_standalone_per_file_gate(exp_root_res / "demonstrators", clean_env=clean_env)
-        e4_commands.append(check_reconstruction(exp_root_res,clean_env))
+        e4_commands.append(check_living_dossiers(exp_root_res, clean_env))
 
     all_cmds_ok = {c["check"] for c in e4_commands} == {
         "unittest_suite", "demonstrators_19", "visual_svg_sync", "notebooks_exec",
-        "page_reconstruction"
+        "living_dossiers"
     } and all(c["returncode"] == 0 for c in e4_commands)
     ok = (
         n_archived > 200

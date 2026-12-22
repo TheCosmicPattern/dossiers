@@ -9,12 +9,8 @@
 ## 1. Overview, Intuition & Concrete Witness
 
 - **Mathematical Insight (`CONCEPT-GF`)**: Separates polynomial-trace Galois fields `GF(8) = F_2[x]/(x^3+x+1)` (`f(x) = c ^ Tr(ax ^ bx^3) ^ p[x=0]`) from discrete-time generating functions `H_{LM}(z) = H_L(z)H_M(z^L)` (linking remainder and quotient strides) and Fermi coupling `G_F`.
-- **Misunderstanding Addressed**: People routinely assume finite-field multiplication over `GF(8)` requires lookup tables or carry arithmetic, or conflate case-folded glyph families (`'G'` vs `'g'`) with distinct codepoints.
-- **Space Bridged**: Bridges `GF(8)` polynomial trace algebra and word-free Mattson–Solomon bitwise-AND (`rx_product`, `rx_count`) with mixed-radix generating functions `H_{LM}(z) = H_L(z)H_M(z^L)` and `alphabet_encoding_return` case-bit resolution.
 - **7-Bit Complement & Parity Geometry**: `0x47` ('G') $\oplus \mathtt{0x7F} = \mathtt{0x38}$ ('8'; `71 + 56 = 127`, bit-weights `4 + 3 = 7`) — distinct from carrier exclusion ($E = 115$).
 - **Concrete Picture (`CONCEPT-GF` on `alphabet encoding return`)**: On the 7-bit character codes of `alphabet_encoding_return` (`|K| = 117`), Galois field `GF(2^3) = F_2[x]/(x^3 + x + 1)` indexes `[7,4,3]` Hamming syndromes without integer multiplication, while rational generating functions `(1 - z^m)G(z)` fold periodic carry tables into finite polynomials.
-  - **Reason:** Evaluating on the 7-point cyclic orbit `GF(8)^x` turns polynomial multiplication into exact bitwise-AND `ev(P*Q) = ev(P) & ev(Q)` (`rx_product`), and keeping `p[x=0]` separate isolates all `240` non-codeword functions from the `16` `[8,4,4]` codewords.
-  - **Failing Twin:** Naive case-folding merges `'G'` (`71`) with `'g'` (`103`), and setting `b = p = 0` truncates `240` valid Boolean functions onto the `16`-word linear trace subspace.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Arithmetic · Logic · Description) |
 |---|---|---|

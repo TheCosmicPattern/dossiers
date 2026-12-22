@@ -7,12 +7,8 @@
 ## 1. Overview, Missing-Uppercase Singleton Structure & Concrete Witness
 
 - **Mathematical Insight (`VAR-epsilon`)**: Lunate `ϵ` (`U+03F5`) has **no uppercase partner** and registers as a distinct typographical variant of standard `ε` (`U+03B5`), pinning set membership or exact residual separately (`|H(p)| = 1, U = 0`).
-- **Misunderstanding Addressed**: People routinely assume Unicode compatibility normalization (`NFKC`) or naive case-folding preserves mathematical distinctions because `ϵ` and `ε` look like stylistic fonts of the same letter, or assume every lowercase Greek symbol has an uppercase twin.
-- **Space Bridged**: Bridges Unicode codepoint typography (`U+03F5` vs. `U+03B5`, missing uppercase `U+0391..U+03A9` partner) directly to finite fiber invariance (`|H(p)| = 1`, zero ambiguity `U = 0`) for technical operator notation.
 - **7-Bit Complement & Parity Geometry**: `0x75` ('u') $\oplus \mathtt{0x7F} = \mathtt{0x0A}$ (LF; `117 + 10 = 127`, bit-weights `5 + 2 = 7`) — distinct from carrier exclusion ($E = 116$).
 - **Concrete Picture (`VAR-epsilon` on `alphabet encoding return`)**: Every ordinary Greek letter family (`α/Α` .. `ω/Ω`) comes in a lowercase and uppercase pair (`|H(p)| = 2, U = 1` under `case_return`), whereas the six technical symbol codepoints (`ϵ, ϑ, ϰ, ϖ, ϱ, ϕ`) sit outside `U+0391..U+03C9` with **no uppercase partner at all** — forming an active null-alias singleton (`|H(p)| = 1, U = 0`) at every `VAR-*` glyph so one equation can co-host two distinct roles of the same Greek root, unless naive Unicode `NFKC` compatibility folding crushes `VAR-*` onto its parent lowercase letter and inflates the case-folded fiber from `1` to `3`.
-  - **Reason:** Keeping `ϵ` (`U+03F5`) disjoint from `{ε, Ε}` preserves a clean `|H| = 1` channel for set membership (`x ∈ A`) or small residual (`ε > 0`) in the very same expression without lexical collision.
-  - **Failing Twin:** Applying `unicodedata.normalize('NFKC', ch)` before `casefold()` collapses `ϵ` (`U+03F5`) onto `ε` (`U+03B5`), inflating the `ε`-fiber from `|H| = 2` (or `1` for `ϵ` alone) to `|H| = 3` and silently erasing the distinction between membership and tolerance.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Description · Logic · Arithmetic) |
 |---|---|---|

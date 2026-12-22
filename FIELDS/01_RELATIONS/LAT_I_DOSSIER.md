@@ -4,14 +4,11 @@
 > **[Overview](../../README.md)** · **[Demonstrators](../../demonstrators/README.md)** · **[Master Index](../../ALPHABET_DOSSIER_INDEX.md)** · **[Field 01 · Relations](README.md)** · ← [Field 01 Atlas](00_RELATIONS_ATLAS.md) \| [LAT-J (j/J)](LAT_J_DOSSIER.md) →
 <!-- COSMIC-NAV-TOP -->
 
-## 1. Misunderstanding Addressed, Intuition & Concrete Witness
+## 1. Overview, Intuition & Concrete Witness
 
-- **Misunderstanding Addressed:** Treating a single channel reading (`a` alone or `b` alone) as if it identified an occurrence, or assuming that because all `2 x 2 = 4` marginal combinations are legal (`|N(R)| = 0`), one channel must determine the other.
-- **Space Bridged:** Between two independent binary switches `a, b in {0, 1}` and the 4-instance state space `k in {0, 1, 2, 3}` (`(0,0,0), (1,0,1), (2,1,1), (3,1,0)`).
-- **Concrete Picture (`2` Switches, `4` Runs):** Neither switch `a` nor switch `b` alone identifies which of the 4 runs `k in {0,1,2,3}` occurred: observing `a = 0` leaves `H_a = {0, 1}`, and observing `b = 0` leaves `H_b = {0, 3}`. Intersecting both fibers (`H_a cap H_b = {0}`) isolates every instance `k` uniquely (`|H(Omega)| = 1`).
-- **Reason:** Free Cartesian independence (`|N(R)| = 0`) means `a` and `b` carry zero mutual constraint—so each channel leaves a 2-state fiber (`U = 1`), and only their intersection pins `k`.
-- **Failing Twin:** Querying a content-addressable store by `a` alone merges `k = 0` (`b = 0`) and `k = 1` (`b = 1`) into one bucket.
-- **7-Bit Complement & Parity Geometry:** `0x69` (`'i'`) $\oplus \mathtt{0x7F} = \mathtt{0x16}$ (`SYN`; `105 + 22 = 127`, bit-weights `4 + 3 = 7`) — fixed-width bitwise duality, distinct from carrier exclusion ($E = 2$).
+- **Mathematical Insight (`LAT-I`)**: Occurrence index `'I'` preserves individual state identity even when projected primary values collide (`(1, 0, 1)` vs `(0, 0, 0)`), and maps under `0x7F` directly onto `'6'` (`54`), pairing instance identity with the 2nd omitted decimal cut in `{3,6,9}`.
+- **7-Bit Complement & Parity Geometry**: `0x69` ('i') $\oplus \mathtt{0x7F} = \mathtt{0x16}$ (SYN; `105 + 22 = 127`, bit-weights `4 + 3 = 7`) — distinct from carrier exclusion ($E = 2$).
+- **Concrete Picture (`LAT-I` on `admission joint parameters`)**: Neither switch `a` nor switch `b` alone identifies which of the 4 test-bench runs `k in {0,1,2,3}` occurred, yet intersecting `H_a` (`{0,1}` or `{2,3}`) with `H_b` (`{0,3}` or `{1,2}`) isolates every instance `k` uniquely (`|H(Omega)| = 1`).
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Description · Logic · Arithmetic) |
 |---|---|---|
@@ -35,7 +32,7 @@
 | **Evaluated Coordinate $O(x)$** | **State**: `(k, a, b) with k in {0, 1, 2, 3}, (a, b) in {0, 1}^2` \| **Evaluation**: `O(I; k, a, b) = k via H_a(k) intersect H_b(k) = {k} (instance identity recovery)` \| **Difference**: `Delta(I; k, dk) separates k in {0,1} (same a=0) via db != 0 and k in {1,2} (same b=1) via da != 0` |
 | **Forward Projection ($q : K \twoheadrightarrow I_p$)** | Partitions `interaction_constitution:admission_joint_parameters` into `2` primary classes ($\lvert H(p)\rvert \in [2, 2]$). A state/participant coordinate with source membership and complementary-subset. |
 | **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Role-anchored section $s('0') = (0, 0, 0)$ ($q \circ s = \mathrm{id}$ across `2` classes of `interaction_constitution:admission_joint_parameters`). |
-| **Kernel Residual ($\ker(q; s)$)** | The companion switch `b` dropped when reading `a` alone (`U = 1` alias per fiber): `a = 0` merges `(0, 0, 0)` with `(1, 0, 1)`, and `a = 1` merges `(2, 1, 1)` with `(3, 1, 0)`. |
+| **Kernel Residual ($\ker(q; s)$)** | Kernel fiber $x - s(q(x)) \in \ker(q; s)$ ($U \in [1, 1]$ aliases, complementary reading `'0'`); A label is not a complete physical preparation; the compatible fiber retains alternatives. |
 | **Annihilator ($C \cdot E = 0$) & Closure** | On `admission_joint_parameters`, Observation 1 annihilates differences within $k \in \{0,1\}$ and $\{2,3\}$ ($C_1$), while Observation 2 annihilates differences within $k \in \{0,3\}$ and $\{1,2\}$ ($C_2$); their joint matrix $\begin{pmatrix} C_1 \\ C_2 \end{pmatrix}$ has trivial kernel ($\ker = 0$). \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`False`** (joint agreement has $U = 0$; aliases $U=1$, excluded $E=2$, $U+E=3$, forbidden joint pairs $\lvert N(R) \rvert = 0$ (free direct product)) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Identity & divisibility incidence $[k \mid n]$, constant unit sequence $1$, positive natural indices $n \ge 1$ \| **Complementary**: Fixed-point-free derangements $!n$, Möbius inverse matrix $\mu(n/k)[k \mid n]$ \| `python3 methodologies/implicative_math_engine.py --lookup "LAT-I"` |
 

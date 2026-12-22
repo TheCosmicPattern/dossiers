@@ -6,16 +6,17 @@
 
 > **Full Scope**: Hexadecimal & 16-Place Display Dossier (`10..15`, `123456789ABCDEF` `0/G`, `hamming7_kernel_chart` & Unimodular $16 \times 16$ `integer_h_prime_matrix()`)
 
-## 1. Misunderstanding Addressed, Intuition & Concrete Witness
+## 1. Overview, Intuition & Concrete Witness
 
+- **Mathematical Insight (`NUM-HEX-BRIDGE`)**: At position `15` of the 16-slot hex display, `'0'` returns `('defined', 0)` while `'G'` returns `('undefined', 'not-a-hexadecimal-digit')`, while rows `10..15` adjoin composite/zero anchors `(9, 10, 12, 14, 15, 0)` to make the `16x16` matrix `H_{16}` unimodular (`|det| = 1`).
 - **Misunderstanding Addressed:** Treating ordinal slot position (`index = 15`) as if it guaranteed numeric validity (`0` vs. `'G'`), or assuming the 4 bit rows and 6 prime valuations (`10` rows) span a full unimodular `16 x 16` integer basis without adding the `6` composite/zero rows `(9, 10, 12, 14, 15, 0)`.
 - **Space Bridged:** Between 16-slot display position and hexadecimal value (`0..15` vs. `not-a-hexadecimal-digit`), and between a 10-row prime/bit projection (leaving a 6D integer kernel) and the unimodular `16 x 16` matrix `H_16` (`|det| = 1`).
+- **7-Bit Complement & Parity Geometry**: `0x41` ('A') $\oplus \mathtt{0x7F} = \mathtt{0x3E}$ ('>'; `65 + 62 = 127`, bit-weights `2 + 5 = 7`) — distinct from carrier exclusion ($E = 115$).
 - **Concrete Picture (`16-Slot Ruler` & `6 Missing Rows of H_16`):**
   1. Compare `123456789ABCDEF0` and `123456789ABCDEFG`: slots `0..14` carry digits `1..F`, while at slot `15` `'0'` wraps modulo `16` whereas `'G'` returns `('undefined', 'not-a-hexadecimal-digit')`.
-  2. On addresses `1..15, 0`, the `4` binary bit rows plus `6` prime valuations (`p in {2,3,5,7,11,13}`) resolve `1, 2, 3, 4, 5, 6, 7, 8, 11, 13`—leaving the exact 6-dimensional kernel `(9, 10, 12, 14, 15, 0)` that completes `H_16` to `|det| = 1`.
-- **Reason:** Positional index `15` does not encode radix membership, and prime powers `9 = 3^2` or higher composites `10, 12, 14, 15` plus `0` are linearly independent of the 10-row bit/prime-support basis.
+  2. On addresses `1..15, 0`, the `4` binary bit rows plus `6` prime valuations (`p in {2,3,5,7,11,13}`) resolve `1, 2, 3, 4, 5, 6, 7, 8, 11, 13`—leaving six free coordinates for the kernel `(9, 10, 12, 14, 15, 0)` that completes `H_16` to `|det| = 1`.
+- **Reason:** Positional index `15` does not encode radix membership, and the indicator rows for `9, 10, 12, 14, 15, 0` are linearly independent of the 10-row bit/prime-support basis.
 - **Failing Twin:** Coercing `'G'` at slot `15` to `0` or `16` breaks hex validation; dropping the 6 residual rows `(9, 10, 12, 14, 15, 0)` leaves a 6D kernel.
-- **7-Bit Complement & Parity Geometry:** `0x41` (`'A'`) $\oplus \mathtt{0x7F} = \mathtt{0x3E}$ (`'>'`; `65 + 62 = 127`, bit-weights `2 + 5 = 7`) — fixed-width bitwise duality, distinct from carrier exclusion ($E = 115$).
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Arithmetic · Logic · Description) |
 |---|---|---|
