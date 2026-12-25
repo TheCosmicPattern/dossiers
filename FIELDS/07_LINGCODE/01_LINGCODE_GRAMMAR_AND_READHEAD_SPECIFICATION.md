@@ -80,6 +80,32 @@ $$F' = F \oplus b, \quad L' = \mathrm{rotl}_8(L, 1) \oplus b, \quad S' = (S + b 
 
 ---
 
+### Order discernment in the b/d/p/q aspect scene
+
+The native [offset calculation](../../OFFSET/OFFSET_DOSSIER.md#base-projection-quotient-and-directed-difference-in-one-offset-scene) distinguishes base, directed step, quotient and remainder through a mixed four-corner return. The same four glyphs have another actual relation in the continuous readhead above: which aspects of their ordering survive each lane?
+
+For any byte word, let $n_j$ count occurrences of bit $j$, and let $f_j$ be the initial bit of $F$. Then
+$F_{\rm end}=F_{\rm start}\oplus\bigoplus_i b_i,\qquad
+S_{\rm end}=S_{\rm start}+\sum_i b_i+\sum_{j=0}^7 2^j\lfloor(n_j+f_j)/2\rfloor\pmod{256}.$
+Indeed the overlap term at bit $j$ contributes on exactly those set-bit occurrences for which the running XOR bit is already one; that bit alternates at each such occurrence. Both lanes therefore preserve multiset readings but cannot discern order, for every initial state.
+
+For adjacent bytes $a,b$, exchanging their order changes the two-step $L$ reading by the XOR differential
+$\operatorname{rotl}_8(a\oplus b,1)\oplus(a\oplus b).$
+Each subsequent byte rotates this differential once. The differential vanishes precisely for $a\oplus b\in\{0,255\}$; it is not a general order certificate. The $R$ lane participates separately through its nonlinear update.
+
+For the 24 permutations of lowercase b,d,p,q from zero initial lanes, exact evaluation gives:
+
+| Reading | Distinct outcomes | Explicit unresolved order |
+|---|---:|---|
+| F | 1 (7) | all 24 |
+| S | 1 (119) | all 24 |
+| L | 23 | bqpd and dqbp (82) |
+| R | 23 | bqpd and dpbq (133) |
+| (L,R) | 24 | none |
+
+The two distinct collision fibers show why the attained joint reading, not either lane individually, determines order on this scene. This is a target-specific sufficient packing, not a universal claim that two lanes reconstruct arbitrary words. The geometric half-turn/reflection aspects, byte encodings and operational roles remain distinct readings of the admitted occurrence; the order certificate does not infer semantic equivalence from glyph shape. The four-letter scene thus supplies a concrete return from offset and presentation to the actual readhead, rather than an independent glyph analogy.
+
+
 ## 4. Explicit Scope Boundaries: Excluded Conflations vs. Verified Laws
 
 - **Excluded conflations**: Treating English inflection (`WHO` vs. `WHOM`) as $\mathbb{F}_2^3$ symmetry, claiming zero-failure decoding on weight-2 errors, assuming a uniform `0x20` Greek case-toggle across `Π..Ω` (where bit 5 carries into bit 6 to give `0x60`), or replacing linear `[7,4,3]` parity charts (`standard_lsb`, `rx_cyclic_lsb`, `sesscii_lsb`) with nonlinear $d_{\min} = 1$ basin tables.
