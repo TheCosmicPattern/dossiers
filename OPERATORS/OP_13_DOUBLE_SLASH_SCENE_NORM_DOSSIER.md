@@ -1,4 +1,4 @@
-# `OP-NORM-SCENE` (`//s`) — Domain-Normalized Completion Ratio & Affine Contrast Bridge
+# `OP-NORM-SCENE` (`//s`) — Whole-Scene Span & Affine Contrast Bridge
 
 <!-- COSMIC-NAV-TOP -->
 > **[Overview](../README.md)** · **[Demonstrators](../demonstrators/README.md)** · **[Master Index](../ALPHABET_DOSSIER_INDEX.md)** · **[Operators & Punctuation](README.md)** · ← [OP-12 :](OP_12_COLON_SCENE_TYPE_RATIO_DOSSIER.md) \| [OP-14 <](OP_14_LT_ORDER_BRA_DOSSIER.md) →
@@ -6,13 +6,13 @@
 
 ## 1. Overview, Intuition & Concrete Witness
 
-- **Mathematical Insight (`OP-NORM-SCENE`)**: Dividing by resolvable ambiguity span `M(x) = |K| - |H(Omega; x)|` normalizes unresolved ambiguity `U(x; J)` and excluded states `E(x; J)` (`U/M + E/M = 1`), proving the exact affine conservation law `(D_empty - D_full)*U = (D(J) - D_full)*M(x)` for signed contrast `D(J) = 2|H(x; J)| - |K|` across every scene size (`linear_elimination`).
+- The whole observation family fixes the span $M$ at the reference. Every history outside its full fibre either still agrees on $J$ or has already separated. Thus $U+E=M$ even when all three vanish.
 - **7-Bit Complement & Parity Geometry**: `0x2F` ('/') $\oplus \mathtt{0x7F} = \mathtt{0x50}$ ('P'; `47 + 80 = 127`, bit-weights `5 + 2 = 7`) — distinct from carrier exclusion ($E = 20$).
-- **Concrete Picture (`OP-NORM-SCENE` on `linear elimination`)**: In `linear_elimination` (`|K| = 25, M = 24`), `z1 + z2 = -4` has `(U, E) = (0, 24)` while `z1 + z2 = 0` has `(U, E) = (4, 20)`: dividing by resolvable span `M(x) = |K| - |H(Omega; x)|` maps every state and scene onto the common unit partition `U/M + E/M = 1` (`0 + 1` vs `1/6 + 5/6`).
+- **Concrete Picture (`OP-NORM-SCENE` on `linear elimination`)**: In `linear_elimination` (`|K| = 25, M = 24`), `z1 + z2 = -4` has `(U, E) = (0, 24)` while `z1 + z2 = 0` has `(U, E) = (4, 20)`: dividing by resolvable span `M(x) = |K| - |H(Omega; x)|` maps these two readings onto the common unit partition `U/M + E/M = 1` (`0 + 1` vs `1/6 + 5/6`).
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Arithmetic · Logic · Description) |
 |---|---|---|
-| **`OP-NORM-SCENE`** | Divides raw alias counts by `\|K\|` instead of `M(x) = \|K\| - \|H(Omega; x)\|`, conflating gauge symmetry with observation blur; retains only the scalar sum `z1 + z2`, omitting internal counter-balancing differences `z1 - z2`. | Couples sum `z1+z2` with antisymmetric difference `z1-z2` (`U -> 0`); normalizes resolution metrics against intrinsic symmetry multiplicity `\|H(Omega; x)\|` so irreducible gauge orbits are separated from observation ambiguity. |
+| **`OP-NORM-SCENE`** | Divides raw alias counts by `\|K\|` instead of `M(x) = \|K\| - \|H(Omega; x)\|`, conflating gauge symmetry with observation blur; retains only the scalar sum `z1 + z2`, omitting internal counter-balancing differences `z1 - z2`. | Couples sum `z1+z2` with antisymmetric difference `z1-z2` (`U -> 0`) and counts differences from the full fibre. |
 
 - **Minimal Executable Witness (`interaction_constitution:linear_elimination`, $|K| = 25$)**: **Strict Refinement (Obs 2 -> Obs 1, forward fails)** — checking Observation 1 at `(-2, 2)` retains $|H(p)| = 5$ compatible candidates (`1` reference state + **$U = 4$ unresolved aliases**) and leaves **$E = 20$ excluded states** ($U + E = 4 + 20 = 24 = M(x)$), with **$|N(R)| = 200$** impossible `(Obs 1, Obs 2)` pairs; adjoining Observation 2 drops unresolved aliases from $U = 4$ down to `0` (`python3 methodologies/implicative_math_engine.py --lookup "OP-NORM-SCENE"`).
 
@@ -23,18 +23,33 @@
 | `(-2, -2)` | `-4` | `(-2, -2)` | **Excluded State** ($y \in K \setminus H(x; p)$: ruled out by Obs 1) |
 | `(-2, -1)` | `-3` | `(-2, -1)` | **Excluded State** ($y \in K \setminus H(x; p)$: ruled out by Obs 1) |
 
+### What changes when incidents share time?
+
+Fix a reference history. Split at a time and let $s$ record the actual overlap, including any transition data needed to concatenate histories. Each history is uniquely a left and right restriction agreeing there. At each $s$ count all restrictions $T$, those agreeing with the reference on the observed coordinates $H$, and those agreeing on the full family $F$. The overlap can be hidden from the observer. Keep different paths with the same endpoint distinct.
+
+When observations restrict to the two windows and agreement means agreement on both, the whole counts are
+
+$$
+X=\sum_s X_L(s)X_R(s)\quad(X=T,H,F),\qquad
+M=T-F,\quad U=H-F,\quad E=T-H.
+$$
+
+Indeed, each summand counts a Cartesian product and different overlaps are disjoint. Thus $E=\sum_s(E_LT_R+H_LE_R)$ counts first separation exactly once. With more windows, keep both boundary indices on each interior window. Matrix multiplication counts the same histories in either bracketing. This associativity belongs to restriction and gluing. The incident operations may remain magmatic. A measurement crossing a cut must travel with enough data to evaluate it.
+
+**Same local counts, different whole.** Write F for full agreement, U for partial agreement only and E for separation. The left has one F at a and two U at b. The right has one F at a and one U at b. Place its remaining E at a or at b. Both local summaries stay fixed. The joined counts $(F,U,E)$ change from $(1,2,1)$ to $(1,2,2)$, moving the span from three to four. The reference is the F pair at a. Erasing the overlap before joining loses exactly this distinction.
+
 ## 2. Mathematical Specification (Quotient, Section, Kernel & Invariants)
 
 | Mathematical Dimension | Exact Specification (`OP-NORM-SCENE`) |
 |---|---|
-| **Identifier & Notation** | `OP-NORM-SCENE` (`//s`) — **Domain-Normalized Completion Ratio & Affine Contrast Bridge** |
+| **Identifier & Notation** | `OP-NORM-SCENE` (`//s`) — **Whole-Scene Span & Affine Contrast Bridge** |
 | **7-Bit Code & XOR Mirror** | `low7 = 0x2F` (`47`, `0b0101111`, 4-bit codeword `0000`) $\leftrightarrow$ `0x50` (`80` = `'P'`; `47 + 80 = 127`, bit weight `5 + 2 = 7`) |
 | **Verification Domain ($K$)** | `interaction_constitution:linear_elimination` ($\lvert K \rvert = 25$, $\lvert H(p) \rvert \in [1, 5]$, $\lvert H(\Omega) \rvert \in [1, 1]$; anchor `(-2, 2)`) |
 | **Evaluated Coordinate $O(x)$** | **State**: `(z1, z2) in {-2..2}^2 in linear_elimination (\|K\| = 25, M(x) = 24) & arbitrary scene carrier K` \| **Evaluation**: `O(NORM; x, J) = (U(x; J)/M(x), E(x; J)/M(x)) with U/M + E/M = 1 for M(x) = \|K\| - \|H(Omega; x)\| > 0` \| **Difference**: `Divides raw counts (U, E) by resolvable span M(x), mapping z1 + z2 = 0 (U=4, E=20) to (1/6, 5/6) and corners to (0, 1)` |
-| **Forward Projection ($q : K \twoheadrightarrow I_p$)** | The domain-normalized completion pair $\bigl(\frac{U(x; J)}{M(x)}, \frac{E(x; J)}{M(x)}\bigr)$ where $U(x; J) = \lvert H(x; J)\rvert - \lvert H(\Omega; x)\rvert$, $E(x; J) = \lvert K\rvert - \lvert H(x; J)\rvert$, and $M(x) = \lvert K\rvert - \lvert H(\Omega; x)\rvert = U(x; J) + E(x; J)$. |
+| **Forward Projection ($q : K \twoheadrightarrow I_p$)** | The pair of shares for $M>0$ $\bigl(\frac{U(x; J)}{M(x)}, \frac{E(x; J)}{M(x)}\bigr)$ where $U(x; J) = \lvert H(x; J)\rvert - \lvert H(\Omega; x)\rvert$, $E(x; J) = \lvert K\rvert - \lvert H(x; J)\rvert$, and $M(x) = \lvert K\rvert - \lvert H(\Omega; x)\rvert = U(x; J) + E(x; J)$. |
 | **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Fix the finite observation family and reference at positive span. For each attained fraction choose any retained subset with that fraction. This selects a representative, leaving other compatible subsets possible. The complete family realizes $(0,1)$. At zero span the quotient is undefined. |
-| **Kernel Residual ($\ker(q; s)$)** | The un-normalized ambient cardinality $\lvert K\rvert$, the intrinsic symmetry multiplicity $\lvert H(\Omega; x)\rvert = \lvert K\rvert - M(x)$, and the disagreement-signature fiber partition across $J_{\text{avail}}$. |
-| **Annihilator ($C \cdot E = 0$) & Closure** | Domain normalization subtracts the irreducible joint horizon $\lvert H(\Omega; x)\rvert$ from both $\lvert H(x; J)\rvert$ ($U(x; J) = \lvert H(x; J)\rvert - \lvert H(\Omega; x)\rvert$) and $\lvert K\rvert$ ($M(x) = \lvert K\rvert - \lvert H(\Omega; x)\rvert$). Thus `//s` measures ambiguity **strictly relative to what the full observation set $J_{\text{avail}}$ can distinguish**, never manufacturing a false singleton when $\lvert H(\Omega; x)\rvert > 1$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=4$, excluded $E=20$, $U+E=24$, forbidden joint pairs $\lvert N(R) \rvert = 200$) |
+| **Kernel Residual ($\ker(q; s)$)** | The ambient cardinality $\lvert K\rvert$, the intrinsic symmetry multiplicity $\lvert H(\Omega; x)\rvert = \lvert K\rvert - M(x)$, and the disagreement-signature fiber partition across $J_{\text{avail}}$. |
+| **Annihilator ($C \cdot E = 0$) & Closure** | The whole scene subtracts the irreducible joint horizon $\lvert H(\Omega; x)\rvert$ from both $\lvert H(x; J)\rvert$ ($U(x; J) = \lvert H(x; J)\rvert - \lvert H(\Omega; x)\rvert$) and $\lvert K\rvert$ ($M(x) = \lvert K\rvert - \lvert H(\Omega; x)\rvert$). Thus `//s` measures ambiguity **strictly relative to what the full observation set $J_{\text{avail}}$ can distinguish**, never manufacturing a false singleton when $\lvert H(\Omega; x)\rvert > 1$. \| `Obs 1 => Obs 2`: **`False`**, `Obs 2 => Obs 1`: **`True`** (joint agreement has $U = 0$; aliases $U=4$, excluded $E=20$, $U+E=24$, forbidden joint pairs $\lvert N(R) \rvert = 200$) |
 | **Closed-Form Invariants & Live CLI** | **Primary**: Signed contrast profile $D(J; x) = 2\lvert H(x; J)\rvert - \lvert K\rvert$, slice index $s = N + m - 1$, and Euclidean floor quotient $\lfloor n/k \rfloor$ \| **Complementary**: Modular remainder $n \bmod M(x)$ and observation-subset binomial counts $\binom{\lvert J_{\text{avail}}\rvert}{k}$ \| `python3 methodologies/implicative_math_engine.py --lookup "OP-NORM-SCENE"` |
 
 An additive quotient with a section gives [exact residual reconstruction](../RESIDUAL/RESIDUAL_DOSSIER.md); a split exact sequence additionally requires an additive section.
@@ -46,7 +61,7 @@ An additive quotient with a section gives [exact residual reconstruction](../RES
 ### How This Arises Within the Joint System
 
 For positive span, `//s` compares the unresolved occurrences with all occurrences distinguishable from the reference by the full observations.
-1. **Normalized Discrimination vs. Ambiguity**: At anchor $x \in K$, the excluded fraction $E(x; J) / M(x) = |K \setminus H(x; J)| / (|K| - |H(\Omega; x)|)$ records the share of distinguishable non-equivalent peers already ruled out, while the surviving compatible horizon $H(x; J) = K \setminus (K \setminus H(x; J))$ keeps all candidate alternatives still consistent with $J$.
+1. **Separation and remaining ambiguity**: For $M(x)>0$, the excluded fraction $E(x; J) / M(x) = |K \setminus H(x; J)| / (|K| - |H(\Omega; x)|)$ records the share of distinguishable non-equivalent peers already ruled out, while the surviving compatible horizon $H(x; J) = K \setminus (K \setminus H(x; J))$ keeps all candidate alternatives still consistent with $J$.
 2. **Signed contrast.** Put $D(J; x) = 2|H(x; J)| - |K|$. The count identity remains valid even at zero span.
 
 $$(D_{\text{empty}} - D_{\text{full}})\,U(x; J) = (D(J; x) - D_{\text{full}}(x))\,M(x).$$
@@ -57,7 +72,7 @@ At fixed positive span and known full contrast, $D-D_{\text{full}}=2U$ converts 
 
 ### Involutions, Complements & Annihilators
 
-For every observation subset $J$ at a reference with $M(x)>0$, the normalized fractions sum to one. The unnormalized difference remains valid at zero span.
+For every observation subset $J$ at a reference with $M(x)>0$, the shares sum to one. The count difference remains valid at zero span.
 
 $$\frac{U(x; J)}{M(x)} + \frac{E(x; J)}{M(x)} = 1, \qquad D(J; x) - D_{\text{full}}(x) = 2\,U(x; J).$$
 
@@ -111,7 +126,7 @@ $$U(x; a) + E(x; a) = 4 + 20 = 24 = M(x), \qquad \frac{4}{24} + \frac{20}{24} = 
 - **Atlas & Master Index**: [`OPERATORS/00_OPERATOR_SYMBOLOGY_ATLAS.md`](00_OPERATOR_SYMBOLOGY_ATLAS.md) · [`ALPHABET_DOSSIER_INDEX.md`](../ALPHABET_DOSSIER_INDEX.md)
 - **Related Operators**: quotient wrap (`quo`), `divmod`, `floor`, kernel pair `Eq`, section `s`, and quotient `q`
 - **Typed Greek Operations**: All 21 typed Greek operations and all 33 verified equation domains obey the exact completion balance $U(x; J)/M(x) + E(x; J)/M(x) = 1$
-- **Latin & Companion Roles**: [`LAT-S`](../FIELDS/08_PHYSICS/LAT_S_DOSSIER.md) (domain normalization index $s$), [`LAT-A`](../FIELDS/07_LINGCODE/LAT_A_DOSSIER.md) (compatible horizon), [`LAT-N`](../FIELDS/02_LOGIC_AND_COMPOSITION/LAT_N_DOSSIER.md) (excluded complement), [`LAT-Q`](../FIELDS/03_ARITHMETIC/LAT_Q_DOSSIER.md), [`MOD`](../MOD/MOD_DOSSIER.md)
+- **Latin & Companion Roles**: [`LAT-S`](../FIELDS/08_PHYSICS/LAT_S_DOSSIER.md) (scene span index $s$), [`LAT-A`](../FIELDS/07_LINGCODE/LAT_A_DOSSIER.md) (compatible horizon), [`LAT-N`](../FIELDS/02_LOGIC_AND_COMPOSITION/LAT_N_DOSSIER.md) (excluded complement), [`LAT-Q`](../FIELDS/03_ARITHMETIC/LAT_Q_DOSSIER.md), [`MOD`](../MOD/MOD_DOSSIER.md)
 - **Verified Equation Domains**: `interaction_constitution:linear_elimination`, `interaction_constitution:passive_storage_balance`, `interaction_constitution:alphabet_encoding_return`
 - **Primary Integer & Combinatorial Invariants**: Signed contrast profile $D(J; x) = 2\lvert H(x; J)\rvert - \lvert K\rvert$, slice index $s = N + m - 1$, and Euclidean floor quotient $\lfloor n/k \rfloor$
 - **Complementary & Kernel Invariants**: Modular remainder $n \bmod M(x)$ and observation-subset binomial counts $\binom{\lvert J_{\text{avail}}\rvert}{k}$
