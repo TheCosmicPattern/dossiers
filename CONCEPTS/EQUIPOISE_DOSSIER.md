@@ -127,7 +127,7 @@ $$\frac{V_{\mathrm{stat}}(\lambda)}{\tau_{\mathrm{amp}}(\lambda)} = \gamma\,\the
 1. **`{3, 6, 9}` 7-Bit Complements & `10 = 7 + 3` Deck Determinant Identity**: In 7-bit ASCII, `'3'` (`0x33 = 51`), `'6'` (`0x36 = 54`), and `'9'` (`0x39 = 57`) flip under `0x7F ^ c` onto `'L'` (`76`), `'I'` (`73`), and `'F'` (`70`), while on the $10 \times 10$ circulant deck, the 7-slot attained incidence matrix $X$ ($\det X = +7$) and 3-cut complement matrix $Y = J - X$ ($\det Y = -3$) satisfy $X X^T - 4J = Y Y^T$ and $Y^{-1} = -X^{-1} + J/21$.
 2. **Delimiter Complements**: `','` (`0x2C = 44`) flips under `0x7F ^ c` onto `'S'` (`0x53 = 83`), `'['` (`91`) onto `'$'` (`36`), and `']'` (`93`) onto `'"'` (`34`).
 3. **Codeword & Equality Mirrors**: `'E'` (`69`) and `':'` (`58`) are both cyclic `[7,4,3]` codewords (`69 ^ 58 = 127`); `'=' ^ 'B' = 0x7F` (`61 + 66 = 127`); and `'P' ^ '/' = 0x7F` (`80 + 47 = 127`).
-4. **Alias-to-Exclusion Conservation**: Across every domain $K$, normalized unresolved aliases and excluded states satisfy $\frac{U(x; J)}{M(x)} + \frac{E(x; J)}{M(x)} = 1$ and $D(J; x) - D_{\text{full}}(x) = 2\,U(x; J)$.
+4. **Alias-to-Exclusion Conservation**. On a finite scene $U+E=M$ and $D(J;x)-D_{\text{full}}(x)=2U$. Shares exist for $M>0$. At zero span all three counts vanish. [How the whole fixes the span across time](../OPERATORS/OP_13_DOUBLE_SLASH_SCENE_NORM_DOSSIER.md#what-changes-when-incidents-share-time).
 
 ## 4. Zero-Net-Mass Affine Run Couple, All-Splits Return Equation & Odd-Step Logarithmic Bound
 
@@ -161,6 +161,24 @@ For each parity word $v \in \{0, 1\}^L$, writing $(u, v_{\mathrm{end}})$ (or sim
    $$\ln \prod_{\text{odd } j} \left(1 + \frac{1}{3 x_j}\right) \;\le\; \frac{1}{3 x_0} + \frac{1}{9}\ln\frac{x_0 + 3k - 5}{x_0 - 2} \qquad (x_0 \ge 3,\; k \ge 1).$$
 
    **Scope Guard**: Both the All-Splits Return Equation and the odd-step logarithmic bound hold unconditionally, and exhaustive verification for $m \le 28$ gives `canary = {cycle}` (isolating only the `{1, 2}` cycle at $m = 2$); asymptotic uniform closure across $m \to \infty$ remains open.
+
+### Can the whole recover when each offset acted?
+
+Let $L\ge1$. At odd occurrences use $(3x+q_t)/2$ with signed odd offsets indexed from zero. At even occurrences halve. Each parity word occurs on exactly one start class modulo $2^L$, since successive parity choices split the current stride with odd terminal multiplier. Write
+
+$$
+C(w)=\sum_{j:w_j=1}2^j q_j 3^{\sum_{i>j}w_i}.
+$$
+
+The total over all words is $4^{L-1}\sum_j q_j$. Each term has $2^j$ prefixes, the factor $2^j$ and suffix weight $4^{L-1-j}$. This total forgets order. Keep instead the difference $B_t$ of the torque sums on the odd and even halves at time $t$. Then
+
+$$
+2B_t=4^{L-1}\left(2q_t+\sum_{j<t}q_j\right).
+$$
+
+Indeed later terms cancel across the free prefix bit, the current term occurs only on the odd side, and earlier terms replace one suffix sum $3+1$ by $3-1$. Recover each offset in time order by subtracting the already recovered prefix contribution. Even the final contrast is redundant given the total and the first $L-1$ contrasts. Fewer than $L$ rational linear readings cannot suffice on unrestricted odd schedules. Clear denominators in a nonzero rational kernel vector and double it to move between distinct odd schedules with identical readings.
+
+For $(1,1,5,1)$ and $(5,1,1,1)$ both totals are 512, yet the first contrasts are 64 and 320. [Follow the two actual histories](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#can-the-same-return-move-in-opposite-directions-at-the-same-time).
 
 ### Small-$L$ Exact Verification Table (`L = 1, 2, 3, 4`)
 
