@@ -8,13 +8,13 @@
 
 ## 1. Overview, Intuition & Concrete Witness
 
-- **Mathematical Insight (`FOUNDATIONAL-R`)**: Represents any relation as an exact 2-DOF transition difference `R = D - S` with conserved Stokes/Hermite interior cancellation and arbitrary-cardinality zero-discrepancy closure (`'R' ^ '-' = 0x7F`, `finite_return`).
+- **Mathematical Insight (`FOUNDATIONAL-R`)**: Distinguishes the admitted relation `R` from its transition-difference reading; in the additive PRCT chart `R = D - S` denotes that particular residual with conserved Stokes/Hermite interior cancellation and arbitrary-cardinality zero-discrepancy closure (`'R' ^ '-' = 0x7F`, `finite_return`).
 - **7-Bit Complement & Parity Geometry**: `0x52` ('R') $\oplus \mathtt{0x7F} = \mathtt{0x2D}$ ('-'; `82 + 45 = 127`, bit-weights `3 + 4 = 7`) — distinct from carrier exclusion ($E = 3$).
 - **Concrete Picture (`FOUNDATIONAL-R` on `finite return`)**: A relation `R` is the actual table of valid states linking channels `1` and `2`: in `finite_return` (`|K| = 5`), `4` of the `9` marginal combinations are forbidden (`|N(R)| = 4`), and intersecting `H_1` with `H_2` returns each valid state `x`.
 
 | Role | Isolated Projection (Information Omitted) | Split-Exact Formulation (Logic · Arithmetic · Description) |
 |---|---|---|
-| **`FOUNDATIONAL-R`** | Merges distinct state occurrences whenever their primary projected values coincide. | Replaces lossy boolean projections with invertible transition differentials `R = D - S` in state-space recurrences and relational specifications. |
+| **`FOUNDATIONAL-R`** | Merges distinct state occurrences whenever their primary projected values coincide. | Retains the admitted incidence and, where a typed additive comparator exists, its transition differential `D - S`. The differential alone need not determine the relation or its source. |
 
 - **Minimal Executable Witness (`interaction_constitution:finite_return`, $|K| = 5$)**: **Transverse Complementarity (joint intersection needed)** — checking Observation 1 at `('return', 0, 0, 0)` retains $|H(p)| = 2$ compatible candidates (`1` reference state + **$U = 1$ unresolved aliases**) and leaves **$E = 3$ excluded states** ($U + E = 1 + 3 = 4 = M(x)$), with **$|N(R)| = 4$** impossible `(Obs 1, Obs 2)` pairs; adjoining Observation 2 drops unresolved aliases from $U = 1$ down to `0` (`python3 methodologies/implicative_math_engine.py --lookup "FOUNDATIONAL-R"`).
 
