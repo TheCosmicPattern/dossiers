@@ -103,6 +103,8 @@ For the 24 permutations of lowercase b,d,p,q from zero initial lanes, exact eval
 | R | 23 | bqpd and dpbq (133) |
 | (L,R) | 24 | none |
 
+The uppercase permutations have the same distinct-outcome counts (1, 1, 23, 23 for F, S, L, R respectively; 24 jointly for L,R). The S formula was additionally checked for all 256 initial F values on every lowercase and uppercase permutation (12,288 cases).
+
 The two distinct collision fibers show why the attained joint reading, not either lane individually, determines order on this scene. This is a target-specific sufficient packing, not a universal claim that two lanes reconstruct arbitrary words. The geometric half-turn/reflection aspects, byte encodings and operational roles remain distinct readings of the admitted occurrence; the order certificate does not infer semantic equivalence from glyph shape. The four-letter scene thus supplies a concrete return from offset and presentation to the actual readhead, rather than an independent glyph analogy.
 
 
