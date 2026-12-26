@@ -166,15 +166,11 @@ For each parity word $v \in \{0, 1\}^L$, writing $(u, v_{\mathrm{end}})$ (or sim
 
 Let $L\ge1$. At odd occurrences use $(3x+q_t)/2$ with signed odd offsets indexed from zero. At even occurrences halve. Each parity word occurs on exactly one start class modulo $2^L$, since successive parity choices split the current stride with odd terminal multiplier. Write
 
-$$
-C(w)=\sum_{j:w_j=1}2^j q_j 3^{\sum_{i>j}w_i}.
-$$
+$$C(w)=\sum_{j:w_j=1}2^j q_j 3^{\sum_{i>j}w_i}.$$
 
 The total over all words is $4^{L-1}\sum_j q_j$. Each term has $2^j$ prefixes, the factor $2^j$ and suffix weight $4^{L-1-j}$. This total forgets order. Keep instead the difference $B_t$ of the torque sums on the odd and even halves at time $t$. Then
 
-$$
-2B_t=4^{L-1}\left(2q_t+\sum_{j<t}q_j\right).
-$$
+$$2B_t=4^{L-1}\left(2q_t+\sum_{j<t}q_j\right).$$
 
 Indeed later terms cancel across the free prefix bit, the current term occurs only on the odd side, and earlier terms replace one suffix sum $3+1$ by $3-1$. Recover each offset in time order by subtracting the already recovered prefix contribution. Even the final contrast is redundant given the total and the first $L-1$ contrasts. Fewer than $L$ rational linear readings cannot suffice on unrestricted odd schedules. Clear denominators in a nonzero rational kernel vector and double it to move between distinct odd schedules with identical readings.
 
@@ -184,9 +180,7 @@ For $(1,1,5,1)$ and $(5,1,1,1)$ both totals are 512, yet the first contrasts are
 
 Write $T$ for the total and $P_t=4^{L-1}\sum_{j<t}q_j$. Then $P_0=0$, $P_L=T$ and $2B_t=2P_{t+1}-P_t$. Multiplying by $2^t$ and summing gives
 
-$$
-2^{L-1}T=\sum_{t=0}^{L-1}2^t B_t .
-$$
+$$2^{L-1}T=\sum_{t=0}^{L-1}2^t B_t .$$
 
 Every coefficient is nonzero. Remove **any** one of these $L+1$ readings. The others reconstruct it, then the triangular equations recover the schedule. Remove any two and the rational kernel argument above produces distinct odd schedules. The relation is unique up to scale because the contrasts already have rank $L$.
 
