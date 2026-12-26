@@ -162,9 +162,18 @@ class TestCosmicPatternCore(unittest.TestCase):
                 self.assertTrue({"25/2", "10,15"} <= labels)
                 dashed = svg.findall("{*}line[@stroke-dasharray='5,3']")
                 self.assertEqual(len(dashed), 2)
-                self.assertEqual({edge.get("y1") for edge in dashed}, {"262"})
-                self.assertEqual({(edge.get("x2"), edge.get("y2")) for edge in dashed}, {("1124", "318")})
-                self.assertEqual(len({edge.get("x1") for edge in dashed}), 2)
+                node_labels = [t for t in svg.findall("{*}text") if t.text in ("3", "7", "10,15")]
+                circles = svg.findall("{*}circle")
+                def node_at(x, y):
+                    # Match the label inside the actual node at this end of the line.
+                    circle, = [c for c in circles if c.get("cx") == x and c.get("cy") == y]
+                    radius = float(circle.get("r"))
+                    label, = [t.text for t in node_labels if t.get("x") == x
+                              and abs(float(t.get("y")) - float(y)) < radius]
+                    return label
+                faults = {(node_at(edge.get("x1"), edge.get("y1")),
+                           node_at(edge.get("x2"), edge.get("y2"))) for edge in dashed}
+                self.assertEqual(faults, {("3", "10,15"), ("7", "10,15")})
 
 
 if __name__ == "__main__":

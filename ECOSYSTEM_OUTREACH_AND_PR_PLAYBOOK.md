@@ -12,7 +12,7 @@
 > which is held in the author's working tree and is not part of this
 > published export, so the name is given here rather than a link.
 
-![Reference Benchmark Visuals: Lossless BF16 Packing, Real-Time FD Motion Sieving, and Cographic Fault Repair](assets/benchmark_dominance_and_phase.svg)
+![Synthetic benchmarks for weight compression, motion and graph measurements. One spike excludes three frames. Two fault locations fit the same five measurements.](assets/benchmark_dominance_and_phase.svg)
 
 Each section below gives a self-contained mathematical derivation and an executable `< 20`-line pure-Python (`0` external dependencies) exact-arithmetic witness corresponding to its full reference module in [`demonstrators/`](demonstrators/README.md).
 

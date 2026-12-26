@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 462" width="100%" role="img" aria-label="Head-to-Head Quantitative Benchmarks: Lossless BF16 Compression, Dual-Plane FD Motion Segmentation, and Cographic Cut-Distance Fault Localization">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 462" width="100%" role="img" aria-label="Synthetic benchmarks for weight compression, motion and graph measurements. One spike excludes three frames. Two fault locations fit the same five measurements.">
   <rect width="1240" height="462" rx="14" fill="#070d19" stroke="#1e293b" stroke-width="2"/>
   <text x="26" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="17.5" font-weight="800" fill="#f8fafc">
     Synthetic benchmarks: weight compression, motion thresholds and fault location
