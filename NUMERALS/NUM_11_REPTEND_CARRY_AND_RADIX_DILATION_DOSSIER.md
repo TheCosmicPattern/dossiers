@@ -90,9 +90,7 @@ If only the differences modulo $m$ are given, every modular carry solution has a
 
 Fix integer place multipliers, even allowing zero. Hold the starting carry fixed and read the terminal carry. Two unrestricted integer difference records give the same reading exactly when
 
-$$
-d'_j-d_j=b_j h_j-h_{j+1},\qquad h_0=h_L=0.
-$$
+$$d'_j-d_j=b_j h_j-h_{j+1},\qquad h_0=h_L=0.$$
 
 Subtract the carry recurrences to obtain $h_j=c'_j-c_j$. Conversely any such displacement gives the second path by adding $h$ to the first. The displacement is unique by forward substitution. Reading further cuts simply sets $h$ to zero there. Thus if $r$ interior cuts are observed, every nonempty fibre is a translate of a free lattice of rank $L-1-r$. No division by a place multiplier enters.
 
@@ -102,9 +100,7 @@ A unit change at a hidden time $i$ changes just two adjacent differences by $-1,
 
 Write $R_j$ for the weighted difference over a full turn beginning at $j$. The same record gives
 
-$$
-R_{j+1}=b_j R_j-(P-1)d_j .
-$$
+$$R_{j+1}=b_j R_j-(P-1)d_j .$$
 
 Indeed the outgoing first term of $b_jR_j$ contributes $Pd_j$ and the incoming last term of $R_{j+1}$ contributes $d_j$. The remaining terms coincide. When $P\ne1$, exact closure therefore recovers **every** carry as $c_j=R_j/(P-1)$. Divisibility at one cut propagates all the way around, even across zero multipliers. When $P=1$, every multiplier is a unit and the free seam propagates by the original recurrence. In either case a vanishing $R_j$ alone need not erase an interior transition. [Compare the distinct histories at a shared endpoint](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#how-multiple-scenes-participate-in-one-investigation).
 

@@ -259,9 +259,7 @@ The jumps of $d_r$ with boundary $d_7=10$ mark one-based seats $\{3,5,7\}$. Thei
 
 Take a full row rank $r$ matrix $H$ over a field. Choose any basis $B$ of its labelled columns. Write $s_B(y)$ for the unique vector supported on $B$ with $Hs_B(y)=y$. Recomputing the entries in $B$ while leaving the rest alone is
 
-$$
-P_B x=x-s_B(Hx).
-$$
+$$P_B x=x-s_B(Hx).$$
 
 Every choice gives exactly the same completed records $\ker H$. Even observing all completed records cannot tell which entries were computed. After a change $v$ to a completed record, the response is $P_B v$. Knowing the change and the whole response gives the correction $s_B(Hv)$.
 

@@ -29,10 +29,7 @@ Fix a reference history. Split at a time and let $s$ record the actual overlap, 
 
 When observations restrict to the two windows and agreement means agreement on both, the whole counts are
 
-$$
-X=\sum_s X_L(s)X_R(s)\quad(X=T,H,F),\qquad
-M=T-F,\quad U=H-F,\quad E=T-H.
-$$
+$$X=\sum_s X_L(s)X_R(s)\quad(X=T,H,F),\qquad M=T-F,\quad U=H-F,\quad E=T-H.$$
 
 Indeed, each summand counts a Cartesian product and different overlaps are disjoint. Thus $E=\sum_s(E_LT_R+H_LE_R)$ counts first separation exactly once. With more windows, keep both boundary indices on each interior window. Matrix multiplication counts the same histories in either bracketing. This associativity belongs to restriction and gluing. The incident operations may remain magmatic. A measurement crossing a cut must travel with enough data to evaluate it.
 
