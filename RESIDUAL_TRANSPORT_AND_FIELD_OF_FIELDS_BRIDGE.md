@@ -255,6 +255,24 @@ The seven physical single-seat flips change the Hamming syndrome by the seven di
 
 The jumps of $d_r$ with boundary $d_7=10$ mark one-based seats $\{3,5,7\}$. Their XOR is 1. The unique single-seat correction toggles seat 1, returning the quartet $\{1,3,5,7\}$. Its complement $\{2,4,6\}$ is a Fano line. Thus the omitted digits, the jump seats and the line are connected by explicit operations. To reverse them complement, toggle seat 1 and take $d_{i-1}+1$ at each returned jump seat $i$.
 
+### Which coordinates were computed?
+
+Take a full row rank $r$ matrix $H$ over a field. Choose any basis $B$ of its labelled columns. Write $s_B(y)$ for the unique vector supported on $B$ with $Hs_B(y)=y$. Recomputing the entries in $B$ while leaving the rest alone is
+
+$$
+P_B x=x-s_B(Hx).
+$$
+
+Every choice gives exactly the same completed records $\ker H$. Even observing all completed records cannot tell which entries were computed. After a change $v$ to a completed record, the response is $P_B v$. Knowing the change and the whole response gives the correction $s_B(Hv)$.
+
+**Exact comparison.** For bases $B,C$ the image of $P_B-P_C$ is exactly the space of kernel vectors supported on $B\cup C$, of dimension $r-|B\cap C|$. Indeed the difference is supported there and has zero syndrome. The two corrections coincide precisely when the syndrome belongs to the span of the common columns, by uniqueness on each basis. Rank and dimension now agree. In particular $P_BP_C=P_C$ and $P_CP_B=P_B$. Either order finishes at equilibrium. The first operation still determines which equilibrium.
+
+**Least information for distinguishing the rule.** A set of probe syndromes distinguishes every possible basis precisely when it lies in no span of $r-1$ independent columns having two distinct one-column completions to a basis. Two completions give identical corrections on that span. Conversely, for two tied distinct bases retain their intersection and remove one column outside it from the first basis. Some column of the second lies outside the resulting hyperplane and supplies a different completion. This proves necessity and sufficiency. Thus the minimum pack of probes meets the complement of every such span. It depends on the whole column family and the permitted probes.
+
+For the binary Hamming matrix with every nonzero $r$-bit column once, $r\ge2$, the sharp worst-case cost is **$r$ full responses even with adaptive probes**. A spanning set suffices. For the lower bound, whenever a query leaves the span of earlier ones, use the column equal to that query as a fresh basis column and answer with its single position. Answer dependent queries by linearity. Every completion of the selected columns gives these same answers. With fewer than $r$ probes, extend to $r-1$ columns. At least two columns remain outside that span. No adaptive strategy can yet distinguish their completions.
+
+For seven positions this means three probes for 28 bases. [Rubicon checks the adaptive decision tree](https://github.com/TheCosmicPattern/Rubicon/blob/main/verify_rubicon.py). Compare the [four timed decisions](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#when-a-rule-becomes-a-participant). With one parity equation and repeated columns, a single odd change reveals the recomputed position. The same completed parity law by itself reveals none.
+
 ### Which simultaneous changes are invisible?
 
 Number the bits of a seven-bit word from 1 at the low end. Its syndrome is the XOR of the indices of its set bits. The corrected jump word above is $1+4+16+64=85$. There is a second route to these same bits. The ASCII words for H, X, E have syndromes 3, 6, 5 and combined XOR $72\oplus88\oplus69=85$. Every proper nonempty selection has nonzero syndrome. Adding this entire change by XOR takes 8 to 93. Both words are invariant under reversal and have syndrome 4. In fact the complete list with those properties is 8, 34, 93 and 119. In a palindrome the contributions of the outer positions are $1\oplus7=6$, $2\oplus6=4$, $3\oplus5=6$, with 4 from the middle. The two choices contributing 6 must agree and exactly one choice contributing 4 is present. This explains the four words without assigning priority to a particular one.
