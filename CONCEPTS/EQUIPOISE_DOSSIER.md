@@ -180,6 +180,18 @@ Indeed later terms cancel across the free prefix bit, the current term occurs on
 
 For $(1,1,5,1)$ and $(5,1,1,1)$ both totals are 512, yet the first contrasts are 64 and 320. [Follow the two actual histories](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#can-the-same-return-move-in-opposite-directions-at-the-same-time).
 
+### Each reading from all the others
+
+Write $T$ for the total and $P_t=4^{L-1}\sum_{j<t}q_j$. Then $P_0=0$, $P_L=T$ and $2B_t=2P_{t+1}-P_t$. Multiplying by $2^t$ and summing gives
+
+$$
+2^{L-1}T=\sum_{t=0}^{L-1}2^t B_t .
+$$
+
+Every coefficient is nonzero. Remove **any** one of these $L+1$ readings. The others reconstruct it, then the triangular equations recover the schedule. Remove any two and the rational kernel argument above produces distinct odd schedules. The relation is unique up to scale because the contrasts already have rank $L$.
+
+The two schedules above give contrasts $(64,96,384,288)$ and $(320,224,256,288)$. Their totals agree, and even the last contrast agrees. The changes $256,128,-128,0$ cancel only after their respective times contribute weights $1,2,4,8$. At time two, for example, $4B_2=8T-B_0-2B_1-8B_3$. The [two native paths](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#can-the-same-return-move-in-opposite-directions-at-the-same-time) exhibit the transition that the total hides. Each contrast uses the whole family of words. One trajectory alone does not supply it.
+
 ### Small-$L$ Exact Verification Table (`L = 1, 2, 3, 4`)
 
 | Length $L$ | $2^L$ Words | Binary Scale $W = 2^L$ | Gain Sum $\sum 3^{\mathrm{wt}} = 4^L$ | Net Mass $\sum \mu$ (`+ / -` runs) | Pure Torque $\sum C = L \cdot 4^{L-1}$ | Exact Cycle Equipoise Runs ($\Delta = u - v = 0 \iff C = \mu u$) |
