@@ -24,10 +24,8 @@ directly from exact Python mathematics (zero external dependencies) in both Dark
      Three-panel quantitative benchmark figure:
        (A) Lossless BF16 Neural Weight Compression (`16.00` raw vs `.rxp13`, `zlib-9`,
            `bz2-9`, `lzma`, and `11.36`-bpw headerless Fano-Octave `[8,4,4]`).
-       (B) Dual-Trace `FD` Motion Waveforms (`0.19 mm/frame` sub-threshold pediatric drift
-           vs. `0.015 mm` stillness + `0.28 mm` spike with dual-plane `[8,4,4]` boundaries).
-       (C) Diamond Graph (`lambda = 2`) Cographic Cut-Distance Fault Localization vs.
-           Moore-Penrose `L^2` Pseudoinverse Potential Smearing `(29/8, 51/8)` -> `(3, 7)`.
+       (B) Synthetic displacement traces with a per-frame cutoff and a calm-epoch criterion.
+       (C) Five oriented edge readings, their least-squares fit and both one-fault repairs.
 
   3. `assets/bidirectional_architecture.svg` & `assets/bidirectional_architecture_light.svg`:
      Commutative forward-generation & reverse-invariant clean-room verification graph.
@@ -623,7 +621,7 @@ def build_benchmark_dominance_svg(light: bool = False) -> str:
     drift_op = "0.55" if light else "0.28"
     calm_op = "0.55" if light else "0.22"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 462" width="100%" role="img" aria-label="Head-to-Head Quantitative Benchmarks: Lossless BF16 Compression, Dual-Plane FD Motion Segmentation, and Cographic Cut-Distance Fault Localization">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 462" width="100%" role="img" aria-label="Synthetic benchmarks for weight compression, motion and graph measurements. One spike excludes three frames. Two fault locations fit the same five measurements.">
   <rect width="1240" height="462" rx="14" fill="{pal['bg0']}" stroke="{pal['border']}" stroke-width="2"/>
   <text x="26" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="17.5" font-weight="800" fill="{pal['ink']}">
     Synthetic benchmarks: weight compression, motion thresholds and fault location
