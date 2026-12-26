@@ -615,6 +615,23 @@ def dual_plane_fd_epoch_segment(fd_input: Sequence[Union[int, float]]) -> Dict[s
     }
 
 
+def benchmark_fd_traces() -> Tuple[List[float], List[float]]:
+    """Return the two 60-frame synthetic traces used in BM-04 and its figure."""
+    drift = [0.184 + 0.004 * ((k * 3) % 4) for k in range(60)]
+    spike = [0.280 if k == 30 else (0.014 + 0.002 * (k & 1)) for k in range(60)]
+    return drift, spike
+
+
+def calm_fd_frames(epochs: Sequence[Tuple[int, int, int, str]], fd_vals: Sequence[float]) -> List[bool]:
+    """Classify every frame by its own epoch's raw mean and maximum."""
+    flags = [False] * len(fd_vals)
+    for start, end, _, _ in epochs:
+        values = fd_vals[start:end + 1]
+        if sum(values) / len(values) < 0.05 and max(values) < 0.10:
+            flags[start:end + 1] = [True] * len(values)
+    return flags
+
+
 def verify_firmm_fd_dual_plane_sieve_and_drift_trap() -> Dict[str, object]:
     """Check displacement encoding, boundaries of synthetic epochs and the raw calm-frame criterion.
 
@@ -636,9 +653,8 @@ def verify_firmm_fd_dual_plane_sieve_and_drift_trap() -> Dict[str, object]:
     assert "B" in planes_hit  # Plane B closes at index 1 (`0x05 ^ 0x08 = 0x0D`), missed by Plane A alone!
 
     # 3. Sub-threshold 0.19 mm drift vs. 0.015 mm stillness + 1 spike at 0.28 mm (60 frames):
-    n_frames = 60
-    fd_drift = [0.184 + 0.004 * ((k * 3) % 4) for k in range(n_frames)]  # 0.184..0.196 mm (< 0.20 mm!)
-    fd_still_spike = [0.280 if k == 30 else (0.014 + 0.002 * (k & 1)) for k in range(n_frames)]
+    fd_drift, fd_still_spike = benchmark_fd_traces()
+    n_frames = len(fd_drift)
 
     thr_good_drift = sum(1 for v in fd_drift if v < 0.20)
     thr_good_still = sum(1 for v in fd_still_spike if v < 0.20)
@@ -651,17 +667,10 @@ def verify_firmm_fd_dual_plane_sieve_and_drift_trap() -> Dict[str, object]:
     seg_drift = dual_plane_fd_epoch_segment([encode_fd_endian_independent_byte(v) for v in fd_drift])
     seg_still = dual_plane_fd_epoch_segment([encode_fd_endian_independent_byte(v) for v in fd_still_spike])
 
-    def calm_regime_frames(epochs: Sequence[Tuple[int, int, int, str]], fd_vals: Sequence[float]) -> int:
-        calm = 0
-        for st, en, _, _ in epochs:
-            sl = fd_vals[st : en + 1]
-            mean_v = sum(sl) / len(sl)
-            if mean_v < 0.05 and max(sl) < 0.10:
-                calm += len(sl)
-        return calm
-
-    calm_drift = calm_regime_frames(seg_drift["epochs_dual_plane"], fd_drift)  # type: ignore[arg-type]
-    calm_still = calm_regime_frames(seg_still["epochs_dual_plane"], fd_still_spike)  # type: ignore[arg-type]
+    calm_drift = sum(calm_fd_frames(seg_drift["epochs_dual_plane"], fd_drift))  # type: ignore[arg-type]
+    still_flags = calm_fd_frames(seg_still["epochs_dual_plane"], fd_still_spike)  # type: ignore[arg-type]
+    calm_still = sum(still_flags)
+    assert [i for i, flag in enumerate(still_flags) if not flag] == [30, 31, 32]
     assert (calm_drift, calm_still) == (0, 57)
 
     # The same encoded epoch can require different raw maximum readings.
@@ -671,8 +680,8 @@ def verify_firmm_fd_dual_plane_sieve_and_drift_trap() -> Dict[str, object]:
         assert [encode_fd_endian_independent_byte(v) for v in trace] == [0, 0x3C, 0]
         assert dual_plane_fd_epoch_segment(trace)["epochs"] == [(0, 2, 0x3C, "OPEN")]
     epoch = [(0, 2, 0x3C, "OPEN")]
-    assert calm_regime_frames(epoch, below) == 3
-    assert calm_regime_frames(epoch, boundary) == 0
+    assert sum(calm_fd_frames(epoch, below)) == 3
+    assert sum(calm_fd_frames(epoch, boundary)) == 0
     assert encode_fd_endian_independent_byte(0.199) == 0x4C
     assert encode_fd_endian_independent_byte(0.200) == 0xCC
     assert encode_fd_endian_independent_byte(1.024) == encode_fd_endian_independent_byte(3.072)
