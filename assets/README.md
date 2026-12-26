@@ -24,8 +24,8 @@ Deterministic, zero-JavaScript vector phase portraits and geometric plates rende
 ![Reference Benchmark Visuals](benchmark_dominance_and_phase.svg)
 
 - **Panel A (`BM-01` Lossless BF16 Neural Weights)**: Compares raw 16-bit `bfloat16` (`16.00` bpw), `.rxp13` $O(1)$-row winding (`13.125` bpw), `zlib -9` (`12.80` bpw), `bz2 -9` (`12.28` bpw), `lzma` (`11.98` bpw), and headerless 3-bit Fano-Octave `[8,4,4]` (`11.36` bpw, `0` entropy coder, `0` bit errors).
-- **Panel B (`BM-04` Framewise Displacement Motion Waveforms)**: Plots a 60-frame `0.19 mm/frame` sub-threshold sinusoidal drift trace (`60/60` marked "good" under fixed `< 0.20 mm` cutoff, `0/60` calm under dual-plane `[8,4,4]` closure) directly above a `0.015 mm` calm trace with a single `0.28 mm` spike at frame 29 (`54/60` calm frames preserved, spike isolated).
-- **Panel C (`BM-05` Diamond Graph Cographic Fault Localization)**: Contrasts Moore–Penrose $L^2$ pseudoinverse potential smearing $(0, 29/8, 51/8, 10)$ across all 5 edges of the $\lambda = 2$ Diamond network against Stoer–Wagner cographic cut-distance fault localization certifying exact integer potentials $(0, 3, 7, 10)$.
+- **Panel B (BM-04).** Every drifting frame is below 0.20 mm, yet none belongs to a calm epoch. In the second trace, frame 30 is the only spike. The epoch containing it spans frames 30–32. The other 57 frames pass the raw epoch criteria of mean below 0.05 mm and maximum below 0.10 mm. The curves and shaded interval use the [benchmark inputs and segmentation](../demonstrators/spiked_casorati_svd_and_fd_epoch_sieve.py).
+- **Panel C (BM-05).** Ground vertex 0. Least squares gives the four heights $(0,29/8,51/8,25/2)$. With one faulty reading the two exact explanations agree at the first three vertices and give 10 or 15 at the fourth. Each dashed edge is faulty in one explanation. An independent measurement on either edge can distinguish them. [Diamond calculation](../demonstrators/nonabelian_gauge_holonomy_and_cographic_faults.py).
 
 ---
 
