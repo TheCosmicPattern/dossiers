@@ -435,7 +435,7 @@
       "VINCULUM/VINCULUM_DOSSIER.md",
       "WHY_2026_WORLD_IMPACT_AND_CORPUS_SYNTHESIS.md"
     ],
-    "inline_link_directions": 2773,
+    "inline_link_directions": 2779,
     "mutual_inline_link_pairs": 752,
     "one_way_inline_links": [
       [
@@ -861,6 +861,10 @@
       [
         "CONCEPTS/EQUIPOISE_DOSSIER.md",
         "OPERATORS/OP_12_COLON_SCENE_TYPE_RATIO_DOSSIER.md"
+      ],
+      [
+        "CONCEPTS/EQUIPOISE_DOSSIER.md",
+        "OPERATORS/OP_13_DOUBLE_SLASH_SCENE_NORM_DOSSIER.md"
       ],
       [
         "CONCEPTS/EQUIPOISE_DOSSIER.md",
@@ -3132,6 +3136,10 @@
       ],
       [
         "FIELDS/07_LINGCODE/01_LINGCODE_GRAMMAR_AND_READHEAD_SPECIFICATION.md",
+        "OFFSET/OFFSET_DOSSIER.md"
+      ],
+      [
+        "FIELDS/07_LINGCODE/01_LINGCODE_GRAMMAR_AND_READHEAD_SPECIFICATION.md",
         "README.md"
       ],
       [
@@ -3992,7 +4000,23 @@
       ],
       [
         "OFFSET/OFFSET_DOSSIER.md",
+        "FIELDS/02_LOGIC_AND_COMPOSITION/LAT_B_DOSSIER.md"
+      ],
+      [
+        "OFFSET/OFFSET_DOSSIER.md",
+        "FIELDS/03_ARITHMETIC/LAT_P_DOSSIER.md"
+      ],
+      [
+        "OFFSET/OFFSET_DOSSIER.md",
+        "FIELDS/03_ARITHMETIC/LAT_Q_DOSSIER.md"
+      ],
+      [
+        "OFFSET/OFFSET_DOSSIER.md",
         "FIELDS/04_NUMERALS_AND_CODES/GR_23_PSI_DOSSIER.md"
+      ],
+      [
+        "OFFSET/OFFSET_DOSSIER.md",
+        "FIELDS/05_NOTATION/LAT_D_DOSSIER.md"
       ],
       [
         "OFFSET/OFFSET_DOSSIER.md",
@@ -5515,8 +5539,8 @@
         "VINCULUM/VINCULUM_DOSSIER.md"
       ]
     ],
-    "at_rest_symmetric_co_incidence_pairs": 2021,
-    "non_coincident_file_pairs": 11509,
+    "at_rest_symmetric_co_incidence_pairs": 2027,
+    "non_coincident_file_pairs": 11503,
     "radial_asymmetry_defects_I_minus_IT": 0
   },
   "iso_and_prct_construct_profiles": {
