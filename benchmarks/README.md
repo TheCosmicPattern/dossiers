@@ -7,7 +7,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/benchmark_dominance_and_phase.svg">
   <source media="(prefers-color-scheme: light)" srcset="../assets/benchmark_dominance_and_phase_light.svg">
-  <img alt="Reference Benchmark Visuals: Lossless BF16 Packing, Real-Time FD Motion Sieving, and Cographic Fault Repair" src="../assets/benchmark_dominance_and_phase_light.svg" width="100%">
+  <img alt="Synthetic benchmarks for weight compression, motion and graph measurements. One spike excludes three frames. Two fault locations fit the same five measurements." src="../assets/benchmark_dominance_and_phase_light.svg" width="100%">
 </picture>
 
 Deterministic, zero-dependency synthetic and exact-arithmetic microbenchmarks comparing projection-only, hard-thresholded, or single-chart baselines against split-exact residual-inverting methods (`Python 3.9+` standard library, [Apache-2.0](../LICENSE)). Every benchmark is defined from first principles below alongside [`run_benchmarks.py`](run_benchmarks.py).
@@ -77,7 +77,7 @@ python3 -B -W error benchmarks/run_benchmarks.py --json
    - With rank-one amplitude $\theta$ and positive direction overlap $c$, the loss for amplitude $a$ is $(a-\theta c)^2+\theta^2(1-c^2)$. At the minimum the slopes are $1,c^2$. Forcing the second to one requires $a=\theta/c$ and costs an extra $\theta^2(1-c^2)^2/c^2$. The latter choice requires the true parameters or a justified estimator. For complex noise with independent components of standard deviation $s$, the entry RMS is $\sqrt2\,s$. See the [calculation](../demonstrators/spiked_casorati_svd_and_fd_epoch_sieve.py) and the separate [VASO study](https://doi.org/10.3389/fnins.2024.1499762). The synthetic comparison cannot establish a patient outcome.
 
 5. **`BM-05`: Sparse Cographic Fault Localization & Non-Abelian Gauge Holonomy**
-   - *Baseline defect*: Given edge measurements $y = B^\top\phi + f$ with sparse fault vector $f$, Moore-Penrose $L^2$ projection $\hat{\phi}_{L^2} = L^+ B y$ smears a single chord fault across all healthy edges (`(29/8, 51/8)` instead of exact `(3, 7)` on the Diamond graph), while abelian edge sums $\sum \pm u_e = 0$ vanish on non-commuting 3D rotation loops $R_x(90^\circ) R_y(90^\circ) R_x(-90^\circ) R_y(-90^\circ) \ne I_3$.
+   - On the diamond graph, five measured rises $(3,7,7,8,4)$ in edge order $01,13,02,23,12$ admit two one-fault explanations. With vertex 0 grounded, both have heights 3 and 7 at vertices 1 and 2. Vertex 3 can be at 10 (edge 23 faulty) or 15 (edge 13 faulty). Least squares instead assigns heights $(0,29/8,51/8,25/2)$. In the separate rotation experiment, opposite rotations sum to zero as vectors while their ordered product $R_x(90^\circ)R_y(90^\circ)R_x(-90^\circ)R_y(-90^\circ)$ differs from the identity.
    - *Split-exact formulation*: Fundamental cycle matrix $C_{\mathrm{fund}}$ annihilates $B^\top\phi$ ($C_{\mathrm{fund}} y = C_{\mathrm{fund}} f$) and has minimum distance $d_{\min}(\ker_{\mathbb{Q}} C_{\mathrm{fund}}) = \lambda(G)$ (global min-cut), uniquely localizing up to $\lfloor(\lambda(G)-1)/2\rfloor$ edge faults with `0` smearing; non-abelian $\mathrm{SO}(3,\mathbb{Q})$ single-edge faults on $K_4$ ($\lambda = 3$) are inverted over $\mathbb{Q}$ via alternate spanning trees (`6/6` edges).
 
 6. **`BM-06`: Complement-Polarized Zero-Hallucination Horn Closure**
