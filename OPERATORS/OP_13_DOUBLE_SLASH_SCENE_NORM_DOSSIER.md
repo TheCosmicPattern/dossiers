@@ -38,6 +38,12 @@ Indeed, each summand counts a Cartesian product and different overlaps are disjo
 
 **Same local counts, different whole.** Write F for full agreement, U for partial agreement only and E for separation. The left has one F at a and two U at b. The right has one F at a and one U at b. Place its remaining E at a or at b. Both local summaries stay fixed. The joined counts $(F,U,E)$ change from $(1,2,1)$ to $(1,2,2)$, moving the span from three to four. The reference is the F pair at a. Erasing the overlap before joining loses exactly this distinction.
 
+### Every incident receives its own share of the whole
+
+For a chain of windows, let $L_i(a)$ count histories up to state $a$ at cut $i$, and $R_i(a)$ count continuations from there. For **each labelled incident** $e:a\to b$ between consecutive cuts, its whole-history multiplicity is $L_i(a)R_{i+1}(b)$. Cutting on its two sides gives a bijection with those pairs. Summing over the incidents at any one time recovers the whole count. The same calculation on the observed and full agreement families gives the two other counts, provided the interface retains every shared condition. Subtract within each incident to obtain $U_e,E_e,M_e$. Their sums recover $U,E,M$.
+
+When $M>0$, the whole share $U/M$ is the weighted mean of $U_e/M_e$ over positive spans with weights $M_e/M$. A zero-span incident still participates in the history count. No local fraction has to be assigned to it. [For a circuit the two sides meet again](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#each-from-all), so their boundary states must travel together.
+
 ## 2. Mathematical Specification (Quotient, Section, Kernel & Invariants)
 
 | Mathematical Dimension | Exact Specification (`OP-NORM-SCENE`) |
