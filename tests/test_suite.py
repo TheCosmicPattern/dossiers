@@ -12,6 +12,7 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
+from xml.etree import ElementTree as ET
 
 sys.dont_write_bytecode = True
 
@@ -143,6 +144,27 @@ class TestCosmicPatternCore(unittest.TestCase):
             check=False,
         )
         self.assertEqual(proc.returncode, 0, msg=proc.stderr or proc.stdout)
+
+    def test_benchmark_figure_preserves_epoch_and_alternative_faults(self) -> None:
+        for name in ("benchmark_dominance_and_phase.svg", "benchmark_dominance_and_phase_light.svg"):
+            with self.subTest(name=name):
+                svg = ET.parse(REPO_ROOT / "assets" / name)
+                _, spike = svg.findall("{*}polyline")
+                points = [tuple(map(float, pair.split(","))) for pair in spike.get("points").split()]
+                self.assertEqual(len(points), 60)
+                self.assertEqual(min(range(60), key=lambda k: points[k][1]), 30)
+                band, = svg.findall("{*}rect[@fill-opacity='0.5']")
+                left = float(band.get("x"))
+                right = left + float(band.get("width"))
+                self.assertEqual([i for i, (x, _) in enumerate(points) if left <= x <= right], [30, 31, 32])
+                labels = {t.text.strip() for t in svg.findall("{*}text") if t.text}
+                self.assertIn("Single spike: 59/60 below 0.20 mm; 57/60 in calm epochs", labels)
+                self.assertTrue({"25/2", "10,15"} <= labels)
+                dashed = svg.findall("{*}line[@stroke-dasharray='5,3']")
+                self.assertEqual(len(dashed), 2)
+                self.assertEqual({edge.get("y1") for edge in dashed}, {"262"})
+                self.assertEqual({(edge.get("x2"), edge.get("y2")) for edge in dashed}, {("1124", "318")})
+                self.assertEqual(len({edge.get("x1") for edge in dashed}), 2)
 
 
 if __name__ == "__main__":

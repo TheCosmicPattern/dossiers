@@ -47,6 +47,15 @@ sys.dont_write_bytecode = True
 METHODOLOGIES_DIR = Path(__file__).resolve().parent
 DOSSIERS_ROOT = METHODOLOGIES_DIR.parent
 ASSETS_DIR = DOSSIERS_ROOT / "assets"
+if str(DOSSIERS_ROOT) not in sys.path:
+    sys.path.insert(0, str(DOSSIERS_ROOT))
+
+from demonstrators.nonabelian_gauge_holonomy_and_cographic_faults import (
+    cographic_sparse_fault_decode, diamond_benchmark_readings, l2_hodge_grounded_potential,
+)
+from demonstrators.spiked_casorati_svd_and_fd_epoch_sieve import (
+    benchmark_fd_traces, calm_fd_frames, dual_plane_fd_epoch_segment,
+)
 
 
 def _palette(light: bool) -> Dict[str, str]:
@@ -554,47 +563,60 @@ def build_benchmark_dominance_svg(light: bool = False) -> str:
 
     wx0, wx1 = 446.0, 804.0
 
-    def map_fd_top(t_idx: int, fd_v: float) -> Tuple[float, float]:
+    def map_fd_top(t_idx: float, fd_v: float) -> Tuple[float, float]:
         px = wx0 + (t_idx / 59.0) * (wx1 - wx0)
         py = 244.0 - (min(fd_v, 0.32) / 0.32) * (244.0 - 150.0)
         return round(px, 1), round(py, 1)
 
-    def map_fd_bot(t_idx: int, fd_v: float) -> Tuple[float, float]:
+    def map_fd_bot(t_idx: float, fd_v: float) -> Tuple[float, float]:
         px = wx0 + (t_idx / 59.0) * (wx1 - wx0)
         py = 398.0 - (min(fd_v, 0.32) / 0.32) * (398.0 - 304.0)
         return round(px, 1), round(py, 1)
 
-    drift_vals = [0.186 + 0.008 * math.sin(0.7 * t) for t in range(60)]
-    spike_vals = [0.280 if t == 29 else (0.015 + 0.004 * math.cos(0.9 * t)) for t in range(60)]
+    drift_vals, spike_vals = benchmark_fd_traces()
+    drift_calm = calm_fd_frames(dual_plane_fd_epoch_segment(drift_vals)["epochs"], drift_vals)
+    spike_epochs = dual_plane_fd_epoch_segment(spike_vals)["epochs"]
+    spike_calm = calm_fd_frames(spike_epochs, spike_vals)
     drift_poly = " ".join(f"{map_fd_top(t, v)[0]},{map_fd_top(t, v)[1]}" for t, v in enumerate(drift_vals))
     spike_poly = " ".join(f"{map_fd_bot(t, v)[0]},{map_fd_bot(t, v)[1]}" for t, v in enumerate(spike_vals))
     _, thr_top_y = map_fd_top(0, 0.20)
     _, thr_bot_y = map_fd_bot(0, 0.20)
-    sp_x1, _ = map_fd_bot(28, 0.0)
-    sp_x2, _ = map_fd_bot(31, 0.0)
+    bands = []
+    for start, end, _, _ in spike_epochs:
+        if not spike_calm[start]:
+            x1, _ = map_fd_bot(max(0, start - 0.5), 0)
+            x2, _ = map_fd_bot(min(len(spike_vals) - 1, end + 0.5), 0)
+            bands.append(f'<rect x="{x1}" y="302" width="{x2-x1:.1f}" height="96" '
+                         f'fill="{pal["rose"]}" fill-opacity="0.5"/>')
 
-    def diamond_svg(cx: float, cy: float, pots: Sequence[str], fault_col: str, healthy_col: str, smear: bool) -> str:
-        n0 = (cx, cy - 56.0)
-        n1 = (cx - 52.0, cy)
-        n2 = (cx + 52.0, cy)
-        n3 = (cx, cy + 56.0)
-        hw = "2.5" if smear else "1.8"
-        edges_s = [
-            f'<line x1="{n0[0]}" y1="{n0[1]}" x2="{n1[0]}" y2="{n1[1]}" stroke="{healthy_col}" stroke-width="{hw}"/>',
-            f'<line x1="{n0[0]}" y1="{n0[1]}" x2="{n2[0]}" y2="{n2[1]}" stroke="{healthy_col}" stroke-width="{hw}"/>',
-            f'<line x1="{n1[0]}" y1="{n1[1]}" x2="{n3[0]}" y2="{n3[1]}" stroke="{healthy_col}" stroke-width="{hw}"/>',
-            f'<line x1="{n2[0]}" y1="{n2[1]}" x2="{n3[0]}" y2="{n3[1]}" stroke="{healthy_col}" stroke-width="{hw}"/>',
-            f'<line x1="{n1[0]}" y1="{n1[1]}" x2="{n2[0]}" y2="{n2[1]}" stroke="{fault_col}" stroke-width="3.0" stroke-dasharray="{"none" if smear else "5,3"}"/>',
-        ]
-        for (nx, ny), lbl in zip((n0, n1, n2, n3), pots):
-            edges_s.append(
-                f'<circle cx="{nx:.1f}" cy="{ny:.1f}" r="15.5" fill="{pal["node_diam"]}" stroke="{healthy_col}" stroke-width="1.8"/>'
-                f'<text x="{nx:.1f}" y="{ny + 3.4:.1f}" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.0" font-weight="700" fill="{pal["ink"]}">{lbl}</text>'
-            )
-        return "\n  ".join(edges_s)
+    edges, readings = diamond_benchmark_readings()
+    least_squares, _, _ = l2_hodge_grounded_potential(4, edges, readings)
+    repairs = cographic_sparse_fault_decode(4, edges, readings, max_faults=1)["candidate_potentials"]
+    possible_faults = {(u, v) for (u, v), reading in zip(edges, readings)
+                       if any(p[v] - p[u] != reading for p in repairs)}
 
-    diam_l2 = diamond_svg(930.0, 262.0, ("0", "29/8", "51/8", "10"), pal["amber"], pal["amber"], True)
-    diam_cg = diamond_svg(1124.0, 262.0, ("0", "3", "7", "10"), pal["red"], pal["emerald"], False)
+    def diamond_svg(cx, pots, color, uncertain_edges):
+        nodes = [(cx, 206), (cx - 52, 262), (cx + 52, 262), (cx, 318)]
+        elements = []
+        for u, v in edges:
+            x1, y1 = nodes[u]
+            x2, y2 = nodes[v]
+            uncertain = (u, v) in uncertain_edges
+            stroke = pal["red"] if uncertain else color
+            dash = ' stroke-dasharray="5,3"' if uncertain else ''
+            elements.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" '
+                            f'stroke="{stroke}" stroke-width="2"{dash}/>')
+        for (x, y), label in zip(nodes, pots):
+            elements.append(f'<circle cx="{x}" cy="{y}" r="17" fill="{pal["node_diam"]}" '
+                            f'stroke="{color}" stroke-width="1.8"/>')
+            elements.append(f'<text x="{x}" y="{y + 3}" text-anchor="middle" '
+                            f'font-family="ui-monospace, monospace" font-size="9" '
+                            f'font-weight="700" fill="{pal["ink"]}">{label}</text>')
+        return "\n  ".join(elements)
+
+    diam_l2 = diamond_svg(930, least_squares, pal["amber"], set())
+    labels = [",".join(map(str, sorted(values))) for values in map(set, zip(*repairs))]
+    diam_cg = diamond_svg(1124, labels, pal["emerald"], possible_faults)
 
     drift_bg = "#fee2e2" if light else "#450a0a"
     calm_bg = "#d1fae5" if light else "#064e3b"
@@ -604,10 +626,10 @@ def build_benchmark_dominance_svg(light: bool = False) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 462" width="100%" role="img" aria-label="Head-to-Head Quantitative Benchmarks: Lossless BF16 Compression, Dual-Plane FD Motion Segmentation, and Cographic Cut-Distance Fault Localization">
   <rect width="1240" height="462" rx="14" fill="{pal['bg0']}" stroke="{pal['border']}" stroke-width="2"/>
   <text x="26" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="17.5" font-weight="800" fill="{pal['ink']}">
-    Reference Benchmark Visuals — Lossless BF16 Packing, Real-Time FD Motion Sieving &amp; Cographic Fault Repair
+    Synthetic benchmarks: weight compression, motion thresholds and fault location
   </text>
   <text x="26" y="52" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.2" fill="{pal['muted']}">
-    Reproduce all 10 domain benchmarks in &lt; 2.2s:  python3 -B -W error benchmarks/run_benchmarks.py
+    Run the synthetic examples:  python3 -B -W error benchmarks/run_benchmarks.py
   </text>
 
   <!-- PANEL A: BF16 Compression -->
@@ -627,14 +649,14 @@ def build_benchmark_dominance_svg(light: bool = False) -> str:
   <!-- PANEL B: Dual-Trace FD Motion Waveforms -->
   <rect x="430" y="68" width="390" height="372" rx="10" fill="{pal['card']}" stroke="{pal['border']}" stroke-width="1.4"/>
   <text x="444" y="91" font-family="system-ui, sans-serif" font-size="11.9" font-weight="700" fill="{pal['cyan']}">
-    B. FD Motion QC: 0.20mm Cutoff vs. [8,4,4] Sieve
+    B. Frame cutoff and epoch classification (BM-04)
   </text>
   <text x="444" y="108" font-family="ui-monospace, monospace" font-size="9.6" fill="{pal['muted']}">
-    Sub-threshold 0.19mm drift vs. 0.015mm calm + 1 cough
+    Synthetic framewise displacement (mm), 60 frames per trace
   </text>
 
   <text x="{wx0}" y="142" font-family="ui-monospace, monospace" font-size="8.9" font-weight="700" fill="{pal['red']}">
-    Trace A (0.19mm drift): &lt;0.20mm = 60/60 good | Sieve = 0/60 calm
+    Drift: {sum(v < 0.2 for v in drift_vals)}/60 below 0.20 mm; {sum(drift_calm)}/60 in calm epochs
   </text>
   <rect x="{wx0}" y="148" width="{wx1 - wx0:.1f}" height="96" fill="{drift_bg}" fill-opacity="{drift_op}" stroke="{pal['border']}"/>
   <line x1="{wx0}" y1="{thr_top_y}" x2="{wx1}" y2="{thr_top_y}" stroke="{pal['amber']}" stroke-width="1.3" stroke-dasharray="4,3"/>
@@ -642,14 +664,14 @@ def build_benchmark_dominance_svg(light: bool = False) -> str:
   <text x="{wx1 - 5:.1f}" y="{thr_top_y - 5:.1f}" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.5" fill="{pal['amber']}">0.20mm cutoff</text>
 
   <text x="{wx0}" y="296" font-family="ui-monospace, monospace" font-size="8.9" font-weight="700" fill="{pal['emerald']}">
-    Trace B (calm + 1 spike): Sieve keeps 54/60 calm, isolates spike
+    Single spike: {sum(v < 0.2 for v in spike_vals)}/60 below 0.20 mm; {sum(spike_calm)}/60 in calm epochs
   </text>
   <rect x="{wx0}" y="302" width="{wx1 - wx0:.1f}" height="96" fill="{calm_bg}" fill-opacity="{calm_op}" stroke="{pal['border']}"/>
-  <rect x="{sp_x1}" y="302" width="{sp_x2 - sp_x1:.1f}" height="96" fill="{pal['rose']}" fill-opacity="0.28"/>
+  {"".join(bands)}
   <line x1="{wx0}" y1="{thr_bot_y}" x2="{wx1}" y2="{thr_bot_y}" stroke="{pal['amber']}" stroke-width="1.3" stroke-dasharray="4,3"/>
   <polyline points="{spike_poly}" fill="none" stroke="{pal['emerald']}" stroke-width="2.1"/>
   <text x="625" y="421" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" fill="{pal['muted']}">
-    Frame Index t = 0 .. 59  (octave_3, mantissa_4 + Plane A/B)
+    Frames 0–59. The red band includes the spike and two later frames.
   </text>
 
   <!-- PANEL C: Diamond Graph Cographic Fault Localization -->
@@ -658,26 +680,26 @@ def build_benchmark_dominance_svg(light: bool = False) -> str:
     C. Network Fault Localization (BM-05)
   </text>
   <text x="848" y="108" font-family="ui-monospace, monospace" font-size="9.6" fill="{pal['muted']}">
-    Moore-Penrose L² smearing vs. d<tspan dy="2" font-size="76%">min</tspan><tspan dy="-2">(ker C) = λ(G)</tspan>
+    Vertices: 0 top, 1 left, 2 right, 3 bottom. Labels show heights.
   </text>
 
   <text x="930" y="154" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.8" font-weight="700" fill="{pal['amber']}">L² Pseudoinverse</text>
   <text x="930" y="168" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.8" fill="{pal['muted']}">smears all 5 edges</text>
   {diam_l2}
 
-  <text x="1124" y="154" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.8" font-weight="700" fill="{pal['emerald']}">Cographic Cut-Dist</text>
+  <text x="1124" y="154" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.8" font-weight="700" fill="{pal['emerald']}">One faulty edge</text>
   <text x="1124" y="168" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.8" fill="{pal['emerald_soft']}">exact (3, 7) certified</text>
   {diam_cg}
 
   <rect x="848" y="358" width="358" height="66" rx="6" fill="{pal['subcard']}" stroke="{pal['border']}"/>
   <text x="1027" y="378" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.3" fill="{pal['ink']}">
-    Polarized Horn (BM-06): 28/36 false parity rules → 0
+    Edge readings {", ".join(f"{u}{v}" for u, v in edges)}: {", ".join(map(str, readings))}
   </text>
   <text x="1027" y="396" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.3" fill="{pal['cyan']}">
-    Cayley SO(3,ℚ) (BM-05): 6/6 non-abelian fault matrices
+    Either lower edge can explain the discrepancy alone.
   </text>
   <text x="1027" y="414" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" fill="{pal['emerald']}">
-    EpochInverse (BM-08): 1.000× size, 15/15 cw slips rescued
+    A separate reading of edge 13 as 7 selects height 10.
   </text>
 </svg>
 """
