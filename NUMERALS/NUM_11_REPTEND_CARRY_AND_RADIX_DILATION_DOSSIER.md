@@ -98,6 +98,16 @@ Subtract the carry recurrences to obtain $h_j=c'_j-c_j$. Conversely any such dis
 
 A unit change at a hidden time $i$ changes just two adjacent differences by $-1,b_i$. For any set of hidden cuts these moves form an integral basis. Even a zero multiplier leaves the preceding change visible in the record. Digit bounds intersect this lattice and can remove moves. The rank statement concerns the unrestricted differences.
 
+### Every place as a seam
+
+Write $R_j$ for the weighted difference over a full turn beginning at $j$. The same record gives
+
+$$
+R_{j+1}=b_j R_j-(P-1)d_j .
+$$
+
+Indeed the outgoing first term of $b_jR_j$ contributes $Pd_j$ and the incoming last term of $R_{j+1}$ contributes $d_j$. The remaining terms coincide. When $P\ne1$, exact closure therefore recovers **every** carry as $c_j=R_j/(P-1)$. Divisibility at one cut propagates all the way around, even across zero multipliers. When $P=1$, every multiplier is a unit and the free seam propagates by the original recurrence. In either case a vanishing $R_j$ alone need not erase an interior transition. [Compare the distinct histories at a shared endpoint](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#how-multiple-scenes-participate-in-one-investigation).
+
 ## 5. Prime-Radix Reptend Ladder $a(n)$ & Exact Integer Convergents/Mediants of $\log_2 3$
 
 Both cyclic reptend division ($1/p_n$ in the least base with $p_n$ as least odd full-period prime, $a(n) = 2, 3, 10, 6, 15, 91, \dots$) and dyadic-versus-ternary affine run staircases ($W = 2^p$, $M = 3^q$) satisfy the same exact-integer Euclidean floor staircase $q(M, W; x) = \lfloor W x / M \rfloor$ without floating-point approximation ([`general_mathematics_continuum.py`](../methodologies/general_mathematics_continuum.py), Pillars 1, 2 & 8; [`Q/Q_DOSSIER.md`](../Q/Q_DOSSIER.md)):
