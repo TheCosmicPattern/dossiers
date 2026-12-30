@@ -128,6 +128,11 @@ class TestPublicApiAndGitHubStandards(unittest.TestCase):
         cff = (REPO_ROOT / "CITATION.cff").read_text(encoding="utf-8")
         self.assertIn(f'version = "{cosmic_pattern.__version__}"', pyproj)
         self.assertIn(f'version: "{cosmic_pattern.__version__}"', cff)
+        # Every function deliberately imported into the facade has a public
+        # name. In particular, catch an export dropped only from __all__.
+        names = [name for name, f in vars(cosmic_pattern).items()
+                 if callable(f) and f.__module__.startswith("demonstrators.")]
+        self.assertCountEqual(cosmic_pattern.__all__, ["__version__", *names])
         for sym in cosmic_pattern.__all__:
             self.assertTrue(hasattr(cosmic_pattern, sym), f"Missing exported symbol: {sym}")
             if sym != "__version__":
@@ -144,6 +149,50 @@ class TestPublicApiAndGitHubStandards(unittest.TestCase):
                 segment([0, value])
 
     def test_core_library_calls(self) -> None:
+        # A second copy reweights the same edge. An extra disjoint path
+        # supplies two different edges. Only the first loses attainment.
+        turn = cosmic_pattern.shared_half_turn
+        unit, = turn(2, 1)[1]
+        self.assertEqual(unit, [[1, 0, 0], [0, 1, 0], [0, 0, 1]])
+        self.assertEqual(turn(2, 2), (12, ()), "unattainable half-turn cost")
+        self.assertEqual(turn(4, 2), (16, (unit,)))
+        # Generate both signs directly on the rational unit circle.
+        for t in (Fraction(1, 2), Fraction(1, 10**120)):
+            c, s = (1-t*t)/(1+t*t), 2*t/(1+t*t)
+            w = 1/c
+            cost, steps = turn(2, w)
+            self.assertCountEqual(steps, [[[c, -v, 0], [v, c, 0], [0, 0, 1]] for v in (s, -s)])
+            self.assertEqual(cost, 16-8*c)
+            self.assertLess(cost, 8*w)
+        for paths, weight in ((0, 1), (2, 0), (True, 1), (2, 1.01)):
+            with self.assertRaises(ValueError):
+                turn(paths, weight)
+
+        # Zero reports also admit a shifted site whenever both incident
+        # edges can be wrong. Each choice leaves one different edge intact.
+        decode = cosmic_pattern.cographic_sparse_fault_decode
+        sides = [(0, 1), (1, 2), (2, 0)]
+        loop = decode(3, sides, [0, 0, 0], 2)
+        self.assertEqual(loop["minimum_exact_vertices"], [0, 1, 2])
+        self.assertEqual(loop["certified_exact_vertices"], [0], "free height certified")
+        families = loop["budget_families"]
+        self.assertCountEqual((r["allowed_faults"] for r in families), [(0, 1), (0, 2), (1, 2)])
+        for r in families:
+            step, = r["shifts"]
+            self.assertEqual(step[0], 0)
+            self.assertEqual([i for i, (a, b) in enumerate(sides) if step[a] != step[b]],
+                             list(r["allowed_faults"]))
+        # Two opposed measurements disagree by a nonzero rational.
+        # The competing repairs survive even when 1 + delta rounds to 1.
+        delta = Fraction(1, 10**120)
+        pair = [(0, 1), (1, 0)]
+        rivals = decode(2, pair, [1, -1 - delta], 1)
+        self.assertCountEqual([p[1] for p in rivals["candidate_potentials"]], [1, 1 + delta])
+        with self.assertRaisesRegex(ValueError, "no repair"):
+            decode(2, pair, [1, -1 - delta], 0)
+        with self.assertRaisesRegex(ValueError, "connected"):
+            decode(3, pair, [1, -1], 0)
+
         # 1. Exact rational BBP shrinkage:
         y_sq = cosmic_pattern.bbp_forward_y_sq_rational(Fraction(16), Fraction(1), 16, 9)
         eta_sq = cosmic_pattern.bbp_frobenius_shrinker_sq_rational(y_sq, Fraction(49), Fraction(1))
