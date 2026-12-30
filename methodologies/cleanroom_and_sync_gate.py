@@ -261,6 +261,20 @@ def _build_clean_tar_bytes(root: Path) -> Tuple[bytes, int]:
     return buf.getvalue(), file_count
 
 
+def rejects(test, reason, hits, expected):
+    """Require this failure at this occurrence. A skip or unrelated crash cannot count."""
+    result = unittest.TestResult()
+    test.run(result)
+    contact = expected.relative_to(DOSSIERS_ROOT) if isinstance(expected, Path) else expected
+    if (hits != [expected] or result.testsRun != 1 or result.errors or result.skipped
+            or len(result.failures) != 1 or reason not in result.failures[0][1].splitlines()[-1]):
+        print(f"Missing predicted failure in {test.id()} at {contact}: {reason}, {result}, hits={hits}",
+              file=sys.stderr)
+        return False
+    print(f"{test.id()} rejected {reason} at {contact}")
+    return True
+
+
 def require_rejected_results() -> bool:
     """Rerun the installed tests with a single false return at a known contact."""
     from unittest.mock import patch
@@ -988,38 +1002,66 @@ def require_rejected_results() -> bool:
          "odd-split cocycle", "odd-pole cocycle sign reversal lost"),
     ):
         observed.clear()
-        result = unittest.TestResult()
         with patch.object(module, name, fault):
-            unittest.TestSuite([tests.Recovery(case)]).run(result)
-        if (observed != [contact] or result.testsRun != 1 or result.errors
-                or result.skipped or len(result.failures) != 1
-                or reason not in result.failures[0][1].splitlines()[-1]):
-            print(f"Missing predicted failure in {case} at {contact}: {result}, hits={observed}",
-                  file=sys.stderr)
-            return False
-        print(f"{case} rejected {name} corruption at {contact}")
+            if not rejects(tests.Recovery(case), reason, observed, contact):
+                return False
     return True
 
 
 def require_figure_failures() -> bool:
     """Challenge the receiving tests at their actual points of use."""
     from unittest.mock import patch
+    import test_public_api_and_packaging as api
     import test_suite as tests
     import run_benchmarks as bm
 
     parse = tests.ET.parse
     case = "test_benchmark_figure_preserves_epoch_and_alternative_faults"
+    check = tests.TestCosmicPatternCore
+    decode = api.cosmic_pattern.cographic_sparse_fault_decode
+    hits = []
 
-    def rejected(test_name, reason, hits, expected):
-        result = unittest.TestResult()
-        tests.TestCosmicPatternCore(test_name).run(result)
-        contact = expected.relative_to(DOSSIERS_ROOT) if isinstance(expected, Path) else expected
-        if (hits != [expected] or result.testsRun != 1 or result.errors or result.skipped
-                or len(result.failures) != 1 or reason not in result.failures[0][1].splitlines()[-1]):
-            print(f"Missing predicted failure in {test_name} at {contact}: {reason}, {result}", file=sys.stderr)
+    def cheapest_only(n, sides, report, limit):
+        result = decode(n, sides, report, limit)
+        if n == 3 and limit == 2:
+            hits.append(tuple(report))
+            result["certified_exact_vertices"] = result["minimum_exact_vertices"]
+        return result
+
+    with patch.object(api.cosmic_pattern, "cographic_sparse_fault_decode", cheapest_only):
+        if not rejects(api.TestPublicApiAndGitHubStandards("test_core_library_calls"),
+                       "free height certified", hits, (0, 0, 0)):
             return False
-        print(f"{test_name} rejected {reason} at {contact}")
-        return True
+
+    turn = api.cosmic_pattern.shared_half_turn
+    hits = []
+
+    def invented_repair(paths, weight):
+        cost, steps = turn(paths, weight)
+        if (paths, weight) == (2, 2):
+            hits.append((paths, weight))
+            steps = turn(2, 1)[1]
+        return cost, steps
+
+    with patch.object(api.cosmic_pattern, "shared_half_turn", invented_repair):
+        if not rejects(api.TestPublicApiAndGitHubStandards("test_core_library_calls"),
+                       "unattainable half-turn cost", hits, (2, 2)):
+            return False
+
+    trips = bm.survey_return
+    hits = []
+
+    def change_device(report, back, again=None):
+        result = trips(report, back, again)
+        if again is None and back == -7:
+            hits.append(back)
+            # Keep both heights but give the shared device the wrong offset.
+            return tuple(t._replace(offset=3) if t.device == "shared" else t for t in result)
+        return result
+
+    with patch.object(bm, "survey_return", change_device):
+        if not rejects(check("test_diamond_measurements"), "lost equipment history", hits, -7):
+            return False
 
     histories = bm.Repair.transcripts
     pair = ((0, 3), (1, 2))
@@ -1035,7 +1077,7 @@ def require_figure_failures() -> bool:
         return histories(repair, probes, assignment=assignment)
 
     with patch.object(bm.Repair, "transcripts", reassign):
-        if not rejected("test_diamond_measurements", "joint calibration", hits, pair):
+        if not rejects(check("test_diamond_measurements"), "joint calibration", hits, pair):
             return False
 
     read_text = Path.read_text
@@ -1050,7 +1092,7 @@ def require_figure_failures() -> bool:
         return text
 
     with patch.object(Path, "read_text", mixed_row):
-        if not rejected(case, "incorrect text alternative", hits, guide):
+        if not rejects(check(case), "incorrect text alternative", hits, guide):
             return False
 
     def change(root, reason):
@@ -1094,7 +1136,7 @@ def require_figure_failures() -> bool:
             # An empty body, a skip or an exception elsewhere cannot expose
             # this fault. Only the expected assertion in the affected file can.
             with patch.object(tests.ET, "parse", altered):
-                if not rejected(case, reason, hits, target):
+                if not rejects(check(case), reason, hits, target):
                     return False
     return True
 
@@ -1219,9 +1261,15 @@ def verify_unit_evidence() -> bool:
             and require_rejected_results())
 
 
+def elapsed(start_ns):
+    ns = time.perf_counter_ns() - start_ns
+    whole, part = divmod(ns, 1_000_000)
+    return {"elapsed_ns": ns, "elapsed_ms": f"{whole}.{part:06d}"}
+
+
 def run_standalone_per_file_gate(demos_dir: Path, clean_env: Optional[Dict[str, str]] = None) -> Dict[str, object]:
     """E6: Copy every demonstrator .py file alone into an empty tempdir and run it with zero sibling files."""
-    t0 = time.perf_counter()
+    t0 = time.perf_counter_ns()
     if clean_env is None:
         clean_env = {
             k: v
@@ -1236,7 +1284,7 @@ def run_standalone_per_file_gate(demos_dir: Path, clean_env: Optional[Dict[str, 
     found = {p.name for p in demo_files}
 
     def _run_one(src_path: Path) -> Dict[str, object]:
-        s_t0 = time.perf_counter()
+        s_t0 = time.perf_counter_ns()
         with tempfile.TemporaryDirectory(prefix=f"cosmic_solo_{src_path.stem[:12]}_") as solo_tmp:
             solo_dir = Path(solo_tmp).resolve()
             solo_file = solo_dir / src_path.name
@@ -1253,7 +1301,7 @@ def run_standalone_per_file_gate(demos_dir: Path, clean_env: Optional[Dict[str, 
             return {
                 "script": src_path.name,
                 "returncode": 1 if silent else proc.returncode,
-                "elapsed_ms": round((time.perf_counter() - s_t0) * 1000.0, 1),
+                **elapsed(s_t0),
                 "error_tail": "No demonstration output" if silent else (proc.stderr or proc.stdout)[-400:] if proc.returncode != 0 else "",
             }
 
@@ -1271,7 +1319,7 @@ def run_standalone_per_file_gate(demos_dir: Path, clean_env: Optional[Dict[str, 
         "total_standalone_scripts": len(demo_files),
         "passed_standalone_scripts": passed,
         "failures": failures,
-        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+        **elapsed(t0),
     }
 
 
@@ -1320,7 +1368,7 @@ def record_passages(root):
 
 def check_living_dossiers(root, env):
     """Verify the living character dossiers directly on disk without regeneration."""
-    start = time.perf_counter()
+    start = time.perf_counter_ns()
     failures = []
     for path in REBUILT_PAGES:
         expected = root / path
@@ -1344,14 +1392,14 @@ def check_living_dossiers(root, env):
         "returncode": int(bool(failures)),
         "pages": list(REBUILT_PAGES),
         "comparisons": len(supplied),
-        "elapsed_ms": round(1000 * (time.perf_counter() - start), 1),
+        **elapsed(start),
         "error_tail": "\n".join(failures),
     }
 
 
 def run_cleanroom_stranger_export_gate(root: Path = DOSSIERS_ROOT) -> Dict[str, object]:
     """Execute E1..E7 inside an isolated TemporaryDirectory with ambient env stripped."""
-    t0 = time.perf_counter()
+    t0 = time.perf_counter_ns()
     tar_bytes, n_archived = _build_clean_tar_bytes(root)
     home_tok = "/" + "Users/"
 
@@ -1440,7 +1488,7 @@ def run_cleanroom_stranger_export_gate(root: Path = DOSSIERS_ROOT) -> Dict[str, 
             ("notebooks_exec", [sys.executable, "-B", "-W", "error", "methodologies/generate_notebooks.py", "--check"]),
         ]
         for label, cmd in cmds:
-            c_t0 = time.perf_counter()
+            c_t0 = time.perf_counter_ns()
             proc = subprocess.run(
                 cmd,
                 cwd=str(exp_root_res),
@@ -1449,11 +1497,10 @@ def run_cleanroom_stranger_export_gate(root: Path = DOSSIERS_ROOT) -> Dict[str, 
                 text=True,
                 check=False,
             )
-            c_ms = round((time.perf_counter() - c_t0) * 1000.0, 1)
             e4_commands.append({
                 "check": label,
                 "returncode": proc.returncode,
-                "elapsed_ms": c_ms,
+                **elapsed(c_t0),
                 "error_tail": (proc.stderr or proc.stdout)[-400:] if proc.returncode != 0 else "",
             })
 
@@ -1481,7 +1528,7 @@ def run_cleanroom_stranger_export_gate(root: Path = DOSSIERS_ROOT) -> Dict[str, 
         "e5_ast_path_escapes": e5_outside_ast,
         "e4_e7_isolated_commands": e4_commands,
         "e6_standalone_per_file": e6_standalone,
-        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+        **elapsed(t0),
     }
 
 

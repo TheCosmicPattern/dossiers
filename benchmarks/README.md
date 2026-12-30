@@ -24,6 +24,8 @@ python3 -B -W error benchmarks/run_benchmarks.py --markdown
 python3 -B -W error benchmarks/run_benchmarks.py --json
 ```
 
+For each run, `ns` records the interval ending at each result. The intervals add to `total_elapsed_ns`. The millisecond fields are decimal strings carrying the same ticks. The clock resolution can be coarser than its unit.
+
 ---
 
 ## 1. Summary Table (`BM-01` .. `BM-10`)
@@ -34,7 +36,7 @@ python3 -B -W error benchmarks/run_benchmarks.py --json
 | `BM-02` | **Multiply-Free `GEMV` & Sparse SwiGLU** | `FP32` MAC (`2.0` permutation drift; `100%` `2^-41` tail cancellation) & zero-fill top-$k$ | Bitplane `popcount(X & Y) << (i+j)` + carry-save tail remainder + 4-bit SwiGLU sketch | **`0.0` drift across `24` orders**; **`5.13x` lower L2 error** at `87.5%` channel skip |
 | `BM-03` | **128K rotary positions and eviction** | Modulo jump of 2047 and 0/8 synthetic hits after eviction | Window translation, softmax mass and `ResCarry` | 131,072 bounded local indices, signed lags of ±4096 and 8/8 synthetic hits |
 | `BM-04` | **Signal recovery in synthetic image patches** | Hard threshold, square-aspect shrinkage, fixed framewise displacement cutoff | Rectangular shrinkage and two motion readings | Against the hard threshold, both squared error and signal gain fell in 24/24 clean and 24/24 contaminated patches. All 60 drifting frames passed the fixed cutoff and none belonged to a calm epoch. |
-| `BM-05` | **Network faults and rotations** | Least squares changes all five diamond rises. A vector sum misses the order of rotations. | Cut distance and rational rotation products | Two diamond repairs. All six single-edge trials on $K_4$, the tested pair on $K_6$ and all six rotation faults on $K_4$ recovered. |
+| `BM-05` | **Network faults and rotations** | Least squares changes all five diamond rises. A vector sum misses the order of rotations. | Cut distance and rational rotation products | Two diamond repairs. The tested faults on the complete graphs were recovered. [Counting a shared rotation twice](../cosmic_pattern/README.md#can-a-rational-cost-require-irrational-rotations) can remove every rational minimizer. |
 | `BM-06` | **Relational & Parity Rule Synthesis** | Single-polarity AND-Horn closure (`28` & `36` false parity hallucinations) | Complement-polarized lift $\iota(x) = (x, \mathbf{1}_n \oplus x)$ + $2\times 2$ Berkson minor | **`0` hallucinated tuples** on every positive-width binary relation; `16/16` Berkson $\Delta = \det H$ |
 | `BM-07` | **Confluent Rational & Pole Inversion** | Divided differences / Newton polynomial (`397.21` pole error) & frozen contact step | Confluent Cauchy–Jacobi Hankel residual + coupled contact step + `{0,1}` $\Phi_n$ classifier | **`0` rational pole error** at coalesced nodes; `73/120` binary $\Phi_n$ classified |
 | `BM-08` | **Stream Journaling & Jitter Control** | `2.0x` parity overhead, full-history replay & `syn4 == 0` (`15/15` codeword slips missed) | `1.000x` stateless 2-byte `EpochInverse` + paired arrival-phase / syndrome retiming + $\mathrm{GF}(8)$ trace ALU | **`1.000x` byte ratio**, $O(1)$ 2-byte seek, **`15/15` codeword slips rescued** |
@@ -145,6 +147,36 @@ for report in [(3, 7, 7, 8, 4), (8, 7, 7, 3, 4)]:
 ```
 
 The pair 03 and 12 separates the repairs with the same instrument. With distinct instruments the two sets overlap. Keep the instrument rule with the answer.
+
+### What if the equipment log is missing?
+
+The reports on 01, 13, 02, 23, 12 are **3, 7, 7, 3, 7**. Both paths to the summit give 10. The crew brings back **−7** on 30. How high is site 3?
+
+| How the reports were made | Heights | What went wrong | Repeat 12 with the returning instrument |
+|---|---|---|---|
+| Five devices as above | 0, 3, 7, 10 | The device on 12 adds 3. It returned on 30. | 7 |
+| One device throughout | 0, 2, 6, 8 | It adds 1 on every line. On 12 someone also copied 5 as 7. | 5 |
+
+Both accounts require exactly one original mistake, a bad instrument in the first or a nonzero copying error in the second. The single instrument can have any constant offset. Copy the new readings faithfully. **Repeat 12 before putting the instrument away.** A reading of 6 would rule out both accounts.
+
+```python
+from benchmarks.run_benchmarks import survey_return
+
+reports = (3, 7, 7, 3, 7)
+for trip in survey_return(reports, -7):
+    print(trip.device, trip.repair.heights[3], trip.reading((1, 2)))
+assert not survey_return(reports, -7, 6)
+```
+
+**Why does the extra trip work?** Call the original reports $a,b,c,d,e$ in that order. Write $T=a+b$, $D=T-c-d$ and $B=a+e-c$. With one device at offset $u$, each correctly copied two-edge route plus the honest return gives $3u$. At least one route was copied correctly. Subtract each proposed offset from all five reports and use the [same repair calculation](run_benchmarks.py). Keep only the heights predicting the actual return.
+
+If $D=0$, only 12 can have been miscopied. Every $u$ except $B$ works before the return. The summit is $T-2u$ and 30 reads $3u-T$. In the five-device case the summit is $T$ and 30 reads either $-T$ or $B-T$ with $B\ne0$. At $-T$ the heights agree. At $B-T$ the shared device would have $u=B/3$. On 12 it gives $c-a+B/3$ while the faulty device gives $c-a+B$. The repeat distinguishes them however small the nonzero discrepancy.
+
+If $D\ne0$, **30 already settles the heights**. For one device, the copying error is $D$ on 01 or 13, or $-D$ on 02 or 23. Correcting the triangle 01, 12, 02 gives offsets $B-D,B,B-D,B$ respectively. Thus the four predictions on 30 are
+
+$$3B-T + D\,(-2,1,-3,0).$$
+
+Five separate devices fit only if $B=0$ or $B=D$. Their predictions are $-T+D\,(0,1,2,-1)$. In either case the overlap is just $-T$ and $D-T$, with zero offset on the return and identical corrected heights in both accounts. The measurements can establish every height while leaving the equipment log unresolved.
 
 <!-- COSMIC-NAV-BOTTOM -->
 ---
