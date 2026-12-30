@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 462" width="100%" role="img" aria-label="Synthetic benchmarks for weight compression, motion and graph measurements. One spike excludes three frames. Two fault locations fit the same five measurements.">
-  <rect width="1240" height="462" rx="14" fill="#070d19" stroke="#1e293b" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 632" width="100%" role="img" aria-labelledby="benchmark-title" aria-describedby="benchmark-description">
+  <title id="benchmark-title">Synthetic benchmarks for weight compression, motion and survey errors</title>
+  <desc id="benchmark-description">Bits per weight. Raw IEEE BF16 16.00. .rxp13 O(1) Row 13.12. zlib -9 (Deflate) 12.80. bz2 -9 (BWT) 12.28. lzma (LZ77+Range) 11.98. Fano-Octave [8,4,4] 11.36. Calm frames out of 60 per trace. Drift, 0. Single spike, 57. Excluded frames 30, 31, 32. Each survey has one wrong rise. Line 13 runs from site 1 to site 3. Heights in site order 0 to 3. Original least squares heights 0, 29/8, 51/8, 25/2. Dashes mark each corrected line. Original rises (01, 13, 02, 23, 12) = 3, 7, 7, 8, 4. Fix 23 to 3 · heights (0, 3, 7, 10) · rise 13 = 7. Fix 13 to 12 · heights (0, 3, 7, 15) · rise 13 = 12. Calibrated rise 13 = 7 → site 3 must be 10. Before the extra reading, choose 13 or 23 to settle the tie. Changed rises (01, 13, 02, 23, 12) = 8, 7, 7, 3, 4. Fix 01 to 3 · heights (0, 3, 7, 10) · rise 13 = 7. Fix 02 to 12 · heights (0, 8, 12, 15) · rise 13 = 7. Calibrated rise 13 = 7 → site 3 must be 10 or 15. Before the extra reading, choose 01 or 02 to settle the tie. Rise 12 is 4 in every repair of both surveys.</desc>
+  <rect width="1240" height="632" rx="14" fill="#070d19" stroke="#1e293b" stroke-width="2"/>
   <text x="26" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="17.5" font-weight="800" fill="#f8fafc">
     Synthetic benchmarks: weight compression, motion thresholds and fault location
   </text>
@@ -52,52 +54,72 @@
   <!-- PANEL C: Diamond Graph Cographic Fault Localization -->
   <rect x="834" y="68" width="386" height="372" rx="10" fill="#0b1322" stroke="#1e293b" stroke-width="1.4"/>
   <text x="848" y="91" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#fbbf24">
-    C. Network Fault Localization (BM-05)
+    C. Which line would you remeasure? (BM-05)
   </text>
   <text x="848" y="108" font-family="ui-monospace, monospace" font-size="9.6" fill="#94a3b8">
-    Vertices: 0 top, 1 left, 2 right, 3 bottom. Labels show heights.
+    Site 0 top, 1 left, 2 right, 3 bottom. Nodes show heights.
   </text>
 
-  <text x="930" y="154" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.8" font-weight="700" fill="#fbbf24">L² Pseudoinverse</text>
-  <text x="930" y="168" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.8" fill="#94a3b8">smears all 5 edges</text>
-  <line x1="930" y1="206" x2="878" y2="262" stroke="#fbbf24" stroke-width="2"/>
-  <line x1="878" y1="262" x2="930" y2="318" stroke="#fbbf24" stroke-width="2"/>
-  <line x1="930" y1="206" x2="982" y2="262" stroke="#fbbf24" stroke-width="2"/>
-  <line x1="982" y1="262" x2="930" y2="318" stroke="#fbbf24" stroke-width="2"/>
-  <line x1="878" y1="262" x2="982" y2="262" stroke="#fbbf24" stroke-width="2"/>
-  <circle cx="930" cy="206" r="17" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8"/>
-  <text x="930" y="209" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#f8fafc">0</text>
-  <circle cx="878" cy="262" r="17" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8"/>
-  <text x="878" y="265" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#f8fafc">29/8</text>
-  <circle cx="982" cy="262" r="17" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8"/>
-  <text x="982" y="265" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#f8fafc">51/8</text>
-  <circle cx="930" cy="318" r="17" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8"/>
-  <text x="930" y="321" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#f8fafc">25/2</text>
-
-  <text x="1124" y="154" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.8" font-weight="700" fill="#34d399">One faulty edge</text>
-  <text x="1124" y="168" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.8" fill="#a7f3d0">exact (3, 7) certified</text>
-  <line x1="1124" y1="206" x2="1072" y2="262" stroke="#34d399" stroke-width="2"/>
-  <line x1="1072" y1="262" x2="1124" y2="318" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,3"/>
-  <line x1="1124" y1="206" x2="1176" y2="262" stroke="#34d399" stroke-width="2"/>
-  <line x1="1176" y1="262" x2="1124" y2="318" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,3"/>
-  <line x1="1072" y1="262" x2="1176" y2="262" stroke="#34d399" stroke-width="2"/>
-  <circle cx="1124" cy="206" r="17" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
-  <text x="1124" y="209" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#f8fafc">0</text>
-  <circle cx="1072" cy="262" r="17" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
-  <text x="1072" y="265" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#f8fafc">3</text>
-  <circle cx="1176" cy="262" r="17" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
-  <text x="1176" y="265" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#f8fafc">7</text>
-  <circle cx="1124" cy="318" r="17" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
-  <text x="1124" y="321" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#f8fafc">10,15</text>
-
-  <rect x="848" y="358" width="358" height="66" rx="6" fill="#070d19" stroke="#1e293b"/>
-  <text x="1027" y="378" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.3" fill="#f8fafc">
-    Edge readings 01, 13, 02, 23, 12: 3, 7, 7, 8, 4
-  </text>
-  <text x="1027" y="396" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.3" fill="#38bdf8">
-    Either lower edge can explain the discrepancy alone.
-  </text>
-  <text x="1027" y="414" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" fill="#34d399">
-    A separate reading of edge 13 as 7 selects height 10.
-  </text>
+  <g class="diamond"><text x="900" y="153" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fbbf24">Least squares</text>
+  <line x1="900" y1="192" x2="860" y2="246" stroke="#fbbf24" stroke-width="2"/>
+  <line x1="860" y1="246" x2="900" y2="300" stroke="#fbbf24" stroke-width="2"/>
+  <line x1="900" y1="192" x2="940" y2="246" stroke="#fbbf24" stroke-width="2"/>
+  <line x1="940" y1="246" x2="900" y2="300" stroke="#fbbf24" stroke-width="2"/>
+  <line x1="860" y1="246" x2="940" y2="246" stroke="#fbbf24" stroke-width="2"/>
+  <circle cx="900" cy="192" r="18" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8"/>
+  <text x="900" y="195" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#f8fafc">0</text>
+  <circle cx="860" cy="246" r="18" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8"/>
+  <text x="860" y="249" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#f8fafc">29/8</text>
+  <circle cx="940" cy="246" r="18" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8"/>
+  <text x="940" y="249" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#f8fafc">51/8</text>
+  <circle cx="900" cy="300" r="18" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8"/>
+  <text x="900" y="303" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#f8fafc">25/2</text>
+  </g><g class="diamond"><text x="1027" y="153" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#34d399">Repair 23</text>
+  <line x1="1027" y1="192" x2="987" y2="246" stroke="#34d399" stroke-width="2"/>
+  <line x1="987" y1="246" x2="1027" y2="300" stroke="#34d399" stroke-width="2"/>
+  <line x1="1027" y1="192" x2="1067" y2="246" stroke="#34d399" stroke-width="2"/>
+  <line x1="1067" y1="246" x2="1027" y2="300" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,3"/>
+  <line x1="987" y1="246" x2="1067" y2="246" stroke="#34d399" stroke-width="2"/>
+  <circle cx="1027" cy="192" r="18" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
+  <text x="1027" y="195" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#f8fafc">0</text>
+  <circle cx="987" cy="246" r="18" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
+  <text x="987" y="249" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#f8fafc">3</text>
+  <circle cx="1067" cy="246" r="18" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
+  <text x="1067" y="249" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#f8fafc">7</text>
+  <circle cx="1027" cy="300" r="18" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
+  <text x="1027" y="303" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#f8fafc">10</text>
+  </g><g class="diamond"><text x="1154" y="153" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#34d399">Repair 13</text>
+  <line x1="1154" y1="192" x2="1114" y2="246" stroke="#34d399" stroke-width="2"/>
+  <line x1="1114" y1="246" x2="1154" y2="300" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,3"/>
+  <line x1="1154" y1="192" x2="1194" y2="246" stroke="#34d399" stroke-width="2"/>
+  <line x1="1194" y1="246" x2="1154" y2="300" stroke="#34d399" stroke-width="2"/>
+  <line x1="1114" y1="246" x2="1194" y2="246" stroke="#34d399" stroke-width="2"/>
+  <circle cx="1154" cy="192" r="18" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
+  <text x="1154" y="195" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#f8fafc">0</text>
+  <circle cx="1114" cy="246" r="18" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
+  <text x="1114" y="249" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#f8fafc">3</text>
+  <circle cx="1194" cy="246" r="18" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
+  <text x="1194" y="249" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#f8fafc">7</text>
+  <circle cx="1154" cy="300" r="18" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
+  <text x="1154" y="303" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#f8fafc">15</text>
+  </g>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#f8fafc">
+    <text x="1027" y="350">Original survey · exactly one wrong rise.</text>
+    <text x="1027" y="371">Each dashed line marks the report that changes.</text>
+    <text x="1027" y="392">Rise 13 means height at 3 minus height at 1.</text>
+    <text x="1027" y="417" font-weight="700" fill="#34d399">Rise 12 is 4 in every repair of both surveys.</text>
+  </g>
+  <g class="survey" font-family="ui-monospace, monospace" fill="#f8fafc">
+  <rect x="20" y="456" width="592" height="156" rx="10" fill="#0b1322" stroke="#1e293b"/>
+  <text x="38" y="484" font-size="14" font-weight="700">Original rises (01, 13, 02, 23, 12) = 3, 7, 7, 8, 4</text>
+  <text x="38" y="514" font-size="13">Fix 23 to 3 · heights (0, 3, 7, 10) · rise 13 = 7</text>
+  <text x="38" y="537" font-size="13">Fix 13 to 12 · heights (0, 3, 7, 15) · rise 13 = 12</text>
+  <text x="38" y="568" font-size="14" font-weight="700" fill="#34d399">Calibrated rise 13 = 7 → site 3 must be 10.</text>
+  <text x="38" y="593" font-size="12.5" fill="#94a3b8">Before the extra reading, choose 13 or 23 to settle the tie.</text></g><g class="survey" font-family="ui-monospace, monospace" fill="#f8fafc">
+  <rect x="628" y="456" width="592" height="156" rx="10" fill="#0b1322" stroke="#1e293b"/>
+  <text x="646" y="484" font-size="14" font-weight="700">Changed rises (01, 13, 02, 23, 12) = 8, 7, 7, 3, 4</text>
+  <text x="646" y="514" font-size="13">Fix 01 to 3 · heights (0, 3, 7, 10) · rise 13 = 7</text>
+  <text x="646" y="537" font-size="13">Fix 02 to 12 · heights (0, 8, 12, 15) · rise 13 = 7</text>
+  <text x="646" y="568" font-size="14" font-weight="700" fill="#34d399">Calibrated rise 13 = 7 → site 3 must be 10 or 15.</text>
+  <text x="646" y="593" font-size="12.5" fill="#94a3b8">Before the extra reading, choose 01 or 02 to settle the tie.</text></g>
 </svg>
