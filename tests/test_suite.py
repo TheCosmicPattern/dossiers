@@ -8,9 +8,14 @@ with zero external packages installed.
 from __future__ import annotations
 
 from fractions import Fraction
+from itertools import combinations, permutations
+import ast
+import os
 from pathlib import Path
+import re
 import subprocess
 import sys
+import textwrap
 import unittest
 from xml.etree import ElementTree as ET
 
@@ -26,8 +31,81 @@ if str(REPO_ROOT / "methodologies") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "methodologies"))
 
 
+LINES = ((0, 1), (1, 3), (0, 2), (2, 3), (1, 2))
+SURVEYS = ((3, 7, 7, 8, 4), (8, 7, 7, 3, 4))
+
+
+def possible_repairs(report):
+    """Independently propagate the four retained readings from site zero."""
+    for omitted in LINES:
+        kept = [(edge, y) for edge, y in zip(LINES, report) if edge != omitted]
+        h = {0: 0}
+        # Removing any one line leaves this graph connected. Each omission
+        # admits at most one grounded assignment, even if some heights tie.
+        while len(h) < 4:
+            before = len(h)
+            for (u, v), y in kept:
+                if u in h:
+                    h.setdefault(v, h[u] + y)
+                if v in h:
+                    h.setdefault(u, h[v] - y)
+            if len(h) == before:
+                raise ValueError("disconnected survey")
+        wrong = [edge for edge, y in zip(LINES, report) if h[edge[1]] - h[edge[0]] != y]
+        if wrong == [omitted]:
+            yield tuple(h[i] for i in range(4)), omitted
+
+
 class TestCosmicPatternCore(unittest.TestCase):
     """Fast deterministic unit tests covering de-centered theorems, BBP/FD MRI, & benchmarks."""
+
+    def test_published_examples(self) -> None:
+        # A module can pass while a copied derivative or a claimed closure
+        # fails. Run exactly what a visitor can paste, each in a fresh process.
+        guide = (REPO_ROOT / "ECOSYSTEM_OUTREACH_AND_PR_PLAYBOOK.md").read_text(encoding="utf-8")
+        sections = re.split(r"^## (?!License)", guide, flags=re.M)[1:]
+        self.assertEqual(len(sections), 6)
+        for section in sections:
+            with self.subTest(section=section.splitlines()[0]):
+                blocks = re.findall(r"^ *```python\n(.*?)^ *``` *$", section, re.M | re.S)
+                self.assertEqual(len(blocks), 1)
+                code = textwrap.dedent(blocks[0])
+                self.assertTrue(any(isinstance(n, ast.Assert) for n in ast.walk(ast.parse(code))))
+                run = subprocess.run([sys.executable, "-I", "-B", "-W", "error", "-c", code],
+                                     capture_output=True, text=True)
+                self.assertEqual(run.returncode, 0, run.stderr)
+
+        # A correct intersection can have an invalid parent. Check the
+        # printed pair in this code's coordinate order, including the rival.
+        from relational_schema_repair_and_polarized_horn import hamming_743_and_844_codes
+        _, _, codewords, _ = hamming_743_and_844_codes()
+        example = guide.split("## 5. ", 1)[1].split("## ", 1)[0]
+        a, b, meet, rival = (int(x, 16) for x in re.findall(r"0x[0-9A-F]{2}", example))
+        self.assertIn(a, codewords)
+        self.assertIn(b, codewords)
+        self.assertNotIn(rival, codewords)
+        self.assertEqual(a & b, meet)
+        self.assertEqual(rival & b, meet)
+        self.assertNotIn(meet, codewords)
+
+    def test_verification_requires_assertions(self) -> None:
+        # A broken import would also return nonzero. Require the diagnostic
+        # from the selected verifier before it can report success.
+        for owner, script, args in (
+            ("Release", "methodologies/cleanroom_and_sync_gate.py", ["--sync-check"]),
+            ("Benchmark", "benchmarks/run_benchmarks.py", ["--quick"]),
+            ("Figure", "methodologies/generate_visual_assets.py", ["--check"]),
+            ("Position", "demonstrators/rope_way_extrapolation_and_barycentric_kv.py", ["--json"]),
+        ):
+            for flags, setting in ((["-O"], "0"), ([], "1")):
+                with self.subTest(script=script, flags=flags, setting=setting):
+                    result = subprocess.run(
+                        [sys.executable, "-B", *flags, script, *args], cwd=REPO_ROOT,
+                        env=dict(os.environ, PYTHONOPTIMIZE=setting), capture_output=True, text=True,
+                    )
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(f"{owner} verification requires assertions.", result.stderr)
+                    self.assertEqual(result.stdout, "")
 
     def test_decentered_dual_planes_and_orbit_character(self) -> None:
         import spectral_deconvolution_and_secded_stream as spec
@@ -113,6 +191,16 @@ class TestCosmicPatternCore(unittest.TestCase):
         self.assertTrue({nvn.rm13_encode_info4(i) for i in range(1, 16)} <= masks)
         self.assertEqual(rep["status"], "PASS")
         self.assertEqual(rep["domains_benchmarked"], 10)
+        diamond, = [row for row in rep["benchmarks"] if row["id"] == "BM-05"]
+        self.assertIn("Diamond: 2 repairs", diamond["key_gain"])
+        self.assertIn("measure 30", diamond["key_gain"])
+        self.assertEqual(len(diamond["surveys"]), len(SURVEYS))
+        for report, data in zip(SURVEYS, diamond["surveys"]):
+            self.assertEqual(data["reports"], {f"{u}{v}": str(y) for (u, v), y in zip(LINES, report)})
+            self.assertCountEqual(data["repairs"], [
+                {"heights": list(map(str, h)), "fault": f"{u}{v}",
+                 "report_minus_rise": str(report[LINES.index((u, v))] - (h[v] - h[u]))}
+                for h, (u, v) in possible_repairs(report)])
 
     def test_hydrogen_five_class_tessellation_and_spectroscopy(self) -> None:
         import hydrogen_embedded_lens_eversion as hele
@@ -145,35 +233,167 @@ class TestCosmicPatternCore(unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 0, msg=proc.stderr or proc.stdout)
 
+    def test_diamond_measurements(self) -> None:
+        import run_benchmarks as bm
+
+        self.assertEqual(bm.DIAMOND_EDGES, LINES)
+        self.assertEqual((bm.DIAMOND_REPORT, bm.MOVED_REPORT), SURVEYS)
+        for report in ((3, 7, 7, 3, 4), (3, 7, 0, 3, 5)):
+            self.assertEqual(bm.survey_repairs(report), ())
+        with self.assertRaises(ValueError):
+            bm.survey_repairs((3, 7, None, 3, 5))
+
+        # Try every fault location. Keep the injected sign and the old
+        # instrument identity out of the unidentified-device experiment.
+        for index in range(len(LINES)):
+            for delta in (5, -5, Fraction(1, 7), Fraction(-1, 10**30)):
+                report = [3, 7, 7, 3, 4]
+                report[index] += delta
+                repairs = bm.survey_repairs(report)
+                expected = sorted(possible_repairs(report))
+                self.assertEqual([(r.heights, r.fault) for r in repairs], expected)
+                for device in (None, *LINES, "unknown"):
+                    separate = []
+                    for i, j in permutations(range(4), 2):
+                        readings = []
+                        for (h, _), repair in zip(expected, repairs):
+                            # Reuse displaces the old observed rise by the
+                            # change of true rise on this same assignment.
+                            old = LINES if device == "unknown" else [device] if device else []
+                            values = {report[LINES.index((u, v))] + h[j] - h[i] - h[v] + h[u]
+                                      for u, v in old} if old else {h[j] - h[i]}
+                            self.assertEqual(repair.predictions((i, j), device=device), values)
+                            readings.append(values)
+                        if len(readings) == 2 and readings[0].isdisjoint(readings[1]):
+                            separate.append((i, j))
+                    self.assertCountEqual(bm.survey_choices(repairs, device=device), separate)
+                    if device == "unknown" and len(repairs) == 2:
+                        self.assertIn((3, 0), separate)
+                        self.assertNotIn((0, 3), separate)
+
+        # Forward lines only. One device gives a shared offset. Distinct
+        # devices can each contribute the single bias at most once per repair.
+        forward = tuple(combinations(range(4), 2))
+        for assignment in ("same", "distinct"):
+            minimal = set()
+            for size in range(1, len(LINES) + 1):
+                for probes in combinations(forward, size):
+                    decisive = True
+                    for report, moving in zip(SURVEYS, ({3}, {1, 2, 3})):
+                        a, b = bm.survey_repairs(report)
+                        first, second = ({values for _, values in r.transcripts(probes, assignment=assignment)}
+                                         for r in (a, b))
+                        count = sum(u not in moving and v in moving for u, v in probes)
+                        # With all five devices, both assignments must use
+                        # the bad one. Every five-line selection crosses at least twice.
+                        predicted = 0 < count < size if assignment == "same" else count >= 3
+                        self.assertEqual(first.isdisjoint(second), predicted, "joint calibration")
+                        decisive &= predicted
+                    if decisive and not any(old.issubset(probes) for old in minimal):
+                        minimal.add(frozenset(probes))
+            expected = ({"01 13", "01 23", "02 13", "02 23", "03 12"} if assignment == "same"
+                        else {"01 02 03 13 23"})
+            self.assertEqual({" ".join(f"{u}{v}" for u, v in sorted(p)) for p in minimal}, expected)
+
+    def check_survey(self, svg, reading):
+        title, = svg.findall("{*}title")
+        desc, = svg.findall("{*}desc")
+        self.assertEqual(svg.get("role"), "img")
+        self.assertEqual(svg.get("aria-labelledby"), title.get("id"))
+        self.assertEqual(svg.get("aria-describedby"), desc.get("id"))
+        self.assertIn("survey", title.text)
+        cards = svg.findall("{*}g[@class='survey']")
+        self.assertEqual(len(cards), len(SURVEYS), "missing survey")
+        spoken = []
+        for name, report, card in zip(("Original", "Changed"), SURVEYS, cards):
+            repairs = sorted(possible_repairs(report))
+            rows = [t.text for t in card.findall("{*}text")]
+            self.assertEqual(len(rows), 3 + len(repairs), "missing complete repair")
+            self.assertEqual(rows[0], f"{name} rises (01, 13, 02, 23, 12) = " + ", ".join(map(str, report)))
+            for label, (h, (u, v)) in zip(rows[1:], repairs):
+                self.assertEqual(label, f"Fix {u}{v} to {h[v] - h[u]} · heights {h} · rise 13 = {h[3] - h[1]}",
+                                 "incorrect joint heights")
+            # A new independent reading rules out exactly the incompatible
+            # rows. It cannot create a solution by mixing heights across rows.
+            if reading is None:
+                verdict = "No calibrated rise supplied. Both repairs remain possible."
+            else:
+                keep = [str(h[3]) for h, _ in repairs if h[3] == h[1] + reading]
+                outcome = "site 3 must be " + " or ".join(keep) if keep else "no repair fits"
+                verdict = f"Calibrated rise 13 = {reading} → {outcome}."
+            self.assertEqual(rows[-2], verdict, "wrong calibration verdict")
+            # Two distinct one-error repairs disagree on their two faulty
+            # lines. The other three observations must be right under both.
+            choices = " or ".join(sorted(f"{u}{v}" for _, (u, v) in repairs))
+            self.assertEqual(rows[-1], f"Before the extra reading, choose {choices} to settle the tie.")
+            spoken.extend([s + "." for s in rows[:-2]] + rows[-2:])
+        common = "Rise 12 is 4 in every repair of both surveys."
+        self.assertIn(common, [t.text for t in svg.iterfind(".//{*}text")])
+        self.assertTrue(desc.text.endswith(" ".join(spoken + [common])), "wrong spoken survey")
+
+        plots = svg.findall("{*}g[@class='diamond']")
+        expected = [((0, Fraction(29, 8), Fraction(51, 8), Fraction(25, 2)), None)]
+        expected.extend(sorted(possible_repairs(SURVEYS[0])))
+        self.assertEqual(len(plots), len(expected), "missing diamond")
+        for group, (h, fault) in zip(plots, expected):
+            # Read the sites by position. Reordering the XML or keeping the
+            # number of dashed edges fixed says nothing about their endpoints.
+            nodes = sorted((float(c.get("cy")), float(c.get("cx")), float(c.get("r")))
+                           for c in group.findall("{*}circle"))
+            self.assertEqual(len(nodes), 4)
+            sites = {(x, y): i for i, (y, x, _) in enumerate(nodes)}
+            labels = group.findall("{*}text")
+            self.assertEqual(len(labels), 5)
+            self.assertIn(f"Repair {fault[0]}{fault[1]}" if fault else "Least squares", [t.text for t in labels])
+            for (y, x, radius), height in zip(nodes, h):
+                self.assertEqual([t.text for t in labels if float(t.get("x")) == x
+                                  and abs(float(t.get("y")) - y) < radius], [str(height)], "wrong node")
+            drawn = []
+            for line in group.findall("{*}line"):
+                edge = tuple(sites[float(line.get("x"+end)), float(line.get("y"+end))] for end in "12")
+                self.assertEqual(line.get("stroke-dasharray"), "5,3" if edge == fault else None,
+                                 "wrong dashed line")
+                drawn.append(edge)
+            self.assertCountEqual(drawn, LINES)
+
     def test_benchmark_figure_preserves_epoch_and_alternative_faults(self) -> None:
-        for name in ("benchmark_dominance_and_phase.svg", "benchmark_dominance_and_phase_light.svg"):
+        import generate_visual_assets as drawings
+
+        # An embedded image may expose only its alt text. Check the adjoining
+        # plain-text alternative directly against the independent reconstructions.
+        page = (REPO_ROOT / "assets" / "README.md").read_text(encoding="utf-8")
+        table = page.split("| Survey | Change one rise |", 1)[-1].split("\n\n", 1)[0]
+        actual = [tuple(cell.strip() for cell in row.split("|")[1:-1])
+                  for row in table.splitlines()[2:]]
+        expected = [(name, f"{u}{v} to {h[v] - h[u]}", ", ".join(map(str, h)), str(h[3] - h[1]))
+                    for name, report in zip(("Original", "Changed"), SURVEYS)
+                    for h, (u, v) in possible_repairs(report)]
+        self.assertCountEqual(actual, expected, "incorrect text alternative")
+        for light in (False, True):
+            name = "benchmark_dominance_and_phase" + ("_light" if light else "") + ".svg"
             with self.subTest(name=name):
-                svg = ET.parse(REPO_ROOT / "assets" / name)
-                _, spike = svg.findall("{*}polyline")
-                points = [tuple(map(float, pair.split(","))) for pair in spike.get("points").split()]
-                self.assertEqual(len(points), 60)
-                self.assertEqual(min(range(60), key=lambda k: points[k][1]), 30)
+                svg = ET.parse(REPO_ROOT / "assets" / name).getroot()
+                drift, spike = svg.findall("{*}polyline")
+                limits = svg.findall("{*}line[@stroke-dasharray='4,3']")
+                self.assertEqual(len(limits), 2)
+                for trace, limit, high in ((drift, limits[0], []), (spike, limits[1], [30])):
+                    points = [tuple(map(float, p.split(","))) for p in trace.get("points").split()]
+                    self.assertEqual(len(points), 60)
+                    # A second peak can leave the first maximum and band unchanged.
+                    self.assertEqual([k for k, (_, y) in enumerate(points) if y <= float(limit.get("y1"))],
+                                     high, "wrong cutoff crossings")
                 band, = svg.findall("{*}rect[@fill-opacity='0.5']")
                 left = float(band.get("x"))
                 right = left + float(band.get("width"))
-                self.assertEqual([i for i, (x, _) in enumerate(points) if left <= x <= right], [30, 31, 32])
-                labels = {t.text.strip() for t in svg.findall("{*}text") if t.text}
+                self.assertEqual([i for i, (x, _) in enumerate(points) if left <= x <= right],
+                                 [30, 31, 32], "misplaced epoch")
+                labels = [t.text.strip() for t in svg.findall("{*}text") if t.text]
                 self.assertIn("Single spike: 59/60 below 0.20 mm; 57/60 in calm epochs", labels)
-                self.assertTrue({"25/2", "10,15"} <= labels)
-                dashed = svg.findall("{*}line[@stroke-dasharray='5,3']")
-                self.assertEqual(len(dashed), 2)
-                node_labels = [t for t in svg.findall("{*}text") if t.text in ("3", "7", "10,15")]
-                circles = svg.findall("{*}circle")
-                def node_at(x, y):
-                    # Match the label inside the actual node at this end of the line.
-                    circle, = [c for c in circles if c.get("cx") == x and c.get("cy") == y]
-                    radius = float(circle.get("r"))
-                    label, = [t.text for t in node_labels if t.get("x") == x
-                              and abs(float(t.get("y")) - float(y)) < radius]
-                    return label
-                faults = {(node_at(edge.get("x1"), edge.get("y1")),
-                           node_at(edge.get("x2"), edge.get("y2"))) for edge in dashed}
-                self.assertEqual(faults, {("3", "10,15"), ("7", "10,15")})
+                self.assertIn("Drift: 60/60 below 0.20 mm; 0/60 in calm epochs", labels)
+                self.check_survey(svg, 7)
+                for measured in (None, 12, 0, 7, Fraction(19, 2)):
+                    self.check_survey(ET.fromstring(drawings.build_benchmark_dominance_svg(
+                        light, calibrated=measured)), measured)
 
 
 if __name__ == "__main__":
