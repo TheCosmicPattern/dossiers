@@ -191,9 +191,15 @@ class TestCosmicPatternCore(unittest.TestCase):
         self.assertTrue({nvn.rm13_encode_info4(i) for i in range(1, 16)} <= masks)
         self.assertEqual(rep["status"], "PASS")
         self.assertEqual(rep["domains_benchmarked"], 10)
+        self.assertEqual(sum(row["ns"] for row in rep["benchmarks"]), rep["total_elapsed_ns"])
+        for row in rep["benchmarks"]:
+            self.assertEqual(Fraction(row["ms"]) * 1_000_000, row["ns"])
         diamond, = [row for row in rep["benchmarks"] if row["id"] == "BM-05"]
+        self.assertEqual(diamond["shared_half_turn"]["2"], {"infimum": "12", "rational_steps": 0})
         self.assertIn("Diamond: 2 repairs", diamond["key_gain"])
         self.assertIn("measure 30", diamond["key_gain"])
+        self.assertEqual(diamond["return_trip"], {
+            "reports": [3, 7, 7, 3, 7], "30": -7, "summit_by_repeat_12": {"5": "8", "7": "10"}})
         self.assertEqual(len(diamond["surveys"]), len(SURVEYS))
         for report, data in zip(SURVEYS, diamond["surveys"]):
             self.assertEqual(data["reports"], {f"{u}{v}": str(y) for (u, v), y in zip(LINES, report)})
@@ -235,6 +241,30 @@ class TestCosmicPatternCore(unittest.TestCase):
 
     def test_diamond_measurements(self) -> None:
         import run_benchmarks as bm
+
+        # The closed outside loop can hide a common offset. Keep the two
+        # complete histories until the return device repeats the crosspiece.
+        for u in (1, -2, Fraction(1, 10**120)):
+            report = (3, 7, 7, 3, 4 + 3*u)
+            back = 3*u - 10
+            trips = bm.survey_return(report, back)
+            five = ((0, 3, 7, 10), (1, 2), 3*u, 4 + 3*u)
+            one = ((0, 3-u, 7-u, 10-2*u), "shared", u, 4 + u)
+            self.assertCountEqual([(t.repair.heights, t.device, t.offset, t.reading((1, 2)))
+                                   for t in trips], [five, one], "lost equipment history")
+            for heights, _, _, repeat in (five, one):
+                result, = bm.survey_return(report, back, repeat)
+                self.assertEqual(result.repair.heights, heights)
+            self.assertFalse(bm.survey_return(report, back, 4 + 2*u))
+        for report in SURVEYS:
+            # The same heights can survive under different equipment.
+            for back, summit in [(5, 0), (0, 5), (-10, 10), (-15, 15)]:
+                trips = bm.survey_return(report, back)
+                common, = [t for t in trips if t.device == "shared"]
+                self.assertEqual(common.repair.heights[3], summit)
+                self.assertEqual({t.repair.heights for t in trips}, {common.repair.heights})
+                self.assertEqual(len(trips), 5 if summit in (10, 15) else 1)
+            self.assertFalse(bm.survey_return(report, -7))
 
         self.assertEqual(bm.DIAMOND_EDGES, LINES)
         self.assertEqual((bm.DIAMOND_REPORT, bm.MOVED_REPORT), SURVEYS)
