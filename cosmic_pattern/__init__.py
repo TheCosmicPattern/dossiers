@@ -1,49 +1,32 @@
 """Public Python API for ``the-cosmic-pattern`` (pure Python 3.9+ standard library).
 
-Provides direct, typed imports for the primary algorithms and exact mathematical
-decompositions implemented across ``demonstrators/``:
+Use ``cosmic_pattern.__all__`` to list the public names. For a function f,
+``help(f)`` gives the contract and ``f.__module__`` locates its demonstration.
+The examples below run with the installed package.
 
-1. **Random-Matrix SVD Shrinkage & Framewise-Displacement Motion QC (NORDIC / FIRMM)**:
-   - :func:`bbp_forward_y_sq_rational`, :func:`bbp_discriminant_rational`,
-     :func:`bbp_frobenius_shrinker_sq_rational`, :func:`bbp_inverse_spike_float`
-   - :func:`svd_tall_jacobi_stdlib`, :func:`compute_power_fd_mm`,
-     :func:`encode_fd_endian_independent_byte`, :func:`dual_plane_fd_epoch_segment`
+Which rises can we trust?
+-------------------------
+Read the five directed lines in order. With at most one wrong report, two
+repairs agree on the heights of sites 1 and 2. Moving the error frees both
+heights but keeps their difference. Ground site 0 in both surveys.
 
-2. **Lossless Neural Weight Compression & Associative Bitplane Contraction**:
-   - :func:`pack_rxp13_matrix`, :func:`unpack_rxp13_row`,
-     :func:`repack_fano_null_aligned_diamorph_headerless`, :func:`pext8`, :func:`pdep8`
-   - :func:`bitplane_unsigned_dot`, :func:`jewel_winding_dot_exact`, :func:`exact_fraction_dot`
+>>> from cosmic_pattern import cographic_sparse_fault_decode as survey
+>>> edges = [(0, 1), (1, 3), (0, 2), (2, 3), (1, 2)]
+>>> survey(4, edges, [3, 7, 7, 8, 4], 1)["fixed_difference_classes"]
+[[0, 1, 2], [3]]
+>>> moved = survey(4, edges, [8, 7, 7, 3, 4], 1)
+>>> moved["fixed_difference_classes"]
+[[0], [1, 2, 3]]
+>>> {h[2] - h[1] for h in moved["candidate_potentials"]}
+{Fraction(4, 1)}
 
-3. **Long-Context Rotary Position Extrapolation (RoPE)**:
-   - :func:`way_fold_position`, :func:`way_unfold_position`,
-     :func:`chirality_cocycle`, :func:`rope_rotate_way`,
-     :func:`way_translation`, :func:`cross_octave_signed_displacement`
+Even a closed loop can mislead. With zero reported on all three sides,
+the fewest errors is zero. Allow two and one site can move by *any*
+amount if the readings on both incident lines are wrong.
 
-4. **Graph Fault Localization, Gauge Holonomy & Relational Closure**:
-   - :func:`stoer_wagner_edge_connectivity`, :func:`cographic_sparse_fault_decode`,
-     :func:`cayley_so3_rational`, :func:`complement_polarized_horn_closure`,
-     :func:`repair_lossy_schema_views`
-
-5. **Stateless [8,4,4] Stream Journaling & Projective / Tropical Solvers**:
-   - :func:`epoch_inverse_encode`, :func:`epoch_inverse_decode_slice`,
-     :func:`solve_mobius_3trial_cross_ratio`, :func:`solve_tropical_min_plus_roots`,
-     :func:`cyclic_constraint_fixpoint`, :func:`division_free_divided_difference`,
-     :func:`mobius_compensated_cumulant_regimes`
-
-6. **Prime Constants, Dedekind-Kummer Ideal Splitting, Valuations & Torus Lenses**:
-   - :func:`dedekind_kummer_split_unobstructed`, :func:`resolve_dedekind_1878_cubic_essential_index_p2`,
-     :func:`cyclotomic_prime_valuation`, :func:`euler_reciprocal_mass`,
-     :func:`peel_prime_set_from_euler_mass`, :func:`unit_order_census`,
-     :func:`prime_delta_row`, :func:`cornacchia_169x2_plus_9y2`
-
-7. **Collatz Structural Determination, Zero-Winding Laws & `[7,4,3]` Presentation Instrument**:
-   - :func:`step_collatz`, :func:`word_invariants`, :func:`start_and_arrival`,
-     :func:`zero_winding_delta_q`, :func:`law10_column_carry_trace`
-   - :func:`hamming7_syn`, :func:`hamming7_basin`, :func:`hamming7_codewords`
-
-8. **Higher-Order Inclusion Kernels & Signed Cumulant Flag Tomography**:
-   - :func:`inclusion_kernel_dimension`, :func:`exact_kstat_and_var2`,
-     :func:`steiner_s348_signed_flag_tomography`
+>>> loop = survey(3, [(0, 1), (1, 2), (2, 0)], [0, 0, 0], 2)
+>>> loop["minimum_exact_vertices"], loop["certified_exact_vertices"]
+([0, 1, 2], [0])
 
 Examples
 --------
@@ -152,6 +135,7 @@ from demonstrators.nonabelian_gauge_holonomy_and_cographic_faults import (
     cayley_so3_gibbs_inverse,
     cayley_so3_rational,
     cographic_sparse_fault_decode,
+    shared_half_turn,
     stoer_wagner_edge_connectivity,
 )
 from demonstrators.presentation_deck_hamming_instrument import (
@@ -252,6 +236,7 @@ __all__ = [
     "rm13_decode_info4",
     "rm13_encode_info4",
     "rope_rotate_way",
+    "shared_half_turn",
     "solve_mobius_3trial_cross_ratio",
     "solve_tropical_min_plus_roots",
     "start_and_arrival",
