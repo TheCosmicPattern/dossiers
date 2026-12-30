@@ -7,8 +7,10 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/benchmark_dominance_and_phase.svg">
   <source media="(prefers-color-scheme: light)" srcset="../assets/benchmark_dominance_and_phase_light.svg">
-  <img alt="Synthetic benchmarks for weight compression, motion and graph measurements. One spike excludes three frames. Two fault locations fit the same five measurements." src="../assets/benchmark_dominance_and_phase_light.svg" width="100%">
+  <img alt="Compression, motion and two surveys. An exact rise of 7 from site 1 to 3 settles only the original survey." src="../assets/benchmark_dominance_and_phase_light.svg" width="100%">
 </picture>
+
+[Read the plotted values and all the survey repairs](../assets/README.md#which-line-would-you-remeasure) · [Choose a direction before seeing the readings](#which-way-should-the-surveyor-go)
 
 Deterministic, zero-dependency synthetic and exact-arithmetic microbenchmarks comparing projection-only, hard-thresholded, or single-chart baselines against split-exact residual-inverting methods (`Python 3.9+` standard library, [Apache-2.0](../LICENSE)). Every benchmark is defined from first principles below alongside [`run_benchmarks.py`](run_benchmarks.py).
 
@@ -32,7 +34,7 @@ python3 -B -W error benchmarks/run_benchmarks.py --json
 | `BM-02` | **Multiply-Free `GEMV` & Sparse SwiGLU** | `FP32` MAC (`2.0` permutation drift; `100%` `2^-41` tail cancellation) & zero-fill top-$k$ | Bitplane `popcount(X & Y) << (i+j)` + carry-save tail remainder + 4-bit SwiGLU sketch | **`0.0` drift across `24` orders**; **`5.13x` lower L2 error** at `87.5%` channel skip |
 | `BM-03` | **128K rotary positions and eviction** | Modulo jump of 2047 and 0/8 synthetic hits after eviction | Window translation, softmax mass and `ResCarry` | 131,072 bounded local indices, signed lags of ±4096 and 8/8 synthetic hits |
 | `BM-04` | **Signal recovery in synthetic image patches** | Hard threshold, square-aspect shrinkage, fixed framewise displacement cutoff | Rectangular shrinkage and two motion readings | Against the hard threshold, both squared error and signal gain fell in 24/24 clean and 24/24 contaminated patches. All 60 drifting frames passed the fixed cutoff and none belonged to a calm epoch. |
-| `BM-05` | **Network Faults & Gauge Holonomy** | $L^2$ pseudoinverse (`(29/8, 51/8)` smearing; `0` abelian $C_4$ loop sum) | Stoer–Wagner cut-distance $d_{\min} = \lambda(G)$ + rational Cayley $\mathrm{SO}(3,\mathbb{Q})$ holonomy | **`100%` exact 1- & 2-fault recovery** (`(3, 7)` exact) + **`6/6` fault matrices** |
+| `BM-05` | **Network faults and rotations** | Least squares changes all five diamond rises. A vector sum misses the order of rotations. | Cut distance and rational rotation products | Two diamond repairs. All six single-edge trials on $K_4$, the tested pair on $K_6$ and all six rotation faults on $K_4$ recovered. |
 | `BM-06` | **Relational & Parity Rule Synthesis** | Single-polarity AND-Horn closure (`28` & `36` false parity hallucinations) | Complement-polarized lift $\iota(x) = (x, \mathbf{1}_n \oplus x)$ + $2\times 2$ Berkson minor | **`0` hallucinated tuples** on every positive-width binary relation; `16/16` Berkson $\Delta = \det H$ |
 | `BM-07` | **Confluent Rational & Pole Inversion** | Divided differences / Newton polynomial (`397.21` pole error) & frozen contact step | Confluent Cauchy–Jacobi Hankel residual + coupled contact step + `{0,1}` $\Phi_n$ classifier | **`0` rational pole error** at coalesced nodes; `73/120` binary $\Phi_n$ classified |
 | `BM-08` | **Stream Journaling & Jitter Control** | `2.0x` parity overhead, full-history replay & `syn4 == 0` (`15/15` codeword slips missed) | `1.000x` stateless 2-byte `EpochInverse` + paired arrival-phase / syndrome retiming + $\mathrm{GF}(8)$ trace ALU | **`1.000x` byte ratio**, $O(1)$ 2-byte seek, **`15/15` codeword slips rescued** |
@@ -77,11 +79,12 @@ python3 -B -W error benchmarks/run_benchmarks.py --json
    - With rank-one amplitude $\theta$ and positive direction overlap $c$, the loss for amplitude $a$ is $(a-\theta c)^2+\theta^2(1-c^2)$. At the minimum the slopes are $1,c^2$. Forcing the second to one requires $a=\theta/c$ and costs an extra $\theta^2(1-c^2)^2/c^2$. The latter choice requires the true parameters or a justified estimator. For complex noise with independent components of standard deviation $s$, the entry RMS is $\sqrt2\,s$. See the [calculation](../demonstrators/spiked_casorati_svd_and_fd_epoch_sieve.py) and the separate [VASO study](https://doi.org/10.3389/fnins.2024.1499762). The synthetic comparison cannot establish a patient outcome.
 
 5. **`BM-05`: Sparse Cographic Fault Localization & Non-Abelian Gauge Holonomy**
-   - On the diamond graph, five measured rises $(3,7,7,8,4)$ in edge order $01,13,02,23,12$ admit two one-fault explanations. With vertex 0 grounded, both have heights 3 and 7 at vertices 1 and 2. Vertex 3 can be at 10 (edge 23 faulty) or 15 (edge 13 faulty). Least squares instead assigns heights $(0,29/8,51/8,25/2)$. In the separate rotation experiment, opposite rotations sum to zero as vectors while their ordered product $R_x(90^\circ)R_y(90^\circ)R_x(-90^\circ)R_y(-90^\circ)$ differs from the identity.
+   - [Which way should the surveyor go?](#which-way-should-the-surveyor-go) With one unidentified instrument, reversing a line can settle a tie that every forward measurement leaves open.
+   - The [two surveys](../assets/README.md#which-line-would-you-remeasure) agree on the rise from 1 to 2 even when every ungrounded height is in doubt. The diamond has edge connectivity two. One error can be detected and its location can still be ambiguous. In the separate rotation experiment, opposite rotations sum to zero as vectors while their ordered product $R_x(90^\circ)R_y(90^\circ)R_x(-90^\circ)R_y(-90^\circ)$ differs from the identity.
    - *Split-exact formulation*: Fundamental cycle matrix $C_{\mathrm{fund}}$ annihilates $B^\top\phi$ ($C_{\mathrm{fund}} y = C_{\mathrm{fund}} f$) and has minimum distance $d_{\min}(\ker_{\mathbb{Q}} C_{\mathrm{fund}}) = \lambda(G)$ (global min-cut), uniquely localizing up to $\lfloor(\lambda(G)-1)/2\rfloor$ edge faults with `0` smearing; non-abelian $\mathrm{SO}(3,\mathbb{Q})$ single-edge faults on $K_4$ ($\lambda = 3$) are inverted over $\mathbb{Q}$ via alternate spanning trees (`6/6` edges).
 
-6. **`BM-06`: Complement-Polarized Zero-Hallucination Horn Closure**
-   - *Baseline defect*: Positive intersection-closed (`AND`-Horn) hull synthesis on a binary relation $S \subseteq \{0,1\}^n$ closes under coordinatewise bitwise `AND`, fabricating `28` false words on `[7,4,3]` and `36` false words on `[8,4,4]` (`0x0F & 0x33 = 0x03`, weight `2`, invalid).
+6. <a id="bm-06"></a>**`BM-06`: Complement-Polarized Zero-Hallucination Horn Closure** · [Try four bits](../ECOSYSTEM_OUTREACH_AND_PR_PLAYBOOK.md#5-zero-hallucination-complement-polarized-horn-closure)
+   - Intersecting the rows of a binary relation can add false words. [Check both inputs](../ECOSYSTEM_OUTREACH_AND_PR_PLAYBOOK.md#5-zero-hallucination-complement-polarized-horn-closure) before using the output as a counterexample. The same two bits can survive even when an input is invalid.
    - *Split-exact formulation*: Lifting each row via $\iota(x) = (x, \mathbf{1}_n \oplus x) \in \{0,1\}^{2n}$ maps distinct binary vectors to incomparable constant-weight-$n$ vectors: any coordinatewise `AND` of $\ge 2$ distinct lifted vectors has weight $< n$ and misses $\iota(\{0,1\}^n)$ identically, yielding `0` hallucinated tuples on every subset $S \subseteq \{0,1\}^n$ with $n>0$. The empty meet has weight $2n$, so it too misses the lift. At width zero it is the unique empty word, even for empty input. The tester keeps this exception and tries all 276 relations of widths one through three. This argument starts with an explicit relation. The [Boolean circuit paper](https://github.com/TheCosmicPattern/p-vs-np) separately tracks what it costs to find satisfying rows.
 
 7. **`BM-07`: Confluent Cauchy-Jacobi Pole Inversion & `{0,1}` Cyclotomic Classifier**
@@ -99,6 +102,49 @@ python3 -B -W error benchmarks/run_benchmarks.py --json
 10. **`BM-10`: `7`-Port `77 / 140 / 168` Conservation Arbitrage & Blind-Tread Shear**
     - *Seven-port sensor.* Without the conservation condition, ten parity readings are needed ($14-4$). Restricting $\mathbb{F}_2^7$ to the six-dimensional hyperplane $\sum c_s=0$ reduces that minimum to nine ($14-5$). It preserves 77 four-place footprints, excludes $140=28+112$ odd-weight footprints and introduces 168 minimal six-place footprints. Each of the fourteen readings occurs in 792 of the 1,232 sufficient nine-reading families.
     - *Translated quotient sums.* For a proper divisor $1<b<m$, the row $\lfloor bx/m\rfloor$ has constant blocks of $m/b$ consecutive residues. At $m=4$, bases 0 and 1 read zero throughout, base 2 reads $(0,0,1,1)$, and base 4 reads $(0,1,2,3)$. The populations $(1,0,2,0)$ and $(0,1,1,1)$ give identical base-2 sums $(2,2,1,1)$ across all four shifts. At base 6 their sums are $(6,9,3,6)$ and $(8,7,5,4)$. The benchmark recovers each population from its aligned measurements and checks it against both sets of sums. More generally the second base is $b'=b+mh$ with nonzero integer $h$, and the reconstruction uses no matrix inversion.
+
+## Which way should the surveyor go?
+
+In the [two surveys](../assets/README.md#which-line-would-you-remeasure), site 3 is either 10 or 15 above site 0. You can send someone out once. Can you choose the line before you know which of the five reports is wrong? Write 03 for a measurement from 0 to 3 and 30 for its reverse.
+
+**With an independent exact instrument**, 03 works. If restricted to the old lines, reserve one of 01, 02 and one of 13, 23. Once the reports identify the disputed pair, either line in that pair suffices.
+
+Here is why that guarantee extends to *every* tie on this graph. Two different repairs with one wrong report each agree on all lines outside their two faults. Removing those lines must disconnect the graph. Otherwise the remaining paths from 0 fix all heights. The only cuts of size two isolate 0 or 3. In either case the higher solution adds the same positive amount $d$ on the side containing 3. All old lines across the cut point into that side. The low solution therefore has a report too high by $d$ on one crossing and the high solution has a report too low by $d$ on the other. There can be no third repair, since its fault and each of the first two would also have to form cuts. Both cuts occur in the examples, so reserving just one old line can fail.
+
+**Now reuse an instrument.** Suppose each old line had its own instrument. Exactly one adds a constant signed bias, even on reversal. No other error intervenes. In each repair, subtract the repaired rise from the original reading to find that instrument’s bias. Add it to the rise on its new line. In the original survey the instrument from 13 repeats 7 on 13 under both repairs. On 01 it reports 3 or −2, settling the tie.
+
+If you cannot identify the instrument, the bias can be zero or $+d$ in the low solution and zero or $-d$ in the high one. Both surveys have $d=5$.
+
+| Direction | Possible readings at height 10 | Possible readings at height 15 |
+|---|---|---|
+| 03 | 10, 15 | 10, 15 |
+| 30 | −10, −5 | −15, −20 |
+
+Only **30** guarantees a decision in one trip for every tie. A line missing a cut can give the same correct reading in both repairs. A forward crossing admits both readings in both repairs. A reverse crossing separates the predictions because the higher site now gives the more negative rise, and its possible bias takes it farther away. Only 30 crosses both cuts backwards. If reversing also reverses the bias, that advantage vanishes.
+
+### What if only forward trips are possible?
+
+Choose distinct lines in advance from 01, 02, 03, 12, 13, 23. Each separate reading can be ambiguous. Which lists of readings can actually occur together?
+
+* **Reuse the same unidentified instrument.** Subtract two readings to cancel the bias. For each cut you need a crossing and a noncrossing. Otherwise the two repairs can still agree on every reading. The five minimal choices are 01 with 13, 01 with 23, 02 with 13, 02 with 23, and 03 with 12. The first four cross opposite cuts. The last uses one line crossing both and one crossing neither. These exhaust the possibilities because any three distinct patterns of crossing the two cuts include a complementary pair.
+* **Use different unidentified instruments without replacement.** To match a crossing, exactly one of the two proposed histories must put its faulty instrument there. Each history can do so once. Thus three crossings settle that cut. With at most two crossings and at most four trips, put one fault on each of two crossings, or use just one fault for a single crossing, and fill the rest with healthy instruments. With five trips every cut has at least two crossings and both faults must be used. Two crossings still allow a match. So the only guaranteed choice is the union of both sets of three crossings, **01, 02, 03, 13, 23**.
+* **Allow arbitrary reuse and reassignment.** Either history can give the low solution’s entire list. Use healthy instruments in the low solution. In the high one use its faulty instrument on every crossing and a healthy one elsewhere.
+
+Try this from the repository root. Each row returned by `transcripts` keeps the instrument assignments with the readings they produce. Compare the readings alone when the crew cannot identify the instruments.
+
+```python
+from benchmarks.run_benchmarks import survey_repairs, survey_choices
+
+for report in [(3, 7, 7, 8, 4), (8, 7, 7, 3, 4)]:
+    repairs = survey_repairs(report)
+    print(survey_choices(repairs, device="unknown"))
+    for rule in ("same", "distinct"):
+        possible = [{values for devices, values in repair.transcripts(
+            [(0, 3), (1, 2)], assignment=rule)} for repair in repairs]
+        print(rule, possible[0].isdisjoint(possible[1]))
+```
+
+The pair 03 and 12 separates the repairs with the same instrument. With distinct instruments the two sets overlap. Keep the instrument rule with the answer.
 
 <!-- COSMIC-NAV-BOTTOM -->
 ---

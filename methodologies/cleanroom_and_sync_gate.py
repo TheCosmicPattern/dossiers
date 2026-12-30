@@ -1001,6 +1001,104 @@ def require_rejected_results() -> bool:
     return True
 
 
+def require_figure_failures() -> bool:
+    """Challenge the receiving tests at their actual points of use."""
+    from unittest.mock import patch
+    import test_suite as tests
+    import run_benchmarks as bm
+
+    parse = tests.ET.parse
+    case = "test_benchmark_figure_preserves_epoch_and_alternative_faults"
+
+    def rejected(test_name, reason, hits, expected):
+        result = unittest.TestResult()
+        tests.TestCosmicPatternCore(test_name).run(result)
+        contact = expected.relative_to(DOSSIERS_ROOT) if isinstance(expected, Path) else expected
+        if (hits != [expected] or result.testsRun != 1 or result.errors or result.skipped
+                or len(result.failures) != 1 or reason not in result.failures[0][1].splitlines()[-1]):
+            print(f"Missing predicted failure in {test_name} at {contact}: {reason}, {result}", file=sys.stderr)
+            return False
+        print(f"{test_name} rejected {reason} at {contact}")
+        return True
+
+    histories = bm.Repair.transcripts
+    pair = ((0, 3), (1, 2))
+    hits = []
+
+    def reassign(repair, probes, *, assignment):
+        # The sets for each line survive this exchange. Only a comparison
+        # of simultaneous readings can detect the substituted equipment.
+        if assignment == "same" and probes == pair:
+            if repair.heights[3] == 10:
+                hits.append(pair)
+            assignment = "distinct"
+        return histories(repair, probes, assignment=assignment)
+
+    with patch.object(bm.Repair, "transcripts", reassign):
+        if not rejected("test_diamond_measurements", "joint calibration", hits, pair):
+            return False
+
+    read_text = Path.read_text
+    guide = DOSSIERS_ROOT / "assets" / "README.md"
+    hits = []
+
+    def mixed_row(path, *args, **kwargs):
+        text = read_text(path, *args, **kwargs)
+        if path == guide:
+            hits.append(path)
+            return text.replace("| 0, 8, 12, 15 |", "| 0, 3, 12, 15 |")
+        return text
+
+    with patch.object(Path, "read_text", mixed_row):
+        if not rejected(case, "incorrect text alternative", hits, guide):
+            return False
+
+    def change(root, reason):
+        original, moved = root.findall("{*}g[@class='survey']")
+        if reason == "wrong calibration verdict":
+            # A plausible false result leaves both complete plots untouched.
+            original.findall("{*}text")[-2].text = "Calibrated rise 13 = 7 → site 3 must be 15."
+        elif reason == "missing complete repair":
+            moved.remove(moved.findall("{*}text")[2])
+        elif reason == "incorrect joint heights":
+            moved.findall("{*}text")[1].text = "Fix 01 to 3 · heights (0, 3, 12, 10) · rise 13 = 7"
+        elif reason == "wrong spoken survey":
+            desc = root.find("{*}desc")
+            desc.text = desc.text.replace("must be 10 or 15.", "must be 10.")
+        elif reason == "wrong dashed line":
+            plot = root.findall("{*}g[@class='diamond']")[1]
+            dashed, = plot.findall("{*}line[@stroke-dasharray]")
+            plot.findall("{*}line")[0].set("stroke-dasharray", dashed.attrib.pop("stroke-dasharray"))
+        elif reason == "misplaced epoch":
+            band, = root.findall("{*}rect[@fill-opacity='0.5']")
+            band.set("x", str(float(band.get("x")) + float(band.get("width"))))
+        elif reason == "wrong cutoff crossings":
+            _, spike = root.findall("{*}polyline")
+            pts = spike.get("points").split()
+            pts[31] = pts[31].split(",")[0] + "," + pts[30].split(",")[1]
+            spike.set("points", " ".join(pts))
+
+    for suffix in (".svg", "_light.svg"):
+        target = DOSSIERS_ROOT / "assets" / ("benchmark_dominance_and_phase" + suffix)
+        for reason in ("wrong calibration verdict", "missing complete repair", "incorrect joint heights",
+                       "wrong spoken survey", "wrong dashed line", "misplaced epoch", "wrong cutoff crossings"):
+            hits = []
+
+            def altered(path):
+                tree = parse(path)
+                if path == target:
+                    change(tree.getroot(), reason)
+                    hits.append(path)
+                return tree
+
+            # An empty body, a skip or an exception elsewhere cannot expose
+            # this fault. Only the expected assertion in the affected file can.
+            with patch.object(tests.ET, "parse", altered):
+                if not rejected(case, reason, hits, target):
+                    return False
+    return True
+
+
 def shadowed_tests(source):
     """Python replaces an earlier method of the same name before discovery."""
     for node in ast.walk(ast.parse(source)):
@@ -1075,6 +1173,12 @@ def verify_unit_evidence() -> bool:
         "test_recovery.Recovery.test_signed_arrivals",
         "test_recovery.Recovery.test_relative_dilation",
         "test_recovery.Recovery.test_cumulant_inclusion_chirality_and_projective_inversion",
+        "test_recovery.Recovery.test_stationary_clock",
+        "test_recovery.Recovery.test_published_port_examples",
+        "test_recovery.Recovery.test_scene_parity_and_unequal_rates",
+        "test_recovery.Recovery.test_shared_thermal_conditions",
+        "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_concepts_index_lists_each_authored_guide_once",
+        "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_encoded_displacement_range",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_public_api_exports_and_doctests",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_memory_response_through_a_gap",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_core_library_calls",
@@ -1087,6 +1191,11 @@ def verify_unit_evidence() -> bool:
         "test_suite.TestCosmicPatternCore.test_collatz_structural_determination_and_hamming_instrument",
         "test_suite.TestCosmicPatternCore.test_quick_ten_domain_benchmarks",
         "test_suite.TestCosmicPatternCore.test_svg_visual_assets_in_sync",
+        "test_suite.TestCosmicPatternCore.test_hydrogen_five_class_tessellation_and_spectroscopy",
+        "test_suite.TestCosmicPatternCore.test_benchmark_figure_preserves_epoch_and_alternative_faults",
+        "test_suite.TestCosmicPatternCore.test_diamond_measurements",
+        "test_suite.TestCosmicPatternCore.test_verification_requires_assertions",
+        "test_suite.TestCosmicPatternCore.test_published_examples",
     }
     passed = set()
 
@@ -1104,7 +1213,10 @@ def verify_unit_evidence() -> bool:
     missing = required - passed
     if missing:
         print("Required tests without success:", *sorted(missing), sep="\n", file=sys.stderr)
-    return result.wasSuccessful() and not missing and require_rejected_results()
+    # Retain a roster independent of discovery. Deleting a test also deletes
+    # it from discovery, and a named success can still have an empty body.
+    return (result.wasSuccessful() and not missing and require_figure_failures()
+            and require_rejected_results())
 
 
 def run_standalone_per_file_gate(demos_dir: Path, clean_env: Optional[Dict[str, str]] = None) -> Dict[str, object]:
@@ -1323,7 +1435,7 @@ def run_cleanroom_stranger_export_gate(root: Path = DOSSIERS_ROOT) -> Dict[str, 
 
         cmds = [
             ("unittest_suite", [sys.executable, "-B", "-W", "error", "methodologies/cleanroom_and_sync_gate.py", "--unit"]),
-            ("demonstrators_19", [sys.executable, "-B", "-W", "error", "demonstrators/run_all.py"]),
+            ("demonstrators", [sys.executable, "-B", "-W", "error", "demonstrators/run_all.py"]),
             ("visual_svg_sync", [sys.executable, "-B", "-W", "error", "methodologies/generate_visual_assets.py", "--check"]),
             ("notebooks_exec", [sys.executable, "-B", "-W", "error", "methodologies/generate_notebooks.py", "--check"]),
         ]
@@ -1350,7 +1462,7 @@ def run_cleanroom_stranger_export_gate(root: Path = DOSSIERS_ROOT) -> Dict[str, 
         e4_commands.append(check_living_dossiers(exp_root_res, clean_env))
 
     all_cmds_ok = {c["check"] for c in e4_commands} == {
-        "unittest_suite", "demonstrators_19", "visual_svg_sync", "notebooks_exec",
+        "unittest_suite", "demonstrators", "visual_svg_sync", "notebooks_exec",
         "living_dossiers"
     } and all(c["returncode"] == 0 for c in e4_commands)
     ok = (
@@ -1374,6 +1486,8 @@ def run_cleanroom_stranger_export_gate(root: Path = DOSSIERS_ROOT) -> Dict[str, 
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
+    if not __debug__:
+        raise SystemExit("Release verification requires assertions. Run without -O or PYTHONOPTIMIZE.")
     parser = argparse.ArgumentParser(description="Bidirectional sync & clean-room stranger-export verifier.")
     parser.add_argument("--sync-check", action="store_true", help="Run M6/M10 live-count & stale-claim check.")
     parser.add_argument("--standalone", action="store_true", help="Run E6 per-file standalone demonstrator gate.")

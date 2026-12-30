@@ -25,7 +25,7 @@ directly from exact Python mathematics (zero external dependencies) in both Dark
        (A) Lossless BF16 Neural Weight Compression (`16.00` raw vs `.rxp13`, `zlib-9`,
            `bz2-9`, `lzma`, and `11.36`-bpw headerless Fano-Octave `[8,4,4]`).
        (B) Synthetic displacement traces with a per-frame cutoff and a calm-epoch criterion.
-       (C) Five oriented edge readings, their least-squares fit and both one-fault repairs.
+       (C) Two surveys, their complete one-fault repairs and a shared measurement question.
 
   3. `assets/bidirectional_architecture.svg` & `assets/bidirectional_architecture_light.svg`:
      Commutative forward-generation & reverse-invariant clean-room verification graph.
@@ -35,6 +35,7 @@ License: Apache-2.0 (pure Python 3.9+ standard library).
 from __future__ import annotations
 
 import argparse
+from fractions import Fraction
 import math
 from pathlib import Path
 import sys
@@ -48,9 +49,10 @@ ASSETS_DIR = DOSSIERS_ROOT / "assets"
 if str(DOSSIERS_ROOT) not in sys.path:
     sys.path.insert(0, str(DOSSIERS_ROOT))
 
-from demonstrators.nonabelian_gauge_holonomy_and_cographic_faults import (
-    cographic_sparse_fault_decode, diamond_benchmark_readings, l2_hodge_grounded_potential,
+from benchmarks.run_benchmarks import (
+    DIAMOND_EDGES, DIAMOND_REPORT, MOVED_REPORT, survey_choices, survey_repairs,
 )
+from demonstrators.nonabelian_gauge_holonomy_and_cographic_faults import l2_hodge_grounded_potential
 from demonstrators.spiked_casorati_svd_and_fd_epoch_sieve import (
     benchmark_fd_traces, calm_fd_frames, dual_plane_fd_epoch_segment,
 )
@@ -535,9 +537,13 @@ def build_hero_svg(light: bool = False) -> str:
 """
 
 
-def build_benchmark_dominance_svg(light: bool = False) -> str:
-    """Build `benchmark_dominance_and_phase.svg` (or `_light.svg`) (1240 x 462)."""
+def build_benchmark_dominance_svg(light: bool = False, *, calibrated=7) -> str:
+    """Compare the surveys at the same independent rise on 1→3, if supplied."""
+    if calibrated is not None:
+        calibrated = Fraction(calibrated)
     pal = _palette(light)
+    if light:
+        pal = dict(pal, cyan="#0369a1")
     codecs = [
         ("Raw IEEE BF16", 16.000, pal["bar_muted"]),
         (".rxp13 O(1) Row", 13.125, pal["cyan"]),
@@ -587,42 +593,99 @@ def build_benchmark_dominance_svg(light: bool = False) -> str:
             bands.append(f'<rect x="{x1}" y="302" width="{x2-x1:.1f}" height="96" '
                          f'fill="{pal["rose"]}" fill-opacity="0.5"/>')
 
-    edges, readings = diamond_benchmark_readings()
-    least_squares, _, _ = l2_hodge_grounded_potential(4, edges, readings)
-    repairs = cographic_sparse_fault_decode(4, edges, readings, max_faults=1)["candidate_potentials"]
-    possible_faults = {(u, v) for (u, v), reading in zip(edges, readings)
-                       if any(p[v] - p[u] != reading for p in repairs)}
+    def joined(values):
+        return ", ".join(map(str, values))
 
-    def diamond_svg(cx, pots, color, uncertain_edges):
-        nodes = [(cx, 206), (cx - 52, 262), (cx + 52, 262), (cx, 318)]
-        elements = []
-        for u, v in edges:
+    def diamond_svg(cx, pots, color, fault=None):
+        # A separate plot per solution keeps the heights on the same repair.
+        # Independent lists at the vertices would also admit (0, 3, 12, 10).
+        nodes = [(cx, 192), (cx - 40, 246), (cx + 40, 246), (cx, 300)]
+        caption = f"Repair {fault[0]}{fault[1]}" if fault else "Least squares"
+        elements = [f'<g class="diamond"><text x="{cx}" y="153" text-anchor="middle" '
+                    f'font-family="system-ui, sans-serif" font-size="12" '
+                    f'font-weight="700" fill="{color}">{caption}</text>']
+        for u, v in DIAMOND_EDGES:
             x1, y1 = nodes[u]
             x2, y2 = nodes[v]
-            uncertain = (u, v) in uncertain_edges
+            uncertain = (u, v) == fault
             stroke = pal["red"] if uncertain else color
             dash = ' stroke-dasharray="5,3"' if uncertain else ''
             elements.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" '
                             f'stroke="{stroke}" stroke-width="2"{dash}/>')
         for (x, y), label in zip(nodes, pots):
-            elements.append(f'<circle cx="{x}" cy="{y}" r="17" fill="{pal["node_diam"]}" '
+            elements.append(f'<circle cx="{x}" cy="{y}" r="18" fill="{pal["node_diam"]}" '
                             f'stroke="{color}" stroke-width="1.8"/>')
             elements.append(f'<text x="{x}" y="{y + 3}" text-anchor="middle" '
-                            f'font-family="ui-monospace, monospace" font-size="9" '
+                            f'font-family="ui-monospace, monospace" font-size="10.5" '
                             f'font-weight="700" fill="{pal["ink"]}">{label}</text>')
+        elements.append('</g>')
         return "\n  ".join(elements)
 
-    diam_l2 = diamond_svg(930, least_squares, pal["amber"], set())
-    labels = [",".join(map(str, sorted(values))) for values in map(set, zip(*repairs))]
-    diam_cg = diamond_svg(1124, labels, pal["emerald"], possible_faults)
+    fit, _, _ = l2_hodge_grounded_potential(4, DIAMOND_EDGES, DIAMOND_REPORT)
+    original = survey_repairs(DIAMOND_REPORT)
+    moved = survey_repairs(MOVED_REPORT)
+    if len(original) != 2 or len(moved) != 2:
+        raise ValueError("each illustrated survey needs both repairs")
+    plots = diamond_svg(900, fit, pal["amber"]) + "".join(
+        diamond_svg(cx, r.heights, pal["emerald"], r.fault)
+        for cx, r in zip((1027, 1154), original))
+    order = joined(f"{u}{v}" for u, v in DIAMOND_EDGES)
+    description = [
+        "Bits per weight. " + ". ".join(f"{name} {value:.2f}" for name, value, _ in codecs) + ".",
+        f"Calm frames out of {len(drift_vals)} per trace. Drift, {sum(drift_calm)}. "
+        f"Single spike, {sum(spike_calm)}. Excluded frames {joined(i for i, calm in enumerate(spike_calm) if not calm)}.",
+        "Each survey has one wrong rise. Line 13 runs from site 1 to site 3. Heights in site order 0 to 3. "
+        f"Original least squares heights {joined(fit)}. Dashes mark each corrected line.",
+    ]
+
+    def survey_card(x, name, report, repairs):
+        heading = f"{name} rises ({order}) = {joined(report)}"
+        # The trial value is supplied separately. Deriving it from the first
+        # repair would make that repair appear to win every comparison.
+        if calibrated is None:
+            verdict = "No calibrated rise supplied. Both repairs remain possible."
+        else:
+            survivors = [r.heights[3] for r in repairs if calibrated in r.predictions((1, 3))]
+            outcome = "site 3 must be " + " or ".join(map(str, survivors)) if survivors else "no repair fits"
+            verdict = f"Calibrated rise 13 = {calibrated} → {outcome}."
+        description.append(heading + ".")
+        elements = [f'<g class="survey" font-family="ui-monospace, monospace" fill="{pal["ink"]}">',
+                    f'<rect x="{x}" y="456" width="592" height="156" rx="10" '
+                    f'fill="{pal["card"]}" stroke="{pal["border"]}"/>',
+                    f'<text x="{x+18}" y="484" font-size="14" font-weight="700">{heading}</text>']
+        for i, r in enumerate(repairs):
+            u, v = r.fault
+            row = (f"Fix {u}{v} to {r.rise(r.fault)} · heights ({joined(r.heights)})"
+                   f" · rise 13 = {r.rise((1, 3))}")
+            elements.append(f'<text x="{x+18}" y="{514+23*i}" font-size="13">{row}</text>')
+            description.append(row + ".")
+        separating = survey_choices(repairs)
+        choices = " or ".join(f"{u}{v}" for u, v in DIAMOND_EDGES if (u, v) in separating)
+        invitation = f"Before the extra reading, choose {choices} to settle the tie."
+        elements.extend([f'<text x="{x+18}" y="568" font-size="14" font-weight="700" '
+                         f'fill="{pal["emerald"]}">{verdict}</text>',
+                         f'<text x="{x+18}" y="593" font-size="12.5" fill="{pal["muted"]}">'
+                         f'{invitation}</text></g>'])
+        description.extend((verdict, invitation))
+        return "\n  ".join(elements)
+
+    cards = (survey_card(20, "Original", DIAMOND_REPORT, original)
+             + survey_card(628, "Changed", MOVED_REPORT, moved))
+    cross = {r.rise((1, 2)) for r in original + moved}
+    if len(cross) != 1:
+        raise ValueError("the surveys no longer share one rise on 12")
+    common = f"Rise 12 is {next(iter(cross))} in every repair of both surveys."
+    description.append(common)
 
     drift_bg = "#fee2e2" if light else "#450a0a"
     calm_bg = "#d1fae5" if light else "#064e3b"
     drift_op = "0.55" if light else "0.28"
     calm_op = "0.55" if light else "0.22"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 462" width="100%" role="img" aria-label="Synthetic benchmarks for weight compression, motion and graph measurements. One spike excludes three frames. Two fault locations fit the same five measurements.">
-  <rect width="1240" height="462" rx="14" fill="{pal['bg0']}" stroke="{pal['border']}" stroke-width="2"/>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 632" width="100%" role="img" aria-labelledby="benchmark-title" aria-describedby="benchmark-description">
+  <title id="benchmark-title">Synthetic benchmarks for weight compression, motion and survey errors</title>
+  <desc id="benchmark-description">{" ".join(description)}</desc>
+  <rect width="1240" height="632" rx="14" fill="{pal['bg0']}" stroke="{pal['border']}" stroke-width="2"/>
   <text x="26" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="17.5" font-weight="800" fill="{pal['ink']}">
     Synthetic benchmarks: weight compression, motion thresholds and fault location
   </text>
@@ -675,30 +738,20 @@ def build_benchmark_dominance_svg(light: bool = False) -> str:
   <!-- PANEL C: Diamond Graph Cographic Fault Localization -->
   <rect x="834" y="68" width="386" height="372" rx="10" fill="{pal['card']}" stroke="{pal['border']}" stroke-width="1.4"/>
   <text x="848" y="91" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="{pal['amber']}">
-    C. Network Fault Localization (BM-05)
+    C. Which line would you remeasure? (BM-05)
   </text>
   <text x="848" y="108" font-family="ui-monospace, monospace" font-size="9.6" fill="{pal['muted']}">
-    Vertices: 0 top, 1 left, 2 right, 3 bottom. Labels show heights.
+    Site 0 top, 1 left, 2 right, 3 bottom. Nodes show heights.
   </text>
 
-  <text x="930" y="154" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.8" font-weight="700" fill="{pal['amber']}">L² Pseudoinverse</text>
-  <text x="930" y="168" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.8" fill="{pal['muted']}">smears all 5 edges</text>
-  {diam_l2}
-
-  <text x="1124" y="154" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.8" font-weight="700" fill="{pal['emerald']}">One faulty edge</text>
-  <text x="1124" y="168" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.8" fill="{pal['emerald_soft']}">exact (3, 7) certified</text>
-  {diam_cg}
-
-  <rect x="848" y="358" width="358" height="66" rx="6" fill="{pal['subcard']}" stroke="{pal['border']}"/>
-  <text x="1027" y="378" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.3" fill="{pal['ink']}">
-    Edge readings {", ".join(f"{u}{v}" for u, v in edges)}: {", ".join(map(str, readings))}
-  </text>
-  <text x="1027" y="396" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.3" fill="{pal['cyan']}">
-    Either lower edge can explain the discrepancy alone.
-  </text>
-  <text x="1027" y="414" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" fill="{pal['emerald']}">
-    A separate reading of edge 13 as 7 selects height 10.
-  </text>
+  {plots}
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="{pal['ink']}">
+    <text x="1027" y="350">Original survey · exactly one wrong rise.</text>
+    <text x="1027" y="371">Each dashed line marks the report that changes.</text>
+    <text x="1027" y="392">Rise 13 means height at 3 minus height at 1.</text>
+    <text x="1027" y="417" font-weight="700" fill="{pal['emerald']}">{common}</text>
+  </g>
+  {cards}
 </svg>
 """
 
@@ -768,6 +821,9 @@ def build_bidirectional_architecture_svg(light: bool = False) -> str:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
+    # Byte equality can survive a missing mathematical check in a producer.
+    if not __debug__:
+        raise SystemExit("Figure verification requires assertions. Run without -O or PYTHONOPTIMIZE.")
     parser = argparse.ArgumentParser(description="Generate or verify deterministic SVG visuals in assets/.")
     parser.add_argument("--check", action="store_true", help="Verify existing SVGs match deterministic output byte-for-byte.")
     args = parser.parse_args(argv)

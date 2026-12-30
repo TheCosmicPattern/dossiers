@@ -10,9 +10,17 @@ Run discovery and the deliberate failures with the standard library.
 python3 -B -W error methodologies/cleanroom_and_sync_gate.py --unit
 ```
 
+Keep Python assertions enabled. The release, benchmark, figure and folded-position commands each have to refuse both `-O` and `PYTHONOPTIMIZE=1` with their own diagnostic. A program can otherwise print a successful result after Python has removed the comparisons that support it.
+
 ### What remains certain when the source is ambiguous?
 
 In the [diamond](../shipping_pack/E3_SLAM_HOLONOMY_BRIEF.md#what-remains-certain-when-both-heights-change) the rise from 1 to 2 survives a single faulty measurement. The test solves for the transport on each of three symbols directly. All 5,616 cases, with at most one replacement, occupy 3,456 distinct reports. Every other vertex combination has at least one ambiguous report. The gate substitutes the faulty route through zero for the recovered rise.
+
+The [figure test](test_suite.py) covers each reported line in turn and propagates the other rises from site 0. Each remaining graph is connected. This recovers every possible [repair](../assets/README.md#which-line-would-you-remeasure) independently of the cycle solver. The test reads the node heights and line endpoints, the two printed surveys and their accessible description. It tries a new measurement that leaves one repair, both or neither. [Which instruments are reused together?](../benchmarks/README.md#which-way-should-the-surveyor-go)
+
+In each theme the release gate changes one conclusion, removes a rival, mixes heights, changes just the description and swaps a dashed line, one fault at a time. It also moves the epoch band and duplicates the peak. The first maximum stays at frame 30 even when only 58 frames remain below the cutoff. The named test must reject each change for its own reason. Deleting, skipping or emptying that test prevents release.
+
+Changing only the text table must fail while the images still agree. Another check uses the pair 03 and 12. Replacing one shared instrument with two distinct ones preserves each line’s possible readings and breaks their joint guarantee. Emptying the measurement test would let that change pass, so the gate requires its rejection too.
 
 For [marked erasures](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#what-can-be-certified-when-the-source-remains-unknown), all 128 erasure patterns on seven positions are checked. Each clean word and each single surviving error must have the correct parities. Join clean words when the same report can fit both. The test checks that the recovered parities distinguish exactly the connected components of this graph. The gate leaves a wrong parity in positions 4 and 5.
 
