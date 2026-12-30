@@ -10,7 +10,7 @@ Usage:
     python3 benchmarks/run_benchmarks.py              # Aligned human-readable table
     python3 benchmarks/run_benchmarks.py --markdown   # GitHub Markdown table
     python3 benchmarks/run_benchmarks.py --json       # Machine-readable JSON report
-    python3 benchmarks/run_benchmarks.py --quick      # Fast CI smoke check (< 0.8s)
+    python3 benchmarks/run_benchmarks.py --quick      # Omit the BM-08 journal run
 
 License: Apache-2.0 (pure Python 3.9+ standard library, zero external dependencies).
 """
@@ -18,13 +18,14 @@ from __future__ import annotations
 
 import argparse
 from fractions import Fraction
+from itertools import combinations, permutations
 import json
 import lzma
 import math
 from pathlib import Path
 import sys
 import time
-from typing import Dict, List, Optional, Sequence
+from typing import Dict, List, NamedTuple, Optional, Sequence
 import zlib
 
 sys.dont_write_bytecode = True
@@ -36,8 +37,95 @@ if str(DEMONSTRATORS_DIR) not in sys.path:
     sys.path.insert(0, str(DEMONSTRATORS_DIR))
 
 
+from nonabelian_gauge_holonomy_and_cographic_faults import (
+    cographic_sparse_fault_decode, diamond_benchmark_readings,
+)
+
+DIAMOND_EDGES, DIAMOND_REPORT = map(tuple, diamond_benchmark_readings())
+# Both trials supply observations alone. Revealing the sign of the injected
+# error to the decoder would exclude a valid repair before the next reading.
+MOVED_REPORT = (8, 7, 7, 3, 4)
+
+
+class Repair(NamedTuple):
+    """One assignment of all four heights and the report it contradicts."""
+    heights: tuple[Fraction, ...]
+    fault: tuple[int, int]
+    bias: Fraction
+
+    def rise(self, edge):
+        u, v = edge
+        if u not in range(4) or v not in range(4) or u == v:
+            raise ValueError("choose two different sites from 0 through 3")
+        return self.heights[v] - self.heights[u]
+
+    def _reading(self, edge, device):
+        # A reversed line negates the rise. The same device still adds
+        # its original bias, which is why 30 and 03 can distinguish differently.
+        return self.rise(edge) + (self.bias if device == self.fault else 0)
+
+    def predictions(self, edge, *, device=None):
+        """Use a calibrated instrument, a named old one, or an unidentified old one.
+
+        Each old instrument retains its additive error, including on reversal.
+        The field crew can choose the new direction independently of the old one.
+        """
+        if device == "unknown":
+            return {self._reading(edge, d) for d in DIAMOND_EDGES}
+        if device is not None and device not in DIAMOND_EDGES:
+            raise ValueError("name the original directed line of the instrument")
+        return {self._reading(edge, device)}
+
+    def transcripts(self, probes, *, assignment):
+        """Joint readings of unidentified instruments, retaining who could supply them."""
+        probes = tuple(probes)
+        if assignment == "same":
+            schedules = ((d,) * len(probes) for d in DIAMOND_EDGES)
+        elif assignment == "distinct":
+            if len(probes) > len(DIAMOND_EDGES):
+                raise ValueError("too few devices for a distinct assignment")
+            schedules = permutations(DIAMOND_EDGES, len(probes))
+        else:
+            raise ValueError("choose same or distinct devices")
+        # A set per line would let the one defective instrument alternate
+        # between being required on several lines and being absent from all.
+        for devices in schedules:
+            yield devices, tuple(self._reading(edge, d) for edge, d in zip(probes, devices))
+
+
+def survey_repairs(report=DIAMOND_REPORT):
+    """All grounded repairs of the five rises with exactly one nonzero error."""
+    if len(report) != len(DIAMOND_EDGES) or None in report:
+        raise ValueError("the diamond benchmark requires five measured rises")
+    readings = tuple(map(Fraction, report))
+    a, b, c, d, e = readings
+    # The three disjoint routes 1→2 must include two correct rises. If all
+    # agree, every circuit closes and no single nonzero error is possible.
+    if len({c - a, b - d, e}) != 2:
+        return ()
+    solutions = cographic_sparse_fault_decode(4, DIAMOND_EDGES, readings, max_faults=1)
+    repairs = []
+    for h in solutions["candidate_potentials"]:
+        (fault, bias), = [(edge, y - (h[edge[1]] - h[edge[0]]))
+                          for edge, y in zip(DIAMOND_EDGES, readings)
+                          if y != h[edge[1]] - h[edge[0]]]
+        repairs.append(Repair(tuple(h), fault, bias))
+    return tuple(sorted(repairs))
+
+
+def survey_choices(repairs, *, device=None):
+    """Directed lines whose possible next readings separate every repair."""
+    if len(repairs) < 2:
+        return ()
+    return tuple(edge for edge in permutations(range(4), 2)
+                 if all(a.predictions(edge, device=device).isdisjoint(
+                     b.predictions(edge, device=device)) for a, b in combinations(repairs, 2)))
+
+
 def run_ten_domain_benchmarks(quick: bool = False) -> Dict[str, object]:
-    """Run all 10 head-to-head baseline-vs.-residual benchmarks and verify strict dominance."""
+    """Run ten comparisons and check the claims made under each input model."""
+    if not __debug__:
+        raise RuntimeError("Benchmark verification requires assertions. Run without -O or PYTHONOPTIMIZE.")
     import coalescing_nodes_divided_differences as dd_mod
     import lossless_bf16_weight_compression as bf16_mod
     import multiply_free_quantized_matmul as gemv_mod
@@ -130,12 +218,32 @@ def run_ten_domain_benchmarks(quick: bool = False) -> Dict[str, object]:
     s_cg = hl_rep["section_1_hodge_and_cographic_faults"]
     s_na = hl_rep["section_2_nonabelian_holonomy_and_tree_repair"]
     assert isinstance(s_cg, dict) and isinstance(s_na, dict)
+    repairs = survey_repairs()
+    moved = survey_repairs(MOVED_REPORT)
+    if {r.heights for r in moved} != {tuple(map(Fraction, h))
+                                     for h in s_cg["diamond_moved_fault"]["potentials"]}:
+        raise ValueError("the survey trials disagree on the complete moved repairs")
+    shared = set(survey_choices(repairs, device="unknown")) & set(survey_choices(moved, device="unknown"))
+
+    def lines(edges):
+        return [f"{u}{v}" for u, v in sorted(edges)]
+
     rows.append({
         "id": "BM-05",
         "domain": "Network Faults & Gauge Holonomy",
         "baseline_method": f"L2 pseudoinverse (smears {s_cg['diamond_l2_smeared_potentials'][1:3]}; 0/1 abelian C4 curvature)",
         "residual_method": "Stoer-Wagner cut-distance d_min=lambda(G) + rational SO(3,Q) holonomy",
-        "key_gain": f"100% exact 1- & 2-fault localization ({s_cg['diamond_certified_phi_1_2']}); {s_na['k4_nonabelian_matrix_faults_repaired']} non-abelian fault matrices",
+        "key_gain": (f"K4 single faults {s_cg['k4_single_fault_edges_recovered']}, K6 tested pair recovered. "
+                     f"Diamond: {len(repairs)} repairs. With an unidentified fixed-bias device, "
+                     f"measure {', '.join(lines(shared))} to resolve either survey. "
+                     f"K4 rotation faults {s_na['k4_nonabelian_matrix_faults_repaired']}."),
+        "surveys": [{
+            "reports": {f"{u}{v}": str(y) for (u, v), y in zip(DIAMOND_EDGES, report)},
+            "repairs": [{"heights": list(map(str, r.heights)), "fault": lines([r.fault])[0],
+                         "report_minus_rise": str(r.bias)} for r in rows_for_report],
+            "calibrated_lines": lines(survey_choices(rows_for_report)),
+            "unidentified_device_lines": lines(survey_choices(rows_for_report, device="unknown")),
+        } for report, rows_for_report in ((DIAMOND_REPORT, repairs), (MOVED_REPORT, moved))],
         "ms": round((time.perf_counter() - t0) * 1000.0, 1),
     })
 

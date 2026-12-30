@@ -85,6 +85,11 @@ from typing import Dict, List, Optional, Sequence, Set, Tuple
 
 sys.dont_write_bytecode = True
 
+# The displacement checks below use assert. Under -O the report would still
+# say "all_verified" even if a folded position had lost its translation.
+if not __debug__:
+    raise SystemExit("Position verification requires assertions. Run without -O or PYTHONOPTIMIZE.")
+
 
 # ============================================================================
 # 1. Cross-Wall WAY-Bit RoPE Extrapolation, NTK/PI Drift & Chirality Cocycle
