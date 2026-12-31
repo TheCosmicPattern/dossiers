@@ -8,13 +8,12 @@ in pure standard-library Python (zero external packages):
      - Proves naive 7-bit codepoint masking (`ord(c) & 0x7F`) silently aliases non-ASCII
        scalars onto ASCII identifiers (`U+0150 'Ő'`, `U+03D0 'ϐ'`, `U+2250 '≐'` all mask
        to `0x50 'P'`), while visual mathematical homographs (`'P', 'Ρ', 'Р', '𝐏'` and
-       `'Π', '∏', 'П'`) carry distinct multi-byte UTF-8 continuation seams (`0x80..0xBF`
-       high-bit invariants) that `[8,4,4]` `EpochInverse` separates losslessly at `1B/B`
-       (`0` collisions, `0` bit errors on round-trip).
-     - Preserves unpaired Greek technical symbol branches (`U+03D1..U+03F5`) against
-       compatibility folding. Python merges the two lowercase phi spellings. The
-       uppercase form joins them only with case folding. Tests the Greek `Omicron/Pi`
-       (`U+039F -> U+03A0`) bitwise `0x20` carry seam via `m - c = e - 2 * (c & e)`.
+       `'Π', '∏', 'П'`) have distinct UTF-8 byte journals in the finite check.
+       EpochInverse preserves length and every byte, including continuations 0x80..0xBF.
+     - Compares source spellings, Unicode compatibility normalization, case
+       folding and the names that Python actually binds, including final
+       sigma. Tests the Greek `Omicron/Pi` carry at `U+039F -> U+03A0`
+       via `m - c = e - 2 * (c & e)`.
 
   2. Self-Dual Printable Affine 6-Flat `A_64 = [0x20, 0x5F]`, Orthogonal `F_2^3 x F_2^3`
      Latin Bijection & Prime-7 Chiral Jigsaw Lock:
@@ -41,18 +40,19 @@ in pure standard-library Python (zero external packages):
   4. Universal Reference-Pinned Augmentation Puncture onto `I(G)^2`:
      - Exhaustively proves for `G = F_2^r` (`r = 3`: `2,048` pairs; `r = 4`: `1,048,576`
        pairs) and every pin `r_0 in G` that
-       `P_{r_0}(f) = (1 ^ p(f)) e_{r_0} ^ e_{r_0 ^ m(f) ^ p(f)*r_0}` (`wt <= 2`) projects
-       every `f in F_2[G]` onto `C_{r_0}(f) = f ^ P_{r_0}(f) in I(G)^2 = {p == 0, m == 0}`.
+       removing `P_{r_0}(f) = (1 ^ p(f)) e_{r_0} ^ e_{r_0 ^ m(f) ^ p(f)*r_0}` (weight at most two)
+       gives `C_{r_0}(f) = f ^ P_{r_0}(f) in I(G)^2 = {p == 0, m == 0}`.
+       Use pinned_sources to see which words survive several readings together.
 
   5. SI Case-Space Metrology, MathML3 Invisible-Operator Recovery,
-     Functional-Alphabet 1-Bit Closure & Common `LingCode` Readhead:
+     Rotation differences and the LingCode readhead. Try --orders.
      - Proves SI `Ms` (`10^6 s`) and `m s` (`m * s`) co-alias on `(F=62, H=6, c=30)` while `ms`
        co-aliases grammatically invalid `M s` at `(30, 0, 30)`, and separates them via the
        bijective 4-lane continuous readhead `(F, L, S, R)` (`11 * 163 === 1 mod 256`).
      - Recovers all three-byte UTF-8 scalars, including U+2061..2064, from
        `(cp >> 9, U_utf8_xor7, H_std(cp & 0x7F))`. Dropping another prefix bit
-       admits a collision. Tests the extra case bit for `R_P(x)` across
-       all `52` ASCII letters, and verifies `COSINE` vs. `cosine -> cos | in | e` parity-zero cuts,
+       admits a collision. Rotation differences already distinguish
+       the 52 letters. Also check `COSINE` vs. `cosine -> cos | in | e` parity-zero cuts,
        `X^i N^j OR` Boolean word modulation, `-ING ^ -ED == 'A'/'a'`, and `16`-codeword
        cross-script case-center partition (`6 + 2 + 5 + 2 + 1 = 16`).
 
@@ -211,6 +211,40 @@ def canonicalize_math_identifiers(text: str, ascii_safe_tokens: bool = False) ->
     return "".join(out)
 
 
+def spelling_records() -> Dict[str, Tuple[str, str, int, int]]:
+    """One record per scalar. A family is named by its ordinary capital."""
+    tags = {chr(cp + offset): chr(cp)
+            for cp in LATIN_UPPER_CPS + GREEK_UPPER_CPS for offset in (0, 32)}
+    for ch in "0123456789ς" + "".join(map(chr, TECHNICAL_GREEK_VARIANTS)):
+        tags[ch] = ch
+    result = {}
+    for ch, tag in tags.items():
+        x = ord(ch)
+        # The case jumps 0x20 and 0x60 differ by the 0x40 jump from ε
+        # to ϵ. No linear parity changes on all three. Keep the product.
+        bit = parity8(x & 0xB5) ^ ((x >> 4) & (x >> 6) & 1)
+        result[ch] = tag, unicodedata.normalize("NFKC", ch), x & 127, bit
+    return result
+
+
+def recover_spelling(tag=None, nfkc=None, low7=None, bit=None, *, errors=0) -> str:
+    """Decode named fields of one record, rejecting ambiguous or impossible input."""
+    fields = (tag, nfkc, low7, bit)
+    if type(errors) is not int or errors not in (0, 1):
+        raise ValueError("allow zero or one incorrect field")
+    for value in (tag, nfkc):
+        if value is not None and (not isinstance(value, str) or len(value) != 1):
+            raise ValueError("use one character per supplied spelling")
+    for value, limit in ((low7, 128), (bit, 2)):
+        if value is not None and (type(value) is not int or not 0 <= value < limit):
+            raise ValueError("invalid seven-bit value or check bit")
+    matches = [ch for ch, row in spelling_records().items()
+               if sum(a != b for a,b in zip(fields, row) if a is not None) <= errors]
+    if len(matches) != 1:
+        raise ValueError(f"{len(matches)} compatible spellings {sorted(matches)}")
+    return matches[0]
+
+
 def verify_utf8_homograph_and_carry_seams() -> Dict[str, object]:
     """Prove naive `ord(c) & 0x7F` low-bit aliasing vs UTF-8 EpochInverse 1B/B separation."""
     # 1. Naive `ord(c) & 0x7F` low-bit aliases onto 0x50 'P':
@@ -243,12 +277,22 @@ def verify_utf8_homograph_and_carry_seams() -> Dict[str, object]:
     assert continuation_invariant_ok
     assert len(journals) == len(all_distinct_glyphs) and roundtrip_errors == 0
 
-    # 3. Identifier normalization and case folding have different fibres.
-    for var_cp, (_tag, low_cp) in TECHNICAL_GREEK_VARIANTS.items():
-        tri = (chr(low_cp - 32), chr(low_cp), chr(var_cp))
-        assert len({ast.parse(c, mode="eval").body.id for c in tri}) == 2
-        assert len({unicodedata.normalize("NFKC", c).casefold() for c in tri}) == 1
-        assert len({canonicalize_math_identifiers(c) for c in tri}) == 3
+    # Normalization and case folding can erase different distinctions.
+    # Count the actual partners. An exchange preserves the class sizes.
+    records = {}
+    pairs = [(var, lower) for var, (_, lower) in TECHNICAL_GREEK_VARIANTS.items()]
+    for var_cp, low_cp in pairs + [(0x03C2, 0x03C3)]:
+        upper, lower, variant = chr(low_cp-32), chr(low_cp), chr(var_cp)
+        tri = upper, lower, variant
+        nfkc = tuple(unicodedata.normalize("NFKC", c) for c in tri)
+        folded = tuple(c.casefold() for c in tri)
+        parsed = tuple(ast.parse(c, mode="eval").body.id for c in tri)
+        assert tuple(map(canonicalize_math_identifiers, tri)) == tri
+        assert variant.upper() == lower.upper() == upper
+        assert nfkc == (upper, lower, variant if variant == "ς" else lower)
+        assert folded == tuple(c.casefold() for c in nfkc) == (lower,)*len(tri)
+        assert parsed == nfkc
+        records[variant] = dict(raw=tri, nfkc=nfkc, casefold=folded, python=parsed)
 
     dirty_ast_expr = "\u03d5(t) + \u03c6(n)"  # straight phi + loopy phi
     raw_names = {n.id for n in ast.walk(ast.parse(dirty_ast_expr, mode="eval")) if isinstance(n, ast.Name)}
@@ -279,11 +323,20 @@ def verify_utf8_homograph_and_carry_seams() -> Dict[str, object]:
             post_seam_xor96 += 1
     assert pre_seam_xor32 == 41 and post_seam_xor96 == 9
 
+    from itertools import combinations
+    words = spelling_records()
+    assert len(words) == 117
+    for i, j in combinations(range(4), 2):
+        assert len({(v[i], v[j]) for v in words.values()}) == len(words)
+    assert recover_spelling("Υ", "υ", 69, 0, errors=1) == "υ"
+
     return {
+        "distinct_readings": [len(set(column)) for column in zip(*words.values())],
         "low7_0x50_colliding_scalars": [f"U+{ord(c):04X}" for c in low7_aliases_p],
         "distinct_utf8_epoch_journals": len(journals),
         "epoch_1b_per_b_roundtrip_errors": roundtrip_errors,
         "utf8_continuation_highbit_invariant": continuation_invariant_ok,
+        "greek_spellings": records,
         "pep3131_ast_phi_preserved": True,
         "chiral_case_seam_41_vs_9": [pre_seam_xor32, post_seam_xor96],
     }
@@ -429,6 +482,9 @@ def verify_qsec_emin_d59_and_d19() -> Dict[str, object]:
             | ((popcount16(w & h_rows[2]) & 1) << 2)
         )
 
+    # The colon and low seven bits of kappa have zero syndrome here,
+    # but the numbered-column check would change position five.
+    assert h_cyc(0x3A) == 0 and syn7_std(0x3A) == 5
     # Exhaustively test all 16 candidates in H_cyc^-1(1) to prove q_sec is the UNIQUE
     # cyclic-shift-equivariant F_2-linear right-inverse of H_cyc:
     coset_1 = [w for w in range(128) if h_cyc(w) == 1]
@@ -534,10 +590,37 @@ def verify_qsec_emin_d59_and_d19() -> Dict[str, object]:
 # 4. Universal Reference-Pinned Augmentation Puncture onto I(G)^2
 # ============================================================================
 
-def verify_augmentation_puncture_ig2() -> Dict[str, object]:
-    """Exhaustively prove `P_{r_0}(f) = (1 ^ p(f)) e_{r_0} ^ e_{r_0 ^ m(f) ^ p(f)*r_0}`
-    projects every `f in F_2[G]` onto `I(G)^2 = {p == 0, m == 0}` for `G = F_2^3` and `G = F_2^4`.
+def pinned_sources(width, observations):
+    """Original words consistent with nonempty (pin, codeword) observations.
+
+    Position j is labelled j in a common binary chart of the given width.
+    The codewords may vary with the pin. The source word must be the same.
     """
+    if type(width) is not int or width <= 0 or width & (width - 1):
+        raise ValueError("use one position per binary label")
+    surviving = None
+    for pin, code in observations:
+        if (type(pin) is not int or not 0 <= pin < width or
+                type(code) is not int or code < 0 or code.bit_length() > width):
+            raise ValueError("pin or word outside the given chart")
+        moment = 0
+        for j in range(width):
+            if code >> j & 1:
+                moment ^= j
+        if moment or bin(code).count("1") % 2:
+            return ()
+        # Odd sources remove one bit anywhere. Even sources remove
+        # the pin and one more bit, possibly the pin itself.
+        possible = {code ^ (1 << j) ^ mask
+                    for j in range(width) for mask in (0, 1 << pin)}
+        surviving = possible if surviving is None else surviving & possible
+    if surviving is None:
+        raise ValueError("supply at least one reading")
+    return tuple(sorted(surviving))
+
+
+def verify_augmentation_puncture_ig2() -> Dict[str, object]:
+    """Check the projection f XOR puncture at every word and pin in ranks 3 and 4."""
     results: Dict[str, object] = {}
     for r_rank in (3, 4):
         g_order = 1 << r_rank
@@ -576,17 +659,12 @@ def verify_augmentation_puncture_ig2() -> Dict[str, object]:
                     raise AssertionError(f"I(G)^2 projection failed at r={r_rank}, r0={r0}, f={f}")
                 pairs_verified += 1
 
-        # Verify pin-change identity C_{t0}(f) ^ C_{r0}(f) == P_{r0}(f) ^ P_{t0}(f) in I(G)^2:
-        for f_sample in (0, 1, ring_size // 3, ring_size - 1):
-            for r0 in range(g_order):
-                for t0 in range(g_order):
-                    pf, mf = p_arr[f_sample], m_arr[f_sample]
-                    pr = (1 << mf) if pf else ((1 << r0) ^ (1 << (r0 ^ mf)))
-                    pt = (1 << mf) if pf else ((1 << t0) ^ (1 << (t0 ^ mf)))
-                    cr = f_sample ^ pr
-                    ct = f_sample ^ pt
-                    diff = ct ^ cr
-                    assert diff == (pr ^ pt) and p_arr[diff] == 0 and m_arr[diff] == 0
+        # At zero, an absent report allows more words than a reported
+        # zero. The nonconstant pair distinguishes a different family.
+        assert pinned_sources(g_order, [(0,0),(1,15)]) == (5,9)
+        assert pinned_sources(g_order, [(0,0),(1,15),(2,0)]) == (5,)
+        assert pinned_sources(g_order, [(j,0) for j in range(g_order)]) == (
+            0, *(1 << j for j in range(g_order)))
 
         assert max_puncture_wt == 2
         results[f"F2_pow_{r_rank}"] = {
@@ -659,9 +737,119 @@ def recover_three_byte(prefix: int, folded: int, syndrome: int) -> int:
     return base | (high << 6) | (low ^ high)
 
 
+def byte_trace(raw, initial=(0, 0, 0, 0)):
+    """State at each contact, including the actual start."""
+    state = initial
+    yield state
+    for byte in raw:
+        state = rx_4lane_step(state, byte)
+        yield state
+
+
+def _shadow_check(m):
+    return tuple(parity8(m & mask) for mask in (0x4B,0x2D,0x17))
+
+
+# Parities locate the displacement. Routing labels the displacement
+# separately, so changing the order of the check rows cannot rename it.
+_ROUTE = dict(zip((0,1,2,4,8,16,32,64), (0,1,2,4,7,3,5,6)))
+_LEADERS = {_shadow_check(d):d for d in _ROUTE}
+
+
+def _advance_shadow(s,r,d):
+    s ^= d
+    return s, (11*(r ^ s ^ (_ROUTE[d]<<4) ^ (d>>1))+7) % 128
+
+
+def shadow_trace(raw):
+    """Two seven-bit registers on the character branch, starting at zero."""
+    s = r = 0
+    for x in raw:
+        if not 0 <= x < 128:
+            raise ValueError("expected seven-bit character")
+        s,r = _advance_shadow(s,r,_LEADERS[_shadow_check(x ^ s ^ r)])
+        yield s,r
+
+
+def shadow_sources():
+    """Recover three characters given the endpoint (38,46) and twelve bits."""
+    from itertools import permutations, product
+    # Three flips are necessary to set three distinct bits. Test their
+    # order against the second register without supplying the input word.
+    recovered = {}
+    for order in permutations((2,4,32)):
+        s = r = 0
+        choices = []
+        for d in order:
+            old_r = r
+            s,r = _advance_shadow(s,r,d)
+            # x XOR old_s XOR old_r XOR d = x XOR old_r XOR new_s.
+            choices.append([x for x in range(128) if not any(_shadow_check(x^old_r^s))])
+        if r != 46:
+            continue
+        for word in product(*choices):
+            f,l,_,r = tuple(byte_trace(word))[-1]
+            key = (f & 7, l, (r >> 2) & 1)
+            if key in recovered:
+                raise AssertionError("two sources at the same twelve bits")
+            recovered[key] = bytes(word)
+    return recovered
+
+
+def order_experiment():
+    """Recover permutations with a known prefix. Then allow repeated letters."""
+    from itertools import combinations, permutations, product
+
+    def runs(raw):
+        return tuple(byte_trace(raw))
+
+    def readings(words, start):
+        for word in words:
+            *_, (_, l, _, r) = byte_trace(word, start)
+            yield l | (r << 8)
+
+    def minima(values):
+        # Every pair must be separated by some retained bit. Never mix
+        # the start of one trial with the end of a different trial.
+        differences = sorted({x ^ y for x,y in combinations(values,2)})
+        for size in range((len(values)-1).bit_length(),17):
+            masks = [sum(1 << i for i in subset) for subset in combinations(range(16),size)]
+            good = [mask for mask in masks if all(mask & d for d in differences)]
+            if good:
+                return good
+        raise ValueError("two orders agree even with all positions retained")
+
+    cases = (b"bdpq",b"BDPQ")
+    lower, upper = (tuple(permutations(s)) for s in cases)
+    results = {}
+    for words, name in ((lower,"lower"),(lower+upper,"either uniform case")):
+        masks = {pre: minima(tuple(readings(words,runs(pre)[-1])))
+                 for pre in (b"",b"b",b"dq",b"qd")}
+        # Only the lowest three bits of F and R affect those bits of R.
+        # A common initial L adds the same rotated XOR to every result.
+        common, = set(masks[b""]) & set(masks[b"b"])
+        assert common >> 8 < 8
+        for f,r in product(range(8),repeat=2):
+            assert len({common & x for x in readings(words,(f,0,0,r))}) == len(words)
+        results[name] = dict(common=f"{common:04X}", prefixes={
+            pre.decode() or "empty":dict(bits=bin(mm[0]).count("1"), choices=len(mm),
+                                         example=f"{min(mm):04X}") for pre,mm in masks.items()})
+
+    # These early marks are available before the final state. Keep the
+    # actual word so that a repeated endpoint cannot erase its rival.
+    bins = {}
+    for alphabet in cases:
+        for w in product(alphabet,repeat=6):
+            path = runs(w)
+            marks = tuple((f >> 1) & 1 for f,_,_,_ in path[1:3])
+            bins.setdefault(path[-1],[]).append((bytes(w).decode(),marks))
+    ties = [group for group in bins.values() if len(group)>1]
+    assert all(len({marks for _,marks in g})==len(g) for g in ties)
+    return dict(permutations=results, endpoints=len(bins), ties=ties)
+
+
 def verify_si_case_space_mathml_and_lingcode_readhead() -> Dict[str, object]:
-    """Verify SI case-space square, MathML3 invisible-operator UTF-8 recovery,
-    52-letter 1-bit closure, 16-codeword cross-script partition, and LingCode readhead."""
+    """Check unit spacing, invisible operators, rotation and byte order."""
     def _fold_fhc(text: str) -> Tuple[int, int, int]:
         acc = 0
         for ch in text:
@@ -671,10 +859,7 @@ def verify_si_case_space_mathml_and_lingcode_readhead() -> Dict[str, object]:
         return (acc, s, cw)
 
     def _run_4lane(text: str) -> Tuple[int, int, int, int]:
-        st = (0, 0, 0, 0)
-        for b in text.encode("utf-8"):
-            st = rx_4lane_step(st, b)
-        return st
+        return tuple(byte_trace(text.encode("utf-8")))[-1]
 
     # 1. SI Case-vs-Space Commutative Square (`ms`, `Ms`, `m s`, `M s`):
     assert _fold_fhc("Ms") == _fold_fhc("m s") == (62, 6, 30)
@@ -712,10 +897,16 @@ def verify_si_case_space_mathml_and_lingcode_readhead() -> Dict[str, object]:
     assert three_byte_record(0x2061, 10) == three_byte_record(0x22AA, 10)
     assert three_byte_record(0x2061) != three_byte_record(0x22AA)
 
-    # 3. 52-letter 1-bit functional-alphabet closure `R_P(x) = (x ^ rotl7(x,1), syn7(x))`:
+    # Complementary words have the same differences and syndrome.
+    # No two ASCII letters are complements. Supplying case here
+    # would conceal a defect in the rotation calculation itself.
     ascii52 = [ord(c) for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"]
-    closed_52 = {(x ^ rotl7_word(x, 1), syn7_std(x), (x >> 5) & 1) for x in ascii52}
-    assert len(closed_52) == 52
+    rotation = [x ^ rotl7_word(x,1) for x in range(128)]
+    letters = {rotation[x] for x in ascii52}
+    assert len(letters) == len(ascii52)
+    assert len(set(zip(rotation,map(syn7_std,range(128))))) == 64
+    assert len({(d,bin(i).count("1")%2) for i,d in enumerate(rotation)}) == 128
+    closed_52 = {(rotation[x], syn7_std(x), (x >> 5) & 1) for x in ascii52}
 
     # 4. Parity-zero case segmentation (`COSINE` unsplit vs `cosine -> cos | in | e`),
     #    `-ING ^ -ED == 'A'/'a'`, `X^i N^j OR` Boolean modulation, & `word!` vs `word?`:
@@ -741,6 +932,15 @@ def verify_si_case_space_mathml_and_lingcode_readhead() -> Dict[str, object]:
     assert (_fold_fhc("OR")[0] ^ _fold_fhc("XOR")[0]) == ord("X")
     assert syn7_std(_fold_fhc("stop!")[0]) == syn7_std(_fold_fhc("stop?")[0])
     assert _run_4lane("stop!") != _run_4lane("stop?")
+    ipa = ("ˈkɑzmoʊs", "si oʊ ɛs ɛm oʊ ɛs")
+    assert tuple(_run_4lane(t)[0] for t in ipa) == (0x3B,0x05)
+    assert tuple(_fold_fhc(t)[0] for t in ipa) == (0x73,0x0C)
+    assert tuple(shadow_trace(b"e t")) == tuple(shadow_trace(b".k?"))
+    assert tuple(shadow_trace(b"&")) == ((64,7),)
+    assert tuple(shadow_trace(b"et"))[-1] == (34,19)
+    sources = shadow_sources()
+    assert len(sources) == 4096
+    assert sources[1,161,0] == b"e t" and sources[1,161,1] == b"Q|\x1c"
 
     # 5. Cross-script 16-codeword case-invariant center partition (`6 + 2 + 5 + 2 + 1 = 16`):
     ws_cws = {x for x in range(128) if syn7_std(x) == 0}
@@ -762,23 +962,26 @@ def verify_si_case_space_mathml_and_lingcode_readhead() -> Dict[str, object]:
         "u2060_u206f_3byte_recovered": len(inv_op_triples),
         "three_byte_scalars_recovered": count,
         "predecessors_without_input_byte": len(set(predecessors)),
+        "ascii_rotation_only": len(letters),
         "ascii_52_1bit_closure": len(closed_52),
         "cosine_har_segments": [seg for seg, _ in _har_cuts("cosine")],
+        "sources_at_shadow_38_and_r_46": len(sources),
         "case_center_16_partition": [6, 2, 5, 2, 1],
     }
 
 
 def verify_all() -> Dict[str, object]:
-    t0 = time.perf_counter()
+    t0 = time.perf_counter_ns()
     s1 = verify_utf8_homograph_and_carry_seams()
     s2 = verify_printable_affine_flat_and_prime7_lock()
     s3 = verify_qsec_emin_d59_and_d19()
     s4 = verify_augmentation_puncture_ig2()
     s5 = verify_si_case_space_mathml_and_lingcode_readhead()
-    elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+    elapsed_ns = time.perf_counter_ns() - t0
     return {
         "demonstrator": "unicode_math_homograph_sanitizer",
-        "elapsed_ms": elapsed_ms,
+        "elapsed_ns": elapsed_ns,
+        "elapsed_ms": f"{elapsed_ns // 1_000_000}.{elapsed_ns % 1_000_000:06d}",
         "utf8_homograph_and_carry_seams": s1,
         "printable_a64_and_prime7_lock": s2,
         "qsec_vs_emin_d59_and_d19": s3,
@@ -793,7 +996,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         description="Verify UTF-8 homograph seams, A_64 prime-7 lock, q_sec, I(G)^2 puncture, SI case-space & LingCode readhead."
     )
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON verification report.")
+    parser.add_argument("--orders", action="store_true",
+                        help="Compare dq with qd, then try all six-letter strings in either case.")
     args = parser.parse_args(argv)
+    if args.orders:
+        print(json.dumps(order_experiment(), indent=2))
+        return 0
 
     report = verify_all()
     if args.json:
@@ -809,6 +1017,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     r4_cnt = s4["F2_pow_4"]["f_pin_pairs_verified"]  # type: ignore[index]
     print("UTF-8 HOMOGRAPH SEAMS, A_64 LOCK, q_sec, I(G)^2 PUNCTURE & LINGCODE CASE-SPACE READHEAD")
     print("=" * 88)
+    for symbol, row in s1["greek_spellings"].items():
+        print(f"  U+{ord(symbol):04X}  raw {''.join(row['raw'])}  "
+              f"Python {''.join(row['python'])}  casefold {''.join(row['casefold'])}")
+    print("  Low seven bits 69: bit 0 gives", recover_spelling(low7=69, bit=0),
+          "and bit 1 gives", recover_spelling(low7=69, bit=1))
     print(
         f"1. Chiral UTF-8 & Homographs: 0x50 aliases={s1['low7_0x50_colliding_scalars']}, "
         f"{s1['distinct_utf8_epoch_journals']}/10 distinct 1B/B journals, case seam 41/9 exact"
@@ -823,15 +1036,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         f"case={s3['d19_case_cocycle_values_hex']}"
     )
     print(
-        f"4. Pinned I(G)^2 Puncture:    r=3 ({r3_cnt} pairs, |I^2|=16) & "
-        f"r=4 ({r4_cnt} pairs, |I^2|=2048) exact (wt <= 2)"
+        f"4. Pinned projections: r=3 ({r3_cnt} pairs), r=4 ({r4_cnt} pairs). "
+        f"At pins 0,1 the codes 0,15 allow {pinned_sources(8, [(0,0),(1,15)])}. "
+        f"Add zero at pin 2 and keep {pinned_sources(8, [(0,0),(1,15),(2,0)])}."
     )
     print(
         f"5. SI Case-Space & LingCode:  Ms/m s separated. Known byte inverts the state, "
         f"unknown byte admits {s5['predecessors_without_input_byte']} predecessors. "
         f"Three-byte scalars recovered={s5['three_byte_scalars_recovered']}, "
-        f"U+206x={s5['u2060_u206f_3byte_recovered']}/16, R_P={s5['ascii_52_1bit_closure']}/52, "
-        f"cosine={s5['cosine_har_segments']}, centers={s5['case_center_16_partition']}"
+        f"U+206x={s5['u2060_u206f_3byte_recovered']}/16, rotation alone={s5['ascii_rotation_only']}/52, "
+        f"cosine={s5['cosine_har_segments']}, centers={s5['case_center_16_partition']}. "
+        f"At (38,46) twelve bits distinguish {s5['sources_at_shadow_38_and_r_46']} triples."
     )
     print("-" * 88)
     print(f"[PASS] All UTF-8 seam, A_64, linear-section, I(G)^2, SI case-space, and LingCode theorems verified in {report['elapsed_ms']} ms.")
