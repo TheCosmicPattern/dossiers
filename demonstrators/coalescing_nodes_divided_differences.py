@@ -59,7 +59,8 @@ Architectural Notes:
       The bounded-degree solve uses p + q + 1 Taylor coefficients. A known mass
       can replace one reading in positive support recovery. A period slice
       Xi(j, 0, 1) recovers the phase, and three carry profiles recover both factors.
-      A second moment can replace a second window in censored Beta inversion.
+      A second moment can replace a second window in the linear Beta solve.
+      The original observations can do more. See recover_beta_window.
   - SCOPE GUARD:
       Confluent rational pole inversion requires sampling at nodes where Q(x_i) != 0 and coprime (P, Q)
       of exact denominator degree q; Brocard-Ramanujan verification covers finite r <= 25 (existence of
@@ -1281,6 +1282,79 @@ def exact_censored_beta_window_obs(
     }
 
 
+def _rational_root(value: Fraction, degree: int) -> Optional[Fraction]:
+    """Test both parts of a positive reduced fraction without rounding."""
+    parts = []
+    for n in (value.numerator, value.denominator):
+        lo, hi = 0, 1 << ((n.bit_length()+degree-1)//degree)
+        while hi-lo > 1:
+            mid = (lo+hi)//2
+            if mid**degree <= n:
+                lo = mid
+            else:
+                hi = mid
+        if lo**degree != n:
+            return None
+        parts.append(lo)
+    return Fraction(*parts)
+
+
+def recover_beta_window(observed: Mapping[str, Fraction], *, max_height: int,
+                        errors: int = 0) -> Optional[Dict[str, Any]]:
+    """Recover (a,b,C) from any three correct fields or all five with one error.
+
+    Endpoints u,v are trusted. Supply w_u,w_v,Z0,Z1,Z2 on one scale,
+    omitting unknown fields. For a=p/q in lowest terms, search positive
+    integers p,b with p+b <= max_height and rational q-th roots of u,v.
+    None leaves the question open outside this search.
+
+    Two different positive Beta densities can meet at most twice. The
+    derivative of their log ratio has affine numerator. With both endpoints
+    fixed, even one equal moment would contradict strict ordering inside.
+    With one endpoint fixed and a sign change at t, two equal moments i<j
+    would annihilate x^i (x^(j-i)-t^(j-i)), impossible by sign. With three
+    moments use the product of x-t over all interior sign changes instead.
+    Thus three agreements force identity, even among positive real shapes.
+    Two repairs matching four of five would agree in at least three places.
+    """
+    if type(max_height) is not int or max_height < 2:
+        raise ValueError("p and b are positive, so their sum starts at two")
+    if type(errors) is not int or errors not in (0, 1):
+        raise ValueError("allow zero or one incorrect reading")
+    u, v = Fraction(observed["u"]), Fraction(observed["v"])
+    if not 0 < u < v < 1:
+        raise ValueError("require an ordered interior window")
+    names = ("w_u", "w_v", "Z0", "Z1", "Z2")
+    known = {k: Fraction(observed[k]) for k in names if observed.get(k) is not None}
+    if len(known) < 3 + 2*errors:
+        raise ValueError("need three trusted readings or five allowing one error")
+
+    # Each root has denominator at least two. The endpoint denominators
+    # bound q even when the allowed search height is small.
+    roots = []
+    for q in range(1, min(u.denominator, v.denominator).bit_length()):
+        l, r = _rational_root(u,q), _rational_root(v,q)
+        if l is not None and r is not None:
+            roots.append((q,l,r))
+    for height in range(2, max_height+1):
+        for p in range(1, height):
+            b = height-p
+            for q, l, r in roots:
+                if math.gcd(p,q) != 1:
+                    continue
+                a = Fraction(p,q)
+                unit = exact_censored_beta_window_obs(a,b,l,r,q,Fraction(1))
+                # Do not calibrate on a preferred field. It may be the error.
+                scales = {k: value/unit[k] for k,value in known.items()}
+                for scale in set(scales.values()):
+                    wrong = tuple(k for k in known if scales[k] != scale)
+                    if scale > 0 and len(wrong) <= errors:
+                        return {"recovered_ab": (a,b), "scale": scale,
+                                "readings": {k: scale*unit[k] for k in names},
+                                "disagreements": wrong}
+    return None
+
+
 def invert_beta_exponents_from_censored_windows(
     win1: Mapping[str, Fraction],
     win2: Optional[Mapping[str, Fraction]] = None,
@@ -1316,13 +1390,15 @@ def invert_beta_exponents_from_censored_windows(
             rhs.append(v*fv-u*fu-w["Z1"]+w["Z2"])
 
     if len(mat) == 1:
-        raise ValueError("One window needs its second moment")
+        raise ValueError("One equation in the linear solve. Try recover_beta_window "
+                         "on the original readings, or supply Z2 or another window.")
     m, n = mat[0]
     index = next((i for i, (x,y) in enumerate(mat) if m*y != n*x), None)
     if index is None:
         if rhs[0]*mat[1][0] != rhs[1]*m:
             raise ValueError("Equal window means have incompatible normalized boundary jumps")
-        raise ValueError("Equal window means and jumps leave only one independent equation")
+        raise ValueError("Equal means and jumps leave only one independent equation "
+                         "in the linear solve. Try recover_beta_window on either record.")
     a_rec, s_rec = solve_linear_q([mat[0],mat[index]], [rhs[0],rhs[index]])
     if any(x*a_rec+y*s_rec != z for (x,y),z in zip(mat,rhs)):
         raise ValueError("Boundary and moment equations disagree")
@@ -1393,6 +1469,19 @@ def verify_section4_censored_beta_inversion() -> Dict[str, Any]:
     right = exact_censored_beta_window_obs(Fraction(1), 1, Fraction(1, 3), Fraction(2, 3), 1, Fraction(5))
     assert invert_beta_exponents_from_censored_windows(left)["recovered_ab"] == (1,1)
     assert invert_beta_exponents_from_censored_windows(left,right)["recovered_ab"] == (1,1)
+    # Same endpoint densities, same conditional mean. Independent
+    # rescaling of the integrals would even erase the mass difference.
+    rival = exact_censored_beta_window_obs(Fraction(2),2,Fraction(1,4),Fraction(3,4),1,Fraction(16))
+    assert rival["w_u"] == rival["w_v"] == left["w_u"] == left["w_v"] == 3
+    assert rival["Z0"] == Fraction(11,6) and left["Z0"] == Fraction(3,2)
+    assert all(rival[k]*Fraction(9,11) == left[k] for k in ("Z0","Z1"))
+    three = {k:left[k] for k in ("u","v","w_u","w_v","Z0")}
+    assert recover_beta_window(three,max_height=2)["scale"] == 3
+    bad = dict(left, Z0=left["Z0"]+Fraction(1,10**120))
+    fixed = recover_beta_window(bad,errors=1,max_height=2)
+    assert fixed["disagreements"] == ("Z0",) and fixed["readings"]["Z0"] == left["Z0"]
+    assert recover_beta_window(rival,max_height=3) is None
+    assert recover_beta_window(rival,max_height=4)["recovered_ab"] == (2,2)
     without = [{k:v for k,v in w.items() if k != "Z2"} for w in (left,right)]
     for first, second, reason in (
         (*without, "one independent equation"),

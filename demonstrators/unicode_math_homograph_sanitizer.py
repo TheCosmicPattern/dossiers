@@ -211,8 +211,12 @@ def canonicalize_math_identifiers(text: str, ascii_safe_tokens: bool = False) ->
     return "".join(out)
 
 
-def spelling_records() -> Dict[str, Tuple[str, str, int, int]]:
-    """One record per scalar. A family is named by its ordinary capital."""
+def spelling_records(*, protect_loss=False) -> Dict[str, tuple]:
+    """Tag, NFKC, low seven bits and check bit, optionally with a fifth field.
+
+    A family is named by its ordinary capital. The optional index is
+    assigned before transmission, in code point order within each bit.
+    """
     tags = {chr(cp + offset): chr(cp)
             for cp in LATIN_UPPER_CPS + GREEK_UPPER_CPS for offset in (0, 32)}
     for ch in "0123456789ς" + "".join(map(chr, TECHNICAL_GREEK_VARIANTS)):
@@ -224,25 +228,71 @@ def spelling_records() -> Dict[str, Tuple[str, str, int, int]]:
         # to ϵ. No linear parity changes on all three. Keep the product.
         bit = parity8(x & 0xB5) ^ ((x >> 4) & (x >> 6) & 1)
         result[ch] = tag, unicodedata.normalize("NFKC", ch), x & 127, bit
+    if protect_loss:
+        # Two rows sharing a field need distinct indices. Within a bit
+        # class this is automatic. Check cross-class pairs on this roster.
+        sizes = [0, 0]
+        for ch in sorted(result):
+            bit = result[ch][3]
+            result[ch] += (sizes[bit],)
+            sizes[bit] += 1
     return result
 
 
-def recover_spelling(tag=None, nfkc=None, low7=None, bit=None, *, errors=0) -> str:
-    """Decode named fields of one record, rejecting ambiguous or impossible input."""
-    fields = (tag, nfkc, low7, bit)
-    if type(errors) is not int or errors not in (0, 1):
-        raise ValueError("allow zero or one incorrect field")
+def _check_fields(tag, nfkc, low7, bit, index=None):
     for value in (tag, nfkc):
         if value is not None and (not isinstance(value, str) or len(value) != 1):
             raise ValueError("use one character per supplied spelling")
     for value, limit in ((low7, 128), (bit, 2)):
         if value is not None and (type(value) is not int or not 0 <= value < limit):
             raise ValueError("invalid seven-bit value or check bit")
-    matches = [ch for ch, row in spelling_records().items()
+    if index is not None and (type(index) is not int or index < 0):
+        raise ValueError("expected a nonnegative index")
+
+
+def recover_spelling(tag=None, nfkc=None, low7=None, bit=None, index=None, *, errors=0) -> str:
+    """Recover one spelling. Use None for an erasure, including a lost index."""
+    fields = (tag, nfkc, low7, bit, index)
+    if type(errors) is not int or errors not in (0, 1):
+        raise ValueError("allow zero or one incorrect field")
+    _check_fields(*fields)
+    matches = [ch for ch, row in spelling_records(protect_loss=index is not None).items()
                if sum(a != b for a,b in zip(fields, row) if a is not None) <= errors]
     if len(matches) != 1:
         raise ValueError(f"{len(matches)} compatible spellings {sorted(matches)}")
     return matches[0]
+
+
+def shared_spellings(reports: Sequence[tuple]) -> Dict[str, str]:
+    """Return every possible faulty column and the string it permits.
+
+    Erase the same one of the four original fields throughout. One other
+    column may be wrong on any subset of rows. An empty result means
+    no such column works. Clean rows do not identify the column.
+    """
+    rows = tuple(tuple(row) for row in reports)
+    if not rows or any(len(r) != 4 or r.count(None) != 1 for r in rows):
+        raise ValueError("supply four fields per row with one erasure")
+    hole = rows[0].index(None)
+    for r in rows:
+        _check_fields(*r)
+        if r[hole] is not None:
+            raise ValueError("erased column changed")
+    records = spelling_records()
+    answers = {}
+    for bad, name in enumerate(("tag", "nfkc", "low7", "bit")):
+        if bad == hole:
+            continue
+        i, j = (k for k in range(4) if k not in (hole, bad))
+        # Select the trusted pair once. Picking it row by row would
+        # put back strings requiring incompatible failures.
+        inverse = {(row[i], row[j]): ch for ch, row in records.items()}
+        if len(inverse) != len(records):
+            raise ValueError("the trusted pair no longer separates this alphabet")
+        text = [inverse.get((r[i], r[j])) for r in rows]
+        if None not in text:
+            answers[name] = "".join(text)
+    return answers
 
 
 def verify_utf8_homograph_and_carry_seams() -> Dict[str, object]:
@@ -329,6 +379,17 @@ def verify_utf8_homograph_and_carry_seams() -> Dict[str, object]:
     for i, j in combinations(range(4), 2):
         assert len({(v[i], v[j]) for v in words.values()}) == len(words)
     assert recover_spelling("Υ", "υ", 69, 0, errors=1) == "υ"
+    p, a = ("Υ", None, 69, 0), ("1", None, 49, 0)
+    b, c = ("A", None, 97, 1), ("0", None, 69, 0)
+    assert shared_spellings([p,a,b]) == {"bit": "υ1a"}
+    assert shared_spellings([p,a,c]) == {"tag": "EαE"}
+    assert shared_spellings([p,b,c]) == {"low7": "ΥA0"}
+    assert shared_spellings([a,b,c]) == {}
+    protected = spelling_records(protect_loss=True)
+    assert all(len({(r[i], r[4]) for r in protected.values()}) == len(words)
+               for i in range(4))
+    assert len({r[4] for r in protected.values()}) == max(
+        sum(row[3] == bit for row in words.values()) for bit in (0, 1))
 
     return {
         "distinct_readings": [len(set(column)) for column in zip(*words.values())],
@@ -1022,6 +1083,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
               f"Python {''.join(row['python'])}  casefold {''.join(row['casefold'])}")
     print("  Low seven bits 69: bit 0 gives", recover_spelling(low7=69, bit=0),
           "and bit 1 gives", recover_spelling(low7=69, bit=1))
+    print("  One column may be wrong throughout:",
+          shared_spellings([("Υ", None, 69, 0), ("1", None, 49, 0), ("A", None, 97, 1)]))
     print(
         f"1. Chiral UTF-8 & Homographs: 0x50 aliases={s1['low7_0x50_colliding_scalars']}, "
         f"{s1['distinct_utf8_epoch_journals']}/10 distinct 1B/B journals, case seam 41/9 exact"
