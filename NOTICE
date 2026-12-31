@@ -3,6 +3,12 @@ Copyright 2026 TheCosmicPattern (https://github.com/TheCosmicPattern)
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
+shipping_pack/mathlint_exact.py is the standalone mathlint program.
+mathlint
+Copyright 2026 TheCosmicPattern
+Licensed under the Apache License, Version 2.0. See LICENSE.
+https://github.com/TheCosmicPattern/mathlint/blob/891c517cfb3f658edffc5b5b54bfbf7a5dbe15ca/mathlint.py
+
 Defensive Public Prior-Art Disclosure (Anti-Monopolization Notice):
 All mathematical identities, split-exact quotient-section-residual formulations,
 codeword/coset contraction algorithms, chiral coset multipliers, self-pinned 1.000x
