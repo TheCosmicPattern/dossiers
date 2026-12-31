@@ -43,8 +43,37 @@ When the same column may be faulty throughout, even losing the
 normalized spelling in every row can leave exactly one string.
 
 >>> from cosmic_pattern import shared_spellings
->>> shared_spellings([("Υ", None, 69, 0), ("1", None, 49, 0), ("A", None, 97, 1)])
+>>> P, A = ("Υ", None, 69, 0), ("1", None, 49, 0)
+>>> B, C = ("A", None, 97, 1), ("0", None, 69, 0)
+>>> shared_spellings([P,A,B])
 {'bit': 'υ1a'}
+
+Can the next row still fit? Keep just three bits between rows, one
+per possible fault site. The same site must work on each row. That
+also suffices because its letters can be concatenated in order.
+Here the normalized spelling is always missing.
+
+>>> sites = ("tag", "low7", "bit")
+>>> def possible(rows):
+...     alive = 0b111
+...     for row in rows:
+...         choices = shared_spellings([row])
+...         alive &= sum(1 << i for i, site in enumerate(sites) if site in choices)
+...     return alive
+>>> [possible([row]) for row in (P,A,B,C)]
+[7, 5, 6, 3]
+>>> possible([P,A]) & possible([B]), possible([P,A,B,C])
+(4, 0)
+
+Each of A, B and C clears a different single bit. Starting at P,
+append any subset to reach all eight states. To distinguish two
+states, pick a bit on which they differ and append the two rows
+that clear the other bits. Exactly one message still admits a repair.
+Even a yes or no check needs all eight states if it must handle every
+continuation deterministically. The three bits cannot recover the text.
+
+>>> shared_spellings([P,C,B]), shared_spellings([P,B,C])
+({'low7': 'Υ0A'}, {'low7': 'ΥA0'})
 
 The same window can have more information than its integrated
 equations. Both endpoints, plus the mass, force a constant here.
