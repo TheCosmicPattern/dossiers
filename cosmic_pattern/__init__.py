@@ -28,6 +28,46 @@ amount if the readings on both incident lines are wrong.
 >>> loop["minimum_exact_vertices"], loop["certified_exact_vertices"]
 ([0, 1, 2], [0])
 
+Which readings can we lose?
+---------------------------
+One bit and the low seven bits distinguish Greek upsilon from Latin E.
+Keeping all four fields can even correct a wrong check bit.
+
+>>> from cosmic_pattern import recover_spelling
+>>> recover_spelling(low7=69, bit=0), recover_spelling(low7=69, bit=1)
+('E', 'υ')
+>>> recover_spelling("Υ", "υ", 69, 0, errors=1)
+'υ'
+
+When the same column may be faulty throughout, even losing the
+normalized spelling in every row can leave exactly one string.
+
+>>> from cosmic_pattern import shared_spellings
+>>> shared_spellings([("Υ", None, 69, 0), ("1", None, 49, 0), ("A", None, 97, 1)])
+{'bit': 'υ1a'}
+
+The same window can have more information than its integrated
+equations. Both endpoints, plus the mass, force a constant here.
+
+>>> from cosmic_pattern import recover_beta_window
+>>> from fractions import Fraction as F
+>>> data = dict(u=F(1,4), v=F(3,4), w_u=3, w_v=3, Z0=F(3,2))
+>>> recover_beta_window(data, max_height=2)["scale"]
+Fraction(3, 1)
+
+Four Taylor coefficients can replace five when we know the right total.
+Try one more unit of mass. The same locations no longer suffice.
+
+>>> from cosmic_pattern import positive_stieltjes_support
+>>> data = {1: (386,-90,22,-6)}
+>>> floor = positive_stieltjes_support(data)["minimum_mass"]
+>>> floor
+Fraction(1686, 1)
+>>> positive_stieltjes_support(data, total_mass=floor)["annihilator"] == [2,-4,1]
+True
+>>> positive_stieltjes_support(data, total_mass=floor+1)["minimum_support_size"]
+3
+
 Examples
 --------
 Exact rational rectangular Marchenko-Pastur / Baik-Ben Arous-Peche (BBP) shrinkage:
@@ -101,8 +141,13 @@ if (_REPO_ROOT / "demonstrators").is_dir() and str(_REPO_ROOT) not in sys.path:
 
 from demonstrators.coalescing_nodes_divided_differences import (
     division_free_divided_difference,
+    invert_beta_exponents_from_censored_windows,
     invert_rational_poles_from_confluent_jet,
+    positive_stieltjes_support,
+    rational_interpolate_bounded_jets,
+    recover_beta_window,
 )
+from demonstrators.unicode_math_homograph_sanitizer import recover_spelling, shared_spellings, spelling_records
 from demonstrators.collatz_seam_carry_and_horizon_bit import (
     law10_column_carry_trace,
     start_and_arrival,
@@ -221,6 +266,7 @@ __all__ = [
     "hamming7_codewords",
     "hamming7_syn",
     "inclusion_kernel_dimension",
+    "invert_beta_exponents_from_censored_windows",
     "invert_rational_poles_from_confluent_jet",
     "jewel_winding_dot_exact",
     "law10_column_carry_trace",
@@ -229,7 +275,11 @@ __all__ = [
     "pdep8",
     "peel_prime_set_from_euler_mass",
     "pext8",
+    "positive_stieltjes_support",
     "prime_delta_row",
+    "rational_interpolate_bounded_jets",
+    "recover_beta_window",
+    "recover_spelling",
     "repack_fano_null_aligned_diamorph_headerless",
     "repair_lossy_schema_views",
     "resolve_dedekind_1878_cubic_essential_index_p2",
@@ -237,8 +287,10 @@ __all__ = [
     "rm13_encode_info4",
     "rope_rotate_way",
     "shared_half_turn",
+    "shared_spellings",
     "solve_mobius_3trial_cross_ratio",
     "solve_tropical_min_plus_roots",
+    "spelling_records",
     "start_and_arrival",
     "steiner_s348_signed_flag_tomography",
     "step_collatz",

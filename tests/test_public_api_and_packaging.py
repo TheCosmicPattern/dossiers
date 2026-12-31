@@ -10,7 +10,12 @@ import sys
 import unittest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-if str(REPO_ROOT) not in sys.path:
+INSTALLED = __name__ == "__main__" and "--installed" in sys.argv
+if INSTALLED:
+    sys.argv.remove("--installed")
+    if not sys.flags.isolated:
+        raise SystemExit("Use python -I to check the installed package.")
+elif str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 import cosmic_pattern
@@ -123,6 +128,16 @@ class TestPublicApiAndGitHubStandards(unittest.TestCase):
                 local_response_slots(invalid)
 
     def test_public_api_exports_and_doctests(self) -> None:
+        if INSTALLED:
+            from importlib.metadata import distribution
+            dist = distribution("the-cosmic-pattern")
+            self.assertEqual(dist.version, cosmic_pattern.__version__)
+            # A successful import can otherwise come from the checkout
+            # while the wheel omits a module or the typing marker.
+            path = Path(cosmic_pattern.__file__).resolve()
+            self.assertNotEqual(path, (REPO_ROOT/"cosmic_pattern/__init__.py").resolve())
+            self.assertEqual(path, dist.locate_file("cosmic_pattern/__init__.py").resolve())
+            self.assertTrue(path.with_name("py.typed").is_file())
         self.assertEqual(cosmic_pattern.__version__, "1.4.0")
         pyproj = (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
         cff = (REPO_ROOT / "CITATION.cff").read_text(encoding="utf-8")
@@ -133,6 +148,28 @@ class TestPublicApiAndGitHubStandards(unittest.TestCase):
         names = [name for name, f in vars(cosmic_pattern).items()
                  if callable(f) and f.__module__.startswith("demonstrators.")]
         self.assertCountEqual(cosmic_pattern.__all__, ["__version__", *names])
+        if INSTALLED:
+            # The facade and version can survive substitution of one solver.
+            # Check the files that supplied the functions we actually got.
+            members = {str(p) for p in dist.files or ()}
+            modules = {getattr(cosmic_pattern, name).__module__ for name in names}
+            for module in sorted(modules | {cosmic_pattern.__name__}):
+                loaded = Path(sys.modules[module].__file__).resolve()
+                rel = module.replace(".", "/") + ("/__init__.py" if module == "cosmic_pattern" else ".py")
+                self.assertIn(rel, members)
+                self.assertEqual(loaded, dist.locate_file(rel).resolve())
+                self.assertEqual(loaded.read_bytes(), (REPO_ROOT/rel).read_bytes(),
+                                 f"installed source differs at {rel}")
+            self.assertIn("cosmic_pattern/py.typed", members)
+        # A synchronized omission from the imports and the public list
+        # would still pass their comparison. Exercise the two decisions.
+        self.assertEqual(cosmic_pattern.shared_spellings(
+            [("Υ",None,69,0),("1",None,49,0),("A",None,97,1)]), {"bit":"υ1a"})
+        report = dict(u=Fraction(1,4), v=Fraction(3,4), w_u=3, w_v=3,
+                      Z0=Fraction(3,2), Z1=Fraction(3,4), Z2=Fraction(13,32)+Fraction(1,10**120))
+        corrected = cosmic_pattern.recover_beta_window(report, max_height=2, errors=1)
+        self.assertEqual(corrected["disagreements"], ("Z2",))
+        self.assertEqual(corrected["readings"]["Z2"], Fraction(13,32))
         for sym in cosmic_pattern.__all__:
             self.assertTrue(hasattr(cosmic_pattern, sym), f"Missing exported symbol: {sym}")
             if sym != "__version__":
@@ -140,6 +177,37 @@ class TestPublicApiAndGitHubStandards(unittest.TestCase):
         failures, attempted = doctest.testmod(cosmic_pattern, verbose=False)
         self.assertEqual(failures, 0)
         self.assertGreaterEqual(attempted, 16)
+
+    def test_release_claims_at_their_uses(self):
+        from unittest.mock import patch
+        from methodologies import cleanroom_and_sync_gate as gate
+        read = Path.read_text
+        guide = REPO_ROOT / "README.md"
+        # The directory supplies the roster, independently of which
+        # number remains elsewhere on a page.
+        n = len([p for p in (REPO_ROOT/"demonstrators").glob("*.py")
+                 if p.name not in ("__init__.py", "run_all.py")])
+        version = cosmic_pattern.__version__
+        link = "[Citation](CITATION.cff)"
+        entry = ("@software{example,\n  url = {https://github.com/TheCosmicPattern/dossiers},\n"
+                 "  version = {%s}\n}")
+        stale = entry % (version + ".1")
+        for text, reason in (
+            (link, None),
+            (link + "\n" + entry % version, None),
+            (link + "\n" + entry % version + "\n" + stale, "software citation version"),
+            (entry % version, "local citation link"),
+            (f"{link}\n{n} tests and {n+1} standalone demonstrators", "expected"),
+        ):
+            def read_guide(path, *args, **kwargs):
+                return text if path == guide else read(path, *args, **kwargs)
+            with patch.object(Path, "read_text", read_guide):
+                report = gate.run_bidirectional_sync_check(REPO_ROOT)
+            hits = [s for s in report["stale_count_or_state_hits"] if s.startswith("README.md:")]
+            if reason is None:
+                self.assertEqual(hits, [])
+            else:
+                self.assertTrue(any(reason in s for s in hits), (reason, hits))
 
     def test_encoded_displacement_range(self) -> None:
         segment = cosmic_pattern.dual_plane_fd_epoch_segment

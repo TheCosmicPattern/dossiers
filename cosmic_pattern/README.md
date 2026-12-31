@@ -14,8 +14,10 @@ From the repository root, in a virtual environment with Python 3.9 or later, run
 
 ```bash
 python3 -m pip install .
-python3 -B -W error -m doctest cosmic_pattern/__init__.py
+make installed
 ```
+
+This checks the files supplying the public functions against this checkout, then exercises the installed examples. Use `make test` to test the source.
 
 For an editable installation use `python3 -m pip install -e .` with pip 21.3 or newer. The [typed library](py.typed) uses only the standard library at runtime and carries the [Apache 2.0 license](../LICENSE).
 
@@ -40,6 +42,29 @@ for weight in (1, Fraction(5, 3), 2):
 ```
 
 At unit weight the cost is **8**. Correct only the shared edge. At weight 5/3 two opposite turns attain 56/5. Use either one twice along **both** paths. Its square supplies the common correction to 12. Counting that report twice makes the weight 2. Rational rotations can get arbitrarily close to cost 12. The empty tuple says **none attains it**.
+
+## What can I recover from a partial record?
+
+Run these after installation, even outside the checkout.
+
+```python
+from cosmic_pattern import shared_spellings, recover_beta_window
+from fractions import Fraction as F
+
+P, A = ("Υ", None, 69, 0), ("1", None, 49, 0)
+B, C = ("A", None, 97, 1), ("0", None, 69, 0)
+print(shared_spellings([P,A,B]))  # {'bit': 'υ1a'}
+print(shared_spellings([A,B,C]))  # {}
+
+sample = dict(u=F(1,4), v=F(3,4), w_u=3, w_v=3, Z0=F(3,2))
+print(recover_beta_window(sample, max_height=2)["scale"])  # 3
+```
+
+The four fields are the family tag, normalized spelling, low seven bits and check bit. Hide the normalized spelling. Each pair of surviving fields identifies at most one character among the 117 in `spelling_records()`. Allow one column to be wrong throughout. Only the bit can explain P, A and B together. Each pair of A, B and C can be explained, but no single column explains all three. For one character use `recover_spelling`.
+
+The two endpoint densities and mass in the second example force the constant 3. On a known interior window a different positive Beta density agreeing at both ends would lie strictly above or below it inside. Use `invert_beta_exponents_from_censored_windows` for the linear equations. The exact search `recover_beta_window` can also correct one error in five fields. Here 2 is enough to reach the constant. A finite search that finds nothing leaves other shapes open.
+
+With Taylor coefficients use `rational_interpolate_bounded_jets` when degree bounds are known. With positivity on the nonnegative line, `positive_stieltjes_support` can locate the atoms or give the least possible mass when several measures fit. See `help(cosmic_pattern)` after `import cosmic_pattern`.
 
 ## Public API Groups
 
