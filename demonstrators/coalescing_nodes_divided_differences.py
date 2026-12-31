@@ -56,15 +56,15 @@ Architectural Notes:
       3. In censored Beta estimation, endpoint flux jumps Delta_k MUST be retained BEFORE solving for
          (a, a + b); setting Delta_k = 0 collapses the moment equations and biases Z_1 / Z_0 away from mu.
   - Minimal Interface:
-      Inverting a degree-(p, q) rational function and its hidden poles requires p + q + 1 confluent jet
-      readings; anchor-free floor-quotient phase recovery requires one m-step period slice Xi(j, 0, 1);
-      modular factor unblinding requires 3 adjacent carry profiles; censored Beta exponent inversion
-      requires 2 distinct sub-windows with endpoint density readings (independent of normalizing C).
+      The bounded-degree solve uses p + q + 1 Taylor coefficients. A known mass
+      can replace one reading in positive support recovery. A period slice
+      Xi(j, 0, 1) recovers the phase, and three carry profiles recover both factors.
+      A second moment can replace a second window in censored Beta inversion.
   - SCOPE GUARD:
       Confluent rational pole inversion requires sampling at nodes where Q(x_i) != 0 and coprime (P, Q)
       of exact denominator degree q; Brocard-Ramanujan verification covers finite r <= 25 (existence of
-      solutions beyond r = 7 remains open); censored Stein Beta inversion requires two windows with
-      distinct conditional means Z_1^[1]/Z_0^[1] != Z_1^[2]/Z_0^[2].
+      solutions beyond r = 7 remains open). The two-window solve uses
+      distinct conditional means. A single window needs positive variance.
 
 License: Apache-2.0 (pure Python 3.9+ standard library, zero external dependencies).
 """
@@ -164,6 +164,25 @@ def naive_newton_table_float(fn: Callable[[float], float], nodes: Sequence[float
     return tab[0]
 
 
+def _joint_jets(readings):
+    """Each list begins at order zero, even at a repeated address."""
+    jets = {}
+    for place, values in readings.items():
+        x = Fraction(place)
+        ys = tuple(map(Fraction, values))
+        if not ys:
+            raise ValueError("Empty Taylor reading")
+        previous = jets.get(x, ())
+        # 1 and "1" can coexist as keys. Neither their order nor a
+        # repeated value supplies a derivative at the common node.
+        for order, (a, b) in enumerate(zip(previous, ys)):
+            if a != b:
+                raise ValueError(f"Conflicting readings at {x}, order {order}")
+        if len(ys) > len(previous):
+            jets[x] = ys
+    return jets
+
+
 def build_confluent_table_from_jets(
     nodes: Sequence[Union[int, Fraction]],
     jet_readings: Mapping[Fraction, Sequence[Fraction]],
@@ -183,6 +202,7 @@ def build_confluent_table_from_jets(
     >>> table[0][1], table[1][2], table[0][2]
     (Fraction(3, 1), Fraction(7, 1), Fraction(4, 1))
     """
+    jet_readings = _joint_jets(jet_readings)
     grouped: List[Fraction] = []
     seen_order: List[Fraction] = []
     counts: Dict[Fraction, int] = {}
@@ -193,7 +213,7 @@ def build_confluent_table_from_jets(
             counts[xq] = 0
         counts[xq] += 1
     for xq in seen_order:
-        if len(jet_readings[xq]) < counts[xq]:
+        if len(jet_readings.get(xq, ())) < counts[xq]:
             raise ValueError("Insufficient local jet order for node multiplicity")
         grouped.extend([xq] * counts[xq])
 
@@ -391,8 +411,8 @@ def rational_interpolate_bounded_jets(jet_readings, p_bound, q_bound):
     """
     if p_bound < 0 or q_bound < 0:
         raise ValueError("Nonnegative polynomial degree bounds required")
-    jets = {Fraction(z): tuple(Fraction(y) for y in ys) for z, ys in jet_readings.items()}
-    if not all(jets.values()) or sum(map(len, jets.values())) < p_bound+q_bound+1:
+    jets = _joint_jets(jet_readings)
+    if sum(map(len, jets.values())) < p_bound+q_bound+1:
         raise ValueError("Insufficient consecutive Taylor coefficients for the supplied bounds")
 
     def monomial_jet(i, j, z):
@@ -464,19 +484,16 @@ def rational_interpolate_bounded_jets(jet_readings, p_bound, q_bound):
             raise ValueError("Reduced rational expression does not match the supplied jets")
     return P,Q
 
-def positive_stieltjes_support(jet_readings):
-    """Discern the occupied support of a positive Stieltjes scene from exact jets.
+def positive_stieltjes_support(jet_readings, *, total_mass=None):
+    """Recover a nonnegative measure on [0,infinity) or certify ambiguity.
 
-    Each x>0 supplies consecutive normalized derivatives R^(j)(x)/j!.
-    Deficient positive moment rank forces finite support even against infinite
-    positive competitors. Return an unconditional uniqueness certificate only
-    after the attained Gram kernel and shifted positivity establish feasibility.
-    Rational atoms are explicit; algebraic atoms use their moment polynomial
-    and Gram form. Full rank alone remains conditional.
+    Supply consecutive Taylor coefficients at positive nodes. A known
+    finite mass must concern that same measure. Without it the first
+    free moment gives the least possible mass. Algebraic support is
+    specified by its polynomial and Gram form when necessary.
     """
-    jets = {Fraction(x): tuple(Fraction(v) for v in ys)
-            for x, ys in jet_readings.items()}
-    if not jets or any(x <= 0 or not ys for x, ys in jets.items()):
+    jets = _joint_jets(jet_readings)
+    if not jets or min(jets) <= 0:
         raise ValueError("Require positive nodes and nonempty consecutive Taylor jets")
     if any((-1)**k * y < 0 for ys in jets.values() for k, y in enumerate(ys)):
         raise ValueError("A positive Stieltjes measure cannot yield these derivative signs")
@@ -497,36 +514,48 @@ def positive_stieltjes_support(jet_readings):
                 q = expanded
         cofactors[x] = q
     moments = []
-    for r in range(N):
+    for r in range(N+1):
+        # At degree N the polynomial part of lambda^N/Q is exactly one.
+        # Inserting zero for an unavailable total would invent a constraint.
         value = Fraction(0)
         for x, ys in jets.items():
             partial = _blackbox_rational_jet([0]*r+[1], cofactors[x], -x, len(ys))
             value += sum(partial[len(ys)-1-k]*(-1)**k*y for k,y in enumerate(ys))
+        if r == N:
+            mass_offset = value
+            if total_mass is None:
+                break
+            value += Fraction(total_mass)
         moments.append(value)
-    if any(s < 0 for s in moments):
-        raise ValueError("Negative power moment on nonnegative Stieltjes support")
-    h = (N+1)//2
-    # First zero positive Gram pivot gives the minimum-degree monic polynomial.
-    for k in range(h):
-        poly = (solve_linear_q([[moments[i+j] for j in range(k)] for i in range(k)],
-                               [-moments[k+i] for i in range(k)]) if k else []) + [Fraction(1)]
-        square = sum(poly[i]*poly[j]*moments[i+j] for i in range(k+1) for j in range(k+1))
-        if square < 0:
-            raise ValueError("Negative square in the transformed moment scene")
-        if square:
+
+    # At degree 2j+d minimize the integral of lambda^d p^2 for monic p
+    # of degree j. Earlier positive pivots make this solve nonsingular.
+    for degree in range(len(moments)+1):
+        j, d = divmod(degree, 2)
+        block = [[moments[i+l+d] for l in range(j)] for i in range(j)]
+        column = moments[j+d:degree]
+        coeff = solve_linear_q(block, [-v for v in column])
+        floor = -sum((a*v for a,v in zip(coeff, column)), Fraction(0))
+        if degree == len(moments):
+            # Equality closes this square. Any larger value lets the next
+            # square close instead, giving a distinct positive measure.
+            out = {"status": "multiple-positive-measures", "moments": moments,
+                   "minimum_support_size": (degree+1)//2, "next_moment_minimum": floor}
+            if total_mass is None:
+                out["minimum_mass"] = floor - mass_offset
+            return out
+        if moments[degree] < floor:
+            raise ValueError("Negative square in the ordinary or shifted moment form")
+        if moments[degree] > floor:
             continue
-        if any(sum(poly[j]*moments[i+j] for j in range(k+1))
-               for i in range(N-k)):
+        # A shifted zero permits an atom at 0. Multiplying by lambda
+        # keeps it available when the ordinary Gram matrix has full rank.
+        poly = [Fraction(0)]*d + coeff + [Fraction(1)]
+        k = j+d
+        if any(sum(poly[l]*moments[i+l] for l in range(k+1))
+               for i in range(len(moments)-k)):
             raise ValueError("A zero square conflicts with further supplied moments")
-        # Exact shifted Gram positivity certifies nonnegative algebraic roots.
-        gram = [[moments[i+j] for j in range(k)] for i in range(k)]
-        shifted = [[moments[i+j+1] for j in range(k)] for i in range(k)]
-        while shifted:
-            pivot = shifted[0][0]
-            if pivot < 0 or (pivot == 0 and any(shifted[0])):
-                raise ValueError("Shifted moment matrix is not positive semidefinite")
-            shifted = [[shifted[i][j] - (shifted[i][0]*shifted[0][j]/pivot if pivot else 0)
-                        for j in range(1,len(shifted))] for i in range(1,len(shifted))]
+        gram = [[moments[i+l] for l in range(k)] for i in range(k)]
         roots = _extract_rational_roots_monic_int_or_q(poly)
         if sum(mult for _, mult in roots) != k:
             return {"status": "unique-positive-algebraic-measure", "moments": moments,
@@ -538,14 +567,14 @@ def positive_stieltjes_support(jet_readings):
         rho = solve_linear_q([[x**j for x in locations] for j in range(k)], moments[:k])
         weights = [w*math.prod((x+z)**len(ys) for z,ys in jets.items())
                    for x,w in zip(locations,rho)]
+        if total_mass is not None and sum(weights) != Fraction(total_mass):
+            raise ValueError("Recovered weights disagree with supplied mass")
         if any(w <= 0 for w in weights) or any(
             sum(w*(-1)**j/(x+z)**(j+1) for z,w in zip(locations,weights)) != y
             for x,ys in jets.items() for j,y in enumerate(ys)):
             raise ValueError("The reconstructed positive rational atoms do not reproduce the record")
         return {"status": "unique-positive-measure", "moments": moments,
                 "annihilator": poly, "atoms": list(zip(locations, weights))}
-    return {"status": "full-rank-not-a-feasibility-certificate", "moments": moments,
-            "conditional_support_lower_bound": h}
 
 
 def attained_contact_displacement(
@@ -737,7 +766,40 @@ def verify_section1_confluent_pole_inversion_and_em9a() -> Dict[str, Any]:
         (Fraction(0),1),(Fraction(2),1)
     ]:
         raise RuntimeError("Zero root obscured another rational root")
-    if positive_stieltjes_support({1:(Fraction(1),)})["status"] != "full-rank-not-a-feasibility-certificate":
+    short = {1:(386,-90,22,-6)}
+    for data in ({1:(1,), "1":(1,-1)}, {"1":(1,-1), 1:(1,)}):
+        if positive_stieltjes_support(data)["atoms"] != [(0,1)]:
+            raise RuntimeError("A shorter reading displaced a derivative")
+    for data in ({1:(1,), "1":(2,)}, {"1":(2,), 1:(1,)}):
+        for solve in (positive_stieltjes_support,
+                      lambda d: rational_interpolate_bounded_jets(d,0,0),
+                      lambda d: build_confluent_table_from_jets([1],d)):
+            try:
+                solve(data)
+            except ValueError as err:
+                if "Conflicting readings" not in str(err):
+                    raise
+            else:
+                raise RuntimeError("The order of two readings chose an answer")
+    minimum = positive_stieltjes_support(short)["minimum_mass"]
+    if minimum != 1686:
+        raise RuntimeError("Wrong minimum total for the four coefficients")
+    at_limit = positive_stieltjes_support(short, total_mass=1686)
+    above = positive_stieltjes_support(short, total_mass=minimum + Fraction(1, 10**120))
+    if (at_limit["annihilator"] != alg["annihilator"]
+            or at_limit["moments"] != [6,16,52,176,600]
+            or above["status"] != "multiple-positive-measures" or above["minimum_support_size"] != 3):
+        raise RuntimeError("Lost the sharp change at the minimum total")
+    if positive_stieltjes_support({1:(1,-1)})["atoms"] != [(0,1)]:
+        raise RuntimeError("Shifted zero lost the endpoint")
+    for readings, mass in ((short, minimum - Fraction(1, 10**120)),
+                           ({1:(1,-1,2)}, None), ({1:(1,-1)}, 2)):
+        try:
+            positive_stieltjes_support(readings, total_mass=mass)
+        except ValueError:
+            continue
+        raise RuntimeError("An impossible continuation passed")
+    if positive_stieltjes_support({1:(1,)})["status"] != "multiple-positive-measures":
         raise RuntimeError("One reading cannot determine an unknown positive support")
     try:
         positive_stieltjes_support({1:(Fraction(1),Fraction(0),Fraction(1))})
@@ -784,11 +846,12 @@ def verify_section1_confluent_pole_inversion_and_em9a() -> Dict[str, Any]:
     return {
         "deletion_face_checks": deletion_face_checks,
         "positive_stieltjes_support_cases": stieltjes_cases,
-        "fp64_naive_error_at_1e_8": round(naive_err_h8, 4),
+        "minimum_mass_for_four_coefficients": int(minimum),
+        "fp64_naive_error_at_1e_8": naive_err_h8,
         "fp64_divfree_error_at_1e_8": divfree_err_h8,
         "recovered_simple_poles": [int(p) for p, _ in inv_1["recovered_poles"]],
         "recovered_double_pole": (int(inv_2["recovered_poles"][0][0]), inv_2["recovered_poles"][0][1]),
-        "poly_newton_error_at_2_999": round(float(poly_newton_near_pole_err), 2),
+        "poly_newton_error_at_2_999": str(poly_newton_near_pole_err),
         "em9a_coupled_contacts_verified": coupled_27,
         "em9a_frozen_vs_retained_shift": (int(endo_01["under_previous_reader"]), int(endo_01["from_reader"])),
     }
@@ -871,7 +934,7 @@ def verify_section2_cyclotomic_l5_u24_and_l6() -> Dict[str, Any]:
          and Brocard-Ramanujan locus prod_{d|6} Q_d(b) = b(b + 2) = factorial(r);
       3. Non-cyclotomic shunt residual C_n(X) zero set and Ljunggren 6p trinomial escape.
     """
-    # Max n with phi(d) <= 120 is <= 420; precompute up to 460 for exact cyclotomic factor stripping
+    # This finite factor comparison uses the same table through 420 throughout.
     phis = build_cyclotomic_table(420)
     q_polys = {n: cyclotomic_normalized_shunt_q(phis[n]) for n in range(1, 211)}
 
@@ -1220,39 +1283,58 @@ def exact_censored_beta_window_obs(
 
 def invert_beta_exponents_from_censored_windows(
     win1: Mapping[str, Fraction],
-    win2: Mapping[str, Fraction],
+    win2: Optional[Mapping[str, Fraction]] = None,
 ) -> Dict[str, Any]:
-    """Invert unknown Beta/Gamma exponents (a, b) from two censored sub-windows using ONLY
-    (u_k, v_k, w(u_k), w(v_k), Z0_k, Z1_k) via Stein boundary-flux jumps
+    """Recover (a, b) from one window with Z2, or two windows without Z2.
+
+    Each window supplies (u_k, v_k, w(u_k), w(v_k), Z0_k, Z1_k) and gives
         Delta_k = v_k*(1 - v_k)*w(v_k) - u_k*(1 - u_k)*w(u_k) == Z0_k * a - Z1_k * (a + b),
     Dividing each equation by its positive mass gives
     Delta_k/Z0_k = a - (a+b)*(Z1_k/Z0_k). Each window may use its own
-    positive scale consistently for densities and moments. Equal means
-    give either one shared equation or inconsistent normalized jumps.
-    When the first window also supplies Z2, report the ordinary moment estimate.
-    Without Z2 the comparison is None; the boundary calculation is unchanged.
+    positive scale consistently for densities and moments. With Z2 the
+    same window also gives a second equation, even at equal means.
+    Return the candidate under the Beta model. The equations alone
+    cannot establish that an arbitrary density belongs to that model.
     """
     deltas: QVec = []
     mat: QMat = []
-    for wk in (win1, win2):
-        u_k, v_k = wk["u"], wk["v"]
-        delta_k = v_k * (1 - v_k) * wk["w_v"] - u_k * (1 - u_k) * wk["w_u"]
-        deltas.append(delta_k)
-        mat.append([wk["Z0"], -wk["Z1"]])
+    rhs: QVec = []
+    for w in ((win1,) if win2 is None else (win1, win2)):
+        u, v = w["u"], w["v"]
+        if w["Z0"] <= 0:
+            raise ValueError("Each observed window must have positive mass")
+        fu, fv = u*(1-u)*w["w_u"], v*(1-v)*w["w_v"]
+        deltas.append(fv-fu)
+        mat.append([w["Z0"], -w["Z1"]])
+        rhs.append(fv-fu)
+        if "Z2" in w:
+            if w["Z0"]*w["Z2"] <= w["Z1"]**2:
+                raise ValueError("One window needs positive variance")
+            # Integrate (x F)' with F=x(1-x)w. The extra integral of F
+            # is Z1-Z2. Use only endpoints at this window's scale.
+            mat.append([w["Z1"], -w["Z2"]])
+            rhs.append(v*fv-u*fu-w["Z1"]+w["Z2"])
 
-    mass1, mass2 = win1["Z0"], win2["Z0"]
-    if mass1 and mass2 and win1["Z1"] * mass2 == win2["Z1"] * mass1:
-        if deltas[0] * mass2 != deltas[1] * mass1:
+    if len(mat) == 1:
+        raise ValueError("One window needs its second moment")
+    m, n = mat[0]
+    index = next((i for i, (x,y) in enumerate(mat) if m*y != n*x), None)
+    if index is None:
+        if rhs[0]*mat[1][0] != rhs[1]*m:
             raise ValueError("Equal window means have incompatible normalized boundary jumps")
         raise ValueError("Equal window means and jumps leave only one independent equation")
-    a_rec, s_rec = solve_linear_q(mat, deltas)
+    a_rec, s_rec = solve_linear_q([mat[0],mat[index]], [rhs[0],rhs[index]])
+    if any(x*a_rec+y*s_rec != z for (x,y),z in zip(mat,rhs)):
+        raise ValueError("Boundary and moment equations disagree")
     b_rec = s_rec - a_rec
+    if min(a_rec, b_rec) <= 0:
+        raise ValueError("Expected positive Beta parameters")
 
     # Contrast: naive truncated Method-of-Moments on win1 ignoring boundary censoring
     comparison = None
     if "Z2" in win1:
-        m1 = win1["Z1"] / win1["Z0"]
-        m2 = win1["Z2"] / win1["Z0"]
+        m1 = Fraction(win1["Z1"], win1["Z0"])
+        m2 = Fraction(win1["Z2"], win1["Z0"])
         var_trunc = m2 - m1 * m1
         s_naive = (m1 * (1 - m1)) / var_trunc - 1
         comparison = (m1 * s_naive, (1 - m1) * s_naive)
@@ -1283,10 +1365,13 @@ def verify_section4_censored_beta_inversion() -> Dict[str, Any]:
                 or six["naive_truncated_mom_ab"] is not None):
             raise RuntimeError("Boundary recovery depended on an optional second moment")
         na, nb = inv["naive_truncated_mom_ab"]
-        err_l1 = float(abs(na - a_i) + abs(nb - b_i))
+        for single in (w1, w2):
+            if invert_beta_exponents_from_censored_windows(single)["recovered_ab"] != (a_i,b_i):
+                raise RuntimeError("One window lost its second-moment equation")
+        err_l1 = abs(na - a_i) + abs(nb - b_i)
         assert err_l1 > 10.0  # Truncated MoM without boundary jumps misses by > 10.0
         if (a_i, b_i) == (2, 5):
-            sample_naive_err = round(err_l1, 2)
+            sample_naive_err = str(err_l1)
         cases_tested += 1
 
     # Half-integer & third-integer exponents (where B(a, b) involves sqrt(pi) / transcendental Gamma,
@@ -1300,17 +1385,22 @@ def verify_section4_censored_beta_inversion() -> Dict[str, Any]:
         w2_f = exact_censored_beta_window_obs(a_frac, b_i, Fraction(1, 3), Fraction(3, 4), q_pow, Fraction(19, 11))
         inv_f = invert_beta_exponents_from_censored_windows(w1_f, w2_f)
         assert inv_f["recovered_ab"] == (a_frac, Fraction(b_i))
+        assert invert_beta_exponents_from_censored_windows(w1_f)["recovered_ab"] == inv_f["recovered_ab"]
         cases_tested += 1
 
     # Distinct windows of a uniform density can have the same conditional mean.
     left = exact_censored_beta_window_obs(Fraction(1), 1, Fraction(1, 4), Fraction(3, 4), 1, Fraction(3))
     right = exact_censored_beta_window_obs(Fraction(1), 1, Fraction(1, 3), Fraction(2, 3), 1, Fraction(5))
-    for second, reason in (
-        (right, "one independent equation"),
-        (dict(right, w_v=right["w_v"] + 1), "incompatible normalized boundary jumps"),
+    assert invert_beta_exponents_from_censored_windows(left)["recovered_ab"] == (1,1)
+    assert invert_beta_exponents_from_censored_windows(left,right)["recovered_ab"] == (1,1)
+    without = [{k:v for k,v in w.items() if k != "Z2"} for w in (left,right)]
+    for first, second, reason in (
+        (*without, "one independent equation"),
+        (without[0], dict(without[1], w_v=right["w_v"] + 1), "incompatible normalized boundary jumps"),
+        (left, dict(right,Z2=right["Z2"]+Fraction(1,1000)), "equations disagree"),
     ):
         try:
-            invert_beta_exponents_from_censored_windows(left, second)
+            invert_beta_exponents_from_censored_windows(first, second)
         except ValueError as exc:
             if reason not in str(exc):
                 raise
@@ -1362,7 +1452,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         f"1. Cauchy-Jacobi jet pole & contact     : poles={s1['recovered_simple_poles']} & mult={s1['recovered_double_pole']} "
         f"(poly err {s1['poly_newton_error_at_2_999']} -> 0); coupled shift={s1['em9a_frozen_vs_retained_shift']}"
     )
-    print(f"   Positive Stieltjes support          : {s1['positive_stieltjes_support_cases']} exact mixed-jet scenes")
+    print(f"   Positive Stieltjes support          : {s1['positive_stieltjes_support_cases']} recovery cases")
+    print(f"   At x=1 the coefficients (386,-90,22,-6) require mass at least "
+          f"{s1['minimum_mass_for_four_coefficients']}. Equality fixes both atoms.")
     print(
         f"2. Cyclotomic Q_n (n=1..120, 210)       : {s2['binary_q_count_1_to_120']} binary, Q_n=X unique at n={s2['unique_q_equals_x_index']}, "
         f"Brocard-Ramanujan={s2['brocard_ramanujan_solutions_r_le_25']}"
