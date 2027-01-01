@@ -85,7 +85,7 @@ class OneObjectWindow:
     Back `D = g(k) - g(n)` antisymmetric / anti-palindrome), and `mod Q` / `mod QQ`.
 
     Everything is derived from ONE bound without primitive `mod`, `floor`, or `gcd`:
-      g(n) = #{multiples j*m strictly between 0 and b*n} = floor(b*n / m)   (for n >= 0)
+      g(n) = #{multiples j*m in (0, b*n]} = floor(b*n / m)                  (for n >= 0)
       r(n) = b*n - m*g(n)                                                   (for n >= 0)
       seam_count = #{x in {1..m-1} : r(x) == 0} = gcd(m, b) - 1.
     """
@@ -107,7 +107,8 @@ class OneObjectWindow:
         return self.b * n_i - self.m * self.g(n_i)
 
     def count_multiples_strict(self, n: int) -> int:
-        """Direct count of multiples `j*m` in `(0, b*n]` minus seam hits, proving `g(n)` needs no `floor`."""
+        """Direct count of multiples `j*m` in `(0, b*n]`, the right end included, so `g(n)` needs no `floor`.
+        At a seam (`m | b*n`) the multiple `b*n` itself is counted; "strictly between" would give one fewer."""
         if n < 0:
             return self.g(n)
         bn = self.b * n
@@ -319,8 +320,10 @@ class OneObjectWindow:
           3. `(g(x) + g(y)) mod (b - 1)` (casting out `b - 1`s / digital root preservation);
           4. `QQ(x) = g(g(x))` (self-application of `Q` to its own output) alongside
              `Q_2(x) = g(r(x))` (the second base-`b` digit of `x / m`);
-          5. Transposed parameter pair `(b, m)` where `g_{b,m}(y) = floor(m*y / b)` is the
-             exact right-adjoint / inverse staircase of `g_{m,b}(x) = floor(b*x / m)`.
+          5. Transposed parameter pair `(b, m)` with `g_{b,m}(y) = floor(m*y / b)`. The left adjoint
+             of `g_{m,b}(x) = floor(b*x / m)` is `y -> ceil(m*y / b)` (`ceil(m*y/b) <= x` iff
+             `y <= g_{m,b}(x)`); for coprime `(m, b)` and `0 < y < b` it equals `g_{b,m}(y) + 1`,
+             which is the strict form checked below.
         """
         q_vals = tuple(self.g(x) for x in range(self.m))
         r_vals = tuple(self.r(x) for x in range(self.m))
@@ -389,9 +392,14 @@ class OneObjectWindow:
             centered_sum = sum(self.m * del_x - self.b * d for del_x in deltas)
             if centered_sum != 0:
                 any_amount_zero_verified = False
-            # Forward/reverse duality cleave for ANY (x, d): Delta(x, d) + Delta(x + d, -d) == 0
+            # Forward/reverse duality cleave for ANY (x, d): Delta(x, d) + Delta(x + d, -d) == 0.
+            # Written out, that sum is a - a, which no staircase could fail, so it is not tested here.
+            # What can fail is the deck lift that lets the step leave the window and return:
+            # g(x + d) must equal g at the wrapped place plus b for each whole turn, for negative
+            # steps too. A g that rounded toward zero below the window would break it.
             for x in range(self.m):
-                if (self.g(x + d) - self.g(x)) + (self.g(x) - self.g(x + d)) != 0:
+                turns, wrapped = divmod(x + d, self.m)
+                if self.g(x + d) != self.g(wrapped) + self.b * turns:
                     any_amount_zero_verified = False
 
         # ALL amounts {d} parallel zero sum on the torus:
@@ -1061,13 +1069,13 @@ ROLE_COORDINATE_PROJECTIONS: dict[str, dict[str, str]] = {
         "scene": "interaction_constitution:admission_joint_parameters",
         "state_tuple": "(k, a, b)",
         "role_coordinate": "O(A; k, a, b) = a (left admission parameter in {0, 1})",
-        "role_variation": "Delta(F; (k, a, b), (0, da, 0)) holding instance k and right parameter b fixed",
+        "role_variation": "On the join k = 2a + (a xor b), flipping a at fixed b sends k to 3 - k. Holding k fixed while changing a leaves the join; that difference can be asked only of a function defined off it",
     },
     "LAT-I": {
         "scene": "interaction_constitution:admission_joint_parameters",
         "state_tuple": "(k, a, b)",
-        "role_coordinate": "O(I; k, a, b) = k (occurrence/instance index in {0, 1, 2, 3} separating identical (a,b)=(1,1) states k=2 and k=3)",
-        "role_variation": "Delta(F; (k, a, b), (dk, 0, 0)) = k' - k (pure instance shift inside fiber F(1,1) = {2, 3} where da = db = 0)",
+        "role_coordinate": "O(I; k, a, b) = k (occurrence index in {0, 1, 2, 3}; each pair (a, b) occurs once, at k = 2a + (a xor b), so H_a(k) intersect H_b(k) = {k})",
+        "role_variation": "Inside the left fibre F(a = 1) = {2, 3} the right reading is 1 at k = 2 and 0 at k = 3, so every shift of k changes a or b: no pure instance shift with da = db = 0 exists",
     },
     "LAT-B": {
         "scene": "interaction_constitution:linear_elimination",
@@ -1157,13 +1165,13 @@ ROLE_COORDINATE_PROJECTIONS: dict[str, dict[str, str]] = {
         "scene": "interaction_constitution:join_projection_order",
         "state_tuple": "(k, a, b)",
         "role_coordinate": "O(J; k, a, b) = (a, b) (ordered relational join tuple)",
-        "role_variation": "Separates all attained (a, b) value pairs while merging k=2 and k=3 on (1, 1)",
+        "role_variation": "Separates all five keys: the attained pairs (0,0), (0,1), (1,1), (2,0), (2,2) are distinct, and the 3 x 3 box of marginal values holds 9 - 5 = 4 pairs no key attains",
     },
     "LAT-O": {
         "scene": "interaction_constitution:join_projection_order",
         "state_tuple": "(k, a, b)",
         "role_coordinate": "O(O; k, a, b) = a (outer/left output reading before join completion)",
-        "role_variation": "Maps (k, a, b) -> a with fiber size |H(p)| in [2, 3], while b and k stand co-present in LAT-J and LAT-I",
+        "role_variation": "Maps (k, a, b) -> a with fibres {0, 1}, {2}, {3, 4} (sizes 2, 1, 2), while b and k stand co-present in LAT-J and LAT-I",
     },
     "LAT-R": {
         "scene": "interaction_constitution:finite_return",
@@ -1284,6 +1292,77 @@ Q_COMPANION_DOSSIERS: tuple[dict[str, str], ...] = (
         "title": "Cyclic Offset Telescoping & Seam Carry Decomposition (`T(x, d)`, `D(x, d)`, `Delta_r = Delta_a + Delta_b + mu_a*eta + mu_b*xi`)",
         "core_equation": "sum_{x=0}^{m-1} D(x, d) = 0 (telescoping around every offset cycle) and Delta_r = Delta_a + Delta_b + mu_a*eta + mu_b*xi",
     })
+
+
+# The admission join, derived once from its rows. LAT-A, LAT-I and GR-xi read this scene and DIGIT-4
+# counts it. Their sentences are prose: the table above is read by no program, and the projections the
+# atlas delivers are copied from the shipped file on every rebuild. So the join itself is the check:
+# its rows, the inverse from the two readings to the key, and what each uniform flip does to the key.
+ADMISSION_JOIN_SCENE = "interaction_constitution:admission_joint_parameters"
+# Stated here apart from the rows, so that a reassigned scene cannot supply its own expectation:
+ADMISSION_JOIN_STATED_AT_KEY_3 = (1, 0)
+
+
+def admission_join_account(rows: Sequence[tuple[int, int, int]]) -> dict[str, Any]:
+    """Derive the account of a keyed join `(k, a, b)` with binary readings from its rows alone.
+
+    Returns the inverse `(a, b) -> k`, whether `k = 2a + (a xor b)` on every row, the image of every
+    key under the three uniform flips, and the fibres of the left reading. Raises `ValueError` when a
+    pair of readings occurs at two keys, since then no inverse exists. It judges the rows as their own
+    construction and does not know which scene they are meant to be.
+    """
+    rows = tuple((int(k), int(a), int(b)) for k, a, b in rows)
+    inverse: dict[tuple[int, int], int] = {}
+    for k, a, b in rows:
+        if (a, b) in inverse:
+            raise ValueError(f"readings {(a, b)} occur at keys {inverse[(a, b)]} and {k}")
+        inverse[(a, b)] = k
+
+    def image(flip_a: int, flip_b: int) -> tuple[Any, ...]:
+        return tuple(inverse.get((a ^ flip_a, b ^ flip_b)) for _k, a, b in rows)
+
+    return {
+        "rows": rows,
+        "inverse": inverse,
+        "key_is_2a_plus_mismatch": all(k == 2 * a + (a ^ b) for k, a, b in rows),
+        "flip_a": image(1, 0),
+        "flip_b": image(0, 1),
+        "flip_both": image(1, 1),
+        "left_fibres": {a0: tuple(k for k, a, _b in rows if a == a0) for a0 in sorted({a for _k, a, _b in rows})},
+    }
+
+
+def verify_admission_join(
+    rows: Sequence[tuple[int, int, int]], atlas_roles: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Compare a received admission join with its independent statement, then with the delivered sentences.
+
+    Raises `ValueError` naming key 3 when the rows are some other join, however consistent they are
+    as their own construction.
+    """
+    account = admission_join_account(rows)
+    at_3 = next(((a, b) for k, a, b in account["rows"] if k == 3), None)
+    if at_3 != ADMISSION_JOIN_STATED_AT_KEY_3:
+        raise ValueError(f"key 3 reads {at_3}; the admission join has {ADMISSION_JOIN_STATED_AT_KEY_3} there")
+    assert sorted(account["inverse"]) == [(0, 0), (0, 1), (1, 0), (1, 1)]  # every pair, each at one key
+    assert account["key_is_2a_plus_mismatch"]
+    assert account["flip_a"] == (3, 2, 1, 0)     # flipping a alone: k -> 3 - k
+    assert account["flip_b"] == (1, 0, 3, 2)     # flipping b alone: k -> k xor 1
+    assert account["flip_both"] == (2, 3, 0, 1)  # flipping both:    k -> k xor 2
+    assert account["left_fibres"] == {0: (0, 1), 1: (2, 3)}
+    # Inside either left fibre the two right readings differ, so no shift of the key holds both readings:
+    assert all(len({b for _k, a, b in account["rows"] if a == a0}) == 2 for a0 in (0, 1))
+    listing = "{" + ", ".join(f"({k},{a},{b})" for k, a, b in account["rows"]) + "}"
+    if atlas_roles is not None:
+        for rid in ("LAT-A", "LAT-I", "GR-xi", "DIGIT-4"):
+            assert atlas_roles[rid]["role_coordinate_projection"]["scene"] == ADMISSION_JOIN_SCENE
+        for rid in ("LAT-A", "GR-xi"):
+            delivered = atlas_roles[rid]["role_coordinate_projection"]["state_tuple"]
+            assert listing in delivered, f"{rid} delivers {delivered!r}; the join has {listing}"
+        # The two sentences that once described the ambient product now name the graph:
+        graph = "k = 2a + (a xor b)"
+        assert graph in atlas_roles["LAT-A"]["role_coordinate_projection"]["role_variation"]
+        assert graph in atlas_roles["DIGIT-4"]["role_coordinate_projection"]["state_tuple"]
+    return {"listing": listing, **account}
 
 
 def build_complete_implicative_atlas() -> dict[str, Any]:
@@ -2056,8 +2135,38 @@ def run_self_test() -> dict[str, Any]:
     assert rt_check["nominal_any_amount_all_amounts_statement_is_0R"] is True
     nom_7_10 = w7_10.verify_nominal_any_amount_all_amounts_and_four_directions(max_d=21)
 
+    # 5. The admission join, derived from its rows and compared with its independent statement and with
+    #    the sentences the atlas delivers. The table in this file must name the atlas's scene for each role.
+    import internal_relations_and_registry as ax_mod
+    for rid, declared in ROLE_COORDINATE_PROJECTIONS.items():
+        assert atlas["roles"][rid]["role_coordinate_projection"]["scene"] == declared["scene"], rid
+    adm_rows = tuple(row[0] for row in ax_mod.law_output_rows(ax_mod.law_scene_rows(ADMISSION_JOIN_SCENE)))
+    adm = verify_admission_join(adm_rows, atlas["roles"])
+    # A reassigned join: trade the right reading at keys 2 and 3. As its own construction it is sound.
+    # Every pair still occurs once and an inverse exists. As the received account of this join it must
+    # fail, because (1, 0) now leads to key 2 and flipping a from key 0 arrives at 2, not 3.
+    traded = tuple((k, a, b ^ 1) if k in (2, 3) else (k, a, b) for k, a, b in adm_rows)
+    traded_account = admission_join_account(traded)
+    assert sorted(traded_account["inverse"]) == sorted(adm["inverse"])
+    assert traded_account["inverse"][(1, 0)] == 2 and adm["inverse"][(1, 0)] == 3
+    assert traded_account["flip_a"] == (2, 3, 0, 1) and not traded_account["key_is_2a_plus_mismatch"]
+    try:
+        verify_admission_join(traded)
+    except ValueError as exc:
+        assert "key 3 reads (1, 1)" in str(exc)
+    else:
+        raise AssertionError("a reassigned join was accepted as the admission join")
+    # Two keys sharing one pair of readings, as the table in this file once described, has no inverse:
+    try:
+        admission_join_account(((0, 0, 0), (1, 0, 1), (2, 1, 1), (3, 1, 1)))
+    except ValueError as exc:
+        assert "occur at keys 2 and 3" in str(exc)
+    else:
+        raise AssertionError("two keys with the same readings were given an inverse")
+
     return {
         "status": "PASS",
+        "admission_join_listing": adm["listing"],
         "roles_indexed": atlas["total_role_dossiers_indexed"],
         "scenes_verified": atlas["total_checked_scenes"],
         "greek_ops_verified": atlas["total_greek_operations"],
