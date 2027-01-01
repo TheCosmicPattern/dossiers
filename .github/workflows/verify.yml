@@ -71,11 +71,8 @@ jobs:
       - name: Install the package & verify CLI entry points + doctests
         run: |
           python3 -m pip install .
-          # Run the import from a directory outside the repository so a
-          # no-op install cannot pass by importing from the working tree.
-          (cd "$RUNNER_TEMP" && python3 -c 'import cosmic_pattern')
-          python3 -B -W error -m doctest cosmic_pattern/__init__.py
-          cosmic-benchmarks --quick > /dev/null
+          make installed
+          (cd "$RUNNER_TEMP" && cosmic-benchmarks --quick > /dev/null)
       - name: Check the published cutoff table, named tests and failure controls
         run: make test
       - name: Run 21 standalone demonstrators & 10-domain reference benchmarks
@@ -115,6 +112,6 @@ jobs:
       - name: Verify Python 3.9 compatibility (install, 21 demonstrators, tests)
         run: |
           python3 -m pip install .
-          (cd "$RUNNER_TEMP" && python3 -c 'import cosmic_pattern')
+          make installed
           make test
           (cd "$RUNNER_TEMP" && PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=error cosmic-demonstrators)

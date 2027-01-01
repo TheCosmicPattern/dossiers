@@ -3,17 +3,9 @@
 
 Implements two complementary post-release protection layers for `TheCosmicPattern/dossiers`:
 
-  1. `--sync-check` (Bidirectional Drift & Hygiene Gate `M6` / `M10`):
-     - Reads live ground-truth counts directly from executable modules:
-         * `n_demos`   = len(demonstrators/run_all.py::discover_demonstrators())  [21]
-         * `n_pillars` = number of pillar keys in GENERAL_CONTINUATION_CERTIFICATE.json [12]
-         * `n_roles`   = len(IMPLICATIVE_DOSSIER_ATLAS.json["roles"])  [139]
-         * `n_fields`  = numbered field directories under FIELDS
-     - Audits `README.md`, `CITATION.cff`, `pyproject.toml`, `.github/workflows/verify.yml`,
-       `demonstrators/README.md`, `benchmarks/README.md`, `notebooks/README.md`, and every
-       companion `org_constellation/**/README.md` to ensure ZERO stale demonstrator or continuum-pillar
-       counts (`M10`), zero false `"<file> is empty/missing"` claims (`M10`), and zero leftover
-       first-person session/round chronology (`M6`).
+  1. --sync-check requires the named files, checks counts where stated
+     and follows the README citation link. A repeated number elsewhere
+     cannot establish that a particular count or version is right.
 
   2. `--cleanroom` (Stranger Tempdir Export & Per-File Standalone Gate `E1`..`E7`):
      - `E1`: Exports the repository via `tarfile` round-trip (excluding `.git`, `__pycache__`,
@@ -106,13 +98,12 @@ def run_bidirectional_sync_check(root: Path = DOSSIERS_ROOT) -> Dict[str, object
     counts = get_live_ground_truth_counts(root)
     n_demos = counts["demonstrators"]
     n_pillars = counts["pillars"]
-    n_roles = counts["roles"]
 
     stale_hits: List[str] = []
     narration_hits: List[str] = []
 
-    # Files that explicitly state total demonstrator count or continuum pillar count:
-    demo_count_surfaces = (
+    # A document may link to the roster without repeating its size.
+    surfaces = (
         "README.md",
         "CITATION.cff",
         "pyproject.toml",
@@ -132,54 +123,30 @@ def run_bidirectional_sync_check(root: Path = DOSSIERS_ROOT) -> Dict[str, object
         "org_constellation/README.md",
         "org_constellation/dot-github/profile/README.md",
         "org_constellation/the-cosmic-pattern/README.md",
-    )
-    pillar_only_surfaces = (
         "BIT_BY_BIT_GUIDE.md",
         "CONCEPTS/00_SCENE_AND_INDEX_ATLAS.md",
         "CONCEPTS/GENERAL_CONTINUATION_SYMBOLS_SPACES_AND_RESIDUALS_DOSSIER.md",
         "CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md",
         "MANUAL_JARGON_AND_COINAGE_DICTIONARY.md",
     )
-    stale_demo_re = re.compile(
-        rf"\b(?!{n_demos}\b)(?:1[0-9]|2\d)\s+(?:world-first|pure-signal|standalone(?:\s+pure-signal|\s+problem|\s+reference)?)\s+(?:problem\s+|reference\s+)?(?:demonstrators|modules|scripts)\b",
-        re.IGNORECASE,
-    )
-    stale_backtick_demo_re = re.compile(
-        rf"`(?!{n_demos}`)(?:1[0-9]|2\d)`\s+(?:world-first|pure-signal|standalone|zero-import|demonstrators)",
-        re.IGNORECASE,
-    )
-    stale_pillar_re = re.compile(
-        rf"(?:\b|`)(?!{n_pillars}(?:\b|`))(?:8|9|10|11|1[3-9]|ten|eleven)(?:\b|`)\s+(?:parameter-free\s+)?(?:continuum|theorem)\s+pillars\b",
-        re.IGNORECASE,
-    )
-    stale_pillar_word_re = re.compile(r"\b(?:Ten|Eleven)-Pillar\b", re.IGNORECASE)
-
-    for rel in demo_count_surfaces:
+    number = r"(?<!\w)(\d+)(?:`|\*\*)?\s+"
+    demos = re.compile(number+r"(?:(?:standalone|pure-signal|world-first|zero-import|domain|problem|reference|Python)\s+)*demonstrators\b",re.I)
+    scripts = re.compile(number+r"standalone\s+(?:(?:reference|zero-import|problem|pure-signal|Python)\s+)*(?:modules|scripts)\b",re.I)
+    pillars = re.compile(number+r"(?:parameter-free\s+)?(?:continuum|theorem)\s+pillars\b",re.I)
+    for rel in surfaces:
         fp = root / rel
-        if not fp.exists():
-            stale_hits.append(f"{rel}: expected rollout surface missing")
+        if not fp.is_file():
+            stale_hits.append(f"{rel}: required document missing")
             continue
-        txt = fp.read_text(encoding="utf-8")
-        if str(n_demos) not in txt:
-            stale_hits.append(f"{rel}: does not mention current demonstrator count {n_demos}")
-        for lineno, line in enumerate(txt.splitlines(), 1):
-            if stale_demo_re.search(line) or stale_backtick_demo_re.search(line):
-                stale_hits.append(f"{rel}:{lineno}: stale demonstrator count in: {line.strip()[:100]}")
-            if stale_pillar_re.search(line) or stale_pillar_word_re.search(line):
-                stale_hits.append(f"{rel}:{lineno}: stale continuum-pillar count in: {line.strip()[:100]}")
-
-    for rel in pillar_only_surfaces:
-        fp = root / rel
-        if not fp.exists():
-            stale_hits.append(f"{rel}: expected pillar surface missing")
-            continue
-        txt = fp.read_text(encoding="utf-8")
-        for lineno, line in enumerate(txt.splitlines(), 1):
-            # Historical delta ledger rows (`DELTA-51`, `DELTA-55`, `DELTA-56`) record past milestones; guard summary/scope lines:
+        for lineno, line in enumerate(fp.read_text(encoding="utf-8").splitlines(),1):
             if rel == "CROSS_DOSSIER_SYNTHESIS_AND_EVOLUTION_LEDGER.md" and line.startswith("| **`DELTA-5"):
                 continue
-            if stale_pillar_re.search(line) or stale_pillar_word_re.search(line):
-                stale_hits.append(f"{rel}:{lineno}: stale continuum-pillar count in: {line.strip()[:100]}")
+            for pattern,count in ((demos,n_demos),(scripts,n_demos),(pillars,n_pillars)):
+                if any(int(m[1])!=count for m in pattern.finditer(line)):
+                    stale_hits.append(f"{rel}:{lineno}: expected {count} in {line.strip()[:100]}")
+            for word,amount in (("ten",10),("eleven",11),("twelve",12)):
+                if amount!=n_pillars and re.search(rf"\b{word}(?:-pillar| (?:continuum|theorem) pillars)\b",line,re.I):
+                    stale_hits.append(f"{rel}:{lineno}: check the number of pillars")
 
     # Version parity across pyproject.toml, CITATION.cff, cosmic_pattern/__init__.py, README.md, SECURITY.md:
     pyproj_txt = (root / "pyproject.toml").read_text(encoding="utf-8")
@@ -192,12 +159,25 @@ def run_bidirectional_sync_check(root: Path = DOSSIERS_ROOT) -> Dict[str, object
         for v_rel, v_pat in (
             ("CITATION.cff", f'version: "{live_ver}"'),
             ("cosmic_pattern/__init__.py", f'__version__ = "{live_ver}"'),
-            ("README.md", f"version = {{{live_ver}}}"),
             ("SECURITY.md", f"`{ver_major_minor}.x`"),
         ):
             v_fp = root / v_rel
             if not v_fp.is_file() or v_pat not in v_fp.read_text(encoding="utf-8"):
                 stale_hits.append(f"{v_rel}: version out of sync with pyproject.toml ({live_ver})")
+        # The install description comes from README. Requiring another
+        # citation there makes every correction travel through two copies.
+        guide = root / "README.md"
+        if guide.is_file():
+            text = guide.read_text(encoding="utf-8")
+            if not re.search(r"\[[^]\n]+\]\((?:\./)?CITATION\.cff\)", text):
+                stale_hits.append("README.md: missing local citation link")
+            # Compare every version in a retained software citation.
+            # One matching value elsewhere cannot repair a stale entry.
+            for block in re.findall(r"(?ims)^@software\s*\{(.*?)^\}", text):
+                if "github.com/thecosmicpattern/dossiers" in block.lower():
+                    versions = re.findall(r'(?im)^\s*version\s*=\s*[{"]([^}"]+)[}"]', block)
+                    if versions != [live_ver]:
+                        stale_hits.append("README.md: stale or missing software citation version")
 
     # Scan all active reader .md files for M6 process narration & M10 false empty/missing claims:
     for fp in sorted(root.rglob("*.md")):
@@ -1222,6 +1202,7 @@ def verify_unit_evidence() -> bool:
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_concepts_index_lists_each_authored_guide_once",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_encoded_displacement_range",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_public_api_exports_and_doctests",
+        "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_release_claims_at_their_uses",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_memory_response_through_a_gap",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_core_library_calls",
         "test_public_api_and_packaging.TestPublicApiAndGitHubStandards.test_github_community_and_joss_files_present",

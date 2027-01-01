@@ -1,11 +1,12 @@
 PYTHON ?= python3
 PYFLAGS := -B -W error
 
-.PHONY: help test bench demonstrators standalone continuum audit cleanroom assets notebooks verify
+.PHONY: help test installed bench demonstrators standalone continuum audit cleanroom assets notebooks verify
 
 help:
 	@echo "Targets for the-cosmic-pattern (pure Python 3.9+ stdlib):"
 	@echo "  make test          Run doctests, required unit tests and deliberate failure controls"
+	@echo "  make installed     Test the installed library against this checkout after pip install ."
 	@echo "  make demonstrators Run all 21 standalone problem demonstrators"
 	@echo "  make standalone    Run each of the 21 demonstrators alone in an empty temp dir (E6)"
 	@echo "  make bench         Run the 10-domain head-to-head benchmark suite"
@@ -20,6 +21,9 @@ test:
 	$(PYTHON) $(PYFLAGS) demonstrators/boson_fermion_stabilizer_and_symplectic_pauli.py --check-steane-table shipping_pack/E2_Bose_Fermi_QEC_Letter.tex
 	$(PYTHON) $(PYFLAGS) -m doctest cosmic_pattern/__init__.py
 	$(PYTHON) $(PYFLAGS) methodologies/cleanroom_and_sync_gate.py --unit
+
+installed:
+	$(PYTHON) -I $(PYFLAGS) tests/test_public_api_and_packaging.py --installed
 
 demonstrators:
 	$(PYTHON) $(PYFLAGS) demonstrators/run_all.py
