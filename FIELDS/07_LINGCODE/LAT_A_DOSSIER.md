@@ -29,7 +29,7 @@
 | **Identifier & Notation** | `LAT-A` (a / A) — **Channel Admission, Coordinate Frame Datum & Case Bit Split** |
 | **7-Bit Code & XOR Mirror** | `low7 = 0x61` (`97`, `0b1100001`, 4-bit codeword `0000`) $\leftrightarrow$ `0x1E` (`30` = `0x1E (RS)`; `97 + 30 = 127`, bit weight `3 + 4 = 7`) |
 | **Verification Domain ($K$)** | `interaction_constitution:admission_joint_parameters` ($\lvert K \rvert = 4$, $\lvert H(p) \rvert \in [2, 2]$, $\lvert H(\Omega) \rvert \in [1, 1]$; anchor `(0, 0, 0)`) |
-| **Evaluated Coordinate $O(x)$** | **State**: `(k, a, b) in {(0,0,0), (1,0,1), (2,1,1), (3,1,0)}` \| **Evaluation**: `O(A; k, a, b) = a in {0, 1} (left channel admission projection)` \| **Difference**: `Delta(A; (k, a, b), (0, da, 0)) = da (annihilating companion channel db and instance shift dk)` |
+| **Evaluated Coordinate $O(x)$** | **State**: `(k, a, b) in {(0,0,0), (1,0,1), (2,1,1), (3,1,0)}` \| **Evaluation**: `O(A; k, a, b) = a in {0, 1} (left channel admission projection)` \| **Difference**: `Delta(A; (k, a, b), (dk, da, 0)) = da with k -> 3 - k (on the join k = 2a + (a xor b) a flip of a at fixed b moves the key; db is annihilated)` |
 | **Forward Projection ($q : K \twoheadrightarrow I_p$)** | Partitions `interaction_constitution:admission_joint_parameters` into `2` primary classes ($\lvert H(p)\rvert \in [2, 2]$). An attained domain A_K, including available controls and observations. |
 | **Right-Inverse Section ($s : I_p \hookrightarrow K$)** | Role-anchored section $s('0') = (0, 0, 0)$ ($q \circ s = \mathrm{id}$ across `2` classes of `interaction_constitution:admission_joint_parameters`). |
 | **Kernel Residual ($\ker(q; s)$)** | Kernel fiber $x - s(q(x)) \in \ker(q; s)$ ($U \in [1, 1]$ aliases, complementary reading `'0'`); Characteristic admission is not a stored energy or an enable voltage until an interface is supplied. |
@@ -108,7 +108,7 @@ $$U(x; a) + E(x; a) = 1 + 2 = 3 = M(x), \qquad \frac{1}{3} + \frac{2}{3} = 1.$$
 
 - **Answer 1**: $U(x; a) = |H(p)| - |H(\Omega)| = 2 - 1 = 1$ and $E(x; a) = |K| - |H(p)| = 4 - 2 = 2$, with $1 + 2 = 3 = M(x)$ (`1/3 + 2/3 = 1`).
 - **Answer 2**: The global regime is **Transverse Complementarity (joint intersection needed)** (`Obs 1 => Obs 2: False`, `Obs 2 => Obs 1: False`). Out of $|U(R)| = 4$ marginal grid combinations, $|A(R)| = 4$ occur, leaving **$|N(R)| = 0$** (free Cartesian product — zero forbidden pairs).
-- **Answer 3**: `LAT-A` evaluates `O(A; k, a, b) = a in {0, 1} (left channel admission projection)` with variation law `Delta(A; (k, a, b), (0, da, 0)) = da (annihilating companion channel db and instance shift dk)`. Its 7-bit ASCII mirror is `0x7F ^ 0x61 = 0x1E` (`30` = `0x1E (RS)`, `97 + 30 = 127`, bit weight `3 + 4 = 7`), acting inside the fixed 128-code register $\mathbb{F}_2^7$, whereas carrier exclusion $K \setminus H(x; a)$ (`E = 2`) depends strictly on the declared domain $K$.
+- **Answer 3**: `LAT-A` evaluates `O(A; k, a, b) = a in {0, 1} (left channel admission projection)` with variation law `Delta(A; (k, a, b), (dk, da, 0)) = da with k -> 3 - k (on the join k = 2a + (a xor b) a flip of a at fixed b moves the key; db is annihilated)`. Holding the key fixed while changing `a` would leave the four rows of the join. Its 7-bit ASCII mirror is `0x7F ^ 0x61 = 0x1E` (`30` = `0x1E (RS)`, `97 + 30 = 127`, bit weight `3 + 4 = 7`), acting inside the fixed 128-code register $\mathbb{F}_2^7$, whereas carrier exclusion $K \setminus H(x; a)$ (`E = 2`) depends strictly on the declared domain $K$.
 
 </details>
 
