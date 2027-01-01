@@ -256,14 +256,19 @@ def verify_act_1_barycentric_receptive_zero_and_verted_torus() -> dict[str, Any]
     persp_json = json.loads((NORMS_ROOT / "perspective_results.json").read_text())
 
     # 1. Exact 2047 non-empty mass-support subsets & 4,190,209 ordered group relations
-    assert bary_json["all_nonempty_groups"] == 2047
-    assert bary_json["ordered_group_relations_including_self"] == 4190209
-    assert len(bary_json["support"]) == 11
+    support_count = len(bary_json["support"])
+    assert support_count == 11
+    assert bary_json["all_nonempty_groups"] == 2**support_count - 1 == 2047
+    assert bary_json["ordered_group_relations_including_self"] == (2**support_count - 1) ** 2 == 4190209
 
     # 2. Three-term relativistic missing-support weight coupling (center_definition.py:25-60)
-    # Using the exact DE440 mass parameters and attained 2026 states:
+    # The mass parameters are the recorded DE440 values. The positions and velocities below are
+    # NOT ephemeris states: they are a representative 11-body configuration in km and km/s
+    # (Sun + 8 planets + Moon + Pluto) built from round radii and evenly spaced angles. On any
+    # configuration the three terms sum to the full centre, so this block tests the decomposition
+    # and the size of the kept-body weight shift, not the 2026 ephemeris. The attained DE440
+    # shift is read from center_definition_results.json further down.
     mu_all = np.array([row["GM_km3_s2"] for row in bary_json["support"]], dtype=float)
-    # Construct a representative 11-body solar-system state in km and km/s (Sun + 8 planets + Moon + Pluto)
     r_au = np.array([0.005, 0.39, 0.72, 1.00, 1.0025, 1.52, 5.20, 9.58, 19.20, 30.05, 39.48])
     angles = np.linspace(0.1, 5.8, 11)
     AU_KM = 149597870.7
@@ -425,16 +430,29 @@ def verify_act_2_sun_constellation_earth_circuit() -> dict[str, Any]:
     assert mag_scene["opposed_endpoint_relation_count"] == 3
     assert mag_scene["opposed_endpoint_left_indices"] == [682, 2061, 7923]
 
-    # Verify Lagrange-Brahmagupta-Fibonacci exact rational bilinear identity across sample hours:
-    # (u . v)^2 + (u ^ v)^2 == (u . u)(v . v)
-    for rel in mag_scene["endpoint_relations"][:25]:
+    # Verify Lagrange-Brahmagupta-Fibonacci exact rational bilinear identity at every attained
+    # adjacent relation: (u . v)^2 + (u ^ v)^2 == (u . u)(v . v).
+    # The four stored readings satisfy the identity among themselves whenever they were
+    # derived together, so agreement of the stored values proves nothing about the endpoints.
+    # Each reading is therefore recomputed from the two recorded endpoint vectors and compared.
+    endpoint_relations = mag_scene["endpoint_relations"]
+    assert len(endpoint_relations) == mag_scene["attained_adjacent_relation_count"]
+    for rel in endpoint_relations:
+        (ux, uy), (vx, vy) = (
+            tuple(Fraction(c) for c in endpoint) for endpoint in rel["endpoint_incidence"]
+        )
         readings = rel["derived_bilinear_readings"]
-        pairing = Fraction(readings["pairing"])
-        alt = Fraction(readings["alternating_product"])
-        left_sq = Fraction(readings["left_self_product"])
-        right_sq = Fraction(readings["right_self_product"])
+        pairing = ux * vx + uy * vy
+        alt = ux * vy - uy * vx
+        left_sq = ux * ux + uy * uy
+        right_sq = vx * vx + vy * vy
+        assert Fraction(readings["pairing"]) == pairing
+        assert abs(Fraction(readings["alternating_product"])) == abs(alt)
+        assert Fraction(readings["left_self_product"]) == left_sq
+        assert Fraction(readings["right_self_product"]) == right_sq
         assert pairing * pairing + alt * alt - left_sq * right_sq == 0
         assert Fraction(readings["identity_residual"]) == 0
+        assert rel["opposed_endpoint_relation"] == (alt == 0 and pairing < 0)
 
     # Failing twin: dropping the alternating product (u ^ v)^2 breaks the endpoint norm product
     sample_rel = mag_scene["endpoint_relations"][0]["derived_bilinear_readings"]
@@ -579,17 +597,43 @@ def verify_act_3_jupiter_pj5_dawn_storm_and_io_alfven_circuit() -> dict[str, Any
     assert resp_stats["delta_B_quantization_steps"]["joint_direction_disagreements"] == 0
 
     # 6. Europa PJ45 Upper-Hybrid Density Finite-Change Identity & Waveform Contacts
+    # Every adjacent pair of picks is checked, and each term is recomputed from the two source
+    # rows. Summing the four stored terms and comparing with the stored change cannot see a
+    # term and the change altered together, so the sum alone is not the test.
     europa_edges = europa_json["adjacent_source_readings"]
-    assert len(europa_edges) > 100
-    for edge in europa_edges[:20]:
-        terms = edge["finite_change_terms_cm3"]
-        sum_terms = (
-            terms["upper_linear"]
-            + terms["upper_quadratic"]
-            + terms["cyclotron_linear"]
-            + terms["cyclotron_quadratic"]
+    europa_rows = {row["csv_line"]: row["source_cells"] for row in europa_json["readings"]}
+    assert len(europa_edges) == len(europa_rows) - 1 > 100
+    density_scale = Fraction(8980) ** 2  # n_e [cm^-3] = (f_uh^2 - f_ce^2) / 8980^2, f in Hz
+
+    def europa_terms_from_picks(edge: dict[str, Any]) -> dict[str, Fraction]:
+        first, second = edge["source_csv_lines"]
+        f_uh, f_ce = Fraction(europa_rows[first]["Fuhr (Hz)"]), Fraction(europa_rows[first]["Fce (Hz)"])
+        d_uh = Fraction(europa_rows[second]["Fuhr (Hz)"]) - f_uh
+        d_ce = Fraction(europa_rows[second]["Fce (Hz)"]) - f_ce
+        return {
+            "upper_linear": 2 * f_uh * d_uh / density_scale,
+            "upper_quadratic": d_uh * d_uh / density_scale,
+            "cyclotron_linear": -2 * f_ce * d_ce / density_scale,
+            "cyclotron_quadratic": -d_ce * d_ce / density_scale,
+        }
+
+    def europa_edge_agrees(edge: dict[str, Any]) -> bool:
+        recomputed = europa_terms_from_picks(edge)
+        stored = edge["finite_change_terms_cm3"]
+        return (
+            edge["source_csv_lines"][1] == edge["source_csv_lines"][0] + 1
+            and all(abs(float(recomputed[name]) - stored[name]) < 1e-12 for name in recomputed)
+            and abs(float(sum(recomputed.values())) - edge["density_change_cm3"]) < 1e-12
         )
-        assert abs(sum_terms - edge["density_change_cm3"]) < 1e-12
+
+    assert all(europa_edge_agrees(edge) for edge in europa_edges)
+    # Failing twin: move one term and the stored change by the same amount. The four stored
+    # terms still sum to the stored change; the comparison with the picks refuses the edge.
+    tampered = json.loads(json.dumps(europa_edges[21]))
+    tampered["finite_change_terms_cm3"]["upper_linear"] += 0.5
+    tampered["density_change_cm3"] += 0.5
+    assert abs(sum(tampered["finite_change_terms_cm3"].values()) - tampered["density_change_cm3"]) < 1e-12
+    assert not europa_edge_agrees(tampered)
 
     return {
         "act": "III_jupiter_pj5_dawn_storm_and_io_europa_alfven_circuit",
@@ -846,10 +890,11 @@ def verify_act_6_cosmic_ray_muon_cmb_and_hamming_yukawa_closure() -> dict[str, A
     invariants_by_s = {}
     for s in (0, 1, 2):
         # In logarithmic rate terms: H' = (1 - s) H * a^s, u'(ln eps') = s H * a^s, eps' = eps0 * a^s
-        # so Xi'/3 = [H' + u'(ln eps')] / eps' = [(1 - s + s) H a^s] / (eps0 a^s) = H / eps0
-        # and T'/eps' = (T0 a^{s-1}) / (eps0 a^s) = T0 / (a eps0).
-        xi_over_3 = ((1 - s) * H_val + s * H_val) / eps0_val
-        t_over_eps = T0_val / (a_val * eps0_val)
+        # and T' = T0 a^{s-1}. Each quantity is formed in its own frame and the quotients are
+        # taken afterwards: the cancelled forms H / eps0 and T0 / (a eps0) contain no s, so
+        # writing them here would make the three frames agree whatever the transformation.
+        xi_over_3 = ((1 - s) * H_val * a_val**s + s * H_val * a_val**s) / (eps0_val * a_val**s)
+        t_over_eps = (T0_val * a_val ** (s - 1)) / (eps0_val * a_val**s)
         invariants_by_s[f"s={s}"] = {
             "Xi_over_3": str(xi_over_3),
             "T_over_epsilon": str(t_over_eps),
@@ -978,7 +1023,7 @@ def verify_act_7_all_to_all_488_body_formation_r_topographies_and_30_kbos() -> d
 
 def verify_act_8_shared_photon_lensing_bowl_and_factorized_context_join() -> dict[str, Any]:
     """Act VIII: Shared-Photon Gravitational Lensing Paraboloidal Bowl (53 Epochs x 489
-    Receivers x 488 Emitters x 488 Deflectors = 12,670,964 Valid Contacts), Penumbral Shadow
+    Receiver Contexts x 488 Emitters, 488 Deflectors Each = 12,621,632 Valid Contacts), Penumbral Shadow
     Exclusions, Local Radiation-Material Four-Momentum Exchange, and Factorized Multi-Stage
     Context Join (17,874,780 3-Source Similarity Triangles).
     """
@@ -2980,13 +3025,13 @@ def _build_arg_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    # This engine verifies by assertion: 215 assert statements across the 11
-    # layers, 5 to 32 per layer. Python's -O flag strips every one of them, so
+    # This engine verifies by assertion, in every one of the 11 layers and in the
+    # standalone checks. Python's -O flag strips every assert statement, so
     # under -O the run would complete, print a pass and write a green receipt
     # having checked nothing at all. Refuse rather than emit that receipt.
     if not __debug__:
-        print("REFUSED: this engine verifies by assertion (215 assert statements "
-              "across 11 layers) and -O strips all of them, so a pass under -O "
+        print("REFUSED: this engine verifies by assertion in all 11 layers "
+              "and -O strips every assert statement, so a pass under -O "
               "would mean nothing. Re-run without -O.")
         return 2
 
