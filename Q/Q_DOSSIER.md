@@ -48,7 +48,7 @@ $$q(m, b; x) \;:=\; \left\lfloor \frac{bx}{m} \right\rfloor \;=\; \frac{bx - r(m
 | **3. Primary Carrier $K$ & Arithmetic Domain** | `interaction_constitution:passive_storage_balance` ($\lvert K\rvert = 25$, `U = 7`, `E = 17`) alongside $(m, b)$ staircase on $\mathbb{Z}$ |
 | **4. Role Observable & Variation** | $g(n) = \lfloor bn/m \rfloor$; height field $T(n, k) = g(n)+g(k)$, $D(n, k) = g(k)-g(n)$; horizon spill $\delta = ((C + 3^k u) \gg m) \mathbin{\&} 1$ |
 | **5. Forward Quotient Map** | $q(m, b; x) = \lfloor bx/m \rfloor \in \mathbb{Z}$ (`10` equivalent representations below & `10` structural senses in §5) |
-| **6. Right-Inverse Section ($q \circ s = \mathrm{id}$)** | $s(m; j) = m j$ ($b = 1$) or right-adjoint staircase $s(m, b; j) = \lceil m j / b \rceil = \lfloor (mj + b - 1)/b \rfloor$ |
+| **6. Right-Inverse Section ($q \circ s = \mathrm{id}$)** | $s(m; j) = m j$ at $b = 1$, where $q \circ s = \mathrm{id}$. For general $b$ the left adjoint $s(m, b; j) = \lceil m j / b \rceil = \lfloor (mj + b - 1)/b \rfloor$ satisfies $s(j) \le x \iff j \le q(x)$, so $q(s(j))$ is the least attained value $\ge j$: it is $j$ for every $j$ when $b \le m$ and exactly on the attained values when $b > m$ (at $(7, 10)$ the omitted $3, 6, 9$ go to $4, 7, 10$) |
 | **7. Retained Kernel Residual ($\ker(q; s)$)** | Intra-block remainder $r(m, b; x) = bx - m \cdot q(m, b; x) \in \{0, \dots, m-1\}$ retained by [`MOD`](../MOD/MOD_DOSSIER.md) |
 | **8. Linear Annihilator & Implication** | Offset cycle sum $\sum_{x=0}^{m-1} \Delta(x, d) = 0$; `Obs 1 -/-> Obs 2`, `Obs 2 -> Obs 1`; $(\Sigma, \Delta)$ bijection |
 | **9. Closed-Form Triangles & Live CLI** | Quotient triangle $Q(n, k) = \lfloor n/k \rfloor$, divisibility incidence $D(n, k) = [k \mid n]$, remainder triangle $n \bmod k$, carry cocycle $c(m, b; n, k)$ \| `--lookup "FOUNDATIONAL-Q"` |
@@ -77,7 +77,9 @@ $$q(m, b; x) \;=\; \frac{bx}{m} \;-\; \frac{m-1}{2m} \;+\; \frac{1}{m}\sum_{j=1}
 
 9. **Rational Generating Function**:
 
-$$\sum_{x=0}^{\infty} q(m, b; x)\, t^x \;=\; \frac{b\, t^m}{(1-t)^2(1-t^m)} \;+\; \frac{\sum_{x=0}^{m-1} q(m, b; x)\, t^x}{1 - t^m} \;-\; \frac{b\, t^m}{(1-t)(1-t^m)}.$$
+$$\sum_{x=0}^{\infty} q(m, b; x)\, t^x \;=\; \frac{1}{1 - t^m}\left(\sum_{x=0}^{m-1} q(m, b; x)\, t^x \;+\; \frac{b\, t^m}{1-t}\right).$$
+
+   Because $q(m, b; x+m) = q(m, b; x) + b$, subtracting the series shifted by $m$ places leaves the first $m$ coefficients and then $b$ at every later place. The coefficient at $t^m$ is $q(m, b; m) = b$: at $(7, 10)$ the series runs $0, 1, 2, 4, 5, 7, 8, 10, 11, 12, 14, \dots$, so a check that stops at $x = m - 1$ cannot tell this formula from one that is wrong from $t^m$ on.
 
 10. **Galois Adjoint of the Transposed Staircase ($q(b, m; y) = \lfloor my/b \rfloor$)**: For coprime $(m, b)$, $1 \le x < m$, $1 \le y < b$,
 
@@ -140,7 +142,7 @@ $$\bigl(q(7, 10; 0),\, q(7, 10; 1),\, q(7, 10; 2),\, q(7, 10; 3),\, q(7, 10; 4),
 | **Sense 9** | **Iterated / Radix Composition** | $\mathrm{End}(\mathbb{Z})$ | $q(q(x))$ alongside $\lfloor b^2 x/m \rfloor = b q(x) + q(r(x))$ | $q(q(x)) = (0,1,2,5,7,10,11)$; $q(r(x)) = (0,4,8,2,7,1,5)$ |
 | **Sense 10** | **Four-Point Step Stencil ($\Xi$)** | $3$-ary: $K^3 \to \{-1, 0, +1\}$ | $\Xi(u, v, w) = F(u) - F(v) + F(w) - F(u-v+w)$ | $-\sum_{j=1}^{m-1} \Xi(u, v, v+j) = \rho(m; u, h) - \rho(m; v, h)$ |
 
-- **Ragged Off-Diagonal Fibers of $\Sigma$**: Over the $42$ off-diagonal pairs $(x, y)$ ($x \ne y \in \{0..6\}$), $\Sigma(x, y)$ attains `14` values $\{1..13, 15\}$ (`14 = 7 + 7` stands on the diagonal at $x = y = 5$) with multiplicities `2, 4, 6` ($4(2) + 5(4) + 5(6) = 42$). Adjoining $\Delta(x, y)$ yields a bijection across all `42` cells.
+- **Ragged Off-Diagonal Fibers of $\Sigma$**: Over the $42$ off-diagonal pairs $(x, y)$ ($x \ne y \in \{0..6\}$), $\Sigma(x, y)$ attains `14` values $\{1..13, 15\}$ (`14 = 7 + 7` stands on the diagonal at $x = y = 5$) with multiplicities `2, 4, 6`: eight sums occur twice, five ($5, 6, 7, 8, 12$) four times and one ($9$) six times ($8(2) + 5(4) + 1(6) = 42$). Adjoining $\Delta(x, y)$ yields a bijection across all `42` cells.
 
 ---
 
@@ -224,9 +226,9 @@ For non-square $b \ge 2$, let $P(b)$ be the least odd prime with $\mathrm{ord}_p
 
 ### 7.1 Quadratic Form $Q(x, y) = 169x^2 + 9y^2$, Centered Polynomial Fold $Q_o(T)$ & Rational GLS Whitening
 Alongside floor-quotient `Q`, quadratic forms and centered polynomial folds exhibit three exact arithmetic invariants ([`demonstrators/prime_constants_lenses_and_ideal_splitting.py`](../demonstrators/prime_constants_lenses_and_ideal_splitting.py)):
-1. **Binary Quadratic Norm Form $Q(x, y) = 169x^2 + 9y^2$ ($\Delta = -6084$, $h(-39) = 4$)**: On $T^2(13, 3)$, Cornacchia's $O(\log^2 p)$ Euclidean descent from $\sqrt{-1} \bmod p$ separates the `9,592` primes $\le 10^5$ into **`200` geodesic primes** (smallest $313 = 169(1)^2 + 9(4)^2$; composite $Q(2, 1) = 685 = 5 \times 137$) and **`9,392` void primes** (`97.92%`), with explicit scope guard that quadratic-form/void sieving provides constant wheel-level enrichment and zero asymptotic factoring speedup.
+1. **Binary Quadratic Norm Form $Q(x, y) = 169x^2 + 9y^2$ ($\Delta = -6084$, $h(-39) = 4$)**: On $T^2(13, 3)$, Cornacchia's $O(\log^2 p)$ Euclidean descent from $\sqrt{-1} \bmod p$ separates the `9,592` primes $\le 10^5$ into **`200` geodesic primes** (smallest $313 = 169(1)^2 + 9(4)^2$; composite $Q(2, 1) = 685 = 5 \times 137$) and **`9,392` void primes** (`97.91%`), with explicit scope guard that quadratic-form/void sieving provides constant wheel-level enrichment and zero asymptotic factoring speedup.
 2. **Centered Polynomial Fold $Q_o(T) = N^N P_u\bigl((T + S)/N\bigr)$**: Given an $N$-tuple $u = (u_1, \dots, u_N)$ with sum $S = \sum u_i$, centered offsets $o_i = N u_i - S$ ($\sum o_i = 0$) transform $P_u(m) = \prod(m - u_i)$ into $Q_o(T) = \prod(T - o_i)$. Centering preserves the fixed-divisor valuation $v_p\bigl(\gcd_m P_u(m)\bigr)$ at every prime **$p \nmid N$**, whereas at **bad-arity primes $p \mid N$** scaling $N u_i \equiv 0 \pmod p$ collapses residue distinctness (e.g., on $u = (0,1,2,3)$ at $N = 4$, $\gcd_m P_u(m) = 24 = 2^3 \cdot 3$ drops to $\gcd_T Q_o(T) = 3$, preserving $v_3 = 1$ while collapsing $v_2 : 3 \to 0$).
-3. **Exact Floor/Ceiling Partition of $\mathbb{Z}$ & Rational GLS Gap-Covariance Whitening**: For $1 \le m < B$, $f(x) = \lfloor B x / m \rfloor$ and $c(k) = \lfloor (B k - 1)/(B - m) \rfloor$ partition $\mathbb{Z} = \mathrm{Im}(f) \sqcup \mathrm{Im}(c)$ disjointly, while adjacent first-difference gaps $g_1 = e_2 - e_1,\, g_2 = e_3 - e_2$ of independent unit-variance increments carry tridiagonal covariance $\Sigma = \begin{smallmatrix} 2 & -1 \\ -1 & 2 \end{smallmatrix}$ (spurious lag-1 correlation $-1/2$), whitened back to $I_2$ by $\Sigma^{-1} = \frac{1}{3}\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}$.
+3. **Exact Floor/Ceiling Partition of $\mathbb{Z}$ & Rational GLS Gap-Covariance Whitening**: For $1 \le m < B$, $f(x) = \lfloor B x / m \rfloor$ and $c(k) = \lfloor (B k - 1)/(B - m) \rfloor$ partition $\mathbb{Z} = \mathrm{Im}(f) \sqcup \mathrm{Im}(c)$ disjointly, while adjacent first-difference gaps $g_1 = e_2 - e_1,\, g_2 = e_3 - e_2$ of independent unit-variance increments carry tridiagonal covariance $\Sigma = \begin{smallmatrix} 2 & -1 \\ -1 & 2 \end{smallmatrix}$ (spurious lag-1 correlation $-1/2$). Generalized least squares weights the gaps by the rational inverse $\Sigma^{-1} = \frac{1}{3}\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}$ and never forms a square root. $\Sigma\,\Sigma^{-1} = I_2$ states only that this is the inverse. A whitening matrix $W$ must satisfy $W \Sigma W^{T} = I_2$, which forces $\det W = \pm 1/\sqrt{3}$, so no rational $W$ whitens these gaps; $\Sigma^{-1}$ itself sends the covariance to $\Sigma^{-1} \ne I_2$.
 
 ---
 
@@ -260,7 +262,7 @@ On `interaction_constitution:passive_storage_balance` ($\lvert K\rvert = 25$), t
 | **Divisibility Incidence Matrix** | **First-Difference Basis ($Q = S D$)** | $D(n, k) = [k \mid n] = Q(n, k) - Q(n-1, k)$, linked to dyadic bit selector $K$ via $H^T = Q K = S D K$. |
 | **Euclidean Remainder Triangle** | **Retained Kernel Partner ([`MOD`](../MOD/MOD_DOSSIER.md))** | $R(n, k) = n \bmod k = n - k\,Q(n, k)$, reconstructing $n = k\,Q(n, k) + R(n, k)$. |
 | **Addition Carry 2-Cocycle** | **Antidiagonal Defect ($T = q(s) - c$)** | $c(m, b; n, k) = q(m, b; n+k) - q(m, b; n) - q(m, b; k) \in \{0, 1\}$. |
-| **Omitted Staircase Gap Counter** | **Three-Rulers Semigroup Height** | $\#\{o < \lfloor Wx/M \rfloor : o \notin V_{M,W}\} = \lfloor \mu x / M \rfloor$ ($\mu = W - M > 0$), summing on $0..m-1$ to $(m-1)(b-1)/2$. |
+| **Omitted Staircase Gap Counter** | **Three-Rulers Semigroup Height** | $\#\{o < \lfloor Wx/M \rfloor : o \notin V_{M,W}\} = \lfloor \mu x / M \rfloor$ ($\mu = W - M > 0$). Summed on $0..M-1$ it gives $\bigl((M-1)(\mu-1) + d - 1\bigr)/2$ with $d = \gcd(M, W)$: the multiplier is $\mu$, not $W$. At $(7, 10)$ the skipped $3, 6, 9$ have $4$, $2$ and $0$ attained values above them, so this sum is $6$ while the staircase itself sums to $27 = 21 + 6$; at $(6, 10)$ the sums are $8$ and $23$. |
 | **Seam-Carry & Horizon-Bit Quotients** | **All-Splits & Alias Selectors** | $(\eta, \xi) = (\lfloor u_r / 2^j \rfloor,\, \lfloor v_r / 3^{k_b} \rfloor)$ in $\Delta_r = \Delta_a + \Delta_b + \mu_a\eta + \mu_b\xi$, and $\delta = ((C + 3^k u) \gg m) \mathbin{\&} 1$. |
 
 ```bash

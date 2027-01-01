@@ -49,7 +49,8 @@ Subsystems verified in `main()`:
   5. Five Independent `D = 3` Uniqueness Locks, `q`-ary Hamming-Divisor Contact
      `{(2, 3), (13, 2), (25, 2)}`, Prime-Democratic Base `13`, `(3, 13, 31, 137)` Cross-Eval,
      Wheel Modulus `OMNI_MOD = 904,356,180` (`phi = 183,306,240`) & Pratt Witness `8,543,957`:
-     - Proves all five polynomial/coding locks selecting `D = r = 3`, prime-power `F_25`
+     - Proves all five polynomial/coding locks selecting `D = r = 3` (four independent conditions:
+       Lock 5 is Lock 3 with `Phi_3(D) * Phi_4(D)` added to both sides), prime-power `F_25`
        vs. non-field `Z/25Z` distinction at `(25, 2)`, base-`b` terminal-digit prime
        democracy iff `b` is prime (`12/12` in base `13`), exact Euler totient of
        `904,356,180` (`20.2693%` wheel density), deterministic `101`-digit base-`13` CRT
@@ -653,6 +654,11 @@ def resolve_dedekind_1878_cubic_essential_index_p2() -> Dict[str, Any]:
             al2 = mul_zk(al, al)
             # det [[1, 0, 0], [al0, al1, al2_0], [al2_0, al2_1, al2_2]] = al[1]*al2[2] - al[2]*al2[1]
             idx_det = abs(al[1] * al2[2] - al[2] * al2[1])
+            # The index form in closed form: 2 c1^3 + c1^2 c2 - c1 c2^2 + 2 c2^3. Its odd part is
+            # c1 c2 (c1 - c2), a product that always contains an even factor, so the index is even for
+            # every (c1, c2) in Z^2 and not only for the 24 pairs sampled here.
+            assert idx_det == abs(2 * c1 ** 3 + c1 * c1 * c2 - c1 * c2 * c2 + 2 * c2 ** 3)
+            assert (c1 * c2 * (c1 - c2)) % 2 == 0
             assert (idx_det & 1) == 0
             all_even_indices.append(idx_det)
 
@@ -927,7 +933,11 @@ def verify_all_prime_constants_and_lenses() -> Dict[str, Any]:
 
     # Two non-isomorphic 64-element lattices: B_6 (mu(0,1) = +1) vs D_999999 (mu(0,1) = 0 since 3^3 | 999999)
     divs_999999 = [d for d in monoid_seq if 999_999 % d == 0]
-    assert len(divs_999999) == 64 and mobius_mu(999_999) == 0 and ((-1) ** 6) == 1
+    # mu(0, 1) of a divisor lattice D_n is the arithmetic mu(n). B_6 is D_n for a squarefree n with six primes.
+    assert len(divs_999999) == 64 and mobius_mu(999_999) == 0
+    squarefree_six = 2 * 3 * 7 * 11 * 13 * 37
+    assert sum(1 for d_b in range(1, squarefree_six + 1) if squarefree_six % d_b == 0) == 64
+    assert mobius_mu(squarefree_six) == 1
     # Klein-V4 16 x 4 partition of D_999999 under ((v_7 ^ v_13) & 1, (v_3 ^ v_37) & 1),
     # with coset (0, 0) equal to the 16 subset products of {Phi_1(10)=9, Phi_2(10)=11, Phi_3(10)=111, Phi_6(10)=91}:
     v4_buckets: Dict[Tuple[int, int], List[int]] = {}
@@ -1002,6 +1012,11 @@ def verify_all_prime_constants_and_lenses() -> Dict[str, Any]:
         for k_idx in range(2, lam_n):
             if row_t[k_idx - 1] == 0 and row_t[k_idx] == 1:
                 forbidden_01_violations += 1
+        # The reason, which is stronger than the transition: the elements of order d fall into classes of
+        # phi(d) generators of the same cyclic subgroup, so phi(d) | T(n, d). For d >= 3, phi(d) >= 2, and
+        # T(n, d) = 1 is impossible whatever T(n, d - 1) is.
+        assert all(row_t[d_o - 1] % euler_totient(d_o) == 0 for d_o in range(1, lam_n + 1))
+        assert all(row_t[d_o - 1] != 1 for d_o in range(3, lam_n + 1))
         # XOR census vanishes iff Sylow-2 subgroup of (Z/nZ)^x has order 2 (v_2(phi(n)) == 1):
         xor_t = 0
         for c_v in row_t:
@@ -1053,6 +1068,14 @@ def verify_all_prime_constants_and_lenses() -> Dict[str, Any]:
         if (D * D + D + 1) * (D * D + 1) + (D * D - D + 1) == (D * D + 1) * (D * D + D + 1) + (2 * D + 1)
     ] == [3]
     assert (13 * 10) + 7 == 137
+    # Lock 5 is Lock 3 again. Phi_3(D) - D = D^2 + 1 = Phi_4(D) for every D, so the two sides of Lock 5 share
+    # the term Phi_3(D) * Phi_4(D) and differ by exactly Phi_6(D) - (2D + 1). The five locks are four
+    # independent conditions (1, 2, 3, 4); Lock 5 records the value 137 that Lock 3 takes on at D = 3.
+    assert all(
+        ((D * D + D + 1) * (D * D + 1) + (D * D - D + 1)) - ((D * D + 1) * (D * D + D + 1) + (2 * D + 1))
+        == (D * D - D + 1) - (2 * D + 1)
+        for D in range(-50, 51)
+    )
 
     # Recursive prime tower termination: 3 -> 13 -> 59 -> 137 -> 567 = 3^4 * 7 (composite!):
     assert all(is_prime_deterministic(x_t) for x_t in (3, 13, 59, 137))
@@ -1185,14 +1208,33 @@ def verify_all_prime_constants_and_lenses() -> Dict[str, Any]:
     # For independent increment residuals e_1, e_2, e_3 with Var(e_i) = 1, adjacent differences
     # g_1 = e_2 - e_1, g_2 = e_3 - e_2 have tridiagonal covariance Sigma = [[2, -1], [-1, 2]]
     # (negative lag-1 correlation -1/2 from shared boundary e_2 even under pure independence!).
-    # Whitening via Sigma^{-1} = (1/3)[[2, 1], [1, 2]] restores exact identity Fisher covariance:
+    # Generalized least squares weights by Sigma^{-1} = (1/3)[[2, 1], [1, 2]], which is rational:
     sigma_gap = [[Fraction(2), Fraction(-1)], [Fraction(-1), Fraction(2)]]
     sigma_inv = [[Fraction(2, 3), Fraction(1, 3)], [Fraction(1, 3), Fraction(2, 3)]]
+    identity_2 = [[Fraction(1), Fraction(0)], [Fraction(0), Fraction(1)]]
     prod_gls = [
         [sum(sigma_inv[r][k] * sigma_gap[k][c] for k in range(2)) for c in range(2)]
         for r in range(2)
     ]
-    assert prod_gls == [[Fraction(1), Fraction(0)], [Fraction(0), Fraction(1)]]
+    assert prod_gls == identity_2  # Sigma^{-1} is the inverse. This product alone whitens nothing.
+
+    def _covariance_after(w_mat: List[List[Fraction]]) -> List[List[Fraction]]:
+        """Covariance W Sigma W^T of the transformed gaps W g."""
+        w_sigma = [[sum(w_mat[r][k] * sigma_gap[k][c] for k in range(2)) for c in range(2)] for r in range(2)]
+        return [[sum(w_sigma[r][k] * w_mat[c][k] for k in range(2)) for c in range(2)] for r in range(2)]
+
+    # Applied to the gaps as a transform, Sigma^{-1} leaves covariance Sigma^{-1}, which is not I_2:
+    assert _covariance_after(sigma_inv) == sigma_inv and sigma_inv != identity_2
+    # The exact rational step is decorrelation. U = [[1, 0], [1/2, 1]] gives U Sigma U^T = diag(2, 3/2):
+    # g_1 and g_2 + g_1/2 are uncorrelated, with variances 2 and 3/2.
+    unit_lower = [[Fraction(1), Fraction(0)], [Fraction(1, 2), Fraction(1)]]
+    assert _covariance_after(unit_lower) == [[Fraction(2), Fraction(0)], [Fraction(0), Fraction(3, 2)]]
+    # Whitening needs W Sigma W^T = I_2, hence det(W)^2 = 1 / det(Sigma) = 1/3. A reduced fraction n/d is a
+    # rational square exactly when n * d is a perfect square, and 1 * 3 is not: no rational W whitens these gaps.
+    det_sigma = sigma_gap[0][0] * sigma_gap[1][1] - sigma_gap[0][1] * sigma_gap[1][0]
+    assert det_sigma == 3
+    inv_det = 1 / det_sigma
+    assert isqrt(inv_det.numerator * inv_det.denominator) ** 2 != inv_det.numerator * inv_det.denominator
 
     return {
         "status": "PASS",
